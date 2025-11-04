@@ -36,5 +36,22 @@ def readInstance(path: Path):
         gtsp_set_section=gtsp_set_section
     )
 
+def writeInstance(instance: GTSPInstance, path: Path):
+    with path.open("w") as f:
+        f.write(f"NAME: {instance.name}\n")
+        f.write(f"TYPE: {instance.problem_type}\n")
+        f.write(f"COMMENT: {instance.comment}\n")
+        f.write(f"DIMENSION: {instance.dimension}\n")
+        f.write(f"GTSP_SETS: {instance.gtsp_sets}\n")
+        f.write(f"EDGE_WEIGHT_TYPE: {instance.edge_weight_type}\n")
+        f.write(f"EDGE_WEIGHT_FORMAT: {instance.edge_weight_format}\n")
+        f.write("EDGE_WEIGHT_SECTION\n")
+        for row in instance.edge_weights:
+            f.write(" ".join(str(x) for x in row) + "\n")
+        f.write("GTSP_SET_SECTION\n")
+        for idx, cluster in enumerate(instance.gtsp_set_section, start=1):
+            nodes = " ".join(str(x) for x in cluster)
+            f.write(f"{idx} {nodes} -1\n")
+        f.write("EOF\n")
 
 
