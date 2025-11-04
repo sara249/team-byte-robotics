@@ -1,4 +1,10 @@
 from src.Util.Dataclasses import GTSPInstance
+import random
+
+# terminal: pip install matplotlib
+from matplotlib import pyplot as plt
+
+from src.Util.Randomizer import Randomizer
 
 
 def printInstanceToConsole(instance: GTSPInstance):
@@ -17,3 +23,14 @@ def printInstanceToConsole(instance: GTSPInstance):
             nodes = " ".join(str(x) for x in cluster)
             print(f"{idx+1} {nodes} -1")
         print("EOF")
+
+def plot_random_cluster_costs(instance: GTSPInstance):
+    clusters = range(1, instance.gtsp_sets + 1)
+    values = [Randomizer.rand() for _ in clusters]
+
+    plt.figure()
+    plt.plot(list(clusters), values, marker='o')
+    plt.xlabel("Cluster index")
+    plt.ylabel("Random cost")
+    plt.title(f"Random cost per cluster ({instance.name})")
+    plt.show()
