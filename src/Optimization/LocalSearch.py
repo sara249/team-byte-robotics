@@ -1,4 +1,5 @@
 import copy
+import logging
 from typing import List
 
 from src.Constants import ITERATION_LIMIT
@@ -20,11 +21,9 @@ def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
 
 
 def stochasticLocalSearch(instance: GTSPInstance) -> tuple[int, list]:
-
     # Initialise the solver
     solution =  Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
     cost = calculateSolutionCost(solution, instance)
-
     # iteratively compare and generate other solution
     for i in range(ITERATION_LIMIT):
         neighbor = generateNeighbor(solution, instance)
@@ -32,8 +31,6 @@ def stochasticLocalSearch(instance: GTSPInstance) -> tuple[int, list]:
         if neighbor_cost <= cost:
             solution = neighbor
             cost = neighbor_cost
-        print(cost)
-    print(cost)
 
     # Return the solutions cost and the solution
     return cost, solution

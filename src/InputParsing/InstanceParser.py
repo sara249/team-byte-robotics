@@ -16,7 +16,24 @@ def readInstance(path: Path):
     edge_weight_format = lines[6].split()[1]
 
     # From line index 8 forward the edge section begins
-    edge_weights = [list(map(int, l.split())) for l in lines[8:8+dimension]]
+
+    weightMatrix = []
+    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
+    gtsp_idx = lines.index('GTSP_SET_SECTION:')
+    middle_lines = lines[edge_idx + 1:gtsp_idx]
+
+    flat_weights = []
+    for l in middle_lines:
+        flat_weights.extend(map(int, l.split()))
+
+    for i in range(dimension):
+        tmpList = []
+        for j in range(dimension):
+            tmpList.append(flat_weights[i*dimension + j])
+
+        weightMatrix.append(tmpList)
+
+
     gtsp_set_section = []
     for l in lines[8 + dimension + 1: len(lines) - 1]:
         parts = l.split()
@@ -32,7 +49,7 @@ def readInstance(path: Path):
         gtsp_sets=gtsp_sets,
         edge_weight_type=edge_weight_type,
         edge_weight_format=edge_weight_format,
-        edge_weights=edge_weights,
+        edge_weights=weightMatrix,
         gtsp_set_section=gtsp_set_section
     )
 
