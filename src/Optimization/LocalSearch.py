@@ -29,9 +29,11 @@ def stochasticLocalSearch(instance: GTSPInstance) -> tuple[int, list]:
     for i in range(ITERATION_LIMIT):
         neighbor = generateNeighbor(solution, instance)
         neighbor_cost = calculateSolutionCost(neighbor, instance)
-        if neighbor_cost >= cost:
+        if neighbor_cost <= cost:
             solution = neighbor
             cost = neighbor_cost
+        print(cost)
+    print(cost)
 
     # Return the solutions cost and the solution
     return cost, solution
