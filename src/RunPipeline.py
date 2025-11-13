@@ -14,7 +14,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 # Intitialize the Randomizer Singleton
 logging.info("Applying seed...")
-Randomizer.seed(0)
+Randomizer.setSeed(0)
 
 # Read arbitrary instance
 logging.info("Reading instance...")

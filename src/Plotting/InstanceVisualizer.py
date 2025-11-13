@@ -32,5 +32,5 @@ def plot_random_cluster_costs(instance: GTSPInstance):
     plt.plot(list(clusters), values, marker='o')
     plt.xlabel("Cluster index")
     plt.ylabel("Random cost")
-    plt.title(f"Random cost per cluster ({instance.name})")
+    plt.title(f"Random cost per cluster (Instance: {instance.name})")
     plt.show()

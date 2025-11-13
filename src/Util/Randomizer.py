@@ -2,14 +2,12 @@ import random
 
 
 class Randomizer:
-    _randomizer = random.Random(0)
-    _seed = 0
+    randomizer = random.Random()
 
     @classmethod
-    def seed(cls, value: int):
-        cls._seed = value
-        cls._randomizer.seed(value)
+    def setSeed(cls, value: int):
+        cls.randomizer.seed(value)
 
     @classmethod
     def rand(cls) -> float:
-        return cls._randomizer.random()
+        return cls.randomizer.random()
