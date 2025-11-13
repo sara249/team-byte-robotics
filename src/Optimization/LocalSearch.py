@@ -19,7 +19,7 @@ def generate_Neighbour(solution: List, instance:GTSPInstance) -> List:
 
 
 
-def stochasticLocalSearch(instance: GTSPInstance) -> List:
+def stochasticLocalSearch(instance: GTSPInstance) -> tuple[int, list]:
 
     # Initialise the solver
     solution =  Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
@@ -34,5 +34,5 @@ def stochasticLocalSearch(instance: GTSPInstance) -> List:
             cost = neighbor_cost
 
     # Return the solutions cost and the solution
-    return [cost, solution]
+    return cost, solution
 
