@@ -6,7 +6,7 @@ from src.Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from src.Util.Randomizer import Randomizer
 
 
-def generate_Neighbour(solution: List, instance:GTSPInstance) -> List:
+def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
     node = Randomizer.choice(solution)
 
     neighbor = copy.deepcopy(solution)
@@ -27,7 +27,7 @@ def stochasticLocalSearch(instance: GTSPInstance) -> tuple[int, list]:
 
     # iteratively compare and generate other solution
     for i in range(ITERATION_LIMIT):
-        neighbor = generate_Neighbour(solution, instance)
+        neighbor = generateNeighbor(solution, instance)
         neighbor_cost = calculateSolutionCost(neighbor, instance)
         if neighbor_cost >= cost:
             solution = neighbor
