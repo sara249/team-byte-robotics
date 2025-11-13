@@ -1,3 +1,5 @@
+from typing import List, Tuple
+
 from src.Util.Dataclasses import GTSPInstance
 import random
 
@@ -5,6 +7,23 @@ import random
 from matplotlib import pyplot as plt
 
 from src.Util.Randomizer import Randomizer
+
+def visualizeRuns(stochasticLocalSearchData: List[Tuple]):
+        solutionCostData = [d[0] for d in stochasticLocalSearchData]
+        problemSizeData = [d[1] for d in stochasticLocalSearchData]
+
+        plt.scatter(problemSizeData, solutionCostData, color="blue", label="Stochastic Local Search")
+
+        plt.xlabel("Problem Size")
+        plt.ylabel("Solution Cost")
+        plt.title("GTSP solutions with Stochastic Local Search")
+        plt.legend(
+            loc="upper center",
+            bbox_to_anchor=(0.5, -0.10),
+        )
+
+        plt.tight_layout()
+        plt.show()
 
 
 def printInstanceToConsole(instance: GTSPInstance):

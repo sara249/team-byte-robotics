@@ -33,5 +33,6 @@ def stochasticLocalSearch(instance: GTSPInstance) -> tuple[int, list]:
             cost = neighbor_cost
 
     # Return the solutions cost and the solution
+    logging.critical(cost)
     return cost, solution
 
