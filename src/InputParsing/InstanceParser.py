@@ -16,7 +16,7 @@ def readInstance(path: Path):
     edge_weight_format = lines[6].split()[1]
 
     # From line index 8 forward the edge section begins
-    edge_weights = [list(map(int, l.split())) for l in lines[8:dimension]]
+    edge_weights = [list(map(int, l.split())) for l in lines[8:8+dimension]]
     gtsp_set_section = []
     for l in lines[8 + dimension + 1: len(lines) - 1]:
         parts = l.split()
