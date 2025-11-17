@@ -6,18 +6,8 @@ from pathlib import Path
 from Constants import DATASET_PATH
 from Optimization.LocalSearch import stochasticLocalSearch
 from SimulatedAnnealing import simulatedAnnealing
+from  Optimization.GLNS import gLargeNeighborhoodSearch
 from Util.Dataclasses import GTSPInstance
-
-
-def optimize(instance: GTSPInstance):
-    new_instance = copy.deepcopy(instance)
-    logging.info("Stochastic Local Search on instance " + instance.name)
-    #cost, solution = stochasticLocalSearch(new_instance)
-    #New: Simulated Annealing by Sara
-    cost, solution = simulatedAnnealing(new_instance)
-    logging.info("Finished Stochastic Local Search on instance " + instance.name)
-
-    return cost, solution
 
 #TODO Test
 def optimize_new(instance: GTSPInstance):
