@@ -1,12 +1,12 @@
 from typing import List, Tuple
 
-from src.Util.Dataclasses import GTSPInstance
+from Util.Dataclasses import GTSPInstance
 import random
 
 # terminal: pip install matplotlib
 from matplotlib import pyplot as plt
 
-from src.Util.Randomizer import Randomizer
+from Util.Randomizer import Randomizer
 
 def visualizeRuns(stochasticLocalSearchData: List[Tuple]):
         solutionCostData = [d[0] for d in stochasticLocalSearchData]
@@ -53,3 +53,45 @@ def plot_random_cluster_costs(instance: GTSPInstance):
     plt.ylabel("Random cost")
     plt.title(f"Random cost per cluster (Instance: {instance.name})")
     plt.show()
+
+def compareAlgorithmResults(*algorithmData: Tuple[str, List[Tuple]]):
+    """
+    Plots and compares the results from up to 4 algorithms.
+
+    Each argument should be a tuple: (label, data)
+      - label: str, name of the algorithm
+      - data: List[Tuple], each tuple: (solutionCost, problemSize)
+    """
+    if len(algorithmData) == 0 or len(algorithmData) > 4:
+        raise ValueError("Provide between 1 and 4 algorithms to compare.")
+
+    plt.figure()
+
+    markers = ['o', 's', 'D', '^']
+    colors = ['blue', 'green', 'red', 'orange']
+
+    for i, (label, data) in enumerate(algorithmData):
+        solutionCostData = [d[0] for d in data]
+        problemSizeData = [d[1] for d in data]
+
+        plt.scatter(
+            problemSizeData,
+            solutionCostData,
+            label=label,
+            marker=markers[i],
+            color=colors[i]
+        )
+
+    plt.xlabel("Problem Size")
+    plt.ylabel("Solution Cost")
+    plt.title("Comparison of Algorithms on GTSP Instances")
+
+    plt.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.10),
+    )
+
+    plt.tight_layout()
+    plt.show()
+
+
