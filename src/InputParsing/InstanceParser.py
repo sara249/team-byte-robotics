@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from src.Util.Dataclasses import GTSPInstance
+from Util.Dataclasses import GTSPInstance
 
 
 def readInstance(path: Path):

@@ -2,9 +2,9 @@ import copy
 import logging
 from typing import List
 
-from src.Constants import ITERATION_LIMIT
-from src.Util.Dataclasses import GTSPInstance, calculateSolutionCost
-from src.Util.Randomizer import Randomizer
+from Constants import ITERATION_LIMIT
+from Util.Dataclasses import GTSPInstance, calculateSolutionCost
+from Util.Randomizer import Randomizer
 
 
 def generateNeighbor(solution: List, instance:GTSPInstance) -> List:

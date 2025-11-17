@@ -19,7 +19,9 @@ def simulatedAnnealing(instance: GTSPInstance) -> tuple[int, list]:
 
     for i in range(1, ITERATION_LIMIT + 1):
         # Logarithmic cooling schedule: T = T0 / log(1 + i)
+        # TODO Korrelation zwischen Iteration Anzahl und Temp. Bei iteration_anzahl == T0 dann schlechte performance
         T = T0 / math.log(1 + i)
+        #T = T0 / math.exp(1+i)
 
         # Generate a completely random new solution
         neighbor = Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
