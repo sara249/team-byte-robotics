@@ -1,3 +1,4 @@
+import heapq
 from typing import List, Tuple
 
 from Util.Dataclasses import GTSPInstance
@@ -62,13 +63,13 @@ def compareAlgorithmResults(*algorithmData: Tuple[str, List[Tuple]]):
       - label: str, name of the algorithm
       - data: List[Tuple], each tuple: (solutionCost, problemSize)
     """
-    if len(algorithmData) == 0 or len(algorithmData) > 4:
+    if len(algorithmData) == 0 or len(algorithmData) > 5:
         raise ValueError("Provide between 1 and 4 algorithms to compare.")
 
     plt.figure()
 
-    markers = ['o', 's', 'D', '^']
-    colors = ['blue', 'green', 'red', 'orange']
+    markers = ['o', 's', 'D', '^', "|"]
+    colors = ['blue', 'green', 'red', 'orange', 'purple']
 
     for i, (label, data) in enumerate(algorithmData):
         solutionCostData = [d[0] for d in data]
@@ -83,7 +84,9 @@ def compareAlgorithmResults(*algorithmData: Tuple[str, List[Tuple]]):
         )
 
     plt.xlabel("Problem Size")
-    plt.ylabel("Solution Cost")
+    plt.ylabel("Solution Cost/ Lower Bound Cost")
+    #plt.ylim(0,10)
+    plt.yscale("log")
     plt.title("Comparison of Algorithms on GTSP Instances")
 
     plt.legend(

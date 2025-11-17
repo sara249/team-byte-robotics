@@ -1,36 +1,47 @@
 import copy
+import heapq
 import logging
 import os
 from pathlib import Path
 
 from Constants import DATASET_PATH
 from Optimization.LocalSearch import stochasticLocalSearch
-from SimulatedAnnealing import simulatedAnnealing
+from Optimization.SimulatedAnnealing import simulatedAnnealing
+from  Optimization.GLNS import gLargeNeighborhoodSearch
 from Util.Dataclasses import GTSPInstance
-
-
-def optimize(instance: GTSPInstance):
-    new_instance = copy.deepcopy(instance)
-    logging.info("Stochastic Local Search on instance " + instance.name)
-    #cost, solution = stochasticLocalSearch(new_instance)
-    #New: Simulated Annealing by Sara
-    cost, solution = simulatedAnnealing(new_instance)
-    logging.info("Finished Stochastic Local Search on instance " + instance.name)
-
-    return cost, solution
+from Optimization.RandomSearch import randomSearch, OneShotRandom
 
 #TODO Test
 def optimize_new(instance: GTSPInstance):
     new_instance = copy.deepcopy(instance)
-
+    lowerBound = calculateLowerBoundSolutionCost(instance)
     results = {}
 
     # --- Stochastic Local Search ---
     cost_sls, sol_sls = stochasticLocalSearch(copy.deepcopy(new_instance))
-    results["Stochastic Local Search"] = (cost_sls, sol_sls, instance.dimension)
+    results["Stochastic Local Search"] = (cost_sls/lowerBound, sol_sls, instance.dimension)
 
     # --- Simulated Annealing ---
     cost_sa, sol_sa = simulatedAnnealing(copy.deepcopy(new_instance))
-    results["Simulated Annealing"] = (cost_sa, sol_sa, instance.dimension)
+    results["Simulated Annealing"] = (cost_sa/lowerBound, sol_sa, instance.dimension)
+
+    cost_glns, sol_glns = gLargeNeighborhoodSearch(new_instance.filepath)
+    results["GLNS"] = (cost_glns/lowerBound, sol_glns, instance.dimension)
+
+    cost_ran, sol_ran = randomSearch(new_instance)
+    results["Random Search"] = (cost_ran/lowerBound, sol_ran, instance.dimension)
+
+    cost_rs, sol_rs = OneShotRandom(new_instance)
+    results["Random Sampling"] = (cost_rs/lowerBound, sol_rs, instance.dimension)
 
     return results
+
+def calculateLowerBoundSolutionCost(instance: GTSPInstance) -> int:
+    interClusterEdges =[]
+    for cluster in instance.gtsp_set_section:
+        for node in cluster:
+            for value in instance.edge_weights[node-1]:
+                if value > 0:
+                    interClusterEdges.append(value)
+
+    return sum(list(heapq.nsmallest(instance.gtsp_sets - 1, interClusterEdges)))

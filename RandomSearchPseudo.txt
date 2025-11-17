@@ -1,0 +1,26 @@
+FUNCTION RandomSearch(instance):
+
+    BEST_COST ← ∞
+    BEST_SOLUTION ← none
+
+    REPEAT ITERATION_LIMIT times:
+        
+        # === 1. Erzeuge eine zufällige Lösung ===
+        # Für jeden Cluster (Subtask)
+        CURRENT_SOLUTION ← []
+        FOR EACH cluster IN instance.gtsp_set_section:
+            node ← zufälliger Knoten aus cluster
+            CURRENT_SOLUTION ← CURRENT_SOLUTION + node
+
+        # Mische die Reihenfolge der gewählten Knoten
+        CURRENT_SOLUTION ← zufällige Permutation(CURRENT_SOLUTION)
+
+        # === 2. Berechne die Gesamtkosten ===
+        CURRENT_COST ← calculateSolutionCost(CURRENT_SOLUTION, instance)
+
+        # === 3. Falls besser, merke dir die Lösung ===
+        IF CURRENT_COST < BEST_COST:
+            BEST_COST ← CURRENT_COST
+            BEST_SOLUTION ← CURRENT_SOLUTION
+
+    RETURN (BEST_COST, BEST_SOLUTION)
