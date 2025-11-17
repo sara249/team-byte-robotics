@@ -6,7 +6,7 @@ from pathlib import Path
 from src.Constants import DATASET_PATH
 from src.Optimization.LocalSearch import stochasticLocalSearch
 from src.Util.Dataclasses import GTSPInstance
-#from src.Optimization.RandomSearch import randomSearch, OneShotRandom
+from src.Optimization.RandomSearch import randomSearch, OneShotRandom
 
 
 def optimize(instance: GTSPInstance):
@@ -17,12 +17,13 @@ def optimize(instance: GTSPInstance):
 
     return cost, solution
 
-"""
+
 def optimizeRandSearch(instance: GTSPInstance):
     new_instance = copy.deepcopy(instance)
     logging.info("Random Search on instance " + instance.name)
-    cost, solution = randomSearch(new_instance)
-    #cost, solution = OneShotRandom(new_instance)
+    #cost, solution = randomSearch(new_instance)
+    cost, solution = OneShotRandom(new_instance)
     logging.info("Finished Random Search on instance " + instance.name)
     print(cost, solution) #sanity check
-    return cost, solution"""
+
+    return cost, solution

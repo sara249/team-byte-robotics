@@ -1,11 +1,12 @@
 import logging
 from pathlib import Path
+from src.Constants import DATASET_PATH
 from src.InputParsing.InstanceParser import readInstance, writeInstance
 
 import os
 
 from src.Plotting.InstanceVisualizer import plot_random_cluster_costs, printInstanceToConsole, visualizeRuns
-from src.Optimization.Optimization import *
+from src.Optimization.Optimization import optimize, optimizeRandSearch
 from src.Util.Randomizer import Randomizer
 
 # TODO: Code convention in Project: I suggest we do NOT modify parameterized instances, and instead only work on deep clones and return values (likely much easier for debugging later)
@@ -24,7 +25,7 @@ gtsp_problems = [readInstance(path) for path in list(DATASET_PATH.rglob("*.tmp")
 logging.info("Optimizing...")
 data = []
 for problem in gtsp_problems:
-    data.append([optimize(problem)[0],problem.dimension])
+    data.append([optimizeRandSearch(problem)[0],problem.dimension])
 
 # Save the instance back
 logging.info("Writing instance to File...")

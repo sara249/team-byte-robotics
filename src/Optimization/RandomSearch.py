@@ -67,7 +67,7 @@ def randomSearch(instance: GTSPInstance) -> Tuple[int, List]:
     return int(best_cost), best_solution
 
 
-def randomSolution(instance: GTSPInstance) -> Tuple[int, List[int]]:
+def OneShotRandom(instance: GTSPInstance) -> Tuple[int, List[int]]:
     """does not search, just generates a random solution and returns its cost"""
     solution = generateRandomSolution(instance)
     cost = calculateSolutionCost(solution, instance)
@@ -77,4 +77,5 @@ def randomSolution(instance: GTSPInstance) -> Tuple[int, List[int]]:
 
 if __name__ == "__main__":
     for _ in range(50):
-        randomSolution(instance)
+        #OneShotRandom(instance)
+        randomSearch(instance)
