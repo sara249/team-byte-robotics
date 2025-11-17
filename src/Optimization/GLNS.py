@@ -15,7 +15,7 @@ print(Main.greet("Welt"))
 def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
     instance_path = str(Path(instance).resolve())
     print(instance_path)
-    GLNS.solver(instance_path, output = "tour.txt")
+    GLNS.solver(instance_path, trials=20, output = "tour.txt")
     cost = None
     tour = None
     with open("tour.txt", "r") as f:

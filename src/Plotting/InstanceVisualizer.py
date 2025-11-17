@@ -84,7 +84,9 @@ def compareAlgorithmResults(*algorithmData: Tuple[str, List[Tuple]]):
         )
 
     plt.xlabel("Problem Size")
-    plt.ylabel("Solution Cost")
+    plt.ylabel("Solution Cost/ Lower Bound Cost")
+    #plt.ylim(0,10)
+    plt.yscale("log")
     plt.title("Comparison of Algorithms on GTSP Instances")
 
     plt.legend(
