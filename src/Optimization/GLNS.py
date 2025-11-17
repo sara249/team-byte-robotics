@@ -27,7 +27,7 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
                 tour = [int(x) for x in tour_str.strip("[]").split(",")]
     return cost, tour  
 
-result = gLargeNeighborhoodSearch("team-byte-robotics/src/Optimization/TSP_to_GTSP.tmp")  ### Problem Instance: 20kro124p
-cost, tour = result  
-print(f"Tour Cost: {cost}")
-print("Tour:", ", ".join(str(x) for x in tour))
+# result = gLargeNeighborhoodSearch("team-byte-robotics/src/Optimization/TSP_to_GTSP.tmp")  ### Problem Instance: 20kro124p
+# cost, tour = result  
+# print(f"Tour Cost: {cost}")
+# print("Tour:", ", ".join(str(x) for x in tour))

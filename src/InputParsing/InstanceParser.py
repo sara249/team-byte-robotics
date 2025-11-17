@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from src.Util.Dataclasses import GTSPInstance
+from Util.Dataclasses import GTSPInstance
 
 
 def readInstance(path: Path):
@@ -50,7 +50,8 @@ def readInstance(path: Path):
         edge_weight_type=edge_weight_type,
         edge_weight_format=edge_weight_format,
         edge_weights=weightMatrix,
-        gtsp_set_section=gtsp_set_section
+        gtsp_set_section=gtsp_set_section,
+        filepath= path
     )
 
 def writeInstance(instance: GTSPInstance, path: Path):

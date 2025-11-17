@@ -1,12 +1,12 @@
 from typing import List, Tuple
 
-from src.Util.Dataclasses import GTSPInstance
+from Util.Dataclasses import GTSPInstance
 import random
 
 # terminal: pip install matplotlib
 from matplotlib import pyplot as plt
 
-from src.Util.Randomizer import Randomizer
+from Util.Randomizer import Randomizer
 
 def visualizeRuns(stochasticLocalSearchData: List[Tuple]):
         solutionCostData = [d[0] for d in stochasticLocalSearchData]
