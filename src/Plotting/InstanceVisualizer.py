@@ -1,3 +1,4 @@
+import heapq
 from typing import List, Tuple
 
 from Util.Dataclasses import GTSPInstance
