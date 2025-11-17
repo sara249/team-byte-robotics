@@ -1,5 +1,7 @@
 from julia import Main
+from pathlib import Path
 from julia import GLNS
+
 
 ###### Checking if at last the Julia Connection works
 Main.eval("""                 
@@ -11,7 +13,9 @@ print(Main.greet("Welt"))
 ######################################
 
 def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
-    GLNS.solver(instance, output = "tour.txt")
+    instance_path = str(Path(instance).resolve())
+    print(instance_path)
+    GLNS.solver(instance_path, output = "tour.txt")
     cost = None
     tour = None
     with open("tour.txt", "r") as f:
@@ -23,7 +27,7 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
                 tour = [int(x) for x in tour_str.strip("[]").split(",")]
     return cost, tour  
 
-result = gLargeNeighborhoodSearch("TSP_to_GTSP.tmp")  ### Problem Instance: 20kro124p
+result = gLargeNeighborhoodSearch("team-byte-robotics/src/Optimization/TSP_to_GTSP.tmp")  ### Problem Instance: 20kro124p
 cost, tour = result  
 print(f"Tour Cost: {cost}")
 print("Tour:", ", ".join(str(x) for x in tour))
