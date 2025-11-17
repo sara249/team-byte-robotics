@@ -28,12 +28,18 @@ logging.info("Optimizing...")
 #TODO test new code
 algorithm_results = {
     "Stochastic Local Search": [],
-    "Simulated Annealing": []
+    "Simulated Annealing": [],
+    "GLNS": [],
+    "Random Search": [],
+    "Random Sampling": []
 }
 
 solutions = {
     "Stochastic Local Search": [],
-    "Simulated Annealing": []
+    "Simulated Annealing": [],
+    "GLNS": [],
+    "Random Search": [],
+    "Random Sampling": []
 }
 
 for problem in gtsp_problems:
@@ -51,7 +57,10 @@ logging.info("Writing instance to File...")
 logging.info("Creating Plots...")
 compareAlgorithmResults(
     ("Stochastic Local Search", algorithm_results["Stochastic Local Search"]),
-    ("Simulated Annealing", algorithm_results["Simulated Annealing"])
+    ("Simulated Annealing", algorithm_results["Simulated Annealing"]),
+    ("GLNS", algorithm_results["GLNS"]),
+    ("Random Search", algorithm_results["Random Search"]),
+    ("Random Sampling", algorithm_results["Random Sampling"])
 )
 # TODO: These are random plots that make no sense. Replace with something useful once you know what is useful here.
 logging.info("Finished!")

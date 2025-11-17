@@ -33,10 +33,3 @@ def simulatedAnnealing(instance: GTSPInstance) -> tuple[int, list]:
 
     return cost, solution
 
-if __name__ == "__main__":
-    instance = readInstance("Dataset/DemoInstanceFile.tmp")
-    #Local Search for comparison
-    cost_ls, solution_ls = stochasticLocalSearch(instance)
-    cost_sa, solution_sa = simulatedAnnealing(instance)
-    print("LS Solution:", solution_ls, "Cost:", cost_ls)
-    print("SA Solution:", solution_sa, "Cost:", cost_sa)
