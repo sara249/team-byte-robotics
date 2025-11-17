@@ -3,10 +3,11 @@ import logging
 import os
 from pathlib import Path
 
-from src.Constants import DATASET_PATH
-from src.Optimization.LocalSearch import stochasticLocalSearch
-from src.Util.Dataclasses import GTSPInstance
-from src.Optimization.RandomSearch import randomSearch, OneShotRandom
+
+from  Constants import DATASET_PATH
+from  Optimization.LocalSearch import stochasticLocalSearch
+from  Util.Dataclasses import GTSPInstance
+from  Optimization.GLNS import gLargeNeighborhoodSearch
 
 
 def optimize(instance: GTSPInstance):
@@ -14,6 +15,7 @@ def optimize(instance: GTSPInstance):
     logging.info("Stochastic Local Search on instance " + instance.name)
     cost, solution = stochasticLocalSearch(new_instance)
     logging.info("Finished Stochastic Local Search on instance " + instance.name)
+    logging.info("GLNS "+ str(gLargeNeighborhoodSearch(instance.filepath)))
 
     return cost, solution
 
