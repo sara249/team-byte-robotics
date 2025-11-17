@@ -18,7 +18,7 @@ class GTSPInstance:
     filepath: Path
 
 def calculateSolutionCost(solution: List, instance: GTSPInstance):
-    cost = 0;
+    cost = 0
     for i in range(len(solution)-1):
         cost += instance.edge_weights[solution[i]-1][solution[i+1]-1]
 

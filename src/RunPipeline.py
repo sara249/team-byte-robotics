@@ -1,5 +1,6 @@
 import logging
 from pathlib import Path
+
 from InputParsing.InstanceParser import readInstance, writeInstance
 
 import os
@@ -33,7 +34,7 @@ gtsp_problems = [readInstance("C:/Users/Melinda/Documents/QPC_Robotics/team-byte
 logging.info("Optimizing...")
 data = []
 for problem in gtsp_problems:
-    data.append([optimize(problem)[0],problem.dimension])
+    data.append([optimizeRandSearch(problem)[0],problem.dimension])
 
 # Save the instance back
 logging.info("Writing instance to File...")
