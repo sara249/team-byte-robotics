@@ -4,7 +4,7 @@ from InputParsing.InstanceParser import readInstance, writeInstance
 
 import os
 from Plotting.InstanceVisualizer import plot_random_cluster_costs, printInstanceToConsole, visualizeRuns, compareAlgorithmResults
-from Optimization.Optimization import optimize, optimize_new
+from Optimization.Optimization import optimize_new
 from Util.Randomizer import Randomizer
 from pathlib import Path
 
@@ -21,7 +21,7 @@ Randomizer.setSeed(0)
 
 # Read arbitrary instance
 logging.info("Reading instances...")
-gtsp_problems = [readInstance(path) for path in collect_tmp_oswalk(DATASET_PATH)]
+gtsp_problems = [readInstance(path) for path in list(DATASET_PATH.rglob("*.tmp"))]
 
 # Do some optimization magic
 logging.info("Optimizing...")
@@ -37,7 +37,6 @@ solutions = {
 }
 
 for problem in gtsp_problems:
-<<<<<<< src/RunPipeline.py
     res = optimize_new(problem)
 
     for algo_name, (cost, solution, size) in res.items():

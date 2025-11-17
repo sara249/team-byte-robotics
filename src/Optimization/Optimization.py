@@ -6,7 +6,7 @@ from pathlib import Path
 from Constants import DATASET_PATH
 from Optimization.LocalSearch import stochasticLocalSearch
 from SimulatedAnnealing import simulatedAnnealing
-from  Optimization.GLNS import gLargeNeighborhoodSearch
+#from  Optimization.GLNS import gLargeNeighborhoodSearch
 from Util.Dataclasses import GTSPInstance
 
 #TODO Test
