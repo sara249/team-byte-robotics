@@ -12,7 +12,7 @@ end
 print(Main.greet("Welt"))  
 ######################################
 
-def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
+def gLargeNeighborhoodSearch (instance, config) -> tuple[int, list]:
     instance_path = str(Path(instance).resolve())
     print(instance_path)
     GLNS.solver(instance_path, trials=20, output = "tour.txt")
