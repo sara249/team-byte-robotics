@@ -1,38 +1,38 @@
 import copy
 import heapq
-import logging
-import os
-from pathlib import Path
+import yaml
 
 from Constants import DATASET_PATH
+from AlgorithmMap import ALGO_MAP
+
 from Optimization.LocalSearch import stochasticLocalSearch
 from Optimization.SimulatedAnnealing import simulatedAnnealing
-from  Optimization.GLNS import gLargeNeighborhoodSearch
+#from  Optimization.GLNS import gLargeNeighborhoodSearch
 from Util.Dataclasses import GTSPInstance
 from Optimization.RandomSearch import randomSearch, OneShotRandom
 
-#TODO Test
-def optimize_new(instance: GTSPInstance):
+# Load config once
+with open("config.yml") as f:
+    config = yaml.safe_load(f)
+
+# Select algorithms to run based on config
+ALGORITHMS = {name: ALGO_MAP[name] for name in config["algorithms"]}
+
+def optimize_new(instance):
     new_instance = copy.deepcopy(instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
     results = {}
 
-    # --- Stochastic Local Search ---
-    cost_sls, sol_sls = stochasticLocalSearch(copy.deepcopy(new_instance))
-    results["Stochastic Local Search"] = (cost_sls/lowerBound, sol_sls, instance.dimension)
+    for algo_name, algo_func in ALGORITHMS.items():
+        inst_copy = copy.deepcopy(new_instance)
 
-    # --- Simulated Annealing ---
-    cost_sa, sol_sa = simulatedAnnealing(copy.deepcopy(new_instance))
-    results["Simulated Annealing"] = (cost_sa/lowerBound, sol_sa, instance.dimension)
+        # Special case for GLNS (if it needs filepath)
+        if algo_name == "GLNS":
+            cost, sol = algo_func(inst_copy.filepath)
+        else:
+            cost, sol = algo_func(inst_copy)
 
-    cost_glns, sol_glns = gLargeNeighborhoodSearch(new_instance.filepath)
-    results["GLNS"] = (cost_glns/lowerBound, sol_glns, instance.dimension)
-
-    cost_ran, sol_ran = randomSearch(new_instance)
-    results["Random Search"] = (cost_ran/lowerBound, sol_ran, instance.dimension)
-
-    cost_rs, sol_rs = OneShotRandom(new_instance)
-    results["Random Sampling"] = (cost_rs/lowerBound, sol_rs, instance.dimension)
+        results[algo_name] = (cost / lowerBound, sol, instance.dimension)
 
     return results
 

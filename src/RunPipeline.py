@@ -8,7 +8,8 @@ from Optimization.Optimization import optimize_new
 from Util.Randomizer import Randomizer
 from pathlib import Path
 
-from  Constants import DATASET_PATH
+from Constants import ITERATION_LIMIT, DATASET_PATH
+from AlgorithmMap import ALGO_MAP
 
 
 # TODO: Code convention in Project: I suggest we do NOT modify parameterized instances, and instead only work on deep clones and return values (likely much easier for debugging later)
@@ -52,6 +53,7 @@ for problem in gtsp_problems:
 
 # Save the instance back
 logging.info("Writing instance to File...")
+#TODO save solutions and hyper parameters including seed
 
 # Make some plots
 logging.info("Creating Plots...")
