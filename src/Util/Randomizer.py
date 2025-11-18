@@ -14,7 +14,7 @@ class Randomizer:
         return cls.randomizer.random()
 
     @classmethod
-    def choice(cls, list: List) -> List:
+    def choice(cls, list: List):
         return cls.randomizer.choice(list)
 
     @classmethod

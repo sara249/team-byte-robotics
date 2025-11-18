@@ -9,6 +9,18 @@ from InputParsing.InstanceParser import readInstance
 from Optimization.LocalSearch import stochasticLocalSearch
 
 
+def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
+    node = Randomizer.choice(solution)
+
+    neighbor = copy.deepcopy(solution)
+    neighbor.remove(node)
+    for cluster in instance.gtsp_set_section:
+        if node in cluster:
+            neighbor.insert(Randomizer.randInt(0, len(neighbor)), Randomizer.choice(cluster))
+
+    return neighbor
+
+
 def simulatedAnnealing(instance: GTSPInstance) -> tuple[int, list]:
     # Initial solution: one random node from each cluster, shuffled
     solution = Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
@@ -22,7 +34,7 @@ def simulatedAnnealing(instance: GTSPInstance) -> tuple[int, list]:
         T = T0 / math.log(1 + i)
 
         # Generate a completely random new solution
-        neighbor = Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
+        neighbor = generateNeighbor(solution, instance)
         neighbor_cost = calculateSolutionCost(neighbor, instance)
 
         # Metropolis criterion

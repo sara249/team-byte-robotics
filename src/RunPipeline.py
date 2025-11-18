@@ -5,11 +5,11 @@ from InputParsing.InstanceParser import readInstance, writeInstance
 import os
 from Plotting.InstanceVisualizer import plot_random_cluster_costs, printInstanceToConsole, visualizeRuns, compareAlgorithmResults
 from Optimization.Optimization import optimize_new
+from Util.GenerateBenchmarks import generateRandomGTSP
 from Util.Randomizer import Randomizer
 from pathlib import Path
 
-from  Constants import DATASET_PATH
-
+from Constants import DATASET_PATH, RANDOM_SAMPLED_INSTANCES
 
 # TODO: Code convention in Project: I suggest we do NOT modify parameterized instances, and instead only work on deep clones and return values (likely much easier for debugging later)
 
@@ -22,6 +22,7 @@ Randomizer.setSeed(0)
 # Read arbitrary instance
 logging.info("Reading instances...")
 gtsp_problems = [readInstance(path) for path in list(DATASET_PATH.rglob("*.tmp"))]
+#gtsp_problems = [generateRandomGTSP() for i in range(150)]
 
 # Do some optimization magic
 logging.info("Optimizing...")
