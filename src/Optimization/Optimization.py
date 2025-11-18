@@ -2,7 +2,7 @@ import copy
 import heapq
 import yaml
 
-from Constants import DATASET_PATH
+#from Constants import DATASET_PATH
 from AlgorithmMap import ALGO_MAP
 
 from Optimization.LocalSearch import stochasticLocalSearch
@@ -18,20 +18,20 @@ with open("config.yml") as f:
 # Select algorithms to run based on config
 ALGORITHMS = {name: ALGO_MAP[name] for name in config["algorithms"]}
 
-def optimize_new(instance):
-    new_instance = copy.deepcopy(instance)
-    lowerBound = calculateLowerBoundSolutionCost(instance)
+def optimize_new(instance, config):
     results = {}
+    lowerBound = calculateLowerBoundSolutionCost(instance)
 
     for algo_name, algo_func in ALGORITHMS.items():
-        inst_copy = copy.deepcopy(new_instance)
+        inst_copy = copy.deepcopy(instance)
 
-        # Special case for GLNS (if it needs filepath)
+        # Special case for GLNS (needs filepath)
         if algo_name == "GLNS":
-            cost, sol = algo_func(inst_copy.filepath)
+            cost, sol = algo_func(inst_copy.filepath, config)
         else:
-            cost, sol = algo_func(inst_copy)
+            cost, sol = algo_func(inst_copy, config)
 
+        # Store normalized cost, solution, and instance dimension
         results[algo_name] = (cost / lowerBound, sol, instance.dimension)
 
     return results

@@ -1,7 +1,7 @@
 import logging
 from typing import List, Tuple
 
-from Constants import ITERATION_LIMIT
+#from Constants import ITERATION_LIMIT
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Randomizer import Randomizer
 
@@ -15,7 +15,7 @@ def generateRandomSolution(instance: GTSPInstance) -> List:
     solution = Randomizer.shuffle(solution)
     return solution
 
-def randomSearch(instance: GTSPInstance) -> Tuple[int, List]:
+def randomSearch(instance: GTSPInstance, config) -> Tuple[int, List]:
     """
     Classical Random Search:
       - Ziehe ITERATION_LIMIT mal eine zufällige GTSP-Feasible-Lösung
@@ -25,7 +25,7 @@ def randomSearch(instance: GTSPInstance) -> Tuple[int, List]:
     best_solution = None
     best_cost = float("inf")
 
-    for i in range(ITERATION_LIMIT):
+    for i in range(config["iteration_limit"]):
         candidate = generateRandomSolution(instance)
         candidate_cost = calculateSolutionCost(candidate, instance)
 
@@ -33,7 +33,7 @@ def randomSearch(instance: GTSPInstance) -> Tuple[int, List]:
             best_cost = candidate_cost
             best_solution = candidate
 
-        if i % max(1, ITERATION_LIMIT // 10) == 0:
+        if i % max(1, config["iteration_limit"] // 10) == 0:
             logging.debug(f"[RandomSearch] iter={i} best_cost={best_cost}")
 
     if best_solution is None:
@@ -45,7 +45,7 @@ def randomSearch(instance: GTSPInstance) -> Tuple[int, List]:
     return int(best_cost), best_solution
 
 
-def OneShotRandom(instance: GTSPInstance) -> Tuple[int, List[int]]:
+def OneShotRandom(instance: GTSPInstance, config) -> Tuple[int, List[int]]:
     """does not search, just generates a random solution and returns its cost"""
     solution = generateRandomSolution(instance)
     cost = calculateSolutionCost(solution, instance)

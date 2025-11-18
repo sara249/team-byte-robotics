@@ -2,22 +2,23 @@ import copy
 import math
 from typing import List
 
-from Constants import ITERATION_LIMIT, INITIAL_TEMPERATURE
+#from Constants import ITERATION_LIMIT, INITIAL_TEMPERATURE
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Randomizer import Randomizer
 from InputParsing.InstanceParser import readInstance
 from Optimization.LocalSearch import stochasticLocalSearch
 
 
-def simulatedAnnealing(instance: GTSPInstance) -> tuple[int, list]:
+def simulatedAnnealing(instance: GTSPInstance, config) -> tuple[int, list]:
     # Initial solution: one random node from each cluster, shuffled
     solution = Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
     cost = calculateSolutionCost(solution, instance)
 
     # Initial temperature
-    T0 = INITIAL_TEMPERATURE
+    T0 = config["simulated_annealing"]["initial_temperature"]
+    iteration_limit = config["iteration_limit"]
 
-    for i in range(1, ITERATION_LIMIT + 1):
+    for i in range(1, iteration_limit + 1):
         # Logarithmic cooling schedule: T = T0 / log(1 + i)
         # TODO Korrelation zwischen Iteration Anzahl und Temp. Bei iteration_anzahl == T0 dann schlechte performance
         T = T0 / math.log(1 + i)

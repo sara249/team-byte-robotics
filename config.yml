@@ -1,3 +1,27 @@
+# Global experiment settings
+seed: 0
+dataset_path: "Dataset"
+iteration_limit: 1000
+
+# Stochastic Local Search (SLS) hyperparameters
+sls:
+  neighborhood_size: 5
+
+# Simulated Annealing hyperparameters
+simulated_annealing:
+  initial_temperature: 1000
+  cooling_rate: 0.95
+
+# GLNS (General Large Neighborhood Search) hyperparameters
+glns:
+  destroy_fraction: 0.2
+
+# Random Search hyperparameters
+random_search:
+
+# Random Sampling hyperparameters
+random_sampling:
+
 algorithms:
   - Stochastic Local Search
   - Simulated Annealing
