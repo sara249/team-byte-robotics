@@ -1,17 +1,33 @@
-from julia import Main
+import os, sys
+print("=== DEBUG ===")
+print("sys.executable:", sys.executable)
+print("cwd:", os.getcwd())
+print("sys.path[0:5]:", sys.path[0:5])
+print("JULIA_BINDIR:", os.environ.get("JULIA_BINDIR"))
+print("PYTHON:", os.environ.get("PYTHON"))
+print("=============")
+
+
 from pathlib import Path
+
+from julia import Julia
+
+
+jl = Julia(compiled_modules=False)
+
+from julia import Main
+print("Main imported:", Main)
+
 from julia import GLNS
+print("GLNS imported:", GLNS)
 
 
-###### Checking if at last the Julia Connection works
 Main.eval("""                 
 function greet(name)
     return "Hello, " * name
 end
 """)
-print(Main.greet("Welt"))  
-######################################
-
+print(Main.greet("Welt"))
 def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
     instance_path = str(Path(instance).resolve())
     print(instance_path)

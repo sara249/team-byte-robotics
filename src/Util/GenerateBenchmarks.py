@@ -3,8 +3,7 @@ from pathlib import Path
 import sys
 
 from Constants import RANDOM_SAMPLED_INSTANCES
-from InputParsing.InstanceParser import readInstance, writeInstance
-from Optimization.Optimization import optimize_new
+from InputParsing.InstanceParser import writeInstance
 from Util.Dataclasses import GTSPInstance
 from Util.Randomizer import Randomizer
 
@@ -24,7 +23,7 @@ def generateRandomGTSP(name:str) -> GTSPInstance:
     for node in nodesToDistribute:
         gtsp_set_section[Randomizer.choice(list(range(numOfSets)))].insert(0, node)
 
-    weightMatrix = [[Randomizer.randInt(1,1000) for _ in range(dimension)] for _ in range(dimension)]
+    weightMatrix = [[Randomizer.randInt(0, 100) for _ in range(dimension)] for _ in range(dimension)]
     for i in range(dimension):
         weightMatrix[i][i] = sys.maxsize
 

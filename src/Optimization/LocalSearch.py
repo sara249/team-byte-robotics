@@ -8,6 +8,8 @@ from  Util.Randomizer import Randomizer
 
 
 def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
+
+    # choose a random node
     node = Randomizer.choice(solution)
 
     neighbor = copy.deepcopy(solution)
@@ -16,6 +18,7 @@ def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
         if node in cluster:
             neighbor.insert(Randomizer.randInt(0, len(neighbor)), Randomizer.choice(cluster))
 
+    # TODO: Random neighbour generierung mit null kanten abändern
     return neighbor
 
 

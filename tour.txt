@@ -1,8 +1,8 @@
-Problem Instance : C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\9p43.gtsp\TSP_to_GTSP.tmp
-Vertices         : 43
-Sets             : 9
+Problem Instance : DemoInstanceFile.tmp
+Vertices         : 17
+Sets             : 4
 Comment          : To avoid ~0.5sec startup time, use the Julia REPL
-Host Computer    : LAPTOP-TITQB843
-Solver Time      : 0.102 sec
-Tour Cost        : 5563
-Tour             : [25, 27, 17, 43, 40, 5, 2, 29, 22]
+Host Computer    : michael-HP-ENVY-x360-Convertible-15-eu0xxx
+Solver Time      : 0.387 sec
+Tour Cost        : 31
+Tour             : [9, 13, 6, 4]

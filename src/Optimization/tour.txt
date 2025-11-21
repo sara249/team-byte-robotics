@@ -1,0 +1,8 @@
+Problem Instance : DemoInstanceFile.tmp
+Vertices         : 17
+Sets             : 4
+Comment          : To avoid ~0.5sec startup time, use the Julia REPL
+Host Computer    : michael-HP-ENVY-x360-Convertible-15-eu0xxx
+Solver Time      : 0.383 sec
+Tour Cost        : 31
+Tour             : [4, 6, 1, 9]

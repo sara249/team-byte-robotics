@@ -1,3 +1,16 @@
+import os, sys
+os.environ["JULIA_BINDIR"] = "/opt/julia-1.10.10/bin"
+
+print("=== DEBUG ===")
+print("sys.executable:", sys.executable)
+print("cwd:", os.getcwd())
+print("sys.path[0:5]:", sys.path[0:5])
+print("JULIA_BINDIR:", os.environ.get("JULIA_BINDIR"))
+print("PYTHON:", os.environ.get("PYTHON"))
+print("=============")
+
+os.environ["JULIA_BINDIR"] = "/opt/julia-1.10.10/bin"
+
 import logging
 from pathlib import Path
 from InputParsing.InstanceParser import readInstance, writeInstance
@@ -9,7 +22,7 @@ from Util.GenerateBenchmarks import generateRandomGTSP
 from Util.Randomizer import Randomizer
 from pathlib import Path
 
-from Constants import DATASET_PATH, RANDOM_SAMPLED_INSTANCES
+from Constants import ASYMMETRIC_PATH, DATASET_PATH, RANDOM_SAMPLED_INSTANCES
 
 # TODO: Code convention in Project: I suggest we do NOT modify parameterized instances, and instead only work on deep clones and return values (likely much easier for debugging later)
 
@@ -21,7 +34,8 @@ Randomizer.setSeed(0)
 
 # Read arbitrary instance
 logging.info("Reading instances...")
-gtsp_problems = [readInstance(path) for path in list(DATASET_PATH.rglob("*.tmp"))]
+files = list(RANDOM_SAMPLED_INSTANCES.rglob("*.tmp"))
+gtsp_problems = [readInstance(path) for path in files]
 #gtsp_problems = [generateRandomGTSP() for i in range(150)]
 
 # Do some optimization magic
