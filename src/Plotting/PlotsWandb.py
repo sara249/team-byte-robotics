@@ -9,7 +9,7 @@ from typing import List, Tuple
 
 from Util.ConfigLoader import load_config
 
-wandb.login(key="578222497c04c855331ed3055e8e093e8e7cef89", relogin=True)
+wandb.login(key="xxx", relogin=True)
 group = "test_table_2"
 
 def initialize_run_wandb(config, algo_name):
