@@ -1,0 +1,40 @@
+{
+  "os": "Windows-11-10.0.26100-SP0",
+  "python": "CPython 3.14.0",
+  "startedAt": "2025-11-21T18:13:33.555804Z",
+  "program": "c:\\Users\\Melinda\\Documents\\QPC_Robotics\\team-byte-robotics\\src\\RunPipeline.py",
+  "codePath": "src\\RunPipeline.py",
+  "codePathLocal": "src\\RunPipeline.py",
+  "git": {
+    "remote": "https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git",
+    "commit": "4d3dad4cbc9ca79747d1f563c68512e66ca82dba"
+  },
+  "email": "mel.braun@campus.lmu.de",
+  "root": "C:\\Users\\Melinda\\Documents\\QPC_Robotics\\team-byte-robotics",
+  "host": "LAPTOP-TITQB843",
+  "executable": "C:\\Python314\\python.exe",
+  "cpu_count": 8,
+  "cpu_count_logical": 16,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "gpu_count": 1,
+  "disk": {
+    "/": {
+      "total": "1023012761600",
+      "used": "742857457664"
+    }
+  },
+  "memory": {
+    "total": "16487870464"
+  },
+  "gpu_nvidia": [
+    {
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "memoryTotal": "6442450944",
+      "cudaCores": 3840,
+      "architecture": "Ampere",
+      "uuid": "GPU-0cb215de-895c-53b7-edd5-a31c7572fe5f"
+    }
+  ],
+  "cudaVersion": "12.9",
+  "writerId": "bhv6xtn3uvs4v1aq8mbmy0x690m02utm"
+}

@@ -1,0 +1,24 @@
+{"time":"2025-11-21T18:18:57.2770872+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-21T18:18:57.8561614+01:00","level":"INFO","msg":"stream: created new stream","id":"xrrhmmzl"}
+{"time":"2025-11-21T18:18:57.8561614+01:00","level":"INFO","msg":"handler: started","stream_id":"xrrhmmzl"}
+{"time":"2025-11-21T18:18:57.8682586+01:00","level":"INFO","msg":"stream: started","id":"xrrhmmzl"}
+{"time":"2025-11-21T18:18:57.8682586+01:00","level":"INFO","msg":"writer: started","stream_id":"xrrhmmzl"}
+{"time":"2025-11-21T18:18:57.8682586+01:00","level":"INFO","msg":"sender: started","stream_id":"xrrhmmzl"}
+{"time":"2025-11-21T18:18:58.4406659+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":37}
+{"time":"2025-11-21T18:18:58.769983+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":2949}
+{"time":"2025-11-21T18:19:13.4310096+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":118791}
+{"time":"2025-11-21T18:19:13.7934068+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":3153}
+{"time":"2025-11-21T18:19:27.0619008+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":226978}
+{"time":"2025-11-21T18:19:27.0639216+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":6}
+{"time":"2025-11-21T18:19:27.0644186+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":227017}
+{"time":"2025-11-21T18:19:27.0698996+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":47}
+{"time":"2025-11-21T18:19:28.4339+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":236654}
+{"time":"2025-11-21T18:19:28.9345218+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":3354}
+{"time":"2025-11-21T18:19:29.712467+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-21T18:19:29.7232555+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":245736}
+{"time":"2025-11-21T18:20:10.2170146+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":114280}
+{"time":"2025-11-21T18:20:11.3643324+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-21T18:20:23.9355171+01:00","level":"INFO","msg":"stream: closing","id":"xrrhmmzl"}
+{"time":"2025-11-21T18:20:23.9370231+01:00","level":"ERROR","msg":"sender: sendSummary called after exit"}
+{"time":"2025-11-21T18:20:23.9387478+01:00","level":"WARN","msg":"sender: received Exit record more than once, ignoring"}
+{"time":"2025-11-21T18:21:05.1545968+01:00","level":"INFO","msg":"api: retrying HTTP error","status":500,"url":"https://api.wandb.ai/files/qcp-byte-robotics-team/qcp-byte-robotics-team-project/xrrhmmzl/file_stream","body":"{\"error\":\"context deadline exceeded\"}"}

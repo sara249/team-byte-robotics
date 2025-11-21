@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "c:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\src\RunPipeline.py", line 28, in <module>
+    algorithm_results = optimize(gtsp_problems)
+  File "c:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\src\Optimization\Optimization.py", line 37, in optimize
+    cost, sol = algo_func(inst_copy.filepath, config, run, t0)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: gLargeNeighborhoodSearch() takes 2 positional arguments but 4 were given

@@ -1,6 +1,9 @@
 from julia import Main
 from pathlib import Path
 from julia import GLNS
+#from Plotting.LogWandb import log_data_step
+from InputParsing.InstanceParser import readInstance
+
 
 
 ###### Checking if at last the Julia Connection works
@@ -12,7 +15,7 @@ end
 print(Main.greet("Welt"))  
 ######################################
 
-def gLargeNeighborhoodSearch (instance, config) -> tuple[int, list]:
+def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
     instance_path = str(Path(instance).resolve())
     print(instance_path)
     GLNS.solver(instance_path, trials=20, output = "tour.txt")
@@ -25,7 +28,8 @@ def gLargeNeighborhoodSearch (instance, config) -> tuple[int, list]:
             elif line.startswith("Tour"):
                 tour_str = line.split(":", 1)[1].strip()
                 tour = [int(x) for x in tour_str.strip("[]").split(",")]
-    return cost, tour  
+    return cost, tour
+    #log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, instance.dimension, t0)
 
 # result = gLargeNeighborhoodSearch("team-byte-robotics/src/Optimization/TSP_to_GTSP.tmp")  ### Problem Instance: 20kro124p
 # cost, tour = result  
