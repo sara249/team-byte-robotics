@@ -1,0 +1,26 @@
+# Global experiment settings
+seed: 0
+dataset_path: "Dataset"
+iteration_limit: 1000
+group: "test_step_log"
+
+
+sls:
+  #neighborhood_size: 5
+
+simulated_annealing:
+  initial_temperature: 1000
+  #cooling_rate: 0.95
+
+glns:
+  #destroy_fraction: 0.2
+
+random_search:
+
+random_sampling:
+
+algorithms:
+  - Stochastic Local Search
+  - Simulated Annealing
+  #- Random Search
+  #- Random Sampling

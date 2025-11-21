@@ -2,9 +2,11 @@ import copy
 import logging
 from typing import List
 
-from  Constants import ITERATION_LIMIT
-from  Util.Dataclasses import GTSPInstance, calculateSolutionCost
-from  Util.Randomizer import Randomizer
+#from Constants import ITERATION_LIMIT
+from Plotting.LogWandb import log_data_step
+from Util.Dataclasses import GTSPInstance, calculateSolutionCost
+from Util.Normalizer import calculateLowerBoundSolutionCost
+from Util.Randomizer import Randomizer
 
 
 def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
@@ -20,17 +22,22 @@ def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
 
 
 
-def stochasticLocalSearch(instance: GTSPInstance) -> tuple[int, list]:
+def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
     # Initialise the solver
     solution =  Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
     cost = calculateSolutionCost(solution, instance)
+    lowerBound = calculateLowerBoundSolutionCost(instance)
+    best_cost = cost
+
     # iteratively compare and generate other solution
-    for i in range(ITERATION_LIMIT):
+    for i in range(config["iteration_limit"]):
         neighbor = generateNeighbor(solution, instance)
         neighbor_cost = calculateSolutionCost(neighbor, instance)
         if neighbor_cost <= cost:
             solution = neighbor
             cost = neighbor_cost
+        best_cost = min(best_cost, cost)
+        log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, instance.dimension, t0)
 
     # Return the solutions cost and the solution
     return cost, solution
