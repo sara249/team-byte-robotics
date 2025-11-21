@@ -7,6 +7,7 @@ def readInstance(path: Path):
     with open(path, "r") as f:
         lines = [l.strip() for l in f if l.strip()]
 
+    print(path)
     name = lines[0].split()[1]
     problem_type = lines[1].split()[1]
     comment = lines[2].split(" ",1)[1]
@@ -39,7 +40,8 @@ def readInstance(path: Path):
         parts = l.split()
         if "-1" in parts:
             end = parts.index("-1")
-            gtsp_set_section.append(list(map(int, parts[1:end])))
+            nodes = list(map(int, parts[1:end]))
+            gtsp_set_section.append([node - 1 for node in nodes])
 
     return GTSPInstance(
         name=name,
@@ -66,10 +68,10 @@ def writeInstance(instance: GTSPInstance, path: Path):
         f.write("EDGE_WEIGHT_SECTION\n")
         for row in instance.edge_weights:
             f.write(" ".join(str(x) for x in row) + "\n")
-        f.write("GTSP_SET_SECTION\n")
+        f.write("GTSP_SET_SECTION:\n")
         for idx, cluster in enumerate(instance.gtsp_set_section, start=1):
-            nodes = " ".join(str(x) for x in cluster)
-            f.write(f"{idx} {nodes} -1\n")
+            nodes = " ".join(str(x+1) for x in cluster)
+            f.write(f"{idx} {(nodes)} -1\n")
         f.write("EOF\n")
 
 
