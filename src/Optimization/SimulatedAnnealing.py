@@ -3,16 +3,20 @@ import math
 from typing import List
 
 #from Constants import ITERATION_LIMIT, INITIAL_TEMPERATURE
+from Plotting.PlotsWandb import log_data_step
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
+from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.Randomizer import Randomizer
 from InputParsing.InstanceParser import readInstance
 from Optimization.LocalSearch import stochasticLocalSearch
 
 
-def simulatedAnnealing(instance: GTSPInstance, config) -> tuple[int, list]:
+def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
     # Initial solution: one random node from each cluster, shuffled
     solution = Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
     cost = calculateSolutionCost(solution, instance)
+    lowerBound = calculateLowerBoundSolutionCost(instance)
+    best_cost = cost
 
     # Initial temperature
     T0 = config["simulated_annealing"]["initial_temperature"]
@@ -33,6 +37,9 @@ def simulatedAnnealing(instance: GTSPInstance, config) -> tuple[int, list]:
         if delta < 0 or Randomizer.rand() < math.exp(-delta / T):
             solution = neighbor
             cost = neighbor_cost
+        best_cost = min(best_cost, cost)
+        log_data_step(run, "Simulated Annealing", instance, i, best_cost/lowerBound, instance.dimension, t0)
+
 
     return cost, solution
 

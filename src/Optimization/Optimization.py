@@ -1,15 +1,14 @@
 import copy
 import heapq
+import time
 import yaml
 
 #from Constants import DATASET_PATH
 from AlgorithmMap import ALGO_MAP
 
-from Optimization.LocalSearch import stochasticLocalSearch
-from Optimization.SimulatedAnnealing import simulatedAnnealing
-#from  Optimization.GLNS import gLargeNeighborhoodSearch
 from Util.Dataclasses import GTSPInstance
-from Optimization.RandomSearch import randomSearch, OneShotRandom
+from Plotting.PlotsWandb import initialize_run_wandb
+from Util.Normalizer import calculateLowerBoundSolutionCost
 
 # Load config once
 with open("config.yml") as f:
@@ -18,30 +17,36 @@ with open("config.yml") as f:
 # Select algorithms to run based on config
 ALGORITHMS = {name: ALGO_MAP[name] for name in config["algorithms"]}
 
-def optimize_new(instance, config):
-    results = {}
-    lowerBound = calculateLowerBoundSolutionCost(instance)
+# Prepare storage
+algorithm_results = {algo: [] for algo in ALGO_MAP.keys()}
+solutions = {algo: [] for algo in ALGO_MAP.keys()}
 
+
+def optimize(gtsp_problems):
     for algo_name, algo_func in ALGORITHMS.items():
-        inst_copy = copy.deepcopy(instance)
+        # Initialize a run for this algorithm
+        run = initialize_run_wandb(config, algo_name)
+        t0 = time.time() 
 
-        # Special case for GLNS (needs filepath)
-        if algo_name == "GLNS":
-            cost, sol = algo_func(inst_copy.filepath, config)
-        else:
-            cost, sol = algo_func(inst_copy, config)
+        for problem in gtsp_problems:
+            lowerBound = calculateLowerBoundSolutionCost(problem)
+            inst_copy = copy.deepcopy(problem)
 
-        # Store normalized cost, solution, and instance dimension
-        results[algo_name] = (cost / lowerBound, sol, instance.dimension)
+            # Special case for GLNS (needs filepath)
+            if algo_name == "GLNS":
+                cost, sol = algo_func(inst_copy.filepath, config, run, t0)
+            else:
+                cost, sol = algo_func(inst_copy, config, run, t0)
 
-    return results
+            normalized_cost = cost / lowerBound
 
-def calculateLowerBoundSolutionCost(instance: GTSPInstance) -> int:
-    interClusterEdges =[]
-    for cluster in instance.gtsp_set_section:
-        for node in cluster:
-            for value in instance.edge_weights[node-1]:
-                if value > 0:
-                    interClusterEdges.append(value)
+            # Log to WandB
+            #log_data_alg(run, algo_name, problem, problem.dimension, normalized_cost)
 
-    return sum(list(heapq.nsmallest(instance.gtsp_sets - 1, interClusterEdges)))
+            # Store locally
+            algorithm_results[algo_name].append((normalized_cost, problem.dimension))
+            solutions[algo_name].append(sol)
+
+        # Finish the run for this algorithm
+        run.finish()
+    return algorithm_results
