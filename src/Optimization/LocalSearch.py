@@ -3,7 +3,7 @@ import logging
 from typing import List
 
 #from Constants import ITERATION_LIMIT
-from Plotting.PlotsWandb import log_data_step, plot_wandb
+from Plotting.LogWandb import log_data_step
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.Randomizer import Randomizer

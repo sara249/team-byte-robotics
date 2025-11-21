@@ -3,7 +3,7 @@ import math
 from typing import List
 
 #from Constants import ITERATION_LIMIT, INITIAL_TEMPERATURE
-from Plotting.PlotsWandb import log_data_step
+from Plotting.LogWandb import log_data_step
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.Randomizer import Randomizer
@@ -50,7 +50,7 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
             solution = neighbor
             cost = neighbor_cost
         best_cost = min(best_cost, cost)
-        log_data_step(run, "Simulated Annealing", instance, i, best_cost/lowerBound, instance.dimension, t0)
+        log_data_step(run, "Simulated Annealing", instance, i, best_cost/lowerBound, instance.dimension, t0, T)
 
 
     return cost, solution

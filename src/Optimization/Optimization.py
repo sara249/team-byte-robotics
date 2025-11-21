@@ -7,7 +7,7 @@ import yaml
 from AlgorithmMap import ALGO_MAP
 
 from Util.Dataclasses import GTSPInstance
-from Plotting.PlotsWandb import initialize_run_wandb
+from Plotting.LogWandb import initialize_run_wandb
 from Util.Normalizer import calculateLowerBoundSolutionCost
 
 # Load config once
@@ -24,8 +24,8 @@ solutions = {algo: [] for algo in ALGO_MAP.keys()}
 
 def optimize(gtsp_problems):
     for algo_name, algo_func in ALGORITHMS.items():
-        # Initialize a run for this algorithm
-        run = initialize_run_wandb(config, algo_name)
+        group = config["group"]
+        run = initialize_run_wandb(config, algo_name, group)
         t0 = time.time() 
 
         for problem in gtsp_problems:
@@ -40,10 +40,6 @@ def optimize(gtsp_problems):
 
             normalized_cost = cost / lowerBound
 
-            # Log to WandB
-            #log_data_alg(run, algo_name, problem, problem.dimension, normalized_cost)
-
-            # Store locally
             algorithm_results[algo_name].append((normalized_cost, problem.dimension))
             solutions[algo_name].append(sol)
 
