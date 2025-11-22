@@ -1,5 +1,6 @@
 import copy
 import heapq
+from pathlib import Path
 import time
 import yaml
 
@@ -11,7 +12,7 @@ from Plotting.LogWandb import initialize_run_wandb
 from Util.Normalizer import calculateLowerBoundSolutionCost
 
 # Load config once
-with open("config.yml") as f:
+with open(Path(__file__).parent.parent.parent / "config.yml") as f:
     config = yaml.safe_load(f)
 
 # Select algorithms to run based on config

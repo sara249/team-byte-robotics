@@ -3,6 +3,7 @@ from pathlib import Path
 
 from InputParsing.InstanceParser import readInstance
 from Optimization.Optimization import optimize
+from Plotting.InstanceVisualizer import compareAlgorithmResults
 from Plotting.LogWandb import log_table
 from Util.ConfigLoader import load_config
 from Util.Randomizer import Randomizer
@@ -19,14 +20,13 @@ Randomizer.setSeed(config.get("seed", 0))
 
 # Read all instances
 logging.info("Reading instances...")
-dataset_path = Path(__file__).parent.parent / "Dataset/GTSP_asymmetric" #Path(config["dataset_path"]) // No Randomdatasets 
+dataset_path = Path(__file__).parent.parent / "Dataset" #Path(config["dataset_path"]) // No Randomdatasets
 gtsp_problems = [readInstance(path) for path in dataset_path.rglob("*.tmp")]
 
 
 # Optimize each instance
 logging.info("Optimizing instances...")
 algorithm_results = optimize(gtsp_problems)
-
 # Save solutions and results
 logging.info("Logging results to Weights & Biases...")
 

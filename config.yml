@@ -2,7 +2,7 @@
 seed: 0
 dataset_path: "Dataset"
 iteration_limit: 1000
-group: "test_step_log_GLNS_3"
+group: "michistestruns1"
 
 
 sls:
@@ -22,6 +22,6 @@ random_sampling:
 algorithms:
   - Stochastic Local Search
   - Simulated Annealing
-  #- Random Search
-  #- Random Sampling
+  - Random Search
+  - Random Sampling
   - GLNS

@@ -1,4 +1,4 @@
-from julia import Main
+
 from pathlib import Path
 
 from julia import Julia
@@ -34,6 +34,8 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
             elif line.startswith("Tour"):
                 tour_str = line.split(":", 1)[1].strip()
                 tour = [int(x) for x in tour_str.strip("[]").split(",")]
+    tour = [node - 1 for node in tour]
+    cost = calculateSolutionCost(tour, readInstance(instance))
     return cost, tour
     #log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, instance.dimension, t0)
 

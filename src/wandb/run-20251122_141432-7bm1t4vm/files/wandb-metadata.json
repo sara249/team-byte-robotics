@@ -1,0 +1,28 @@
+{
+  "os": "Linux-6.14.0-35-generic-x86_64-with-glibc2.39",
+  "python": "CPython 3.12.3",
+  "startedAt": "2025-11-22T13:14:32.610573Z",
+  "program": "/home/michael/PycharmProjects/QCP_Byte_Robotics/src/RunPipeline.py",
+  "codePath": "src/RunPipeline.py",
+  "codePathLocal": "RunPipeline.py",
+  "git": {
+    "remote": "https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git",
+    "commit": "7050dd76db4287fb6cd79c87e5d8e0dbe180bf7e"
+  },
+  "email": "m.ertl@campus.lmu.de",
+  "root": "/home/michael/PycharmProjects/QCP_Byte_Robotics/src",
+  "host": "michael-HP-ENVY-x360-Convertible-15-eu0xxx",
+  "executable": "/home/michael/PycharmProjects/QCP_Byte_Robotics/.venv/bin/python",
+  "cpu_count": 8,
+  "cpu_count_logical": 16,
+  "disk": {
+    "/": {
+      "total": "210241560576",
+      "used": "137466998784"
+    }
+  },
+  "memory": {
+    "total": "16053481472"
+  },
+  "writerId": "38ytflv90wdskisw95hdkus9zvc1emg1"
+}

@@ -1,0 +1,15 @@
+/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/GTSP_asymmetric/14ft70.gtsp/TSP_to_GTSP.tmp
+Traceback (most recent call last):
+  File "/home/michael/PycharmProjects/QCP_Byte_Robotics/src/RunPipeline.py", line 29, in <module>
+    algorithm_results = optimize(gtsp_problems)
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/michael/PycharmProjects/QCP_Byte_Robotics/src/Optimization/Optimization.py", line 38, in optimize
+    cost, sol = algo_func(inst_copy.filepath)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/michael/PycharmProjects/QCP_Byte_Robotics/src/Optimization/GLNS.py", line 38, in gLargeNeighborhoodSearch
+    cost = calculateSolutionCost(tour, instance)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/michael/PycharmProjects/QCP_Byte_Robotics/src/Util/Dataclasses.py", line 26, in calculateSolutionCost
+    cost += instance.edge_weights[solution[i]-1][solution[i+1]-1]
+            ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PosixPath' object has no attribute 'edge_weights'
