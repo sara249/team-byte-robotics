@@ -55,18 +55,15 @@ def plot_random_cluster_costs(instance: GTSPInstance):
     plt.title(f"Random cost per cluster (Instance: {instance.name})")
     plt.show()
 
+import matplotlib.pyplot as plt
+from typing import List, Tuple
+
 def compareAlgorithmResults(*algorithmData: Tuple[str, List[Tuple]]):
-    """
-    Plots and compares the results from up to 4 algorithms.
 
-    Each argument should be a tuple: (label, data)
-      - label: str, name of the algorithm
-      - data: List[Tuple], each tuple: (solutionCost, problemSize)
-    """
     if len(algorithmData) == 0 or len(algorithmData) > 5:
-        raise ValueError("Provide between 1 and 4 algorithms to compare.")
+        raise ValueError("Provide between 1 and 5 algorithms to compare.")
 
-    plt.figure()
+    plt.figure(figsize=(8, 6))
 
     markers = ['o', 's', 'D', '^', "|"]
     colors = ['blue', 'green', 'red', 'orange', 'purple']
@@ -84,17 +81,12 @@ def compareAlgorithmResults(*algorithmData: Tuple[str, List[Tuple]]):
         )
 
     plt.xlabel("Problem Size")
-    plt.ylabel("Solution Cost/ Lower Bound Cost")
-    #plt.ylim(0,10)
+    plt.ylabel("Normalized Solution Cost")
     plt.yscale("log")
     plt.title("Comparison of Algorithms on GTSP Instances")
-
-    plt.legend(
-        loc="upper center",
-        bbox_to_anchor=(0.5, -0.10),
-    )
-
+    plt.legend(loc="upper center", bbox_to_anchor=(0.5, -0.10))
     plt.tight_layout()
     plt.show()
+
 
 

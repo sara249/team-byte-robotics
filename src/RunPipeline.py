@@ -1,67 +1,36 @@
 import logging
-from InputParsing.InstanceParser import readInstance
-from Plotting.InstanceVisualizer import compareAlgorithmResults
-from Optimization.Optimization import optimize_new
-from Util.GenerateBenchmarks import generateRandomGTSP
-from Util.Randomizer import Randomizer
 from pathlib import Path
 
-from Constants import ASYMMETRIC_PATH, DATASET_PATH, RANDOM_SAMPLED_INSTANCES
+from InputParsing.InstanceParser import readInstance
+from Optimization.Optimization import optimize
+from Plotting.LogWandb import log_table
+from Util.ConfigLoader import load_config
+from Util.Randomizer import Randomizer
 
-# TODO: Code convention in Project: I suggest we do NOT modify parameterized instances, and instead only work on deep clones and return values (likely much easier for debugging later)
+from AlgorithmMap import ALGO_MAP
 
+# Load variables from config.yml
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+config = load_config()
 
-# Intitialize the Randomizer Singleton
+# Initialize the Randomizer Singleton
 logging.info("Applying seed...")
-Randomizer.setSeed(0)
+Randomizer.setSeed(config.get("seed", 0))
 
-# Read arbitrary instance
+# Read all instances
 logging.info("Reading instances...")
-files = list(DATASET_PATH.rglob("*.tmp"))
-gtsp_problems = [readInstance(path) for path in files]
-#gtsp_problems = [p for p in gtsp_problems if p.dimension ==378]
-
-#gtsp_problems = [generateRandomGTSP() for i in range(150)]
-
-# Do some optimization magic
-logging.info("Optimizing...")
-#TODO test new code
-algorithm_results = {
-    "Stochastic Local Search": [],
-    "Simulated Annealing": [],
-    "GLNS": [],
-    "Random Search": [],
-    "Random Sampling": []
-}
-
-solutions = {
-    "Stochastic Local Search": [],
-    "Simulated Annealing": [],
-    "GLNS": [],
-    "Random Search": [],
-    "Random Sampling": []
-}
-
-for problem in gtsp_problems:
-    res = optimize_new(problem)
-
-    for algo_name, (cost, solution, size) in res.items():
-        algorithm_results[algo_name].append((cost, size))
-        solutions[algo_name].append(solution)
+dataset_path = Path(__file__).parent.parent / "Dataset/GTSP_asymmetric" #Path(config["dataset_path"]) // No Randomdatasets 
+gtsp_problems = [readInstance(path) for path in dataset_path.rglob("*.tmp")]
 
 
-# Save the instance back
-logging.info("Writing instance to File...")
+# Optimize each instance
+logging.info("Optimizing instances...")
+algorithm_results = optimize(gtsp_problems)
 
-# Make some plots
-logging.info("Creating Plots...")
-compareAlgorithmResults(
-    ("Stochastic Local Search", algorithm_results["Stochastic Local Search"]),
-    ("Simulated Annealing", algorithm_results["Simulated Annealing"]),
-    ("GLNS", algorithm_results["GLNS"]),
-    ("Random Search", algorithm_results["Random Search"]),
-    ("Random Sampling", algorithm_results["Random Sampling"])
-)
-# TODO: These are random plots that make no sense. Replace with something useful once you know what is useful here.
+# Save solutions and results
+logging.info("Logging results to Weights & Biases...")
+
+group = config["group"]
+log_table(group, config, *[(algo_name, algorithm_results[algo_name]) for algo_name in ALGO_MAP.keys()])
+
 logging.info("Finished!")

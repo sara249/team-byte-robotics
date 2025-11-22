@@ -1,3 +1,4 @@
+from julia import Main
 from pathlib import Path
 
 from julia import Julia
@@ -11,9 +12,9 @@ from julia import Main
 print("Main imported:", Main)
 
 from julia import GLNS
-print("GLNS imported:", GLNS)
 
 
+###### Checking if at last the Julia Connection works
 Main.eval("""                 
 function greet(name)
     return "Hello, " * name
@@ -33,16 +34,10 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
             elif line.startswith("Tour"):
                 tour_str = line.split(":", 1)[1].strip()
                 tour = [int(x) for x in tour_str.strip("[]").split(",")]
-    return cost, tour  
+    return cost, tour
+    #log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, instance.dimension, t0)
 
 # result = gLargeNeighborhoodSearch("team-byte-robotics/src/Optimization/TSP_to_GTSP.tmp")  ### Problem Instance: 20kro124p
 # cost, tour = result  
 # print(f"Tour Cost: {cost}")
 # print("Tour:", ", ".join(str(x) for x in tour))
-
-if __name__ == "__main__":
-    #validateSolution([1, 9], readInstance(Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp")))
-    path = "/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp"
-    path = "/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/RandomSampled/85.tmp"
-    cost, tour = gLargeNeighborhoodSearch(path)
-    print(calculateSolutionCost(list([8, 4, 7, 12]), readInstance(Path(path))))
