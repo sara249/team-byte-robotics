@@ -22,4 +22,7 @@ def calculateSolutionCost(solution: List, instance: GTSPInstance):
     for i in range(len(solution)-1):
         cost += instance.edge_weights[solution[i]-1][solution[i+1]-1]
 
+    # close the cycle
+    cost += instance.edge_weights[solution[-1]-1][solution[0]-1]
+
     return cost

@@ -10,38 +10,101 @@ from Util.Randomizer import Randomizer
 from InputParsing.InstanceParser import readInstance
 from Optimization.LocalSearch import stochasticLocalSearch
 
+def neighbour_replace_within_cluster(solution: List, instance: GTSPInstance) -> List:
+    """
+    Replaces one node with another node from the same cluster.
+    Keeps the start node fixed.
+    """
+    node_to_replace = Randomizer.choice(solution[1:])
+    neighbor = solution[:]
+    idx = neighbor.index(node_to_replace)
 
-def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
-    node = Randomizer.choice(solution)
-
-    neighbor = copy.deepcopy(solution)
-    neighbor.remove(node)
     for cluster in instance.gtsp_set_section:
-        if node in cluster:
-            neighbor.insert(Randomizer.randInt(0, len(neighbor)), Randomizer.choice(cluster))
+        if node_to_replace in cluster:
+            neighbor[idx] = Randomizer.choice(cluster)
+            break
 
     return neighbor
 
+def neighbour_swap_nodes(solution: List, instance: GTSPInstance) -> List:
+    """
+    Swaps two non-first nodes to locally change the tour structure.
+    """
+    neighbor = solution[:]
+    i = Randomizer.randInt(1, len(solution)-1)
+    j = Randomizer.randInt(1, len(solution)-1)
+    neighbor[i], neighbor[j] = neighbor[j], neighbor[i]
+    return neighbor
+
+def neighbour_random_reinsert(solution: List, instance: GTSPInstance) -> List:
+    """
+    Removes a random node (except start) and reinserts it at a different position.
+    """
+    neighbor = solution[:]
+    idx = Randomizer.randInt(1, len(solution)-1)
+    node = neighbor.pop(idx)
+
+    new_pos = Randomizer.randInt(1, len(solution)-1)
+    neighbor.insert(new_pos, node)
+    return neighbor
+
+def pick_neighbor(solution, instance, T, T0):
+    ratio = T / T0
+
+    if ratio > 0.5:
+        # High temperature: large structural moves
+        r = Randomizer.rand()
+        if r < 0.6:
+            return neighbour_random_reinsert(solution, instance)
+        else:
+            return neighbour_swap_nodes(solution, instance)
+
+    elif ratio > 0.1:
+        # Medium temperature: mix
+        r = Randomizer.rand()
+        if r < 0.5:
+            return neighbour_replace_within_cluster(solution, instance)
+        elif r < 0.75:
+            return neighbour_swap_nodes(solution, instance)
+        else:
+            return neighbour_random_reinsert(solution, instance)
+
+    else:
+        # Low temperature: fine tuning only
+        return neighbour_replace_within_cluster(solution, instance)
+
 
 def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
-    # Initial solution: one random node from each cluster, shuffled
     solution = Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
+
+    # Fix the start node (solution must always start and end here)
+    start_node = solution[0]
+
     cost = calculateSolutionCost(solution, instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
     best_cost = cost
 
-    # Initial temperature
     T0 = config["simulated_annealing"]["initial_temperature"]
     iteration_limit = config["iteration_limit"]
 
     for i in range(1, iteration_limit + 1):
-        # Logarithmic cooling schedule: T = T0 / log(1 + i)
-        # TODO Korrelation zwischen Iteration Anzahl und Temp. Bei iteration_anzahl == T0 dann schlechte performance
-        T = T0 / math.log(1 + i)
-        #T = T0 / math.exp(1+i)
 
-        # Generate a completely random new solution
-        neighbor = generateNeighbor(solution, instance)
+        # Logarithmic cooling schedule (best one)
+        T = T0 / math.log(1 + i)
+        #Exp
+        #T = T0 * (0.995 ** i)
+        #linear
+        #T = T0 * (1 - i / iteration_limit)
+        #T = max(T, 1e-6) 
+
+
+        # Generate neighbor while respecting fixed start node
+        #neighbor = neighbour_replace_within_cluster(solution, instance)
+        neighbor = pick_neighbor(solution, instance, T, T0)
+
+        # Ensure neighbor keeps same start node
+        neighbor[0] = start_node
+
         neighbor_cost = calculateSolutionCost(neighbor, instance)
 
         # Metropolis criterion
@@ -49,9 +112,10 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
         if delta < 0 or Randomizer.rand() < math.exp(-delta / T):
             solution = neighbor
             cost = neighbor_cost
-        best_cost = min(best_cost, cost)
-        log_data_step(run, "Simulated Annealing", instance, i, best_cost/lowerBound, instance.dimension, t0, T)
 
+        best_cost = min(best_cost, cost)
+
+        log_data_step(run, "Simulated Annealing", instance, i, best_cost / lowerBound, instance.dimension, t0, T)
 
     return cost, solution
 

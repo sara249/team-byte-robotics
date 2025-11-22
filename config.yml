@@ -1,16 +1,15 @@
 # Global experiment settings
 seed: 0
-dataset_path: "Dataset"
+dataset_path: "Dataset/GTSP_asymmetric"
 iteration_limit: 1000
-group: "test_step_log"
+group: "sa_lin_temp"
 
 
 sls:
   #neighborhood_size: 5
 
 simulated_annealing:
-  initial_temperature: 1000
-  #cooling_rate: 0.95
+  initial_temperature: 50
 
 glns:
   #destroy_fraction: 0.2
@@ -22,5 +21,6 @@ random_sampling:
 algorithms:
   - Stochastic Local Search
   - Simulated Annealing
-  #- Random Search
-  #- Random Sampling
+ # - Random Search
+ # - Random Sampling
+ # - GLNS
