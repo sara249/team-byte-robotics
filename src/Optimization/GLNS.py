@@ -1,17 +1,9 @@
-import os, sys
-print("=== DEBUG ===")
-print("sys.executable:", sys.executable)
-print("cwd:", os.getcwd())
-print("sys.path[0:5]:", sys.path[0:5])
-print("JULIA_BINDIR:", os.environ.get("JULIA_BINDIR"))
-print("PYTHON:", os.environ.get("PYTHON"))
-print("=============")
-
-
 from pathlib import Path
 
 from julia import Julia
 
+from InputParsing.InstanceParser import readInstance
+from Util.Dataclasses import calculateSolutionCost, validateSolution
 
 jl = Julia(compiled_modules=False)
 
@@ -31,7 +23,7 @@ print(Main.greet("Welt"))
 def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
     instance_path = str(Path(instance).resolve())
     print(instance_path)
-    GLNS.solver(instance_path, trials=20, output = "tour.txt")
+    GLNS.solver(instance_path, trials=1, output = "tour.txt")
     cost = None
     tour = None
     with open("tour.txt", "r") as f:
@@ -47,3 +39,10 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
 # cost, tour = result  
 # print(f"Tour Cost: {cost}")
 # print("Tour:", ", ".join(str(x) for x in tour))
+
+if __name__ == "__main__":
+    #validateSolution([1, 9], readInstance(Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp")))
+    path = "/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp"
+    path = "/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/RandomSampled/85.tmp"
+    cost, tour = gLargeNeighborhoodSearch(path)
+    print(calculateSolutionCost(list([8, 4, 7, 12]), readInstance(Path(path))))

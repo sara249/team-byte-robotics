@@ -3,6 +3,7 @@ import math
 from typing import List
 
 from Constants import ITERATION_LIMIT, INITIAL_TEMPERATURE
+from Optimization.RandomSearch import generateRandomSolution
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Randomizer import Randomizer
 from InputParsing.InstanceParser import readInstance
@@ -34,7 +35,8 @@ def simulatedAnnealing(instance: GTSPInstance) -> tuple[int, list]:
         T = T0 / math.log(1 + i)
 
         # Generate a completely random new solution
-        neighbor = generateNeighbor(solution, instance)
+        #TODO: Replace with neighbour not randomized
+        neighbor = generateRandomSolution(instance)
         neighbor_cost = calculateSolutionCost(neighbor, instance)
 
         # Metropolis criterion

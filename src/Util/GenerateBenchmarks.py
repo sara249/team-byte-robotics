@@ -10,7 +10,7 @@ from Util.Randomizer import Randomizer
 
 def generateRandomGTSP(name:str) -> GTSPInstance:
     dimension = Randomizer.randInt(10, 500)
-    setSize = Randomizer.randInt(2, dimension)
+    setSize = Randomizer.randInt(2, int(dimension/2))
     numOfSets = int(math.ceil(dimension / setSize))
 
     gtsp_set_section = [[] for i in range(numOfSets)]
@@ -23,7 +23,7 @@ def generateRandomGTSP(name:str) -> GTSPInstance:
     for node in nodesToDistribute:
         gtsp_set_section[Randomizer.choice(list(range(numOfSets)))].insert(0, node)
 
-    weightMatrix = [[Randomizer.randInt(0, 100) for _ in range(dimension)] for _ in range(dimension)]
+    weightMatrix = [[Randomizer.randInt(0, 1000) for _ in range(dimension)] for _ in range(dimension)]
     for i in range(dimension):
         weightMatrix[i][i] = sys.maxsize
 

@@ -1,22 +1,6 @@
-import os, sys
-os.environ["JULIA_BINDIR"] = "/opt/julia-1.10.10/bin"
-
-print("=== DEBUG ===")
-print("sys.executable:", sys.executable)
-print("cwd:", os.getcwd())
-print("sys.path[0:5]:", sys.path[0:5])
-print("JULIA_BINDIR:", os.environ.get("JULIA_BINDIR"))
-print("PYTHON:", os.environ.get("PYTHON"))
-print("=============")
-
-os.environ["JULIA_BINDIR"] = "/opt/julia-1.10.10/bin"
-
 import logging
-from pathlib import Path
-from InputParsing.InstanceParser import readInstance, writeInstance
-
-import os
-from Plotting.InstanceVisualizer import plot_random_cluster_costs, printInstanceToConsole, visualizeRuns, compareAlgorithmResults
+from InputParsing.InstanceParser import readInstance
+from Plotting.InstanceVisualizer import compareAlgorithmResults
 from Optimization.Optimization import optimize_new
 from Util.GenerateBenchmarks import generateRandomGTSP
 from Util.Randomizer import Randomizer
@@ -34,8 +18,10 @@ Randomizer.setSeed(0)
 
 # Read arbitrary instance
 logging.info("Reading instances...")
-files = list(RANDOM_SAMPLED_INSTANCES.rglob("*.tmp"))
+files = list(DATASET_PATH.rglob("*.tmp"))
 gtsp_problems = [readInstance(path) for path in files]
+#gtsp_problems = [p for p in gtsp_problems if p.dimension ==378]
+
 #gtsp_problems = [generateRandomGTSP() for i in range(150)]
 
 # Do some optimization magic
