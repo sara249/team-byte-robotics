@@ -35,7 +35,7 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
                 tour_str = line.split(":", 1)[1].strip()
                 tour = [int(x) for x in tour_str.strip("[]").split(",")]
     tour = [node - 1 for node in tour]
-    cost = calculateSolutionCost(tour, readInstance(instance))
+    #cost = calculateSolutionCost(tour, readInstance(instance))
     return cost, tour
     #log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, instance.dimension, t0)
 
@@ -43,3 +43,6 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
 # cost, tour = result  
 # print(f"Tour Cost: {cost}")
 # print("Tour:", ", ".join(str(x) for x in tour))
+cost, tour = gLargeNeighborhoodSearch("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp")
+print(cost)
+print(calculateSolutionCost(tour, readInstance(Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp"))))
