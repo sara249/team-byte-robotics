@@ -1,0 +1,1 @@
+{"_wandb":{"runtime":21},"_timestamp":1.7638911808744423e+09,"instance":"11ft53","algorithm":"Simulated Annealing","time_elapsed":21.668275833129883,"dimension":53,"_runtime":21,"step":1000,"_step":119999,"current_temp_sa":144.74388394765367,"normalized_current_best_cost":12.926070038910506}

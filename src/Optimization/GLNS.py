@@ -43,6 +43,6 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
 # cost, tour = result  
 # print(f"Tour Cost: {cost}")
 # print("Tour:", ", ".join(str(x) for x in tour))
-cost, tour = gLargeNeighborhoodSearch("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp")
-print(cost)
-print(calculateSolutionCost(tour, readInstance(Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp"))))
+#cost, tour = gLargeNeighborhoodSearch("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp")
+#print(cost)
+#print(calculateSolutionCost(tour, readInstance(Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/DemoInstanceFile.tmp"))))

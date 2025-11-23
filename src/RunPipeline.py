@@ -1,7 +1,7 @@
 import logging
 from pathlib import Path
 
-from InputParsing.InstanceParser import readInstance
+from InputParsing.InstanceParser import readInstance, readInstanceAlternative
 from Optimization.Optimization import optimize
 from Plotting.InstanceVisualizer import compareAlgorithmResults
 from Plotting.LogWandb import log_table
@@ -21,7 +21,7 @@ Randomizer.setSeed(config.get("seed", 0))
 # Read all instances
 logging.info("Reading instances...")
 dataset_path = Path(__file__).parent.parent / "Dataset" #Path(config["dataset_path"]) // No Randomdatasets
-gtsp_problems = [readInstance(path) for path in dataset_path.rglob("*.tmp")]
+gtsp_problems = [readInstanceAlternative(path) for path in dataset_path.rglob("*.tmp") if readInstanceAlternative(path) is not None]
 
 
 # Optimize each instance
