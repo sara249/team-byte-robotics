@@ -1,17 +1,22 @@
 
 from pathlib import Path
 
+
 from julia import Julia
 
 from InputParsing.InstanceParser import readInstance
 from Util.Dataclasses import calculateSolutionCost, validateSolution
+from Plotting.LogWandb import log_data_step
+from  Util.Dataclasses import GTSPInstance, calculateSolutionCost
+from Util.Normalizer import calculateLowerBoundSolutionCost
 
 jl = Julia(compiled_modules=False)
 
 from julia import Main
 print("Main imported:", Main)
 
-from julia import GLNS
+#from julia import GLNS
+from julia import GLNS_dev
 
 
 ###### Checking if at last the Julia Connection works
@@ -21,10 +26,11 @@ function greet(name)
 end
 """)
 print(Main.greet("Welt"))
-def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
-    instance_path = str(Path(instance).resolve())
+def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
+    instance_path = str(Path(instance.filepath).resolve())
     print(instance_path)
-    GLNS.solver(instance_path, trials=1, output = "tour.txt")
+    #GLNS.solver(instance_path, trials=1, output = "tour.txt")
+    GLNS_dev.solver(instance_path, trials=1, output = "tour.txt")
     cost = None
     tour = None
     with open("tour.txt", "r") as f:
@@ -35,9 +41,30 @@ def gLargeNeighborhoodSearch (instance) -> tuple[int, list]:
                 tour_str = line.split(":", 1)[1].strip()
                 tour = [int(x) for x in tour_str.strip("[]").split(",")]
     tour = [node - 1 for node in tour]
-    cost = calculateSolutionCost(tour, readInstance(instance))
+    cost = calculateSolutionCost(tour, instance)
+
+
+    for line in open("glns_log.txt"):
+        if line.startswith("step"):  # ignore Header 
+            continue  
+        step, trial_type, trial_index, best_cost, current_cost, elapsed, tour = line.strip().split("\t")
+        step = int(step)
+        best_cost = float(best_cost)
+        elapsed = float(elapsed)
+        lowerBound = calculateLowerBoundSolutionCost(instance)
+
+        log_data_step(
+            run,
+            "GLNS",
+            instance,
+            step,
+            best_cost / lowerBound,
+            instance.dimension,
+            t0,
+            current_temp=None
+        )
     return cost, tour
-    #log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, instance.dimension, t0)
+    
 
 # result = gLargeNeighborhoodSearch("team-byte-robotics/src/Optimization/TSP_to_GTSP.tmp")  ### Problem Instance: 20kro124p
 # cost, tour = result  

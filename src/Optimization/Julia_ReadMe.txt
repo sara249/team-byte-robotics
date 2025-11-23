@@ -34,3 +34,8 @@ Set 4: (Optional) If it still does not work
         using PyCall
         println(PyCall.pyprogramname)
         println(PyCall.pyversion)
+
+For using the GLNS_dev pack:
+In the Julia REPL:
+julia> ]
+pkg> dev /path/to/GLNS_dev  (Bsp. C:/Users/QPC_Robotics/team-byte-robotics/src/Optimization/GLNS_dev)

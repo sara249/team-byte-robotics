@@ -2,7 +2,7 @@
 seed: 0
 dataset_path: "Dataset"
 iteration_limit: 1000
-group: "michistestruns1"
+group: "melinda_test_2"
 
 
 sls:

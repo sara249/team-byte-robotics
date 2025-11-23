@@ -1,0 +1,12 @@
+{"time":"2025-11-23T02:17:22.5095104+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-23T02:17:22.8602002+01:00","level":"INFO","msg":"stream: created new stream","id":"wey1tzlp"}
+{"time":"2025-11-23T02:17:22.8602002+01:00","level":"INFO","msg":"handler: started","stream_id":"wey1tzlp"}
+{"time":"2025-11-23T02:17:22.8622796+01:00","level":"INFO","msg":"stream: started","id":"wey1tzlp"}
+{"time":"2025-11-23T02:17:22.8622796+01:00","level":"INFO","msg":"writer: started","stream_id":"wey1tzlp"}
+{"time":"2025-11-23T02:17:22.8622796+01:00","level":"INFO","msg":"sender: started","stream_id":"wey1tzlp"}
+{"time":"2025-11-23T02:17:28.0939093+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-23T02:17:28.3932385+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-23T02:17:28.3981404+01:00","level":"INFO","msg":"stream: closing","id":"wey1tzlp"}
+{"time":"2025-11-23T02:17:28.3981404+01:00","level":"INFO","msg":"handler: closed","stream_id":"wey1tzlp"}
+{"time":"2025-11-23T02:17:28.4097066+01:00","level":"INFO","msg":"sender: closed","stream_id":"wey1tzlp"}
+{"time":"2025-11-23T02:17:28.4097066+01:00","level":"INFO","msg":"stream: closed","id":"wey1tzlp"}
