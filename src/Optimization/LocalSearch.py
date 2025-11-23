@@ -27,7 +27,7 @@ def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
 
 def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
     # Initialise the solver
-    solution =  Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
+    solution =  generateRandomSolution(instance)
     cost = calculateSolutionCost(solution, instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
     best_cost = cost
