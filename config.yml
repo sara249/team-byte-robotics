@@ -24,4 +24,4 @@ algorithms:
   - Simulated Annealing
   - Random Search
   - Random Sampling
-  - GLNS
+  #- GLNS
