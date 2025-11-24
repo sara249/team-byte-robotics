@@ -3,7 +3,7 @@ import logging
 from typing import List, Tuple
 
 #from Constants import ITERATION_LIMIT
-from Plotting.LogWandb import log_data_step
+from Plotting.LogWandb import log_best_solution, log_data_step
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.Randomizer import Randomizer
@@ -52,7 +52,7 @@ def randomSearch(instance: GTSPInstance, config, run, t0) -> Tuple[int, List]:
             best_cost = candidate_cost
             best_solution = candidate
         
-        log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, instance.dimension, t0)
+        log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound)
 
         if i % max(1, config["iteration_limit"] // 10) == 0:
             logging.debug(f"[RandomSearch] iter={i} best_cost={best_cost}")
@@ -61,6 +61,7 @@ def randomSearch(instance: GTSPInstance, config, run, t0) -> Tuple[int, List]:
         best_solution = generateRandomSolution(instance)
         best_cost = calculateSolutionCost(best_solution, instance)
     
+    log_best_solution(run, "Random Search", lowerBound, int(best_cost)/lowerBound)
     return int(best_cost), best_solution
 
 
@@ -69,6 +70,7 @@ def OneShotRandom(instance: GTSPInstance, config, run, t0) -> Tuple[int, List[in
     solution = generateRandomSolution(instance)
     cost = calculateSolutionCost(solution, instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
-    for i in range(int(config["iteration_limit"])):
-        log_data_step(run, "Stochastic Local Search", instance, 1, cost/lowerBound, instance.dimension, t0)
+    log_data_step(run, "Stochastic Local Search", instance, 1, cost/lowerBound,)
+    
+    log_best_solution(run, "Random Search", instance.dimension, cost/lowerBound)
     return cost, solution
