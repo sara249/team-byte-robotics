@@ -23,7 +23,7 @@ def calculateSolutionCost(solution: List, instance: GTSPInstance):
     #print("Test", validateSolution(solution, instance))
     cost = 0
     for i in range(len(solution)-1):
-        cost += instance.edge_weights[solution[i]-1][solution[i+1]-1]
+        cost += instance.edge_weights[solution[i]][solution[i+1]]
 
     cost += instance.edge_weights[solution[-1]][solution[0]]
     return cost

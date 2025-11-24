@@ -1,0 +1,18 @@
+{"time":"2025-11-23T12:32:37.516698758+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-23T12:32:37.958139319+01:00","level":"INFO","msg":"stream: created new stream","id":"biydyp55"}
+{"time":"2025-11-23T12:32:37.958251016+01:00","level":"INFO","msg":"handler: started","stream_id":"biydyp55"}
+{"time":"2025-11-23T12:32:37.958512452+01:00","level":"INFO","msg":"stream: started","id":"biydyp55"}
+{"time":"2025-11-23T12:32:37.958529524+01:00","level":"INFO","msg":"writer: started","stream_id":"biydyp55"}
+{"time":"2025-11-23T12:32:37.958533892+01:00","level":"INFO","msg":"sender: started","stream_id":"biydyp55"}
+{"time":"2025-11-23T12:32:38.303067039+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":37}
+{"time":"2025-11-23T12:32:38.653155004+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":6243}
+{"time":"2025-11-23T12:32:47.538087253+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-23T12:32:53.295533255+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":215714}
+{"time":"2025-11-23T12:32:53.594154317+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":3294}
+{"time":"2025-11-23T12:32:56.005900212+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-23T12:33:04.069069692+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-23T12:33:07.526873475+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-23T12:33:07.530594176+01:00","level":"INFO","msg":"stream: closing","id":"biydyp55"}
+{"time":"2025-11-23T12:33:07.530614043+01:00","level":"INFO","msg":"handler: closed","stream_id":"biydyp55"}
+{"time":"2025-11-23T12:33:07.530670057+01:00","level":"INFO","msg":"sender: closed","stream_id":"biydyp55"}
+{"time":"2025-11-23T12:33:07.530691106+01:00","level":"INFO","msg":"stream: closed","id":"biydyp55"}

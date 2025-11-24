@@ -1,0 +1,64 @@
+_wandb:
+    value:
+        cli_version: 0.23.0
+        e:
+            8mft8n7rydi3iygjn3ww5suwd3yosbf2:
+                codePath: src/RunPipeline.py
+                codePathLocal: RunPipeline.py
+                cpu_count: 8
+                cpu_count_logical: 16
+                disk:
+                    /:
+                        total: "210241560576"
+                        used: "138724352000"
+                email: m.ertl@campus.lmu.de
+                executable: /home/michael/PycharmProjects/QCP_Byte_Robotics/.venv/bin/python
+                git:
+                    commit: 194deedfaf88e545369a8464e3380a95684a9b14
+                    remote: https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git
+                host: michael-HP-ENVY-x360-Convertible-15-eu0xxx
+                memory:
+                    total: "16053456896"
+                os: Linux-6.14.0-36-generic-x86_64-with-glibc2.39
+                program: /home/michael/PycharmProjects/QCP_Byte_Robotics/src/RunPipeline.py
+                python: CPython 3.12.3
+                root: /home/michael/PycharmProjects/QCP_Byte_Robotics/src
+                startedAt: "2025-11-23T11:46:09.513349Z"
+                writerId: 8mft8n7rydi3iygjn3ww5suwd3yosbf2
+        m: []
+        python_version: 3.12.3
+        t:
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.12.3
+            "5": 0.23.0
+            "12": 0.23.0
+            "13": linux-x86_64
+algorithms:
+    value:
+        - Stochastic Local Search
+        - Simulated Annealing
+        - Random Search
+        - Random Sampling
+        - GLNS
+dataset_path:
+    value: Dataset
+glns:
+    value: null
+group:
+    value: michistestruns1
+iteration_limit:
+    value: 1000
+random_sampling:
+    value: null
+random_search:
+    value: null
+seed:
+    value: 0
+simulated_annealing:
+    value:
+        initial_temperature: 1000
+sls:
+    value: null

@@ -1,0 +1,19 @@
+{"time":"2025-11-23T11:26:20.120721249+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-23T11:26:20.399583146+01:00","level":"INFO","msg":"stream: created new stream","id":"gon8vyjp"}
+{"time":"2025-11-23T11:26:20.399637186+01:00","level":"INFO","msg":"handler: started","stream_id":"gon8vyjp"}
+{"time":"2025-11-23T11:26:20.399744253+01:00","level":"INFO","msg":"stream: started","id":"gon8vyjp"}
+{"time":"2025-11-23T11:26:20.39979089+01:00","level":"INFO","msg":"sender: started","stream_id":"gon8vyjp"}
+{"time":"2025-11-23T11:26:20.399789437+01:00","level":"INFO","msg":"writer: started","stream_id":"gon8vyjp"}
+{"time":"2025-11-23T11:26:20.748608796+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":37}
+{"time":"2025-11-23T11:26:21.016372737+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":5553}
+{"time":"2025-11-23T11:26:28.802117098+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-23T11:26:35.74604555+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":240203}
+{"time":"2025-11-23T11:26:36.027824193+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-23T11:26:36.082148046+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":5415}
+{"time":"2025-11-23T11:26:42.643759502+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-23T11:26:43.356632467+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-23T11:26:47.043515932+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-23T11:26:47.047370243+01:00","level":"INFO","msg":"stream: closing","id":"gon8vyjp"}
+{"time":"2025-11-23T11:26:47.047404737+01:00","level":"INFO","msg":"handler: closed","stream_id":"gon8vyjp"}
+{"time":"2025-11-23T11:26:47.047539065+01:00","level":"INFO","msg":"sender: closed","stream_id":"gon8vyjp"}
+{"time":"2025-11-23T11:26:47.047584509+01:00","level":"INFO","msg":"stream: closed","id":"gon8vyjp"}
