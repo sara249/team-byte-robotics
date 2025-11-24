@@ -4,7 +4,7 @@ from typing import List
 
 #from  Constants import ITERATION_LIMIT
 from Optimization.RandomSearch import generateRandomSolution
-from Plotting.LogWandb import log_data_step
+from Plotting.LogWandb import log_best_solution, log_data_step
 from  Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from  Util.Randomizer import Randomizer
@@ -40,8 +40,9 @@ def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int,
             solution = neighbor
             cost = neighbor_cost
         best_cost = min(best_cost, cost)
-        log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, instance.dimension, t0)
+        log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, i)
 
+    log_best_solution(run, "Stochastic Local Search", lowerBound, cost/lowerBound)
     # Return the solutions cost and the solution
     return cost, solution
 
