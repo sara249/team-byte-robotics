@@ -1,0 +1,24 @@
+{"time":"2025-11-23T11:26:47.051331772+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-23T11:26:47.3388668+01:00","level":"INFO","msg":"stream: created new stream","id":"re7un37r"}
+{"time":"2025-11-23T11:26:47.338925568+01:00","level":"INFO","msg":"handler: started","stream_id":"re7un37r"}
+{"time":"2025-11-23T11:26:47.339028649+01:00","level":"INFO","msg":"stream: started","id":"re7un37r"}
+{"time":"2025-11-23T11:26:47.339074654+01:00","level":"INFO","msg":"writer: started","stream_id":"re7un37r"}
+{"time":"2025-11-23T11:26:47.339085103+01:00","level":"INFO","msg":"sender: started","stream_id":"re7un37r"}
+{"time":"2025-11-23T11:26:47.690982904+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":37}
+{"time":"2025-11-23T11:26:47.881649051+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":4125}
+{"time":"2025-11-23T11:26:56.90200715+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":117353}
+{"time":"2025-11-23T11:26:56.90442632+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":56}
+{"time":"2025-11-23T11:26:57.491164343+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-23T11:27:01.917062543+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":193233}
+{"time":"2025-11-23T11:27:01.920789712+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":181}
+{"time":"2025-11-23T11:27:02.687565243+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":205970}
+{"time":"2025-11-23T11:27:02.966409627+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":4038}
+{"time":"2025-11-23T11:27:06.118096492+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-23T11:27:06.172630482+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":250984}
+{"time":"2025-11-23T11:27:06.173912131+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":34}
+{"time":"2025-11-23T11:27:14.664730457+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-23T11:27:18.135444713+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-23T11:27:18.138846263+01:00","level":"INFO","msg":"stream: closing","id":"re7un37r"}
+{"time":"2025-11-23T11:27:18.138879154+01:00","level":"INFO","msg":"handler: closed","stream_id":"re7un37r"}
+{"time":"2025-11-23T11:27:18.138962869+01:00","level":"INFO","msg":"sender: closed","stream_id":"re7un37r"}
+{"time":"2025-11-23T11:27:18.138998034+01:00","level":"INFO","msg":"stream: closed","id":"re7un37r"}

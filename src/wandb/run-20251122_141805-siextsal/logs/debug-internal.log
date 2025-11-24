@@ -1,0 +1,20 @@
+{"time":"2025-11-22T14:18:05.950966921+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-22T14:18:06.348368922+01:00","level":"INFO","msg":"stream: created new stream","id":"siextsal"}
+{"time":"2025-11-22T14:18:06.348510106+01:00","level":"INFO","msg":"handler: started","stream_id":"siextsal"}
+{"time":"2025-11-22T14:18:06.34869995+01:00","level":"INFO","msg":"stream: started","id":"siextsal"}
+{"time":"2025-11-22T14:18:06.348736439+01:00","level":"INFO","msg":"writer: started","stream_id":"siextsal"}
+{"time":"2025-11-22T14:18:06.348745586+01:00","level":"INFO","msg":"sender: started","stream_id":"siextsal"}
+{"time":"2025-11-22T14:18:06.795494189+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":37}
+{"time":"2025-11-22T14:18:07.144166204+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":6231}
+{"time":"2025-11-22T14:18:16.456821997+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-22T14:18:21.793681721+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":196667}
+{"time":"2025-11-22T14:18:22.086068829+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":3132}
+{"time":"2025-11-22T14:18:27.470321748+01:00","level":"INFO","msg":"filestream: waiting to send request of max size"}
+{"time":"2025-11-22T14:18:31.154353872+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":292922}
+{"time":"2025-11-22T14:18:31.155458144+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":42}
+{"time":"2025-11-22T14:18:37.029321019+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-22T14:18:40.481560107+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-22T14:18:40.485203922+01:00","level":"INFO","msg":"stream: closing","id":"siextsal"}
+{"time":"2025-11-22T14:18:40.48522398+01:00","level":"INFO","msg":"handler: closed","stream_id":"siextsal"}
+{"time":"2025-11-22T14:18:40.485277039+01:00","level":"INFO","msg":"sender: closed","stream_id":"siextsal"}
+{"time":"2025-11-22T14:18:40.485295594+01:00","level":"INFO","msg":"stream: closed","id":"siextsal"}

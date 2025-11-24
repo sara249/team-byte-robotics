@@ -1,0 +1,14 @@
+{"time":"2025-11-23T10:46:57.27698806+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-23T10:46:57.554753246+01:00","level":"INFO","msg":"stream: created new stream","id":"dogwfpkq"}
+{"time":"2025-11-23T10:46:57.554831864+01:00","level":"INFO","msg":"handler: started","stream_id":"dogwfpkq"}
+{"time":"2025-11-23T10:46:57.554940821+01:00","level":"INFO","msg":"stream: started","id":"dogwfpkq"}
+{"time":"2025-11-23T10:46:57.55496161+01:00","level":"INFO","msg":"writer: started","stream_id":"dogwfpkq"}
+{"time":"2025-11-23T10:46:57.55498291+01:00","level":"INFO","msg":"sender: started","stream_id":"dogwfpkq"}
+{"time":"2025-11-23T10:46:58.031936282+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":37}
+{"time":"2025-11-23T10:46:58.058209141+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":6}
+{"time":"2025-11-23T10:47:01.270235925+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-23T10:47:01.579521133+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-23T10:47:01.582657926+01:00","level":"INFO","msg":"stream: closing","id":"dogwfpkq"}
+{"time":"2025-11-23T10:47:01.582710074+01:00","level":"INFO","msg":"handler: closed","stream_id":"dogwfpkq"}
+{"time":"2025-11-23T10:47:01.582844338+01:00","level":"INFO","msg":"sender: closed","stream_id":"dogwfpkq"}
+{"time":"2025-11-23T10:47:01.582863925+01:00","level":"INFO","msg":"stream: closed","id":"dogwfpkq"}

@@ -1,3 +1,4 @@
+import copy
 import logging
 from typing import List, Tuple
 
@@ -13,8 +14,23 @@ def generateRandomSolution(instance: GTSPInstance) -> List:
     """
     Wählt genau einen Knoten pro Cluster und permutiert die Reihenfolge zufällig.
     """
-    solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
-    solution = Randomizer.shuffle(solution)
+    randomClusterTour = Randomizer.shuffle(instance.gtsp_set_section)
+    solution = []
+    node = Randomizer.choice(randomClusterTour[0])
+    solution.append(node)
+    for i in range(1,len(randomClusterTour)):
+        prospects = Randomizer.shuffle(randomClusterTour[i])
+        old = node
+        for prospect in prospects:
+            if instance.edge_weights[node][prospect] > 0:
+                solution.append(prospect)
+                node=prospect
+                break
+        if old == node:
+            #TODO: CRITICAL, since no valid path from A to B has been found
+            return generateRandomSolution(instance)
+    #solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
+    #solution = Randomizer.shuffle(solution)
     return solution
 
 def randomSearch(instance: GTSPInstance, config, run, t0) -> Tuple[int, List]:

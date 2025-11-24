@@ -1,0 +1,12 @@
+{"time":"2025-11-23T11:51:34.19861282+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-23T11:51:34.469610129+01:00","level":"INFO","msg":"stream: created new stream","id":"eaqynivm"}
+{"time":"2025-11-23T11:51:34.469692321+01:00","level":"INFO","msg":"handler: started","stream_id":"eaqynivm"}
+{"time":"2025-11-23T11:51:34.469899494+01:00","level":"INFO","msg":"stream: started","id":"eaqynivm"}
+{"time":"2025-11-23T11:51:34.469926154+01:00","level":"INFO","msg":"writer: started","stream_id":"eaqynivm"}
+{"time":"2025-11-23T11:51:34.46993488+01:00","level":"INFO","msg":"sender: started","stream_id":"eaqynivm"}
+{"time":"2025-11-23T11:52:10.313230799+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-23T11:52:10.699978817+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-23T11:52:10.702902046+01:00","level":"INFO","msg":"stream: closing","id":"eaqynivm"}
+{"time":"2025-11-23T11:52:10.702921652+01:00","level":"INFO","msg":"handler: closed","stream_id":"eaqynivm"}
+{"time":"2025-11-23T11:52:10.703007451+01:00","level":"INFO","msg":"sender: closed","stream_id":"eaqynivm"}
+{"time":"2025-11-23T11:52:10.703016888+01:00","level":"INFO","msg":"stream: closed","id":"eaqynivm"}

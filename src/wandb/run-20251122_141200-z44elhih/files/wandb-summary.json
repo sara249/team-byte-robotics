@@ -1,0 +1,1 @@
+{"_step":18999,"_wandb":{"runtime":3},"step":1000,"instance":"11ft53","_runtime":3,"current_temp_sa":144.74388394765367,"_timestamp":1.7638171246004338e+09,"dimension":53,"time_elapsed":3.1091506481170654,"algorithm":"Simulated Annealing","normalized_current_best_cost":10.365758754863814}

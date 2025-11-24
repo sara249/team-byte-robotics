@@ -1,5 +1,6 @@
 import copy
 import heapq
+from pathlib import Path
 import time
 import yaml
 
@@ -11,7 +12,7 @@ from Plotting.LogWandb import initialize_run_wandb
 from Util.Normalizer import calculateLowerBoundSolutionCost
 
 # Load config once
-with open("config.yml") as f:
+with open(Path(__file__).parent.parent.parent / "config.yml") as f:
     config = yaml.safe_load(f)
 
 # Select algorithms to run based on config
@@ -33,12 +34,13 @@ def optimize(gtsp_problems):
             inst_copy = copy.deepcopy(problem)
 
             # Special case for GLNS (needs filepath)
-            if algo_name == "GLNS":
-                cost, sol = algo_func(inst_copy.filepath, config, run, t0)
-            else:
-                cost, sol = algo_func(inst_copy, config, run, t0)
+            # if algo_name == "GLNS":
+            #     cost, sol = algo_func(inst_copy.filepath)
+            # else:
+            #     cost, sol = algo_func(inst_copy, config, run, t0)
+            cost, sol = algo_func(inst_copy, config, run, t0)
 
-            normalized_cost = cost / lowerBound
+            normalized_cost = cost  #/ lowerBound
 
             algorithm_results[algo_name].append((normalized_cost, problem.dimension))
             solutions[algo_name].append(sol)
