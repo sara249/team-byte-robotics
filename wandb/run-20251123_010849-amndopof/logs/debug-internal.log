@@ -1,0 +1,16 @@
+{"time":"2025-11-23T01:08:49.9215984+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-23T01:08:50.3298126+01:00","level":"INFO","msg":"stream: created new stream","id":"amndopof"}
+{"time":"2025-11-23T01:08:50.3298126+01:00","level":"INFO","msg":"handler: started","stream_id":"amndopof"}
+{"time":"2025-11-23T01:08:50.3313683+01:00","level":"INFO","msg":"stream: started","id":"amndopof"}
+{"time":"2025-11-23T01:08:50.3313683+01:00","level":"INFO","msg":"writer: started","stream_id":"amndopof"}
+{"time":"2025-11-23T01:08:50.3313683+01:00","level":"INFO","msg":"sender: started","stream_id":"amndopof"}
+{"time":"2025-11-23T01:08:50.7402043+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":37}
+{"time":"2025-11-23T01:08:51.0149264+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":2421}
+{"time":"2025-11-23T01:08:55.7254804+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":43342}
+{"time":"2025-11-23T01:08:55.7270944+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":27}
+{"time":"2025-11-23T01:08:58.2350057+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-23T01:09:26.7139715+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-23T01:09:26.7210128+01:00","level":"INFO","msg":"stream: closing","id":"amndopof"}
+{"time":"2025-11-23T01:09:26.7210128+01:00","level":"INFO","msg":"handler: closed","stream_id":"amndopof"}
+{"time":"2025-11-23T01:09:26.7220134+01:00","level":"INFO","msg":"sender: closed","stream_id":"amndopof"}
+{"time":"2025-11-23T01:09:26.7220134+01:00","level":"INFO","msg":"stream: closed","id":"amndopof"}

@@ -34,10 +34,11 @@ def optimize(gtsp_problems):
             inst_copy = copy.deepcopy(problem)
 
             # Special case for GLNS (needs filepath)
-            if algo_name == "GLNS":
-                cost, sol = algo_func(inst_copy.filepath)
-            else:
-                cost, sol = algo_func(inst_copy, config, run, t0)
+            # if algo_name == "GLNS":
+            #     cost, sol = algo_func(inst_copy.filepath)
+            # else:
+            #     cost, sol = algo_func(inst_copy, config, run, t0)
+            cost, sol = algo_func(inst_copy, config, run, t0)
 
             normalized_cost = cost  #/ lowerBound
 
