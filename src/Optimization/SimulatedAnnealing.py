@@ -95,7 +95,7 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
         #T = T0 * (0.995 ** i)
         #linear
         #T = T0 * (1 - i / iteration_limit)
-        #T = max(T, 1e-6) 
+        T = max(T, 1e-6) 
 
 
         # Generate neighbor while respecting fixed start node
