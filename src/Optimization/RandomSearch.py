@@ -52,7 +52,7 @@ def randomSearch(instance: GTSPInstance, config, run, t0) -> Tuple[int, List]:
             best_cost = candidate_cost
             best_solution = candidate
         
-        log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound)
+        log_data_step(run, "Random Search", instance, i, best_cost/lowerBound)
 
         if i % max(1, config["iteration_limit"] // 10) == 0:
             logging.debug(f"[RandomSearch] iter={i} best_cost={best_cost}")
