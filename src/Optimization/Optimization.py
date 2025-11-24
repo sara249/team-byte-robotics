@@ -40,7 +40,7 @@ def optimize(gtsp_problems):
             #     cost, sol = algo_func(inst_copy, config, run, t0)
             cost, sol = algo_func(inst_copy, config, run, t0)
 
-            normalized_cost = cost  #/ lowerBound
+            normalized_cost = cost  / lowerBound
 
             algorithm_results[algo_name].append((normalized_cost, problem.dimension))
             solutions[algo_name].append(sol)
