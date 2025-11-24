@@ -91,12 +91,7 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
 
         # Logarithmic cooling schedule (best one)
         T = T0 / math.log(1 + i)
-        #Exp
-        #T = T0 * (0.995 ** i)
-        #linear
-        #T = T0 * (1 - i / iteration_limit)
         T = max(T, 1e-6) 
-
 
         # Generate neighbor while respecting fixed start node
         #neighbor = neighbour_replace_within_cluster(solution, instance)
@@ -118,4 +113,3 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
         log_data_step(run, "Simulated Annealing", instance, i, best_cost / lowerBound, instance.dimension, t0, T)
 
     return cost, solution
-
