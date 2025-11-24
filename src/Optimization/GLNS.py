@@ -6,7 +6,7 @@ from julia import Julia
 
 from InputParsing.InstanceParser import readInstance
 from Util.Dataclasses import calculateSolutionCost, validateSolution
-from Plotting.LogWandb import log_data_step
+from Plotting.LogWandb import log_data_step,log_best_solution
 from  Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Normalizer import calculateLowerBoundSolutionCost
 
@@ -66,8 +66,7 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
                 instance,
                 step,
                 best_cost / lowerBound,
-                instance.dimension,
-                t0,
                 current_temp=None
             )
+    log_best_solution(run, "GLNS", instance.dimension, cost/lowerBound)
     return cost, tour

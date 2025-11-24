@@ -2,14 +2,14 @@
 seed: 0
 dataset_path: "Dataset/GTSP_asymmetric"
 iteration_limit: 1000
-group: "sa_lin_temp"
+group: "24.11_Plot_5"
 
 
 sls:
   #neighborhood_size: 5
 
 simulated_annealing:
-  initial_temperature: 50
+  initial_temperature: 200
 
 glns:
   #destroy_fraction: 0.2
@@ -23,4 +23,4 @@ algorithms:
   - Simulated Annealing
   - Random Search
   - Random Sampling
-  #- GLNS
+  - GLNS

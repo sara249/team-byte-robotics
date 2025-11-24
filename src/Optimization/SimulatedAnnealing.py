@@ -116,4 +116,4 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
     
     log_best_solution(run, "Simulated Annealing", instance.dimension, cost/lowerBound)
 
-    return cost, solution, all_costs
+    return cost, solution

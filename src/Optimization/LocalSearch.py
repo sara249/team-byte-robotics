@@ -123,7 +123,7 @@ def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int,
         best_cost = min(best_cost, cost)
         log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, i)
 
-    log_best_solution(run, "Stochastic Local Search", lowerBound, cost/lowerBound)
+    log_best_solution(run, "Stochastic Local Search", instance.dimension, cost/lowerBound)
     # Return the solutions cost and the solution
     return cost, solution
 
