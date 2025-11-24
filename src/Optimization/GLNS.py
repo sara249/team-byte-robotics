@@ -41,7 +41,7 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
                 tour_str = line.split(":", 1)[1].strip()
                 tour = [int(x) for x in tour_str.strip("[]").split(",")]
     tour = [node - 1 for node in tour]
-    wrong_cost = calculateSolutionCost(tour, instance)
+    #cost = calculateSolutionCost(tour, instance)
 
     is_first = True
     REPEAT = 111
@@ -59,7 +59,7 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
             is_first = False   
         else:
             repeats = REPEAT   # the others x111
-        for _ in range (REPEAT):
+        for _ in range (repeats):
             log_data_step(
                 run,
                 "GLNS",
@@ -70,5 +70,4 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
                 t0,
                 current_temp=None
             )
-    #print("Kosten richtig: ", cost, " Kosten falsch?: ", wrong_cost, " Tour: ", tour)
     return cost, tour
