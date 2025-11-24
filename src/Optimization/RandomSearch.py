@@ -69,5 +69,6 @@ def OneShotRandom(instance: GTSPInstance, config, run, t0) -> Tuple[int, List[in
     solution = generateRandomSolution(instance)
     cost = calculateSolutionCost(solution, instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
-    log_data_step(run, "Stochastic Local Search", instance, 1, cost/lowerBound, instance.dimension, t0)
+    for i in range(int(config["iteration_limit"])):
+        log_data_step(run, "Stochastic Local Search", instance, 1, cost/lowerBound, instance.dimension, t0)
     return cost, solution

@@ -5,7 +5,7 @@ from typing import List
 #from  Constants import ITERATION_LIMIT
 from Optimization.RandomSearch import generateRandomSolution
 from Plotting.LogWandb import log_data_step
-from  Util.Dataclasses import GTSPInstance, calculateSolutionCost
+from Util.Dataclasses import GTSPInstance, calculateSolutionCost, validateSolution
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from  Util.Randomizer import Randomizer
 
@@ -23,7 +23,78 @@ def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
     # TODO: Random neighbour generierung mit null kanten abändern
     return neighbor
 
+def swapClusters(solution: List, instance:GTSPInstance):
+    m = len(solution)
+    i = Randomizer.randInt(0, m - 1)
+    node = solution[i]
+    prev_removed = solution[i - 1] if i > 0 else solution[-1]
+    next_removed = solution[i + 1] if i < m - 1 else solution[0]
+    if instance.edge_weights[prev_removed][next_removed] == 0:
+        return solution[:]
 
+    base = solution[:]
+    base.pop(i)
+
+    candidates = []
+    base_len = len(base)
+    for pos in range(base_len + 1):
+        if pos == 0:
+            prev_ins = base[-1]
+            next_ins = base[0]
+        elif pos == base_len:
+            prev_ins = base[-1]
+            next_ins = base[0]
+        else:
+            prev_ins = base[pos - 1]
+            next_ins = base[pos]
+        if prev_ins == prev_removed and next_ins == next_removed:
+            continue
+
+        if instance.edge_weights[prev_ins][node] == 0:
+            continue
+        if instance.edge_weights[node][next_ins] == 0:
+            continue
+
+        candidates.append(pos)
+    if not candidates:
+        return solution[:]
+
+    pos = Randomizer.choice(candidates)
+    neighbor = base[:]
+    neighbor.insert(pos, node)
+
+    return neighbor
+
+
+def swapNodeInCluster(solution: List, instance: GTSPInstance):
+    m = len(solution)
+    i = Randomizer.randInt(0, m - 1)
+    current_node = solution[i]
+    chosen_cluster = None
+    for cluster in instance.gtsp_set_section:
+        if current_node in cluster:
+            chosen_cluster = cluster
+            break
+    prev_node = solution[i - 1] if i > 0 else solution[-1]
+    next_node = solution[i + 1] if i < m - 1 else solution[0]
+    reachable_from_prev = {
+        v for v in chosen_cluster
+        if instance.edge_weights[prev_node][v] != 0 and v != i
+    }
+    reaching_next = {
+        v for v in chosen_cluster
+        if instance.edge_weights[v][next_node] != 0
+    }
+    candidates = list((reachable_from_prev & reaching_next) - {current_node})
+
+    if not candidates:
+        return solution[:]
+
+    new_node = Randomizer.choice(candidates)
+
+    neighbor = solution[:]
+    neighbor[i] = new_node
+    return neighbor
 
 def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
     # Initialise the solver
@@ -34,7 +105,17 @@ def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int,
 
     # iteratively compare and generate other solution
     for i in range(config["iteration_limit"]):
-        neighbor = generateRandomSolution(instance)
+        #neighbor = generateRandomSolution(instance)
+
+        if Randomizer.randInt(0, 1) == 0:
+            neighbor =  swapNodeInCluster(solution, instance)
+            #validateSolution(neighbor, instance)
+        else:
+            neighbor = swapClusters(solution, instance)
+            #print(instance.name)
+            #validateSolution(neighbor, instance)
+
+
         neighbor_cost = calculateSolutionCost(neighbor, instance)
         if neighbor_cost <= cost:
             solution = neighbor
