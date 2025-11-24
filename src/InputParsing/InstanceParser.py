@@ -59,7 +59,7 @@ def parseClusters(lines):
 
 
 def readInstanceAlternative(path: Path) -> GTSPInstance | None:
-    print(path)
+    #print(path)
     with path.open("r") as f:
         lines = [l.strip() for l in f if l.strip()]
 
@@ -90,7 +90,7 @@ def readInstance(path: Path):
     with open(path, "r") as f:
         lines = [l.strip() for l in f if l.strip()]
 
-    print(path)
+    #print(path)
     name = lines[0].split()[1]
     problem_type = lines[1].split()[1]
     comment = lines[2].split(" ",1)[1]
