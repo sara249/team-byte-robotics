@@ -1,0 +1,17 @@
+{
+  "os": "Windows-11-10.0.26100-SP0",
+  "python": "CPython 3.14.0",
+  "startedAt": "2025-11-23T17:22:24.704341Z",
+  "program": "c:\\Users\\Melinda\\Documents\\QPC_Robotics\\team-byte-robotics\\src\\RunPipeline.py",
+  "codePath": "src\\RunPipeline.py",
+  "codePathLocal": "src\\RunPipeline.py",
+  "git": {
+    "remote": "https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git",
+    "commit": "220ce53d62b847d22eeed5f0b811aa0280eae622"
+  },
+  "email": "mel.braun@campus.lmu.de",
+  "root": "C:\\Users\\Melinda\\Documents\\QPC_Robotics\\team-byte-robotics",
+  "host": "LAPTOP-TITQB843",
+  "executable": "C:\\Python314\\python.exe",
+  "writerId": "br8tj6s8y02ncfb1zhvv91xq07skhaok"
+}

@@ -31,7 +31,8 @@ function solver(problem_instance; args...)
 	param = parameter_settings(num_vertices, num_sets, sets, problem_instance, args)
 	#####################################################
 	init_time = time()
-	global_step = 0
+	global_step = 1
+	old_step = global_step
 	count = Dict(:latest_improvement => 1,
 	  			 :first_improvement => false,
 	 		     :warm_trial => 0,
@@ -45,22 +46,17 @@ function solver(problem_instance; args...)
 	powers = initialize_powers(param)
 
 	log_file = open("glns_log.txt", "w")  # override old Logdata
-	println(log_file, "step\ttrial_type\ttrial_index\tbest_cost\tcurrent_cost\ttime_elapsed\ttour")
+	println(log_file, "step\tbest_cost\ttime_elapsed\ttour")
 
-	function write_log_tsv(log_file, global_step, cold, warm, best_cost, current_cost, tour, start_time)
+	function write_log_tsv(log_file, global_step, best_cost, tour, start_time)
 		elapsed = time() - start_time
-		trial_type = warm == 0 ? "cold" : "warm"
-		trial_index = warm == 0 ? cold : warm
 
-		# Tour als string formatieren (ohne Spaces)
+		# Tour formating as string (without Spaces)
 		tour_str = join(tour, "-")
 
 		println(log_file,
 			string(global_step, '\t',
-				trial_type, '\t',
-				trial_index, '\t',
 				best_cost, '\t',
-				current_cost, '\t',
 				elapsed, '\t',
 				tour_str)
 		)
@@ -72,7 +68,7 @@ function solver(problem_instance; args...)
 		best = initial_tour!(lowest, dist, sets, setdist, count[:cold_trial], param)
 		# print_cold_trial(count, param, best)
 		phase = :early
-
+		
 		if count[:cold_trial] == 1
 			powers = initialize_powers(param)
 		else
@@ -94,7 +90,6 @@ function solver(problem_instance; args...)
 			while count[:latest_improvement] <= (count[:first_improvement] ?
 				  param[:latest_improvement] : param[:first_improvement])
 
-				global_step += 1 ## To count the steps
 
 				if iter_count > param[:num_iterations]/2 && phase == :early
 					phase = :mid  # move to mid phase after half iterations
@@ -115,16 +110,14 @@ function solver(problem_instance; args...)
 					end
 					opt_cycle!(current, dist, sets, membership, param, setdist, "full")
 					best = current
-					# --- Logging of the current Trial----
-					write_log_tsv(log_file, global_step, count[:cold_trial], count[:warm_trial], best.cost, trial.cost, trial.tour, init_time)
-					# -------------------------------------------
 	        	else
 					count[:latest_improvement] += 1
-					# --- Logging of the current Trial----
-					write_log_tsv(log_file, global_step, count[:cold_trial], count[:warm_trial], best.cost, trial.cost, trial.tour, init_time)
-					# -------------------------------------------
 				end
-
+				if global_step == old_step
+					#write_log_tsv(log_file, global_step, best.cost, trial.tour, init_time)
+					write_log_tsv(log_file, global_step, lowest.cost, trial.tour, init_time)
+					old_step += 1
+				end
 				# if we've come in under budget, or we're out of time, then exit
 			    if best.cost <= param[:budget] || time() - init_time > param[:max_time]
 					param[:timeout] = (time() - init_time > param[:max_time])
@@ -151,6 +144,7 @@ function solver(problem_instance; args...)
 		count[:warm_trial] = 0
 		count[:cold_trial] += 1
 
+		global_step += 1 ## To count the steps
 		# print_powers(powers)
 
 	end
