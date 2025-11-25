@@ -45,6 +45,7 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
 
     is_first = True
     REPEAT = 111
+    lowerBound = calculateLowerBoundSolutionCost(instance)
     for line in open("glns_log.txt"):
         if line.startswith("step"):  # ignore Header 
             continue  
@@ -52,7 +53,7 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
         step = int(step)
         best_cost = float(best_cost)
         elapsed = float(elapsed)
-        lowerBound = calculateLowerBoundSolutionCost(instance)
+
 
         if is_first:
             repeats = 1        # log first line only x1 

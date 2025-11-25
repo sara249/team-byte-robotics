@@ -127,5 +127,5 @@ def plot_simple_instance_lines(all_results):
     plt.legend()
     plt.tight_layout()
     plt.savefig(Path(__file__).parent)
-    #plt.show()
+    plt.show()
 
