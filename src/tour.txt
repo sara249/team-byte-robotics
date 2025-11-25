@@ -1,8 +1,8 @@
 Problem Instance : TSP_to_GTSP.tmp
-Vertices         : 70
-Sets             : 14
+Vertices         : 225
+Sets             : 45
 Comment          : To avoid ~0.5sec startup time, use the Julia REPL
 Host Computer    : michael-HP-ENVY-x360-Convertible-15-eu0xxx
-Solver Time      : 0.013 sec
-Tour Cost        : 7707
-Tour             : [33, 28, 25, 7, 21, 18, 17, 16, 5, 24, 63, 43, 42, 41]
+Solver Time      : 0.118 sec
+Tour Cost        : 68340
+Tour             : [5, 128, 129, 28, 153, 55, 57, 59, 188, 90, 89, 85, 82, 80, 202, 203, 105, 108, 109, 114, 115, 218, 219, 121, 223, 222, 98, 198, 71, 70, 67, 42, 43, 46, 149, 148, 21, 20, 17, 138, 139, 36, 133, 9, 7]

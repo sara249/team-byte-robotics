@@ -25,10 +25,10 @@ function greet(name)
     return "Hello, " * name
 end
 """)
-print(Main.greet("Welt"))
+#print(Main.greet("Welt"))
 def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
     instance_path = str(Path(instance.filepath).resolve())
-    print(instance_path)
+    #print(instance_path)
     #GLNS.solver(instance_path, trials=1, output = "tour.txt")
     GLNS_dev.solver(instance_path, trials = 1, output = "tour.txt")
     cost = None

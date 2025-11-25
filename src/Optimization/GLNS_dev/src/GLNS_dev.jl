@@ -115,7 +115,7 @@ function solver(problem_instance; args...)
 				end
 				if global_step == old_step
 					#write_log_tsv(log_file, global_step, best.cost, trial.tour, init_time)
-					write_log_tsv(log_file, global_step, lowest.cost, trial.tour, init_time)
+					#write_log_tsv(log_file, global_step, lowest.cost, trial.tour, init_time)
 					old_step += 1
 				end
 				# if we've come in under budget, or we're out of time, then exit
@@ -124,8 +124,8 @@ function solver(problem_instance; args...)
 					param[:budget_met] = (best.cost <= param[:budget])
 					timer = (time_ns() - start_time)/1.0e9
 					lowest.cost > best.cost && (lowest = best)
-					print_best(count, param, best, lowest, init_time)
-					print_summary(lowest, timer, membership, param)
+					#print_best(count, param, best, lowest, init_time)
+					#print_summary(lowest, timer, membership, param)
 					return
 				end
 
