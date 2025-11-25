@@ -3,7 +3,7 @@ from gurobipy import GRB
 from  Util.Dataclasses import GTSPInstance
 
 
-"""instance = GTSPInstance(
+instance = GTSPInstance(
     filepath="data/testinstances/TestInstance.gtsp",
     name="TestInstance",
     problem_type="GTSP",
@@ -25,7 +25,7 @@ from  Util.Dataclasses import GTSPInstance
         [3, 4],
         [5, 6]
     ]
-)"""
+)
 
 
 def find_subtour(edges, nodes):
@@ -155,7 +155,7 @@ def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None):
     return best_cost, path_1based
 
 
-"""if __name__ == "__main__":
+if __name__ == "__main__":
     cost, path = solve_gtsp_gurobi(instance, time_limit=60, mip_gap=0.01)
     print(f"Optimal Cost: {cost}")
-    print(f"Tour Path: {path}")"""
+    print(f"Tour Path: {path}")

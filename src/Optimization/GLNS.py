@@ -30,7 +30,7 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
     instance_path = str(Path(instance.filepath).resolve())
     print(instance_path)
     #GLNS.solver(instance_path, trials=1, output = "tour.txt")
-    GLNS_dev.solver(instance_path, trials = 10, output = "tour.txt")
+    GLNS_dev.solver(instance_path, trials = 1, output = "tour.txt")
     cost = None
     tour = None
     with open("tour.txt", "r") as f:

@@ -6,6 +6,7 @@ import yaml
 
 #from Constants import DATASET_PATH
 from AlgorithmMap import ALGO_MAP
+from Plotting.InstanceVisualizer import plot_simple_instance_lines
 
 from Util.Dataclasses import GTSPInstance
 from Plotting.LogWandb import initialize_run_wandb
@@ -15,15 +16,16 @@ from Util.Normalizer import calculateLowerBoundSolutionCost
 with open(Path(__file__).parent.parent.parent / "config.yml") as f:
     config = yaml.safe_load(f)
 
-# Select algorithms to run based on config
-ALGORITHMS = {name: ALGO_MAP[name] for name in config["algorithms"]}
-
-# Prepare storage
-algorithm_results = {algo: [] for algo in ALGO_MAP.keys()}
-solutions = {algo: [] for algo in ALGO_MAP.keys()}
 
 
 def optimize(gtsp_problems):
+    # Select algorithms to run based on config
+    ALGORITHMS = {name: ALGO_MAP[name] for name in config["algorithms"]}
+
+    # Prepare storage
+    algorithm_results = {algo: [] for algo in ALGO_MAP.keys()}
+    solutions = {algo: [] for algo in ALGO_MAP.keys()}
+
     for algo_name, algo_func in ALGORITHMS.items():
         group = config["group"]
         run = initialize_run_wandb(config, algo_name, group)
@@ -46,5 +48,7 @@ def optimize(gtsp_problems):
             solutions[algo_name].append(sol)
 
         # Finish the run for this algorithm
+
         run.finish()
+
     return algorithm_results

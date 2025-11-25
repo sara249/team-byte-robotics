@@ -2,7 +2,6 @@ import math
 from pathlib import Path
 import sys
 
-from Constants import RANDOM_SAMPLED_INSTANCES
 from InputParsing.InstanceParser import writeInstance
 from Util.Dataclasses import GTSPInstance
 from Util.Randomizer import Randomizer
