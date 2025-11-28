@@ -1,1 +1,0 @@
-{"current_temp_sa":144.74388394765367,"algorithm":"Simulated Annealing","_timestamp":1.76391848658214e+09,"_wandb":{"runtime":6},"_runtime":6,"step":1000,"_step":18999,"time_elapsed":6.813642263412476,"dimension":43,"normalized_current_best_cost":57.375,"instance":"9p43"}
