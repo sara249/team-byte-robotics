@@ -1,0 +1,17 @@
+Restricted license - for non-production use only - expires 2027-11-29
+INFO: Restricted license - for non-production use only - expires 2027-11-29
+Set parameter LazyConstraints to value 1
+INFO: Set parameter LazyConstraints to value 1
+Traceback (most recent call last):
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/RunPipeline.py", line 29, in <module>
+    algorithm_results = optimize(gtsp_problems)
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Optimization/Optimization.py", line 41, in optimize
+    cost, sol = algo_func(inst_copy, config, run, t0)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Optimization/BruteForce.py", line 157, in solve_gtsp_gurobi
+    m.Params.TimeLimit = time_limit
+    ^^^^^^^^^^^^^^^^^^
+  File "src/gurobipy/param.pxi", line 287, in gurobipy._core.ParamClass.__setattr__
+  File "src/gurobipy/env.pxi", line 412, in gurobipy._core.Env.setParam
+  File "src/gurobipy/env.pxi", line 301, in gurobipy._core.Env.__setone
+TypeError: must be real number, not dict

@@ -19,8 +19,9 @@ random_search:
 random_sampling:
 
 algorithms:
-  - Stochastic Local Search
-  - Simulated Annealing
-  - Random Search
-  - Random Sampling
-  - GLNS
+#  - Stochastic Local Search
+#  - Simulated Annealing
+#  - Random Search
+#  - Random Sampling
+#  - GLNS
+  - Gurobi

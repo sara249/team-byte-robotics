@@ -1,6 +1,11 @@
 import gurobipy as gp
 from gurobipy import GRB
+import os
 from  Util.Dataclasses import GTSPInstance
+
+
+from Plotting.LogWandb import log_best_solution
+
 
 
 instance = GTSPInstance(
@@ -22,10 +27,31 @@ instance = GTSPInstance(
     ],
     gtsp_set_section=[
         [1, 2],
-        [3, 4],
-        [5, 6]
+        [0, 4],
+        [5, 3]
     ]
 )
+
+
+"""def create_env():
+    # 1) Falls WLS-Variablen gesetzt sind → WLS verwenden
+    if os.getenv("GRB_WLSACCESSID") and os.getenv("GRB_WLSSECRET") and os.getenv("GRB_WLSAPIURL"):
+        return gp.Env()  
+
+    # 2) Falls Cloud-Keys gesetzt sind → Cloud verwenden
+    if os.getenv("GUROBI_ACCESS_ID") and os.getenv("GUROBI_SECRET_KEY"):
+        env = gp.Env(empty=True)
+        env.setParam("CloudAccessID", os.getenv("GUROBI_ACCESS_ID"))
+        env.setParam("CloudSecretKey", os.getenv("GUROBI_SECRET_KEY"))
+        pool = os.getenv("GUROBI_CLOUD_POOL")
+        if pool:
+            env.setParam("CloudPool", pool)
+        env.start()
+        return env
+
+    # 3) Sonst: lokale Lizenz (gurobi.lic / GRB_LICENSE_FILE)
+    return gp.Env()
+"""
 
 
 def find_subtour(edges, nodes):
@@ -72,16 +98,18 @@ def subtour_elim_cb(model, where):
                 <= len(tour) - 1
             )
 
-def build_gtsp_model_from_instance(instance):
+def build_gtsp_model_from_instance(instance, env=None):
     cost = instance.edge_weights
     n = instance.dimension
 
-    clusters = [[i - 1 for i in C] for C in instance.gtsp_set_section]
+    clusters = [[i for i in C] for C in instance.gtsp_set_section]
 
-    m = gp.Model("GTSP")
+    if env is None:
+        m = gp.Model("GTSP")
+    else:
+        m = gp.Model("GTSP", env=env)
 
     x = m.addVars(n, n, vtype=GRB.BINARY, name="x")
-
     y = m.addVars(n, vtype=GRB.BINARY, name="y")
 
     for i in range(n):
@@ -92,14 +120,21 @@ def build_gtsp_model_from_instance(instance):
         GRB.MINIMIZE
     )
 
-    for C in clusters:
-        m.addConstr(gp.quicksum(y[i] for i in C) == 1, name=f"cluster_{C}")
+    for c_idx, C in enumerate(clusters):
+        m.addConstr(
+            gp.quicksum(y[i] for i in C) == 1,
+            name=f"cluster_{c_idx}"
+        )
 
     for i in range(n):
-        m.addConstr(gp.quicksum(x[i, j] for j in range(n) if j != i) == y[i],
-                    name=f"outdeg_{i}")
-        m.addConstr(gp.quicksum(x[j, i] for j in range(n) if j != i) == y[i],
-                    name=f"indeg_{i}")
+        m.addConstr(
+            gp.quicksum(x[i, j] for j in range(n) if j != i) == y[i],
+            name=f"outdeg_{i}"
+        )
+        m.addConstr(
+            gp.quicksum(x[j, i] for j in range(n) if j != i) == y[i],
+            name=f"indeg_{i}"
+        )
 
     for i in range(n):
         for j in range(n):
@@ -110,11 +145,15 @@ def build_gtsp_model_from_instance(instance):
     m._x = x
     m._y = y
     m._n = n
-    m.Params.lazyConstraints = 1
+    m.Params.LazyConstraints = 1
 
     return m, x, y
 
-def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None):
+
+def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, run=None, t0=None):
+    # Environment abhängig von Lizenz / API Keys erzeugen
+    # env = create_env()
+
     m, x, y = build_gtsp_model_from_instance(instance)
 
     if time_limit is not None:
@@ -124,15 +163,17 @@ def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None):
 
     m.optimize(subtour_elim_cb)
 
+    # Falls keine Lösung gefunden wurde
     if m.SolCount == 0:
+        # optional: auch das kannst du loggen, falls du willst
+        if run is not None:
+            log_best_solution(run, "Gurobi", instance.dimension, float("inf"))
         return None, None
 
     best_cost = m.ObjVal
 
-
-    x_sol = m.getAttr("x", x)
-    y_sol = m.getAttr("x", y)
-
+    x_sol = m.getAttr(GRB.Attr.X, x)
+    y_sol = m.getAttr(GRB.Attr.X, y)
 
     active_nodes = [i for i in range(instance.dimension) if y_sol[i] > 0.5]
 
@@ -152,7 +193,31 @@ def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None):
 
     path_1based = [i + 1 for i in tour] + [tour[0] + 1]
 
-    return best_cost, path_1based
+    # ===== W&B-Logging einbauen (Option 2) =====
+    if run is not None:
+        # Versuche, wie bei Random Search zu normalisieren
+        try:
+            lower_bound = calculateLowerBoundSolutionCost(instance)
+        except NameError:
+            lower_bound = None
+
+        if lower_bound and lower_bound != 0:
+            normalized_cost = best_cost / lower_bound
+            dim_for_log = lower_bound  # analog zu deinem RandomSearch-Aufruf
+        else:
+            normalized_cost = best_cost
+            dim_for_log = instance.dimension
+
+        log_best_solution(
+            run=run,
+            algo_name="Gurobi",
+            instance_dimension=dim_for_log,
+            normalized_best_cost=normalized_cost,
+        )
+    # ==============================
+
+    return int(best_cost), path_1based
+
 
 
 if __name__ == "__main__":
