@@ -1,0 +1,1 @@
+{"instance":"20kro124p","instance_dimension":100,"normalized_best_cost":5.213815789473684,"_runtime":2,"_step":19018,"step":1000,"algorithm":"Simulated Annealing","normalized_current_best_cost":5.211124401913875,"_timestamp":1.764337065700767e+09,"current_temp_sa":28.948776789530736,"_wandb":{"runtime":2}}

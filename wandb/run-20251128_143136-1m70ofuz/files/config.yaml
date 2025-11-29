@@ -1,0 +1,72 @@
+_wandb:
+    value:
+        cli_version: 0.23.0
+        e:
+            m1byxdh1efhzayhqugx19i7chu06h6xx:
+                apple:
+                    ecpuCores: 4
+                    gpuCores: 8
+                    memoryGb: 16
+                    name: Apple M2
+                    pcpuCores: 4
+                    ramTotalBytes: "17179869184"
+                    swapTotalBytes: "9663676416"
+                codePath: src/RunPipeline.py
+                codePathLocal: src/RunPipeline.py
+                cpu_count: 8
+                cpu_count_logical: 8
+                disk:
+                    /:
+                        total: "245107195904"
+                        used: "223403442176"
+                email: t.kiss@campus.lmu.de
+                executable: /Users/tommykiss/Desktop/team-byte-robotics/venv/bin/python
+                git:
+                    commit: 086dae32311f01179f54bee084cf265024978441
+                    remote: https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git
+                host: Air-von-Tommy.fritz.box
+                memory:
+                    total: "17179869184"
+                os: macOS-14.5-arm64-arm-64bit-Mach-O
+                program: /Users/tommykiss/Desktop/team-byte-robotics/src/RunPipeline.py
+                python: CPython 3.13.1
+                root: /Users/tommykiss/Desktop/team-byte-robotics
+                startedAt: "2025-11-28T13:31:36.112419Z"
+                writerId: m1byxdh1efhzayhqugx19i7chu06h6xx
+        m: []
+        python_version: 3.13.1
+        t:
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.13.1
+            "5": 0.23.0
+            "12": 0.23.0
+            "13": darwin-arm64
+algorithms:
+    value:
+        - Stochastic Local Search
+        - Simulated Annealing
+        - Random Search
+        - Random Sampling
+        - Gurobi
+dataset_path:
+    value: Dataset/GTSP_asymmetric
+glns:
+    value: null
+group:
+    value: 24.11_Plot_5
+iteration_limit:
+    value: 1000
+random_sampling:
+    value: null
+random_search:
+    value: null
+seed:
+    value: 0
+simulated_annealing:
+    value:
+        initial_temperature: 200
+sls:
+    value: null

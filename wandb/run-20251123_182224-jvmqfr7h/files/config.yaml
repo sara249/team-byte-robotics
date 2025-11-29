@@ -1,0 +1,58 @@
+_wandb:
+    value:
+        cli_version: 0.23.0
+        e:
+            br8tj6s8y02ncfb1zhvv91xq07skhaok:
+                codePath: src\RunPipeline.py
+                codePathLocal: src\RunPipeline.py
+                email: mel.braun@campus.lmu.de
+                executable: C:\Python314\python.exe
+                git:
+                    commit: 220ce53d62b847d22eeed5f0b811aa0280eae622
+                    remote: https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git
+                host: LAPTOP-TITQB843
+                os: Windows-11-10.0.26100-SP0
+                program: c:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\src\RunPipeline.py
+                python: CPython 3.14.0
+                root: C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics
+                startedAt: "2025-11-23T17:22:24.704341Z"
+                writerId: br8tj6s8y02ncfb1zhvv91xq07skhaok
+        m: []
+        python_version: 3.14.0
+        t:
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.14.0
+            "5": 0.23.0
+            "8":
+                - 3
+            "12": 0.23.0
+            "13": windows-amd64
+algorithms:
+    value:
+        - Stochastic Local Search
+        - Simulated Annealing
+        - Random Search
+        - Random Sampling
+        - GLNS
+dataset_path:
+    value: Dataset
+glns:
+    value: null
+group:
+    value: melinda_test_2
+iteration_limit:
+    value: 1000
+random_sampling:
+    value: null
+random_search:
+    value: null
+seed:
+    value: 0
+simulated_annealing:
+    value:
+        initial_temperature: 1000
+sls:
+    value: null

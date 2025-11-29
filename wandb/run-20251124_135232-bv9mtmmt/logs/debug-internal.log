@@ -1,0 +1,20 @@
+{"time":"2025-11-24T13:52:32.0103458+01:00","level":"INFO","msg":"stream: starting","core version":"0.23.0"}
+{"time":"2025-11-24T13:52:32.4182391+01:00","level":"INFO","msg":"stream: created new stream","id":"bv9mtmmt"}
+{"time":"2025-11-24T13:52:32.4187706+01:00","level":"INFO","msg":"handler: started","stream_id":"bv9mtmmt"}
+{"time":"2025-11-24T13:52:32.4208869+01:00","level":"INFO","msg":"stream: started","id":"bv9mtmmt"}
+{"time":"2025-11-24T13:52:32.4208869+01:00","level":"INFO","msg":"writer: started","stream_id":"bv9mtmmt"}
+{"time":"2025-11-24T13:52:32.4208869+01:00","level":"INFO","msg":"sender: started","stream_id":"bv9mtmmt"}
+{"time":"2025-11-24T13:52:40.8097684+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":20949}
+{"time":"2025-11-24T13:52:40.8131276+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":51}
+{"time":"2025-11-24T13:52:40.8141363+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":21033}
+{"time":"2025-11-24T13:52:40.8145629+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":3}
+{"time":"2025-11-24T13:52:52.6247145+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":36696}
+{"time":"2025-11-24T13:52:53.0714586+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":3299}
+{"time":"2025-11-24T13:53:08.178915+01:00","level":"INFO","msg":"flowcontrol: backed up, offloading to disk","recordNumber":46694}
+{"time":"2025-11-24T13:53:08.4115992+01:00","level":"INFO","msg":"flowcontrol: unblocked","totalOffloaded":1299}
+{"time":"2025-11-24T13:53:11.3477776+01:00","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2025-11-24T13:53:22.330664+01:00","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2025-11-24T13:53:22.3347755+01:00","level":"INFO","msg":"stream: closing","id":"bv9mtmmt"}
+{"time":"2025-11-24T13:53:22.3347755+01:00","level":"INFO","msg":"handler: closed","stream_id":"bv9mtmmt"}
+{"time":"2025-11-24T13:53:22.3353407+01:00","level":"INFO","msg":"sender: closed","stream_id":"bv9mtmmt"}
+{"time":"2025-11-24T13:53:22.3353407+01:00","level":"INFO","msg":"stream: closed","id":"bv9mtmmt"}

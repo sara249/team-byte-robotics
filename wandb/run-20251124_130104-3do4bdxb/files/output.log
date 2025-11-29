@@ -1,0 +1,38 @@
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\10ftv47.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  569  Kosten neu:  569.0  Tour:  [20, 17, 13, 12, 6, 3, 2, 41, 39, 19]  NTour:  [20, 18, 13, 32, 3, 6, 26, 22, 39, 19]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\10ry48p.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  6284  Kosten neu:  6284.0  Tour:  [25, 34, 41, 47, 24, 14, 35, 37, 2, 1]  NTour:  [4, 46, 19, 35, 37, 2, 41, 34, 3, 1]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\11ft53.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  2648  Kosten neu:  2648.0  Tour:  [0, 13, 12, 38, 40, 42, 7, 9, 28, 31, 30]  NTour:  [0, 13, 12, 38, 40, 42, 7, 9, 28, 31, 30]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\12ftv55.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  689  Kosten neu:  689.0  Tour:  [4, 7, 9, 24, 21, 27, 28, 45, 55, 1, 2, 35]  NTour:  [4, 7, 36, 14, 24, 23, 49, 28, 45, 55, 1, 35]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\13ftv64.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  708  Kosten neu:  708.0  Tour:  [45, 48, 49, 63, 29, 55, 53, 58, 4, 5, 7, 60, 44]  NTour:  [11, 48, 59, 63, 29, 55, 34, 57, 31, 2, 5, 7, 44]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\14ft70.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  7707  Kosten neu:  7707.0  Tour:  [41, 40, 32, 27, 24, 6, 20, 17, 16, 15, 4, 23, 62, 42]  NTour:  [39, 51, 20, 17, 16, 33, 32, 27, 24, 6, 4, 23, 62, 40]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\15ftv70.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  594  Kosten neu:  594.0  Tour:  [9, 13, 17, 18, 21, 34, 37, 63, 49, 50, 54, 70, 57, 8, 7]  NTour:  [9, 18, 21, 34, 36, 63, 62, 50, 54, 57, 70, 4, 25, 6, 7]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\20kro124p.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  11203  Kosten neu:  11203.0  Tour:  [66, 60, 68, 49, 36, 51, 13, 42, 54, 56, 76, 22, 31, 71, 9, 83, 87, 3, 74, 7]  NTour:  [60, 68, 49, 36, 51, 13, 42, 54, 56, 76, 97, 0, 62, 71, 9, 83, 87, 3, 74, 7]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\35ftv170.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  1205  Kosten neu:  1205.0  Tour:  [140, 141, 6, 8, 2, 111, 113, 115, 125, 118, 103, 163, 98, 90, 87, 67, 63, 55, 54, 47, 39, 38, 76, 12, 13, 21, 29, 22, 24, 15, 25, 149, 147, 136, 145]  NTour:  [147, 148, 144, 141, 6, 7, 76, 12, 20, 29, 22, 23, 26, 159, 13, 38, 39, 43, 54, 49, 168, 61, 65, 88, 87, 97, 165, 104, 113, 116, 117, 119, 129, 125, 145]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\4br17.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  31  Kosten neu:  31.0  Tour:  [7, 0, 6, 3]  NTour:  [8, 12, 14, 4]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\65rbg323.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  471  Kosten neu:  471.0  Tour:  [110, 286, 47, 0, 280, 284, 83, 36, 153, 7, 249, 112, 30, 115, 6, 318, 26, 69, 10, 35, 90, 11, 34, 152, 1, 27, 178, 125, 315, 314, 119, 25, 2, 300, 56, 114, 231, 31, 65, 45, 29, 49, 301, 136, 156, 171, 162, 255, 216, 109, 108, 104, 209, 74, 139, 14, 226, 120, 121, 16, 89, 51, 41, 296, 102]  NTour:  [314, 89, 211, 11, 125, 226, 69, 10, 41, 294, 102, 47, 135, 46, 34, 152, 7, 16, 112, 30, 119, 104, 209, 284, 115, 6, 56, 83, 74, 249, 1, 318, 27, 178, 26, 114, 49, 153, 2, 300, 29, 35, 0, 110, 286, 120, 25, 31, 304, 32, 139, 136, 156, 63, 171, 162, 255, 301, 65, 216, 109, 108, 36, 106, 280]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\72rbg358.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  693  Kosten neu:  693.0  Tour:  [111, 170, 161, 88, 117, 59, 154, 9, 41, 57, 158, 343, 187, 43, 7, 15, 25, 215, 250, 8, 247, 177, 340, 301, 150, 60, 179, 108, 214, 217, 201, 203, 74, 162, 68, 124, 5, 148, 36, 118, 190, 14, 48, 23, 100, 252, 335, 2, 212, 17, 13, 121, 10, 142, 109, 325, 107, 194, 67, 140, 110, 92, 275, 342, 178, 184, 319, 115, 321, 337, 210, 348]  NTour:  [265, 180, 68, 14, 162, 88, 190, 9, 154, 17, 161, 341, 4, 121, 13, 41, 117, 92, 340, 301, 10, 252, 335, 247, 217, 201, 45, 2, 100, 48, 115, 142, 250, 215, 308, 148, 203, 74, 64, 140, 110, 210, 176, 158, 111, 170, 286, 208, 5, 187, 43, 8, 15, 7, 23, 57, 194, 67, 183, 108, 319, 178, 348, 342, 186, 177, 150, 26, 343, 283, 347, 179]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\7ftv33.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  476  Kosten neu:  476.0  Tour:  [29, 26, 22, 17, 32, 4, 30]  NTour:  [4, 7, 10, 9, 24, 26, 33]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\81rbg403.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  1170  Kosten neu:  1170.0  Tour:  [51, 60, 98, 58, 77, 31, 115, 135, 270, 106, 90, 214, 111, 32, 274, 272, 41, 62, 35, 171, 175, 384, 383, 67, 193, 80, 188, 7, 33, 194, 324, 23, 69, 183, 17, 186, 283, 65, 361, 347, 42, 238, 229, 182, 78, 110, 109, 252, 162, 123, 174, 128, 177, 375, 24, 248, 127, 254, 179, 233, 380, 38, 235, 241, 112, 47, 157, 211, 100, 222, 185, 108, 120, 345, 37, 82, 247, 129, 105, 19, 149]  NTour:  [347, 375, 211, 345, 299, 182, 235, 121, 47, 123, 254, 238, 229, 174, 185, 67, 127, 186, 23, 69, 111, 66, 33, 108, 120, 24, 38, 306, 115, 42, 214, 241, 105, 19, 361, 109, 175, 65, 171, 35, 129, 188, 37, 193, 7, 128, 233, 380, 32, 274, 272, 162, 387, 384, 82, 247, 177, 183, 17, 77, 100, 98, 78, 135, 270, 110, 248, 117, 283, 58, 90, 41, 157, 194, 324, 106, 222, 252, 179, 62, 149]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\89rbg443.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  637  Kosten neu:  637.0  Tour:  [31, 142, 97, 376, 186, 192, 68, 30, 416, 278, 146, 160, 84, 55, 7, 66, 74, 93, 414, 429, 65, 254, 127, 242, 262, 273, 292, 80, 406, 49, 42, 41, 87, 427, 380, 399, 320, 75, 367, 391, 274, 373, 211, 45, 159, 2, 81, 305, 264, 76, 204, 18, 214, 100, 14, 82, 330, 104, 300, 60, 266, 342, 283, 258, 202, 182, 343, 244, 397, 355, 162, 94, 120, 20, 317, 189, 86, 0, 269, 83, 433, 428, 241, 167, 61, 185, 151, 85, 181]  NTour:  [76, 397, 355, 189, 61, 262, 104, 284, 176, 211, 182, 30, 295, 219, 41, 414, 93, 292, 254, 253, 74, 180, 265, 48, 415, 280, 27, 0, 269, 343, 20, 40, 82, 6, 35, 75, 342, 149, 210, 45, 393, 244, 223, 80, 406, 416, 252, 142, 186, 192, 433, 85, 367, 278, 241, 151, 380, 204, 18, 347, 264, 205, 125, 49, 153, 266, 203, 146, 301, 54, 162, 94, 417, 273, 217, 294, 160, 274, 399, 84, 258, 159, 7, 83, 17, 87, 68, 181, 31]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\8ftv35.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  525  Kosten neu:  525.0  Tour:  [26, 24, 17, 34, 5, 32, 29, 30]  NTour:  [35, 29, 30, 24, 17, 8, 5, 13]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\8ftv38.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  511  Kosten neu:  511.0  Tour:  [33, 29, 27, 20, 11, 5, 35, 32]  NTour:  [4, 5, 8, 12, 29, 28, 30, 34]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\9ftv44.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  510  Kosten neu:  510.0  Tour:  [28, 32, 36, 44, 4, 6, 14, 15, 25]  NTour:  [36, 29, 24, 22, 14, 21, 6, 38, 32]
+C:\Users\Melinda\Documents\QPC_Robotics\team-byte-robotics\Dataset\GTSP_asymmetric\9p43.gtsp\TSP_to_GTSP.tmp
+Kosten alt:  5563  Kosten neu:  5563.0  Tour:  [24, 26, 15, 40, 38, 4, 1, 27, 21]  NTour:  [39, 41, 24, 26, 15, 7, 4, 37, 21]
