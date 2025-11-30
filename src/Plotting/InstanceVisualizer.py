@@ -1,5 +1,9 @@
+from collections import defaultdict
 import heapq
+from pathlib import Path
 from typing import List, Tuple
+
+import numpy as np
 
 from Util.Dataclasses import GTSPInstance
 import random
@@ -55,9 +59,6 @@ def plot_random_cluster_costs(instance: GTSPInstance):
     plt.title(f"Random cost per cluster (Instance: {instance.name})")
     plt.show()
 
-import matplotlib.pyplot as plt
-from typing import List, Tuple
-
 def compareAlgorithmResults(*algorithmData: Tuple[str, List[Tuple]]):
 
     if len(algorithmData) == 0 or len(algorithmData) > 5:
@@ -88,5 +89,43 @@ def compareAlgorithmResults(*algorithmData: Tuple[str, List[Tuple]]):
     plt.tight_layout()
     plt.show()
 
+color_map = {
+    "GLNS": "#FFB83D",
+    "Random Sampling": "#DC4BDC",
+    "Random Search": "#87CEBF",
+    "Simulated Annealing": "#F8634A",
+    "Stochastic Local Search": "#33C1F2",
+    "Gurobi": "#23A849",
+}
 
+
+def plot_simple_instance_lines(all_results):
+    # assume all_results is non-empty and identical structure/order
+    solvers = list(all_results[0].keys())
+    n_runs = len(all_results)
+
+    plt.figure(figsize=(8, 5))
+
+    for algo in solvers:
+        # matrix shape: (n_runs, n_instances)
+        cost_matrix = np.array([[entry[0] for entry in res[algo]] for res in all_results])
+        means = cost_matrix.mean(axis=0)
+        stds = cost_matrix.std(axis=0, ddof=1)
+        ci = 1.96 * stds / np.sqrt(n_runs)
+
+        xs = np.arange(1, len(means) + 1)
+
+        c = color_map.get(algo)
+        plt.plot(xs, means, label=algo, color=c, linewidth=1.8)
+        plt.fill_between(xs, means - ci, means + ci, color=c, alpha=0.2)
+
+    plt.xlabel("Instance index")
+    plt.ylabel("Normalized cost (log scale)")
+    plt.yscale("log")
+    plt.title("Average over runs (mean ± 95% CI)")
+    plt.grid(True, linestyle="--", alpha=0.4)
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(Path(__file__).parent)
+    plt.show()
 

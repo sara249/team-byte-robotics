@@ -3,9 +3,10 @@ from pathlib import Path
 
 from InputParsing.InstanceParser import readInstance, readInstanceAlternative
 from Optimization.Optimization import optimize
-from Plotting.InstanceVisualizer import compareAlgorithmResults
+from Plotting.InstanceVisualizer import plot_simple_instance_lines
 from Plotting.LogWandb import log_table
 from Util.ConfigLoader import load_config
+from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.Randomizer import Randomizer
 
 from AlgorithmMap import ALGO_MAP
@@ -20,13 +21,22 @@ Randomizer.setSeed(config.get("seed", 0))
 
 # Read all instances
 logging.info("Reading instances...")
-dataset_path = Path(__file__).parent.parent / "Dataset" #Path(config["dataset_path"]) // No Randomdatasets
+dataset_path = Path(__file__).parent.parent / "Dataset/GTSPLIB/GTSP_symmetric" #Path(config["dataset_path"])
 gtsp_problems = [readInstanceAlternative(path) for path in dataset_path.rglob("*.tmp") if readInstanceAlternative(path) is not None]
-
+# gtsp_problems = gtsp_problems[:10]
+gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
 # Optimize each instance
 logging.info("Optimizing instances...")
-algorithm_results = optimize(gtsp_problems)
+all = []
+for i in range(1):
+    algorithm_results = optimize(gtsp_problems)
+    Randomizer.setSeed(i+1 * 5000)
+    all.append(algorithm_results)
+
+plot_simple_instance_lines(all)
+
+
 # Save solutions and results
 logging.info("Logging results to Weights & Biases...")
 

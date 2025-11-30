@@ -2,10 +2,12 @@ import copy
 import logging
 from typing import List
 
+from numpy.f2py.crackfortran import dimensionpattern
+
 #from  Constants import ITERATION_LIMIT
 from Optimization.RandomSearch import generateRandomSolution
 from Plotting.LogWandb import log_best_solution, log_data_step
-from  Util.Dataclasses import GTSPInstance, calculateSolutionCost
+from Util.Dataclasses import GTSPInstance, calculateSolutionCost, validateSolution
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from  Util.Randomizer import Randomizer
 
@@ -102,28 +104,37 @@ def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int,
     cost = calculateSolutionCost(solution, instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
     best_cost = cost
+    mutationStrength = 1
 
     # iteratively compare and generate other solution
     for i in range(config["iteration_limit"]):
         #neighbor = generateRandomSolution(instance)
+        if mutationStrength > instance.dimension:
+            mutationStrength = instance.dimension
+        if mutationStrength < 1:
+            mutationStrength = 1
 
-        if Randomizer.randInt(0, 1) == 0:
-            neighbor =  swapNodeInCluster(solution, instance)
-            #validateSolution(neighbor, instance)
-        else:
-            neighbor = swapClusters(solution, instance)
-            #print(instance.name)
-            #validateSolution(neighbor, instance)
+        for _ in range(int(mutationStrength)):
+            if Randomizer.randInt(0, 1) == 0:
+                neighbor =  swapNodeInCluster(solution, instance)
+                validateSolution(neighbor, instance)
+            else:
+                neighbor = swapClusters(solution, instance)
+                #print(instance.name)
+                validateSolution(neighbor, instance)
 
 
         neighbor_cost = calculateSolutionCost(neighbor, instance)
         if neighbor_cost <= cost:
             solution = neighbor
             cost = neighbor_cost
+            mutationStrength *= 2
+        else:
+            mutationStrength = mutationStrength/2
         best_cost = min(best_cost, cost)
         log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, i)
 
-    log_best_solution(run, "Stochastic Local Search", lowerBound, cost/lowerBound)
+    log_best_solution(run, "Stochastic Local Search", instance.dimension, cost/lowerBound)
     # Return the solutions cost and the solution
     return cost, solution
 
