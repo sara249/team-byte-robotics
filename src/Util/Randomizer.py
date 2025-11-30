@@ -4,10 +4,12 @@ from typing import List
 
 class Randomizer:
     randomizer = random.Random()
+    current_seed = None
 
     @classmethod
     def setSeed(cls, value: int) -> None:
         cls.randomizer.seed(value)
+        cls.current_seed = value
 
     @classmethod
     def rand(cls) -> float:
@@ -25,3 +27,7 @@ class Randomizer:
     @classmethod
     def randInt(cls, start:int, end:int) -> int:
         return cls.randomizer.randint(start, end)
+    
+    @classmethod
+    def getSeed(cls):
+        return cls.current_seed

@@ -9,6 +9,8 @@ from Util.Dataclasses import calculateSolutionCost, validateSolution
 from Plotting.LogWandb import log_data_step,log_best_solution
 from  Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Normalizer import calculateLowerBoundSolutionCost
+from Util.Randomizer import Randomizer
+
 
 jl = Julia(compiled_modules=False)
 
@@ -28,20 +30,11 @@ end
 #print(Main.greet("Welt"))
 def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
     instance_path = str(Path(instance.filepath).resolve())
-    #print(instance_path)
-    #GLNS.solver(instance_path, trials=1, output = "tour.txt")
-    GLNS_dev.solver(instance_path, trials = 1, output = "tour.txt")
-    cost = None
-    tour = None
-    with open("tour.txt", "r") as f:
-        for line in f:
-            if line.startswith("Tour Cost"):
-                cost = int(line.split(":")[1].strip())
-            elif line.startswith("Tour"):
-                tour_str = line.split(":", 1)[1].strip()
-                tour = [int(x) for x in tour_str.strip("[]").split(",")]
-    tour = [node - 1 for node in tour]
-    #cost = calculateSolutionCost(tour, instance)
+    current_seed = Randomizer.getSeed()
+    #GLNS.solver(instance_path, trials=1000, output = "tour.txt")
+    cost, tour = GLNS_dev.solver(instance_path, trials = 10, seed=current_seed)
+    lowerBound = calculateLowerBoundSolutionCost(instance)
+    print("Die Lowerbound: ", lowerBound)
 
     is_first = True
     REPEAT = 111
@@ -53,8 +46,6 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
         step = int(step)
         best_cost = float(best_cost)
         elapsed = float(elapsed)
-
-
         if is_first:
             repeats = 1        # log first line only x1 
             is_first = False   

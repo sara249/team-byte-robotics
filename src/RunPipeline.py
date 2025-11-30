@@ -21,7 +21,8 @@ Randomizer.setSeed(config.get("seed", 0))
 
 # Read all instances
 logging.info("Reading instances...")
-dataset_path = Path(__file__).parent.parent / "Dataset/GTSPLIB/GTSP_symmetric" #Path(config["dataset_path"])
+#dataset_path = Path(__file__).parent.parent / "Dataset/GTSPLIB/GTSP_symmetric" #Path(config["dataset_path"])
+dataset_path = Path(__file__).parent.parent / "Dataset/GTSPLIB/GTSP_asymmetric" 
 gtsp_problems = [readInstanceAlternative(path) for path in dataset_path.rglob("*.tmp") if readInstanceAlternative(path) is not None]
 # gtsp_problems = gtsp_problems[:10]
 gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
