@@ -1,0 +1,22 @@
+
+Gurobi 13.0.0 (mac64[arm], gurobi_cl) logging started Fri Nov 28 15:06:19 2025
+
+Set parameter LogFile to value "gurobi.log"
+
+Gurobi 13.0.0 (mac64[arm], gurobi_cl) logging started Fri Nov 28 15:08:07 2025
+
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2747196
+Set parameter LogFile to value "gurobi.log"
+Using license file /Users/tommykiss/qcp/gurobi.lic
+Academic license 2747196 - for non-commercial use only - registered to t.___@campus.lmu.de
+
+Gurobi 13.0.0 (mac64[arm], gurobi_cl) logging started Fri Nov 28 15:08:12 2025
+
+Set parameter WLSAccessID
+Set parameter WLSSecret
+Set parameter LicenseID to value 2747196
+Set parameter LogFile to value "gurobi.log"
+Using license file /Users/tommykiss/qcp/gurobi.lic
+Academic license 2747196 - for non-commercial use only - registered to t.___@campus.lmu.de
