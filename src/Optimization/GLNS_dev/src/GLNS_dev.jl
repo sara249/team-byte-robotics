@@ -157,6 +157,6 @@ function solver(problem_instance; args...)
 	timer = (time_ns() - start_time)/1.0e9
 	print_summary(lowest, timer, membership, param)
 	close(log_file)
-	return lowest.cost, lowest.tour
+	return lowest.cost, lowest.tour  ### Added return value to get lowest cost and tour
 end
 end
