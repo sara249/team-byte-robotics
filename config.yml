@@ -1,6 +1,6 @@
 # Global experiment settings
-seed: 0
-dataset_path: "Dataset/GTSP_asymmetric"
+seed: 1
+dataset_path: "Dataset/RandomSampled"
 iteration_limit: 1000
 group: "Sara_test_4"
 
@@ -22,4 +22,5 @@ algorithms:
   - Simulated Annealing
   - Random Search
   - Random Sampling
-  - GLNS
+#  - GLNS
+  - Gurobi

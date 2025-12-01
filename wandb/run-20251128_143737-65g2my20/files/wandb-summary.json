@@ -1,0 +1,1 @@
+{"normalized_current_best_cost":3.7604665071770333,"_timestamp":1.7643370604003599e+09,"normalized_best_cost":3.7604665071770333,"_wandb":{"runtime":2},"_runtime":2,"step":999,"_step":19018,"algorithm":"Stochastic Local Search","instance_dimension":100,"instance":"20kro124p","current_temp_sa":999}

@@ -1,0 +1,17 @@
+Restricted license - for non-production use only - expires 2027-11-29
+INFO: Restricted license - for non-production use only - expires 2027-11-29
+Traceback (most recent call last):
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/RunPipeline.py", line 29, in <module>
+    algorithm_results = optimize(gtsp_problems)
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Optimization/Optimization.py", line 41, in optimize
+    cost, sol = algo_func(inst_copy, config, run, t0)
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Optimization/BruteForce.py", line 146, in solve_gtsp_gurobi
+    m, x, y = build_gtsp_model_from_instance(instance)
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Optimization/BruteForce.py", line 120, in build_gtsp_model_from_instance
+    m.addConstr(gp.quicksum(y[i] for i in C) == 1, name=f"cluster_{C}")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/gurobipy/_model.pyx", line 4143, in gurobipy._model.Model.addConstr
+  File "src/gurobipy/_model.pyx", line 3822, in gurobipy._model.Model._addConstr
+gurobipy._exception.GurobiError: Name too long (maximum name length is 255 characters)
