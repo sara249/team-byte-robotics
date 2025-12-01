@@ -20,7 +20,7 @@ Randomizer.setSeed(config.get("seed", 0))
 
 # Read all instances
 logging.info("Reading instances...")
-dataset_path = Path(__file__).parent.parent / "Dataset/GTSP_asymmetric" #Path(config["dataset_path"]) 
+dataset_path = Path(__file__).parent.parent / "Dataset/RandomSampled" #Path(config["dataset_path"]) 
 gtsp_problems = [readInstanceAlternative(path) for path in dataset_path.rglob("*.tmp") if readInstanceAlternative(path) is not None]
 
 

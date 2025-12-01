@@ -1,7 +1,7 @@
 from Optimization.LocalSearch import stochasticLocalSearch
 from Optimization.SimulatedAnnealing import simulatedAnnealing
 from Optimization.RandomSearch import randomSearch, OneShotRandom
-from Optimization.BruteForce import solve_gtsp_gurobi
+from Optimization.Gurobi import solve_gtsp_gurobi
 #from Optimization.GLNS import gLargeNeighborhoodSearch  # optional
 
 
@@ -13,7 +13,7 @@ def gurobi_entry(instance, config, run, t0):
         time_limit = config.get("time_limit")
         mip_gap = config.get("mip_gap")
 
-    return solve_gtsp_gurobi(instance, time_limit=time_limit, mip_gap=mip_gap)
+    return solve_gtsp_gurobi(instance, time_limit=time_limit, mip_gap=mip_gap, run=run)
 
 
 ALGO_MAP = {

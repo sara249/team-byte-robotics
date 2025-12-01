@@ -1,8 +1,8 @@
 # Global experiment settings
-seed: 0
-dataset_path: "Dataset/GTSP_asymmetric"
+seed: 1
+dataset_path: "Dataset/RandomSampled"
 iteration_limit: 1000
-group: "Gurobi_test_I"
+group: "Gurobi_test_RandomDataset"
 
 
 sls:
@@ -19,9 +19,9 @@ random_search:
 random_sampling:
 
 algorithms:
-#  - Stochastic Local Search
-#  - Simulated Annealing
-#  - Random Search
-#  - Random Sampling
+  - Stochastic Local Search
+  - Simulated Annealing
+  - Random Search
+  - Random Sampling
 #  - GLNS
   - Gurobi

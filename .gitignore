@@ -1,1 +1,16 @@
 venv
+wandb/
+.env
+pycache/
+*.pyc
+*.pyo
+*.pyd
+*$py.class
+wandb/
+
+src/SimulatedAnnealing_Luna.py
+.gitignore
+.vscode/launch.json
+src/Optimization/GLNS.py
+src/Optimization/LocalSearch.py
+config.yml

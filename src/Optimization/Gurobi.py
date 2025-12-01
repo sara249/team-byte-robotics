@@ -2,56 +2,8 @@ import gurobipy as gp
 from gurobipy import GRB
 import os
 from  Util.Dataclasses import GTSPInstance
-
-
+from Util.Normalizer import calculateLowerBoundSolutionCost
 from Plotting.LogWandb import log_best_solution
-
-
-
-instance = GTSPInstance(
-    filepath="data/testinstances/TestInstance.gtsp",
-    name="TestInstance",
-    problem_type="GTSP",
-    comment="Kleine Testinstanz",
-    dimension=6,
-    gtsp_sets=3,
-    edge_weight_type="EXPLICIT",
-    edge_weight_format="FULL_MATRIX",
-    edge_weights=[
-        [0, 10, 15, 20, 25, 30],
-        [10, 0, 35, 25, 17, 28],
-        [15, 35, 0, 30, 20, 22],
-        [20, 25, 30, 0, 14, 19],
-        [25, 17, 20, 14, 0, 16],
-        [30, 28, 22, 19, 16, 0]
-    ],
-    gtsp_set_section=[
-        [1, 2],
-        [0, 4],
-        [5, 3]
-    ]
-)
-
-
-"""def create_env():
-    # 1) Falls WLS-Variablen gesetzt sind → WLS verwenden
-    if os.getenv("GRB_WLSACCESSID") and os.getenv("GRB_WLSSECRET") and os.getenv("GRB_WLSAPIURL"):
-        return gp.Env()  
-
-    # 2) Falls Cloud-Keys gesetzt sind → Cloud verwenden
-    if os.getenv("GUROBI_ACCESS_ID") and os.getenv("GUROBI_SECRET_KEY"):
-        env = gp.Env(empty=True)
-        env.setParam("CloudAccessID", os.getenv("GUROBI_ACCESS_ID"))
-        env.setParam("CloudSecretKey", os.getenv("GUROBI_SECRET_KEY"))
-        pool = os.getenv("GUROBI_CLOUD_POOL")
-        if pool:
-            env.setParam("CloudPool", pool)
-        env.start()
-        return env
-
-    # 3) Sonst: lokale Lizenz (gurobi.lic / GRB_LICENSE_FILE)
-    return gp.Env()
-"""
 
 
 def find_subtour(edges, nodes):
@@ -76,6 +28,7 @@ def find_subtour(edges, nodes):
             best_tour = this_tour
     return best_tour
 
+
 def subtour_elim_cb(model, where):
     if where == GRB.Callback.MIPSOL:
         x_vals = model.cbGetSolution(model._x)
@@ -97,6 +50,7 @@ def subtour_elim_cb(model, where):
                 gp.quicksum(model._x[i, j] for i in tour for j in tour if i != j)
                 <= len(tour) - 1
             )
+
 
 def build_gtsp_model_from_instance(instance, env=None):
     cost = instance.edge_weights
@@ -151,9 +105,6 @@ def build_gtsp_model_from_instance(instance, env=None):
 
 
 def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, run=None, t0=None):
-    # Environment abhängig von Lizenz / API Keys erzeugen
-    # env = create_env()
-
     m, x, y = build_gtsp_model_from_instance(instance)
 
     if time_limit is not None:
@@ -162,13 +113,6 @@ def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, run=None, t0=None
         m.Params.MIPGap = mip_gap
 
     m.optimize(subtour_elim_cb)
-
-    # Falls keine Lösung gefunden wurde
-    if m.SolCount == 0:
-        # optional: auch das kannst du loggen, falls du willst
-        if run is not None:
-            log_best_solution(run, "Gurobi", instance.dimension, float("inf"))
-        return None, None
 
     best_cost = m.ObjVal
 
@@ -193,34 +137,7 @@ def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, run=None, t0=None
 
     path_1based = [i + 1 for i in tour] + [tour[0] + 1]
 
-    # ===== W&B-Logging einbauen (Option 2) =====
-    if run is not None:
-        # Versuche, wie bei Random Search zu normalisieren
-        try:
-            lower_bound = calculateLowerBoundSolutionCost(instance)
-        except NameError:
-            lower_bound = None
-
-        if lower_bound and lower_bound != 0:
-            normalized_cost = best_cost / lower_bound
-            dim_for_log = lower_bound  # analog zu deinem RandomSearch-Aufruf
-        else:
-            normalized_cost = best_cost
-            dim_for_log = instance.dimension
-
-        log_best_solution(
-            run=run,
-            algo_name="Gurobi",
-            instance_dimension=dim_for_log,
-            normalized_best_cost=normalized_cost,
-        )
-    # ==============================
+    lower_bound = calculateLowerBoundSolutionCost(instance)
+    log_best_solution(run, "Gurobi", instance.dimension, int(best_cost)/lower_bound)
 
     return int(best_cost), path_1based
-
-
-
-if __name__ == "__main__":
-    cost, path = solve_gtsp_gurobi(instance, time_limit=60, mip_gap=0.01)
-    print(f"Optimal Cost: {cost}")
-    print(f"Tour Path: {path}")
