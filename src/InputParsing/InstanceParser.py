@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 from typing import List
 import re
@@ -46,6 +47,29 @@ def parseMatrix(lines, dimension):
     return weightMatrix
 
 
+def parseMatrixLowerDiagRow(lines: List[str], dimension: int) -> List[List[int]]:
+    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
+    nextIdx = len(lines)
+    for idx, line in enumerate(lines[edge_idx + 1:], start=edge_idx + 1):
+        if not re.match(r"^\s*[-\d]", line):  # no longer a line of numbers
+            nextIdx = idx
+            break
+    middle_lines = lines[edge_idx + 1:nextIdx]
+    flat_weights: List[int] = []
+    for l in middle_lines:
+        flat_weights.extend(map(int, l.split()))
+
+    matrix: List[List[int]] = [[0] * dimension for _ in range(dimension)]
+    k = 0
+    for i in range(dimension):
+        for j in range(i + 1):
+            val = flat_weights[k]
+            k += 1
+            matrix[i][j] = val
+            matrix[j][i] = val
+
+    return matrix
+
 def parseClusters(lines):
     gtsp_set_section = []
     gtsp_idx = lines.index('GTSP_SET_SECTION:')
@@ -57,6 +81,98 @@ def parseClusters(lines):
             gtsp_set_section.append([node - 1 for node in nodes])
     return gtsp_set_section
 
+def coordsToList(lines:List, dimension: int):
+    idx = lines.index("NODE_COORD_SECTION")
+    coords: List[tuple[float, float]] = []
+    for line in lines[idx + 1: idx + 1 + dimension]:
+        parts = line.split()
+        # id lat lon
+        if len(parts) < 3:
+            continue
+        lat = float(parts[1])
+        lon = float(parts[2])
+        coords.append((lat, lon))
+    return coords
+
+def coordsToMatrix(coords: List[tuple[float, float]]):
+    def _deg2rad(x: float) -> float:
+        deg = int(x)
+        minutes = x - deg
+        return math.pi * (deg + 5.0 * minutes / 3.0) / 180.0
+
+    # convert to radians
+    rad_coords = [(_deg2rad(lat), _deg2rad(lon)) for lat, lon in coords]
+    n = len(rad_coords)
+    RRR = 6378.388
+
+    matrix: List[List[int]] = [[0] * n for _ in range(n)]
+    for i in range(n):
+        lat_i, lon_i = rad_coords[i]
+        for j in range(i + 1, n):
+            lat_j, lon_j = rad_coords[j]
+            q1 = math.cos(lon_i - lon_j)
+            q2 = math.cos(lat_i - lat_j)
+            q3 = math.cos(lat_i + lat_j)
+            dij = int(RRR * math.acos(0.5 * ((1.0 + q1) * q2 - (1.0 - q1) * q3)) + 1.0)
+            matrix[i][j] = dij
+            matrix[j][i] = dij
+    return matrix
+
+def coordsToMatrix_ATT(coords: List[tuple[float, float]]):
+    n = len(coords)
+    matrix = [[0]*n for _ in range(n)]
+    for i in range(n):
+        x1, y1 = coords[i]
+        for j in range(i+1, n):
+            x2, y2 = coords[j]
+            rij = math.sqrt(((x1 - x2)**2 + (y1 - y2)**2) / 10.0)
+            tij = int(round(rij))
+            matrix[i][j] = tij
+            matrix[j][i] = tij
+
+    return matrix
+
+
+def parseMatrixUpperRow(lines: List[str], dimension: int) -> List[List[int]]:
+    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
+    nextIdx = len(lines)
+    for idx, line in enumerate(lines[edge_idx + 1:], start=edge_idx + 1):
+        if not re.match(r"^\s*[-\d]", line):
+            nextIdx = idx
+            break
+
+    middle_lines = lines[edge_idx + 1:nextIdx]
+
+    flat_weights: List[int] = []
+    for l in middle_lines:
+        flat_weights.extend(map(int, l.split()))
+
+    matrix: List[List[int]] = [[0] * dimension for _ in range(dimension)]
+    k = 0
+    for i in range(dimension - 1):
+        for j in range(i + 1, dimension):
+            val = flat_weights[k]
+            k += 1
+            matrix[i][j] = val
+            matrix[j][i] = val
+
+    return matrix
+
+
+def coordsToMatrix_EUC2D(coords: List[tuple[float, float]]):
+    n = len(coords)
+    matrix: List[List[int]] = [[0] * n for _ in range(n)]
+
+    for i in range(n):
+        x1, y1 = coords[i]
+        for j in range(i + 1, n):
+            x2, y2 = coords[j]
+            rij = math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2)
+            dij = int(rij + 0.5)
+            matrix[i][j] = dij
+            matrix[j][i] = dij
+
+    return matrix
 
 def readInstanceAlternative(path: Path) -> GTSPInstance | None:
     #print(path)
@@ -64,13 +180,31 @@ def readInstanceAlternative(path: Path) -> GTSPInstance | None:
         lines = [l.strip() for l in f if l.strip()]
 
     header = parseHeader(lines)
+    edge_type = header.get("EDGE_WEIGHT_TYPE", "")
+    edge_format = header.get("EDGE_WEIGHT_FORMAT", "")
+    dim = int(header["DIMENSION"])
 
-    if not ("EXPLICIT" in header.get("EDGE_WEIGHT_TYPE", "").upper() and "FULL_MATRIX" in header.get("EDGE_WEIGHT_FORMAT", "")):
+    if "EXPLICIT" in edge_type and "FULL_MATRIX" in edge_format:
+        matrix = parseMatrix(lines, dim)
 
-        #unsupported
+    elif "EXPLICIT" in edge_type and "LOWER_DIAG_ROW" in edge_format:
+        matrix = parseMatrixLowerDiagRow(lines, dim)
+
+    elif "EXPLICIT" in edge_type and "UPPER_ROW" in edge_format:
+        matrix = parseMatrixUpperRow(lines, dim)
+
+    elif "GEO" in edge_type:
+        matrix = coordsToMatrix(coordsToList(lines, dim))
+
+    elif "ATT" in edge_type:
+        matrix = coordsToMatrix_ATT(coordsToList(lines, dim))
+
+    elif "EUC_2D" in edge_type:
+        matrix = coordsToMatrix_EUC2D(coordsToList(lines, dim))
+
+    else:
+        print("FAILED TO READ: ", path)
         return None
-
-    matrix = parseMatrix(lines, int(header["DIMENSION"]))
     clusters = parseClusters(lines)
 
     return GTSPInstance(
@@ -162,5 +296,8 @@ def writeInstance(instance: GTSPInstance, path: Path):
 #print(iA)
 #print(iB)
 if __name__ == "__main__":
-    gtsp_problems = [readInstanceAlternative(path) for path in Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/").rglob("*.tmp") if
-                     readInstanceAlternative(path) is not None]
+    paths = sorted(Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/").rglob("*.tmp"))
+    gtsp_problems = []
+
+    for p in paths:
+        inst = readInstanceAlternative(p)

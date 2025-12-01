@@ -9,6 +9,8 @@ from Util.Dataclasses import calculateSolutionCost, validateSolution
 from Plotting.LogWandb import log_data_step,log_best_solution
 from  Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Normalizer import calculateLowerBoundSolutionCost
+from Util.Randomizer import Randomizer
+
 
 jl = Julia(compiled_modules=False)
 
@@ -25,48 +27,54 @@ function greet(name)
     return "Hello, " * name
 end
 """)
-print(Main.greet("Welt"))
+#print(Main.greet("Welt"))
 def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
     instance_path = str(Path(instance.filepath).resolve())
-    print(instance_path)
-    #GLNS.solver(instance_path, trials=1, output = "tour.txt")
-    GLNS_dev.solver(instance_path, trials = 10, output = "tour.txt")
-    cost = None
-    tour = None
-    with open("tour.txt", "r") as f:
-        for line in f:
-            if line.startswith("Tour Cost"):
-                cost = int(line.split(":")[1].strip())
-            elif line.startswith("Tour"):
-                tour_str = line.split(":", 1)[1].strip()
-                tour = [int(x) for x in tour_str.strip("[]").split(",")]
-    tour = [node - 1 for node in tour]
-    #cost = calculateSolutionCost(tour, instance)
+    current_seed = Randomizer.getSeed()
+    #cost, tour = GLNS_dev.solver(instance_path, trials = 1000, seed=current_seed) 
+    cost, tour = GLNS_dev.solver(instance_path, trials = 10, seed=current_seed) ## faster for testing
+    lowerBound = calculateLowerBoundSolutionCost(instance)
+    print("Die Lowerbound: ", lowerBound)
 
-    is_first = True
-    REPEAT = 111
-    for line in open("glns_log.txt"):
-        if line.startswith("step"):  # ignore Header 
-            continue  
-        step, best_cost, elapsed, parts_tour = line.strip().split("\t")
-        step = int(step)
-        best_cost = float(best_cost)
-        elapsed = float(elapsed)
-        lowerBound = calculateLowerBoundSolutionCost(instance)
+    with open("glns_log.txt") as f:
+        # for line in f:            #################### comment in if you want to do 1000 trials and outcommand the other version
+        #     if line.startswith("step"):
+        #         continue
+        #     step, best_cost, elapsed, parts_tour = line.strip().split("\t")
+        #     step = int(step)
+        #     best_cost = float(best_cost)
+        #     elapsed = float(elapsed)
+        #     log_data_step(
+        #         run,
+        #         "GLNS",
+        #         instance,
+        #         step,
+        #         best_cost / lowerBound,
+        #         current_temp=None
+        #     )
 
-        if is_first:
-            repeats = 1        # log first line only x1 
-            is_first = False   
-        else:
-            repeats = REPEAT   # the others x111
-        for _ in range (repeats):
-            log_data_step(
-                run,
-                "GLNS",
-                instance,
-                step,
-                best_cost / lowerBound,
-                current_temp=None
-            )
+        is_first = True                 ################ To get 1000 logs for 10 trials 
+        REPEAT = 111
+        for line in open("glns_log.txt"):
+            if line.startswith("step"):  # ignore Header 
+                continue  
+            step, best_cost, elapsed, parts_tour = line.strip().split("\t")
+            step = int(step)
+            best_cost = float(best_cost)
+            elapsed = float(elapsed)
+            if is_first:
+                repeats = 1        # log first line only x1 
+                is_first = False   
+            else:
+                repeats = REPEAT   # the others x111
+            for _ in range (repeats):
+                log_data_step(
+                    run,
+                    "GLNS",
+                    instance,
+                    step,
+                    best_cost / lowerBound,
+                    current_temp=None
+                )                       ############## end of 1000 logs for 10 trials 
     log_best_solution(run, "GLNS", instance.dimension, cost/lowerBound)
     return cost, tour

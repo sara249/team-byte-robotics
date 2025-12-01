@@ -26,6 +26,12 @@ Main GTSP solver, which takes as input a problem instance and
 some optional arguments
 """
 function solver(problem_instance; args...)
+	##################################### NEW set seed 
+    if haskey(args, :seed)
+        Random.seed!(args[:seed])
+    end
+	###############################################
+
 	###### Read problem data and solver settings ########
 	num_vertices, num_sets, sets, dist, membership = read_file(problem_instance)
 	param = parameter_settings(num_vertices, num_sets, sets, problem_instance, args)
@@ -124,9 +130,9 @@ function solver(problem_instance; args...)
 					param[:budget_met] = (best.cost <= param[:budget])
 					timer = (time_ns() - start_time)/1.0e9
 					lowest.cost > best.cost && (lowest = best)
-					print_best(count, param, best, lowest, init_time)
-					print_summary(lowest, timer, membership, param)
-					return
+					close(log_file)
+    				return lowest.tour, lowest.cost
+					#return
 				end
 
 		        temperature *= cooling_rate  # cool the temperature
@@ -151,5 +157,6 @@ function solver(problem_instance; args...)
 	timer = (time_ns() - start_time)/1.0e9
 	print_summary(lowest, timer, membership, param)
 	close(log_file)
+	return lowest.cost, lowest.tour  ### Added return value to get lowest cost and tour
 end
 end

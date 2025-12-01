@@ -2,7 +2,7 @@
 seed: 1
 dataset_path: "Dataset/RandomSampled"
 iteration_limit: 1000
-group: "Gurobi_test_RandomDataset"
+group: "dummyval01"
 
 
 sls:
