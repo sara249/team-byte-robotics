@@ -17,6 +17,10 @@ print("Main imported:", Main)
 from julia import GLNS_dev
 
 def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
+    """
+    Calls GLNS_dev with the path to the current instance, reads the generated log files, 
+    and returns the logs in the correct format for further processing.
+    """
     instance_path = str(Path(instance.filepath).resolve())
     current_seed = Randomizer.getSeed()
     cost, tour = GLNS_dev.solver(instance_path, trials = 1000, seed=current_seed)

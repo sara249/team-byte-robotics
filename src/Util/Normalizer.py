@@ -5,17 +5,18 @@ from Util.Dataclasses import GTSPInstance
 
 
 def cluster_edge_cost(instance, ci, cj):
+    """Return the minimum positive edge cost between any vertex in clusters ci and cj."""
     best = math.inf
     for u in instance.gtsp_set_section[ci]:
         for v in instance.gtsp_set_section[cj]:
             cost = instance.edge_weights[u][v]
-            if cost > 0 and cost < best:   # <---Ignore edges with 0
+            if cost > 0 and cost < best:   # Ignore edges with 0
                 best = cost
     return best
 
 def calculateLowerBoundSolutionCost(instance: GTSPInstance) -> int:
+    """Compute a lower bound on the tour cost via an MST over clusters using Prim-style search."""
     k = len(instance.gtsp_set_section)
-    
     in_mst = [False] * k
     key = [math.inf] * k
     key[0] = 0  # start arbitrary
@@ -32,7 +33,7 @@ def calculateLowerBoundSolutionCost(instance: GTSPInstance) -> int:
         for v in range(k):
             if not in_mst[v] and v != u:
                 cost = cluster_edge_cost(instance, u, v)
-                if cost < math.inf and cost < key[v]:   # <-- only valid edges
+                if cost < math.inf and cost < key[v]:   # only valid edges
                     key[v] = cost
                     heapq.heappush(pq, (cost, v))
 
