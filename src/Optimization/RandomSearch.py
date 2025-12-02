@@ -25,7 +25,6 @@ def generateRandomSolution(instance: GTSPInstance) -> List:
                 node=prospect
                 break
         if old == node:
-            #TODO: CRITICAL, since no valid path from A to B has been found
             return generateRandomSolution(instance)
     #solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
     #solution = Randomizer.shuffle(solution)
