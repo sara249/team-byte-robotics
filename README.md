@@ -266,9 +266,6 @@ pkg> dev C:/Users/QPC_Robotics/team-byte-robotics/src/Optimization/GLNS_dev
 
 This tells Julia to use the development version of `GLNS_dev` from the given path.
 
-```
-
-
 
 ## 7. Setup Gurobi
 
