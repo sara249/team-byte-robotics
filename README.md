@@ -67,8 +67,8 @@ Clone the repository and move into the project folder:
 
 ```bash
 git clone git@gitlab.lrz.de:mobile-ifi/qcp/25ws/team-byte-robotics.git # with ssh 
-or 
-git https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git # with https
+
+git clone https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git # with https
 
 cd Team Byte-Robotics
 ```
@@ -110,10 +110,6 @@ pip install -r requirements.txt
 
   `config.yaml`
 
-* Pass your API_KEY from WandB in:
-
-  `.env`
-
 * Activate or deactivate algorithms in:
 
   `src/AlgorithmMap.py`
@@ -150,17 +146,9 @@ If you would like to log experiments with **Weights & Biases**:
    wandb login
    ```
 
-3. Configure W&B in `config.yaml`, for example:
+3. Pass your API_KEY from WandB in:
 
-   ```yaml
-   wandb:
-     enabled: true
-     project: "gtsp-survey"
-     entity: "your-wandb-username-or-team"
-     run_name: "baseline-experiments"
-   ```
-
-If you do not want to use W&B, set `enabled: false` or disable logging in the config.
+  `.env`
 
 ---
 
