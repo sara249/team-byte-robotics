@@ -75,30 +75,31 @@ def pick_neighbor(solution, instance, T, T0):
 
 
 def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
-    solution = Randomizer.shuffle([Randomizer.choice(cluster) for cluster in instance.gtsp_set_section])
+    # Initial solution: pick one node from each cluster and shuffle
+    solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
+    Randomizer.shuffle(solution)
 
     # Fix the start node (solution must always start and end here)
     start_node = solution[0]
-    all_costs = []
 
     cost = calculateSolutionCost(solution, instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
+
+    # Initialize best cost and best solution
     best_cost = cost
+    best_solution = solution.copy()
 
     T0 = config["simulated_annealing"]["initial_temperature"]
     iteration_limit = config["iteration_limit"]
 
-    for i in range(1, iteration_limit + 1):
+    all_costs = []
 
-        # Logarithmic cooling schedule (best one)
-        T = T0 / math.log(1 + i)
-        T = max(T, 1e-6) 
+    for i in range(1, iteration_limit + 1):
+        # Logarithmic cooling schedule
+        T = max(T0 / math.log(1 + i), 1e-6)
 
         # Generate neighbor while respecting fixed start node
-        #neighbor = neighbour_replace_within_cluster(solution, instance)
         neighbor = pick_neighbor(solution, instance, T, T0)
-
-        # Ensure neighbor keeps same start node
         neighbor[0] = start_node
 
         neighbor_cost = calculateSolutionCost(neighbor, instance)
@@ -109,11 +110,15 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
             solution = neighbor
             cost = neighbor_cost
 
-        best_cost = min(best_cost, cost)
+        # Update best solution if current is better
+        if cost < best_cost:
+            best_cost = cost
+            best_solution = solution.copy()
 
         log_data_step(run, "Simulated Annealing", instance, i, best_cost / lowerBound, T)
-        all_costs.append((best_cost/lowerBound, i))
-    
-    log_best_solution(run, "Simulated Annealing", instance.dimension, cost/lowerBound)
+        all_costs.append((best_cost / lowerBound, i))
 
-    return cost, solution
+    log_best_solution(run, "Simulated Annealing", instance.dimension, best_cost / lowerBound)
+
+    return best_cost, best_solution
+
