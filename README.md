@@ -154,6 +154,122 @@ If you would like to log experiments with **Weights & Biases**:
 
 ## 6. Setup Julia for GLNS
 
+Check the official PyJulia documentation for details:  
+https://pyjulia.readthedocs.io/en/latest/installation.html
+
+---
+
+### 6.1 Install Julia
+
+1. Install Julia from the official website:  
+   https://julialang.org/
+
+2. **Important:** Use the **Julia Long-Term Support (LTS)** version  
+   → **v1.10.10**  
+   Later versions will currently **not** work with our setup.
+
+3. Your Python installation must be able to call the command-line program `julia`.  
+   - If the installer does not add the Julia binary directory to your `PATH`, you must add it manually.  
+   - **Important:** An alias is **not** sufficient – `julia` must be directly callable.
+
+---
+
+### 6.2 Install PyJulia
+
+**In the command line (Python environment activated):**
+
+```bash
+pip install julia
+````
+
+**Then inside Python:**
+
+```python
+import julia
+julia.install()
+```
+
+This will set up the connection between Python and Julia.
+
+---
+
+### 6.3 Install Julia packages required by PyJulia
+
+Open the **Julia REPL** and run:
+
+```julia
+using Pkg
+Pkg.add("PyCall")
+```
+
+This installs the `PyCall` package that PyJulia relies on.
+
+---
+
+### 6.4 Optional: Manual Python configuration for PyCall
+
+If PyJulia / PyCall still does not work correctly, you can manually point Julia to the Python installation you want to use.
+
+1. **Get the currently used Python installation (Windows / PowerShell):**
+
+   ```powershell
+   Get-Command python | Select-Object Source
+   ```
+
+2. **Open the Julia REPL** and set the Python path manually:
+
+   ```julia
+   ENV["PYTHON"] = raw"C:\Users\python.exe"
+   ```
+
+   (Adjust the path to your actual `python.exe`.)
+
+3. **Install `PyCall` again:**
+
+   ```julia
+   using Pkg
+   Pkg.add("PyCall")
+   ```
+
+4. **Force a rebuild of `PyCall`:**
+
+   ```julia
+   Pkg.build("PyCall")
+   ```
+
+5. **Optional: Check if `PyCall` uses the correct Python:**
+
+   ```julia
+   using PyCall
+   println(PyCall.pyprogramname)
+   println(PyCall.pyversion)
+   ```
+
+If these point to the expected Python installation, the setup is correct.
+
+---
+
+### 6.5 Using the `GLNS_dev` package
+
+To use the local **GLNS_dev** package, open the **Julia REPL** and enter the package mode (`]`):
+
+```julia
+julia> ]
+pkg> dev /path/to/GLNS_dev
+```
+
+Example:
+
+```julia
+pkg> dev C:/Users/QPC_Robotics/team-byte-robotics/src/Optimization/GLNS_dev
+```
+
+This tells Julia to use the development version of `GLNS_dev` from the given path.
+
+```
+
+
+
 ## 7. Setup Gurobi
 
 To run the **Gurobi-based** algorithms:
