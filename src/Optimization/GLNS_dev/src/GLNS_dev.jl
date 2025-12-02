@@ -26,7 +26,7 @@ Main GTSP solver, which takes as input a problem instance and
 some optional arguments
 """
 function solver(problem_instance; args...)
-	##################################### NEW set seed 
+	##################################### NEW:  set seed 
     if haskey(args, :seed)
         Random.seed!(args[:seed])
     end
@@ -37,7 +37,7 @@ function solver(problem_instance; args...)
 	param = parameter_settings(num_vertices, num_sets, sets, problem_instance, args)
 	#####################################################
 	init_time = time()
-	global_step = 1
+	global_step = 1    #################### NEW: for monitoring the global steps
 	old_step = global_step
 	count = Dict(:latest_improvement => 1,
 	  			 :first_improvement => false,
@@ -54,20 +54,13 @@ function solver(problem_instance; args...)
 	log_file = open("glns_log.txt", "w")  # override old Logdata
 	println(log_file, "step\tbest_cost\ttime_elapsed\ttour")
 
-	function write_log_tsv(log_file, global_step, best_cost, tour, start_time)
-		elapsed = time() - start_time
-
-		# Tour formating as string (without Spaces)
-		tour_str = join(tour, "-")
-
+	function write_log_tsv(log_file, global_step, best_cost) ############### NEW: for the log file
 		println(log_file,
 			string(global_step, '\t',
-				best_cost, '\t',
-				elapsed, '\t',
-				tour_str)
+				best_cost)
 		)
 		flush(log_file)
-	end
+	end            
 
 	while count[:cold_trial] <= param[:cold_trials]
 		# build tour from scratch on a cold restart
@@ -120,8 +113,7 @@ function solver(problem_instance; args...)
 					count[:latest_improvement] += 1
 				end
 				if global_step == old_step
-					#write_log_tsv(log_file, global_step, best.cost, trial.tour, init_time)
-					write_log_tsv(log_file, global_step, lowest.cost, trial.tour, init_time)
+					write_log_tsv(log_file, global_step, lowest.cost) ############## NEW
 					old_step += 1
 				end
 				# if we've come in under budget, or we're out of time, then exit
@@ -150,13 +142,13 @@ function solver(problem_instance; args...)
 		count[:warm_trial] = 0
 		count[:cold_trial] += 1
 
-		global_step += 1 ## To count the steps
+		global_step += 1 ################# NEW: 
 		# print_powers(powers)
 
 	end
 	timer = (time_ns() - start_time)/1.0e9
 	print_summary(lowest, timer, membership, param)
 	close(log_file)
-	return lowest.cost, lowest.tour  ### Added return value to get lowest cost and tour
+	return lowest.cost, lowest.tour  ################# NEW: Added return value to get lowest cost and tour
 end
 end
