@@ -2,12 +2,10 @@ import copy
 import logging
 from typing import List, Tuple
 
-#from Constants import ITERATION_LIMIT
 from Plotting.LogWandb import log_best_solution, log_data_step
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.Randomizer import Randomizer
-
 
 
 def generateRandomSolution(instance: GTSPInstance) -> List:
