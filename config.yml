@@ -1,8 +1,7 @@
-# Global experiment settings
 seed: 1
-dataset_path: "Dataset/GTSPLIB"
+#dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "GTSPLIB_Tommy_1"
+group: "Test"
 
 simulated_annealing:
   initial_temperature: 200
@@ -13,4 +12,4 @@ algorithms:
   - Random Search
   - Random Sampling
 #  - GLNS
-  - Gurobi
+#  - Gurobi
