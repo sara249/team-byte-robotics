@@ -4,6 +4,8 @@ from typing import List
 import re
 from Util.Dataclasses import GTSPInstance
 
+
+
 def parseHeader(lines: List) -> dict:
     header = {}
     for line in lines:
@@ -13,62 +15,11 @@ def parseHeader(lines: List) -> dict:
         key = key.strip().upper()
         val = rest.strip()
         header[key] = val
-
-        # stop once we hit the first section marker
         if line.lstrip().startswith(
             ("NODE_COORD_SECTION", "EDGE_WEIGHT_SECTION", "GTSP_SET_SECTION")
         ):
             break
     return header
-
-
-
-def parseMatrix(lines, dimension):
-    weightMatrix = []
-    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
-    nextIdx = lines.index('GTSP_SET_SECTION:')
-    for idx, line in enumerate(lines[edge_idx+1:]):
-        if not re.match(r"^\s*\d", line):
-            nextIdx = edge_idx + idx +1
-            break
-
-    middle_lines = lines[edge_idx + 1:nextIdx]
-
-    flat_weights = []
-    for l in middle_lines:
-        flat_weights.extend(map(int, l.split()))
-
-    for i in range(dimension):
-        tmpList = []
-        for j in range(dimension):
-            tmpList.append(flat_weights[i * dimension + j])
-
-        weightMatrix.append(tmpList)
-    return weightMatrix
-
-
-def parseMatrixLowerDiagRow(lines: List[str], dimension: int) -> List[List[int]]:
-    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
-    nextIdx = len(lines)
-    for idx, line in enumerate(lines[edge_idx + 1:], start=edge_idx + 1):
-        if not re.match(r"^\s*[-\d]", line):  # no longer a line of numbers
-            nextIdx = idx
-            break
-    middle_lines = lines[edge_idx + 1:nextIdx]
-    flat_weights: List[int] = []
-    for l in middle_lines:
-        flat_weights.extend(map(int, l.split()))
-
-    matrix: List[List[int]] = [[0] * dimension for _ in range(dimension)]
-    k = 0
-    for i in range(dimension):
-        for j in range(i + 1):
-            val = flat_weights[k]
-            k += 1
-            matrix[i][j] = val
-            matrix[j][i] = val
-
-    return matrix
 
 def parseClusters(lines):
     gtsp_set_section = []
@@ -81,12 +32,77 @@ def parseClusters(lines):
             gtsp_set_section.append([node - 1 for node in nodes])
     return gtsp_set_section
 
+def parseMatrixUpperRow(lines: List[str], dimension: int) -> List[List[int]]:
+    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
+    nextIdx = len(lines)
+    for idx, line in enumerate(lines[edge_idx + 1:], start=edge_idx + 1):
+        if not re.match(r"^\s*[-\d]", line):
+            nextIdx = idx
+            break
+
+    middle_lines = lines[edge_idx + 1:nextIdx]
+
+    flat_weights: List[int] = []
+    for l in middle_lines:
+        flat_weights.extend(map(int, l.split()))
+
+    matrix: List[List[int]] = [[0] * dimension for _ in range(dimension)]
+    k = 0
+    for i in range(dimension - 1):
+        for j in range(i + 1, dimension):
+            val = flat_weights[k]
+            k += 1
+            matrix[i][j] = val
+            matrix[j][i] = val
+
+    return matrix
+
+def parseMatrixLowerDiagRow(lines: List[str], dimension: int) -> List[List[int]]:
+    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
+    nextIdx = len(lines)
+    for idx, line in enumerate(lines[edge_idx + 1:], start=edge_idx + 1):
+        if not re.match(r"^\s*[-\d]", line):
+            nextIdx = idx
+            break
+    middle_lines = lines[edge_idx + 1:nextIdx]
+    flat_weights: List[int] = []
+    for l in middle_lines:
+        flat_weights.extend(map(int, l.split()))
+    matrix: List[List[int]] = [[0] * dimension for _ in range(dimension)]
+    k = 0
+    for i in range(dimension):
+        for j in range(i + 1):
+            val = flat_weights[k]
+            k += 1
+            matrix[i][j] = val
+            matrix[j][i] = val
+    return matrix
+
+
+def parseMatrix(lines, dimension):
+    weightMatrix = []
+    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
+    nextIdx = lines.index('GTSP_SET_SECTION:')
+    for idx, line in enumerate(lines[edge_idx+1:]):
+        if not re.match(r"^\s*\d", line):
+            nextIdx = edge_idx + idx +1
+            break
+    middle_lines = lines[edge_idx + 1:nextIdx]
+    flat_weights = []
+    for l in middle_lines:
+        flat_weights.extend(map(int, l.split()))
+    for i in range(dimension):
+        tmpList = []
+        for j in range(dimension):
+            tmpList.append(flat_weights[i * dimension + j])
+        weightMatrix.append(tmpList)
+    return weightMatrix
+
 def coordsToList(lines:List, dimension: int):
     idx = lines.index("NODE_COORD_SECTION")
     coords: List[tuple[float, float]] = []
     for line in lines[idx + 1: idx + 1 + dimension]:
         parts = line.split()
-        # id lat lon
         if len(parts) < 3:
             continue
         lat = float(parts[1])
@@ -94,14 +110,14 @@ def coordsToList(lines:List, dimension: int):
         coords.append((lat, lon))
     return coords
 
-def coordsToMatrix(coords: List[tuple[float, float]]):
-    def _deg2rad(x: float) -> float:
+
+def convertDegreesToRadians(x: float) -> float:
         deg = int(x)
         minutes = x - deg
         return math.pi * (deg + 5.0 * minutes / 3.0) / 180.0
 
-    # convert to radians
-    rad_coords = [(_deg2rad(lat), _deg2rad(lon)) for lat, lon in coords]
+def coordsToMatrix(coords: List[tuple[float, float]]):
+    rad_coords = [(convertDegreesToRadians(lattitude), convertDegreesToRadians(longitude)) for lattitude, longitude in coords]
     n = len(rad_coords)
     RRR = 6378.388
 
@@ -132,33 +148,6 @@ def coordsToMatrix_ATT(coords: List[tuple[float, float]]):
 
     return matrix
 
-
-def parseMatrixUpperRow(lines: List[str], dimension: int) -> List[List[int]]:
-    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
-    nextIdx = len(lines)
-    for idx, line in enumerate(lines[edge_idx + 1:], start=edge_idx + 1):
-        if not re.match(r"^\s*[-\d]", line):
-            nextIdx = idx
-            break
-
-    middle_lines = lines[edge_idx + 1:nextIdx]
-
-    flat_weights: List[int] = []
-    for l in middle_lines:
-        flat_weights.extend(map(int, l.split()))
-
-    matrix: List[List[int]] = [[0] * dimension for _ in range(dimension)]
-    k = 0
-    for i in range(dimension - 1):
-        for j in range(i + 1, dimension):
-            val = flat_weights[k]
-            k += 1
-            matrix[i][j] = val
-            matrix[j][i] = val
-
-    return matrix
-
-
 def coordsToMatrix_EUC2D(coords: List[tuple[float, float]]):
     n = len(coords)
     matrix: List[List[int]] = [[0] * n for _ in range(n)]
@@ -174,8 +163,7 @@ def coordsToMatrix_EUC2D(coords: List[tuple[float, float]]):
 
     return matrix
 
-def readInstanceAlternative(path: Path) -> GTSPInstance | None:
-    #print(path)
+def readInstance(path: Path) -> GTSPInstance | None:
     with path.open("r") as f:
         lines = [l.strip() for l in f if l.strip()]
 
@@ -220,58 +208,6 @@ def readInstanceAlternative(path: Path) -> GTSPInstance | None:
         filepath           = path
     )
 
-def readInstance(path: Path):
-    with open(path, "r") as f:
-        lines = [l.strip() for l in f if l.strip()]
-
-    #print(path)
-    name = lines[0].split()[1]
-    problem_type = lines[1].split()[1]
-    comment = lines[2].split(" ",1)[1]
-    dimension = int(lines[3].split()[1])
-    gtsp_sets = int(lines[4].split()[1])
-    edge_weight_type = lines[5].split()[1]
-    edge_weight_format = lines[6].split()[1]
-
-    # From line index 8 forward the edge section begins
-
-    weightMatrix = []
-    edge_idx = lines.index('EDGE_WEIGHT_SECTION')
-    gtsp_idx = lines.index('GTSP_SET_SECTION:')
-    middle_lines = lines[edge_idx + 1:gtsp_idx]
-
-    flat_weights = []
-    for l in middle_lines:
-        flat_weights.extend(map(int, l.split()))
-
-    for i in range(dimension):
-        tmpList = []
-        for j in range(dimension):
-            tmpList.append(flat_weights[i * dimension + j])
-
-        weightMatrix.append(tmpList)
-
-    gtsp_set_section = []
-    for l in lines[8 + dimension + 1: len(lines) - 1]:
-        parts = l.split()
-        if "-1" in parts:
-            end = parts.index("-1")
-            nodes = list(map(int, parts[1:end]))
-            gtsp_set_section.append([node - 1 for node in nodes])
-
-    return GTSPInstance(
-        name=name,
-        problem_type=problem_type,
-        comment=comment,
-        dimension=dimension,
-        gtsp_sets=gtsp_sets,
-        edge_weight_type=edge_weight_type,
-        edge_weight_format=edge_weight_format,
-        edge_weights=weightMatrix,
-        gtsp_set_section=gtsp_set_section,
-        filepath= path
-    )
-
 def writeInstance(instance: GTSPInstance, path: Path):
     with path.open("w") as f:
         f.write(f"NAME: {instance.name}\n")
@@ -289,15 +225,3 @@ def writeInstance(instance: GTSPInstance, path: Path):
             nodes = " ".join(str(x) for x in cluster)
             f.write(f"{idx} {(nodes)} -1\n")
         f.write("EOF\n")
-
-#path = Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/GTSP_symmetric/6fri26.gtsp/TSP_to_GTSP.tmp")
-#iA =  readInstance(path)
-#iB = readInstanceAlternative(path)
-#print(iA)
-#print(iB)
-if __name__ == "__main__":
-    paths = sorted(Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/").rglob("*.tmp"))
-    gtsp_problems = []
-
-    for p in paths:
-        inst = readInstanceAlternative(p)
