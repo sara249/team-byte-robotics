@@ -1,10 +1,4 @@
 import copy
-import logging
-from typing import List
-
-from numpy.f2py.crackfortran import dimensionpattern
-
-#from  Constants import ITERATION_LIMIT
 from Optimization.RandomSearch import generateRandomSolution
 from Plotting.LogWandb import log_best_solution, log_data_step
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost, validateSolution
@@ -22,7 +16,6 @@ def generateNeighbor(solution: List, instance:GTSPInstance) -> List:
         if node in cluster:
             neighbor.insert(Randomizer.randInt(0, len(neighbor)), Randomizer.choice(cluster))
 
-    # TODO: Random neighbour generierung mit null kanten abändern
     return neighbor
 
 def swapClusters(solution: List, instance:GTSPInstance):
