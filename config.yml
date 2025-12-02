@@ -4,10 +4,13 @@ dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
 group: "GTSPLIB_Tommy_1"
 
+simulated_annealing:
+  initial_temperature: 200
+
 algorithms:
   - Stochastic Local Search
   - Simulated Annealing
   - Random Search
   - Random Sampling
 #  - GLNS
-#  - Gurobi
+  - Gurobi
