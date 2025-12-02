@@ -68,7 +68,7 @@ Clone the repository and move into the project folder:
 ```bash
 git clone git@gitlab.lrz.de:mobile-ifi/qcp/25ws/team-byte-robotics.git # with ssh 
 
-git clone https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git # with https
+# git clone https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git # with https
 
 cd Team Byte-Robotics
 ```
@@ -305,10 +305,36 @@ To run the **Gurobi-based** algorithms:
    pip install gurobipy
    ```
 
-After this, the Gurobi-based algorithms should work when activated in `config.yaml` and `src/AlgorithmMap.py`.
+After this, the Gurobi-based algorithm should work when activated in `config.yaml` and `src/AlgorithmMap.py`.
 
 ---
 
 ## 8. Contributions
+
+## Contributions
+
+This project is the result of a collaborative effort. The main technical contributions are:
+
+- **Melinda Braun**  
+  Implemented and maintained the components related to:
+  - the **Generalized Large Neighborhood Search (GLNS)** integration,
+  - the corresponding GTSP-specific adaptations and configuration.
+
+- **Michael Ertl**  
+  Implemented and maintained:
+  - the **stochastic local search** heuristic,
+  - the overall **pipeline setup**,
+  - **instance parsing** and **random instance generation** utilities.
+
+- **Tommy Kiss**  
+  Implemented and maintained the components related to:
+  - the **Gurobi-based GTSP model**,
+  - the **Random Sampling** and **Random Search** heuristics.
+
+- **Sara Juarez Oropeza**  
+  Implemented and maintained:
+  - the **Simulated Annealing** approach,
+  - **fine-tuning** routines,
+  - the **analysis pipeline** using the **Weights & Biases** framework.
 
 ---
