@@ -1,8 +1,8 @@
 # Global experiment settings
 seed: 1
-dataset_path: "Dataset/RandomSampled"
+dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "dummyval01"
+group: "GTSPLIB_Tommy_1"
 
 
 sls:
