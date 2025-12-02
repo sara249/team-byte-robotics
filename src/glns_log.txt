@@ -1,1 +1,0 @@
-step	best_cost	time_elapsed	tour

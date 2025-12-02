@@ -1,7 +1,0 @@
-Traceback (most recent call last):
-  File "/Users/tommykiss/Desktop/team-byte-robotics/src/RunPipeline.py", line 29, in <module>
-    algorithm_results = optimize(gtsp_problems)
-  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Optimization/Optimization.py", line 41, in optimize
-    cost, sol = algo_func(inst_copy, config, run, t0)
-                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: solve_gtsp_gurobi() takes from 1 to 3 positional arguments but 4 were given

@@ -5,7 +5,7 @@ import time
 import yaml
 
 #from Constants import DATASET_PATH
-from AlgorithmMap import ALGO_MAP
+from Util.AlgorithmMap import ALGO_MAP
 from Plotting.InstanceVisualizer import plot_simple_instance_lines
 
 from Util.Dataclasses import GTSPInstance

@@ -9,7 +9,7 @@ from Util.ConfigLoader import load_config
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.Randomizer import Randomizer
 
-from AlgorithmMap import ALGO_MAP
+from Util.AlgorithmMap import ALGO_MAP
 
 # Load variables from config.yml
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")

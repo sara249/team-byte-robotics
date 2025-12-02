@@ -1,1 +1,0 @@
-{"_runtime":22,"_wandb":{"runtime":22},"instance":"11ft53","_step":119999,"_timestamp":1.7638940866271405e+09,"step":1000,"current_temp_sa":144.74388394765367,"normalized_current_best_cost":12.926070038910506,"time_elapsed":22.120934009552002,"dimension":53,"algorithm":"Simulated Annealing"}
