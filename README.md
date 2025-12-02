@@ -10,10 +10,6 @@ This project implements and compares several heuristic and exact approaches (e.g
 
 The **Generalized Traveling Salesman Problem (GTSP)** is a generalization of the classical Traveling Salesman Problem (TSP).
 
-* The vertex set (V) is partitioned into **clusters**
-  [
-  \mathcal{C} = {C_1, C_2, \dots, C_m}, \quad C_i \subseteq V, \quad C_i \cap C_j = \emptyset \text{ for } i \neq j.
-  ]
 * The goal is to find a **minimum-cost tour** that:
 
   * starts at some node,
@@ -26,20 +22,22 @@ GTSP arises naturally in many applications where we have **groups of locations**
 
 ## 2. Byte Robotics Use Case
 
-This project is motivated by a real-world use case at **Byte Robotics**.
+This project is motivated by a real-world sequence-planning problem in industrial robotics at **Byte Robotics**. In many applications, a robot has to perform a series of subtasks in sequence – for example cutting, drilling, welding, or polishing. Each subtask can typically be executed in multiple ways:
 
-In our setting:
+- different **entry points** (e.g. one of the corners of a rectangle), and  
+- different **robot configurations** (e.g. elbow up / elbow down, multiple inverse kinematics solutions).
 
-* Each **cluster** corresponds conceptually to a set of feasible positions, stations, or task locations that are interchangeable from a high-level perspective.
-* A GTSP tour represents a **route for a robot (or fleet of robots)** that:
+From a GTSP perspective:
 
-  * selects one location per cluster, and
-  * minimizes overall travel time or distance.
+- Each **cluster** corresponds to a **subtask** (e.g. “cut out this rectangle”).
+- Each **node inside a cluster** represents one **variant** of how this subtask can be executed, i.e. a specific combination of entry point and robot configuration.
 
-Evaluating different GTSP heuristics helps us understand:
+The resulting GTSP instance asks for a tour that:
 
-* how quickly we can obtain **good (near-optimal) routes**, and
-* which algorithms scale best for **large industrial instances**.
+1. selects **exactly one node from each cluster** (each subtask is executed exactly once), and  
+2. **minimizes the total cost**, where the cost is composed of:
+   - the distance in the robot’s joint (axis) space (≥ 6 dimensions for a 6-axis robot),
+   - plus penalties or avoidance of **inadmissible motions**, such as collisions.
 
 ---
 
@@ -48,7 +46,7 @@ Evaluating different GTSP heuristics helps us understand:
 This repository currently includes:
 
 * A **configurable experiment pipeline** (`src/RunPipeline.py`).
-* 2 datasets including **GTSPLIB** and randomly generated **RandomSampled** instances.
+* 2 Datasets including **GTSPLIB** and randomly generated **RandomSampled** instances.
 * Several **GTSP solving approaches**, including:
 
   * Random sampling / random search–based heuristics,
@@ -68,11 +66,12 @@ This repository currently includes:
 Clone the repository and move into the project folder:
 
 ```bash
-git clone <REPO-URL>
-cd <REPO-NAME>
-```
+git clone git@gitlab.lrz.de:mobile-ifi/qcp/25ws/team-byte-robotics.git # with ssh 
+or 
+git https://gitlab.lrz.de/mobile-ifi/qcp/25ws/team-byte-robotics.git # with https
 
-Replace `<REPO-URL>` and `<REPO-NAME>` with your actual repository URL and folder name.
+cd Team Byte-Robotics
+```
 
 ---
 
@@ -166,32 +165,6 @@ If you do not want to use W&B, set `enabled: false` or disable logging in the co
 ---
 
 ## 6. Setup Julia for GLNS
-
-To run **GLNS** (Generalized Large Neighborhood Search) via Julia:
-
-1. Install Julia from:
-   [https://julialang.org/downloads/](https://julialang.org/downloads/)
-
-2. Make sure the `julia` command is available in your terminal (`PATH` set correctly).
-
-3. Instantiate the Julia environment for GLNS (adapt the path if needed):
-
-   ```bash
-   julia --project=julia_env -e "using Pkg; Pkg.instantiate()"
-   ```
-
-4. Configure GLNS in `config.yaml`, for example:
-
-   ```yaml
-   glns:
-     enabled: true
-     julia_cmd: "julia"
-     # additional GLNS options if needed
-   ```
-
-When GLNS is enabled, the Python pipeline will call Julia to run GLNS on the selected instances.
-
----
 
 ## 7. Setup Gurobi
 
