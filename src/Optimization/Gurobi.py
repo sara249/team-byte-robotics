@@ -30,6 +30,11 @@ def find_subtour(edges, nodes):
 
 
 def subtour_elim_cb(model, where):
+    """
+    Gurobi lazy-constraint callback to eliminate subtours in TSP/VRP-type models.
+    On each incumbent solution (MIPSOL), it detects subtours among active nodes
+    using `find_subtour` and adds a lazy constraint to cut off any proper subtour.
+    """
     if where == GRB.Callback.MIPSOL:
         x_vals = model.cbGetSolution(model._x)
         y_vals = model.cbGetSolution(model._y)
@@ -53,6 +58,11 @@ def subtour_elim_cb(model, where):
 
 
 def build_gtsp_model_from_instance(instance, env=None):
+    """
+    Build a Gurobi model for a Generalized TSP (GTSP) instance with cluster constraints.
+    Creates binary edge variables x and node-selection variables y, enforces exactly
+    one selected node per cluster, degree constraints, and returns (model, x, y).
+    """
     cost = instance.edge_weights
     n = instance.dimension
 
@@ -105,6 +115,11 @@ def build_gtsp_model_from_instance(instance, env=None):
 
 
 def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, run=None, t0=None):
+    """
+    Solve a GTSP instance with Gurobi using subtour-elimination callbacks.
+    Builds the GTSP model, applies optional time/MIP gap limits, extracts the
+    resulting tour and cost, logs the solution quality, and returns (cost, tour).
+    """
     m, x, y = build_gtsp_model_from_instance(instance)
 
     if time_limit is not None:
