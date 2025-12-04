@@ -9,14 +9,15 @@ beta = the parameter to reg- ulate the influence of eta_ij
 tau = intensity of pheromones between nodes 
 allowed_nodes = the set of nodes that have not been visited yet
 c = konstant to initalize pheromone matrix
-ants
+l = ants
 cluster
 """
 
-#TODO: allowed_nodes, tau inizialisieren, pheromonupdate function
+#TODO: allowed_nodes, pheromonupdate function, place_ant()
 
 
 def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
+    # 1. Initialize 
     time_counter = 0
     allowed_nodes = []
     visited_nodes: List[int] = []
@@ -24,15 +25,18 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     delta_tau: List[List[float]] = initialize_matrix(instance.dimension, 0)
     step_counter = 0
 
-    while step_counter <= cluster:
-        step_counter += 1
-        for k in number_of_ants:
-            visited_node = place_ant()
+    # 2. place ants
+    # TODO es muss für jede ameise einzeln angesetzt werden
+    for k in number_of_ants:
+            visited_node = place_ants()
             visited_nodes.append(visited_node)
             # place visited node in tabud
 
-
-
+    # 3. choose next city
+    # TODO: choose the next city to be visited according to the probability pijk given by Eq. (1). Move the ant k to the selected city. Insert the selected city in visitedk. Insert the group of selected city in tabuk.
+    while step_counter <= cluster:
+        step_counter += 1
+    #TODO for each node
     if j in allowed_nodes:
         probability = compute_probability(i, j, alpha, beta, tau, eta, allowed_nodes)
     else:
@@ -71,5 +75,5 @@ def initialize_matrix(dimension: int, value: float) -> List[List[float]]:
         matrix.append(row)
     return matrix
 
-def place_ant()
+def place_ants():
     return visited_node
