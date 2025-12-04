@@ -26,11 +26,21 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     step_counter = 0
 
     # 2. place ants
-    # TODO es muss für jede ameise einzeln angesetzt werden
-    for k in number_of_ants:
-            visited_node = place_ants()
-            visited_nodes.append(visited_node)
-            # place visited node in tabud
+    # visited_nodes_per_ant[k] = Liste der besuchten Knoten von Ameise k
+    visited_nodes_per_ant: List[List[int]] = []
+    # tabu_groups_per_ant[k] = Liste der bereits besuchten Gruppen von Ameise k
+    tabu_groups_per_ant: List[List[int]] = []
+
+    # Für jede Ameise eine eigene leere Liste anlegen
+    for _ in range(number_of_ants):
+        visited_nodes_per_ant.append([])   # noch keine Knoten besucht
+        tabu_groups_per_ant.append([])     # noch keine Gruppen tabu
+
+    for k in range(number_of_ants):
+        place_ant(k, instance, visited_nodes_per_ant[k], tabu_groups_per_ant[k]) # place_ant() git besuchten knoten zurück
+        # sollte place ant die tabu auch setzten oder lieber hier?
+
+
 
     # 3. choose next city
     # TODO: choose the next city to be visited according to the probability pijk given by Eq. (1). Move the ant k to the selected city. Insert the selected city in visitedk. Insert the group of selected city in tabuk.
@@ -78,6 +88,43 @@ def initialize_matrix(dimension: int, value: float) -> List[List[float]]:
         matrix.append(row)
     return matrix
 
-#TODO
-def place_ants():
-    return visited_node
+def place_ant(
+    k: int,
+    instance: GTSPInstance,
+    node_to_group: List[int],
+    visited_nodes_per_ant: List[List[int]],
+    tabu_groups_per_ant: List[List[int]],
+) -> None:
+    """
+    Platziert Ameise k auf einem zufälligen Startknoten:
+    - trägt den Startknoten in visited_nodes_per_ant[k] ein
+    - trägt die zugehörige Gruppe in tabu_groups_per_ant[k] ein
+    """
+    # zufälligen Startknoten wählen
+    start_node = random.randrange(instance.dimension)
+
+    # Knoten in die Tour dieser Ameise eintragen
+    visited_nodes_per_ant[k].append(start_node)
+
+    # Gruppe zu diesem Knoten bestimmen
+    start_group = node_to_group[start_node]
+
+    # Gruppe in die Tabu-Liste dieser Ameise eintragen
+    tabu_groups_per_ant[k].append(start_group)
+
+
+from typing import List
+from Util.Dataclasses import GTSPInstance
+
+def build_node_to_group(instance: GTSPInstance) -> List[int]:
+    """
+    Liefert für jeden Knoten (Index 0..dimension-1) die Gruppen-ID (Cluster-Index).
+    node_to_group[v] = g  bedeutet: Knoten v gehört zu Cluster g.
+    """
+    node_to_group: List[int] = [-1] * instance.dimension
+
+    for group_index, cluster in enumerate(instance.gtsp_set_section):
+        for node in cluster:
+            node_to_group[node] = group_index
+
+    return node_to_group
