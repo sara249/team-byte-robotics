@@ -26,32 +26,30 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     delta_tau: List[List[float]] = initialize_matrix(instance.dimension, 0.0)
     step_counter = 0
 
-    node_to_group: List[int] = build_node_to_group(instance)
+    node_to_cluster: List[int] = build_node_to_cluster(instance)
 
     # 2. place ants
-    # visited_nodes_per_ant[k] = Liste der besuchten Knoten von Ameise k
     visited_nodes_per_ant: List[List[int]] = []
-    # tabu_groups_per_ant[k] = Liste der bereits besuchten Gruppen von Ameise k
-    tabu_groups_per_ant: List[List[int]] = []
+    tabu_clusters_per_ant: List[List[int]] = []
 
     # Für jede Ameise eine eigene leere Liste anlegen
     for _ in range(number_of_ants):
         visited_nodes_per_ant.append([])   # noch keine Knoten besucht
-        tabu_groups_per_ant.append([])     # noch keine Gruppen tabu
+        tabu_clusters_per_ant.append([])     # noch keine Gruppen tabu
 
     for k in range(number_of_ants):
-        place_ant(k, instance, visited_nodes_per_ant[k], tabu_groups_per_ant[k]) # place_ant() git besuchten knoten zurück
+        place_ant(k, instance, visited_nodes_per_ant[k], tabu_clusters_per_ant[k]) # place_ant() git besuchten knoten zurück
         # sollte place ant die tabu auch setzten oder lieber hier?
 
 
     # 3. Ameisen platzieren (Schritt 2 im Paper)
     for k in range(number_of_ants):
-        place_ant(k,instance, node_to_group, visited_nodes_per_ant, tabu_groups_per_ant)
+        place_ant(k,instance, node_to_cluster, visited_nodes_per_ant, tabu_clusters_per_ant)
 
 
 
     # 3. choose next city
-    # TODO: choose the next city to be visited according to the probability pijk given by Eq. (1). Move the ant k to the selected city. Insert the selected city in visitedk. Insert the group of selected city in tabuk.
+    # TODO: choose the next city to be visited according to the probability pijk given by Eq. (1). Move the ant k to the selected city. Insert the selected city in visitedk. Insert the cluster of selected city in tabuk.
     while step_counter <= cluster:
         step_counter += 1
     #TODO for each node
@@ -96,17 +94,18 @@ def initialize_matrix(dimension: int, value: float) -> List[List[float]]:
         matrix.append(row)
     return matrix
 
+#fertig un richtig...glaube ich
 def place_ant(
     k: int,
     instance: GTSPInstance,
-    node_to_group: List[int],
+    node_to_cluster: List[int],
     visited_nodes_per_ant: List[List[int]],
-    tabu_groups_per_ant: List[List[int]],
+    tabu_clusters_per_ant: List[List[int]],
 ) -> None:
     """
     Platziert Ameise k auf einem zufälligen Startknoten:
     - trägt den Startknoten in visited_nodes_per_ant[k] ein
-    - trägt die zugehörige Gruppe in tabu_groups_per_ant[k] ein
+    - trägt die zugehörige Gruppe in tabu_clusters_per_ant[k] ein
     """
     # zufälligen Startknoten wählen
     start_node = random.randrange(instance.dimension)
@@ -115,24 +114,21 @@ def place_ant(
     visited_nodes_per_ant[k].append(start_node)
 
     # Gruppe zu diesem Knoten bestimmen
-    start_group = node_to_group[start_node]
+    start_cluster = node_to_cluster[start_node]
 
     # Gruppe in die Tabu-Liste dieser Ameise eintragen
-    tabu_groups_per_ant[k].append(start_group)
+    tabu_clusters_per_ant[k].append(start_cluster)
 
-
-from typing import List
-from Util.Dataclasses import GTSPInstance
-
-def build_node_to_group(instance: GTSPInstance) -> List[int]:
+# kein Plan
+def build_node_to_cluster(instance: GTSPInstance) -> List[int]:
     """
     Liefert für jeden Knoten (Index 0..dimension-1) die Gruppen-ID (Cluster-Index).
-    node_to_group[v] = g  bedeutet: Knoten v gehört zu Cluster g.
+    node_to_cluster[v] = g  bedeutet: Knoten v gehört zu Cluster g.
     """
-    node_to_group: List[int] = [-1] * instance.dimension
+    node_to_cluster: List[int] = [-1] * instance.dimension
 
-    for group_index, cluster in enumerate(instance.gtsp_set_section):
+    for cluster_index, cluster in enumerate(instance.gtsp_set_section):
         for node in cluster:
-            node_to_group[node] = group_index
+            node_to_cluster[node] = cluster_index
 
-    return node_to_group
+    return node_to_cluster
