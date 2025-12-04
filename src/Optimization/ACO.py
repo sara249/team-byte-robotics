@@ -14,7 +14,7 @@ l = ants
 cluster
 """
 
-#TODO: allowed_nodes, pheromonupdate function, place_ant()
+#TODO: allowed_nodes, pheromonupdate function
 
 #TODO
 def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
@@ -50,17 +50,20 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     # TODO: choose the next node to be visited according to the probability pijk given by Eq. (1). Move the ant k to the selected city. Insert the selected city in visitedk. Insert the cluster of selected city in tabuk.
     while step_counter <= cluster:
         step_counter += 1
+
+    #TODO Calculate allowed nodes for every ant
+    #TODO compute next city based on probability and place_ant()
     
     for ant in range(number_of_ants):
 
 
 
-    #TODO for each node
-    if j in allowed_nodes:
-        probability = compute_probability(i, j, alpha, beta, tau, eta, allowed_nodes)
-        pass
-    else:
-        return 0
+    #TODO for each node for each ant
+        if j in allowed_nodes:
+            probability = compute_probability(i, j, alpha=1, beta=1, tau, eta, allowed_nodes)
+            pass
+        else:
+            return 0
 
     return cost, tour
 
@@ -76,7 +79,7 @@ def compute_probability(i, j, alpha, beta, tau: List[List[float]], eta: List[Lis
         return 0
     return probability
 
-# ist fertig und richtig
+# ist fertig und richtig, vielleicht unnötig
 def visibilty(instance: GTSPInstance, i, j) -> float:
     if instance.edge_weights[i][j] <= 0:
         return 0
