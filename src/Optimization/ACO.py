@@ -1,5 +1,6 @@
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from typing import List
+import random
 
 
 """
@@ -22,8 +23,10 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     allowed_nodes = []
     visited_nodes: List[int] = []
     tau: List[List[float]] = initialize_matrix(instance.dimension, c)
-    delta_tau: List[List[float]] = initialize_matrix(instance.dimension, 0)
+    delta_tau: List[List[float]] = initialize_matrix(instance.dimension, 0.0)
     step_counter = 0
+
+    node_to_group: List[int] = build_node_to_group(instance)
 
     # 2. place ants
     # visited_nodes_per_ant[k] = Liste der besuchten Knoten von Ameise k
@@ -39,6 +42,11 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     for k in range(number_of_ants):
         place_ant(k, instance, visited_nodes_per_ant[k], tabu_groups_per_ant[k]) # place_ant() git besuchten knoten zurück
         # sollte place ant die tabu auch setzten oder lieber hier?
+
+
+    # 3. Ameisen platzieren (Schritt 2 im Paper)
+    for k in range(number_of_ants):
+        place_ant(k,instance, node_to_group, visited_nodes_per_ant, tabu_groups_per_ant)
 
 
 
