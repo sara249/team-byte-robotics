@@ -26,6 +26,8 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     delta_tau: List[List[float]] = initialize_matrix(instance.dimension, 0.0)
     step_counter = 0
 
+    eta = initialize_eta_matrix(instance)
+
     node_to_cluster: List[int] = build_node_to_cluster(instance)
 
     # 2. place ants
@@ -34,27 +36,29 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
 
     # Für jede Ameise eine eigene leere Liste anlegen
     for _ in range(number_of_ants):
-        visited_nodes_per_ant.append([])   # noch keine Knoten besucht
-        tabu_clusters_per_ant.append([])     # noch keine Gruppen tabu
+        visited_nodes_per_ant.append([])
+        tabu_clusters_per_ant.append([])
 
     for k in range(number_of_ants):
-        place_ant(k, instance, visited_nodes_per_ant[k], tabu_clusters_per_ant[k]) # place_ant() git besuchten knoten zurück
-        # sollte place ant die tabu auch setzten oder lieber hier?
+        place_ant(k, instance, node_to_cluster, visited_nodes_per_ant, tabu_clusters_per_ant)
 
 
-    # 3. Ameisen platzieren (Schritt 2 im Paper)
-    for k in range(number_of_ants):
-        place_ant(k,instance, node_to_cluster, visited_nodes_per_ant, tabu_clusters_per_ant)
+    # 3. choose next node
 
+    current_node = visited_nodes_per_ant[a][-1]
 
-
-    # 3. choose next city
-    # TODO: choose the next city to be visited according to the probability pijk given by Eq. (1). Move the ant k to the selected city. Insert the selected city in visitedk. Insert the cluster of selected city in tabuk.
+    # TODO: choose the next node to be visited according to the probability pijk given by Eq. (1). Move the ant k to the selected city. Insert the selected city in visitedk. Insert the cluster of selected city in tabuk.
     while step_counter <= cluster:
         step_counter += 1
+    
+    for ant in range(number_of_ants):
+
+
+
     #TODO for each node
     if j in allowed_nodes:
         probability = compute_probability(i, j, alpha, beta, tau, eta, allowed_nodes)
+        pass
     else:
         return 0
 
@@ -81,7 +85,7 @@ def visibilty(instance: GTSPInstance, i, j) -> float:
 
 #TODO
 def update_pheromones(step_counter, tau):
-    updated_tau = 
+    updated_tau = 0
     return updated_tau
 
 # ist fertig und richtig aber vielleicht unnötig
@@ -94,7 +98,7 @@ def initialize_matrix(dimension: int, value: float) -> List[List[float]]:
         matrix.append(row)
     return matrix
 
-#fertig un richtig...glaube ich
+#fertig und richtig...glaube ich
 def place_ant(
     k: int,
     instance: GTSPInstance,
@@ -119,7 +123,7 @@ def place_ant(
     # Gruppe in die Tabu-Liste dieser Ameise eintragen
     tabu_clusters_per_ant[k].append(start_cluster)
 
-# kein Plan
+# kein Plan was hier abgeht
 def build_node_to_cluster(instance: GTSPInstance) -> List[int]:
     """
     Liefert für jeden Knoten (Index 0..dimension-1) die Gruppen-ID (Cluster-Index).
@@ -132,3 +136,23 @@ def build_node_to_cluster(instance: GTSPInstance) -> List[int]:
             node_to_cluster[node] = cluster_index
 
     return node_to_cluster
+
+def initialize_eta_matrix(instance) -> List[List[float]]:
+    """
+    Initialisiert die Sichtbarkeitsmatrix eta[][] basierend auf den Distanzen zwischen den Knoten.
+    :param instance: Das GTSP-Problem-Instanzobjekt, das die Distanzmatrix enthält.
+    :return: Die initialisierte Sichtbarkeitsmatrix eta[][].
+    """
+    dimension = instance.dimension
+    distance_matrix = instance.edge_weights
+
+    eta = [[0.0 for _ in range(dimension)] for _ in range(dimension)]
+
+    for i in range(dimension):
+        for j in range(dimension):
+            if distance_matrix[i][j] > 0:
+                eta[i][j] = visibilty(instance, i, j)      #1.0 / distance_matrix[i][j]
+            else:
+                eta[i][j] = 0.0
+
+    return eta
