@@ -14,6 +14,12 @@ l = ants
 cluster
 """
 
+"""
+Von ChatGPT, weil Paper keine antowrt liefert
+α groß, β klein → Ameisen folgen stark den Pheromonen, werden schnell „blind“ und explorieren wenig.
+α klein, β groß → Ameisen folgen stark der Distanzheuristik (1/d), verhalten sich fast wie ein gieriger Algorithmus.
+"""
+
 #TODO: allowed_nodes, pheromonupdate function
 
 #TODO
@@ -60,7 +66,7 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
 
     #TODO for each node for each ant
         if j in allowed_nodes:
-            probability = compute_probability(i, j, alpha=1, beta=1, tau, eta, allowed_nodes)
+            probability = compute_probability(i, j, tau, eta, allowed_nodes, alpha=1, beta=1)
             pass
         else:
             return 0
@@ -68,7 +74,7 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     return cost, tour
 
 # ist fertig und richtig
-def compute_probability(i, j, alpha, beta, tau: List[List[float]], eta: List[List[float]], allowed_nodes: List[int]) -> float:
+def compute_probability(i, j, tau: List[List[float]], eta: List[List[float]], allowed_nodes: List[int],  alpha, beta) -> float:
     denominator = 0
     for k in allowed_nodes:
         denominator += (tau[i][k]** alpha) * (eta[i][k] ** beta)
@@ -140,6 +146,7 @@ def build_node_to_cluster(instance: GTSPInstance) -> List[int]:
 
     return node_to_cluster
 
+# ist fertig und richtig
 def initialize_eta_matrix(instance) -> List[List[float]]:
     """
     Initialisiert die Sichtbarkeitsmatrix eta[][] basierend auf den Distanzen zwischen den Knoten.
