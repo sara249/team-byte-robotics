@@ -15,7 +15,7 @@ cluster
 
 #TODO: allowed_nodes, pheromonupdate function, place_ant()
 
-
+#TODO
 def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
     # 1. Initialize 
     time_counter = 0
@@ -44,7 +44,7 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
 
     return cost, tour
 
-
+# ist fertig und richtig
 def compute_probability(i, j, alpha, beta, tau: List[List[float]], eta: List[List[float]], allowed_nodes: List[int]) -> float:
     denominator = 0
     for k in allowed_nodes:
@@ -56,16 +56,19 @@ def compute_probability(i, j, alpha, beta, tau: List[List[float]], eta: List[Lis
         return 0
     return probability
 
+# ist fertig und richtig
 def visibilty(instance: GTSPInstance, i, j) -> float:
     if instance.edge_weights[i][j] <= 0:
         return 0
     d = 1 / instance.edge_weights[i][j]
     return d
 
+#TODO
 def update_pheromones(step_counter, tau):
-    updated_tau = asdf
+    updated_tau = 
     return updated_tau
 
+# ist fertig und richtig aber vielleicht unnötig
 def initialize_matrix(dimension: int, value: float) -> List[List[float]]:
     matrix: List[List[float]] = []
     for _ in range(dimension):
@@ -75,5 +78,6 @@ def initialize_matrix(dimension: int, value: float) -> List[List[float]]:
         matrix.append(row)
     return matrix
 
+#TODO
 def place_ants():
     return visited_node
