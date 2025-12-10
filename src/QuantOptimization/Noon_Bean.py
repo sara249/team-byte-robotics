@@ -21,14 +21,29 @@ instance = GTSPInstance(
         [30, 28, 22, 19, 16, 0]
     ],
     gtsp_set_section=[
-        [1, 2],
-        [0, 4],
-        [5, 3]
+        [1, 2, 5],
+        [0, 4, 3],
+        #[5, 3]
     ]
 )
 
 def zero_cost_matrix(instance: GTSPInstance):
     matrix = deepcopy(instance.edge_weights)
+
+    for cluster in instance.gtsp_set_section:
+        if len(cluster) <= 1:
+            continue
+        else:
+            for i in cluster:
+                for j in cluster:
+                    if i != j:
+                        matrix[i][j] = INF
+
+            k = len(cluster)
+            for idx, u in enumerate(cluster):
+                v = cluster[(idx + 1) % k]
+                matrix[u][v] = 0
+                
     print(matrix)
     return matrix
 
@@ -38,4 +53,15 @@ def zero_cost_matrix(instance: GTSPInstance):
 def transform_instance(instance: GTSPInstance):
     return transformed_matrix"""
 
-zero_cost_matrix(instance)
+from typing import List
+
+def print_matrix_like_instance(matrix: List[List[int]]) -> None:
+    print("edge_weights=[")
+    for row in matrix:
+        print(f"    {row},")
+    print("]")
+
+if __name__ == "__main__":
+    base = zero_cost_matrix(instance)
+    print("Zero-cost-Matrix:")
+    print_matrix_like_instance(base)

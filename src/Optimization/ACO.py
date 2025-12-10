@@ -16,8 +16,8 @@ cluster
 
 """
 Von ChatGPT, weil Paper keine antowrt liefert
-α groß, β klein → Ameisen folgen stark den Pheromonen, werden schnell „blind“ und explorieren wenig.
-α klein, β groß → Ameisen folgen stark der Distanzheuristik (1/d), verhalten sich fast wie ein gieriger Algorithmus.
+ α groß, β klein → Ameisen folgen stark den Pheromonen, werden schnell „blind“ und explorieren wenig.
+ α klein, β groß → Ameisen folgen stark der Distanzheuristik (1/d), verhalten sich fast wie ein gieriger Algorithmus.
 """
 
 #TODO: allowed_nodes, pheromonupdate function
@@ -70,7 +70,8 @@ def solve_aco(instance: GTSPInstance, c, cluster, number_of_ants):
             pass
         else:
             return 0
-
+    cost = 0
+    tour = None 
     return cost, tour
 
 # ist fertig und richtig
