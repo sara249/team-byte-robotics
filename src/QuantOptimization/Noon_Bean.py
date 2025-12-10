@@ -47,10 +47,18 @@ def zero_cost_matrix(instance: GTSPInstance):
     print(matrix)
     return matrix
 
-"""def swap_edges_to_pred(instance: GTSPInstance):
+def swap_edges_to_pred(instance: GTSPInstance, base):
+    dimension = instance.dimension
+    matrix = deepcopy(instance.edge_weights)
+    cluster = deepcopy(instance.gtsp_set_section)
+    #INF ist ja schon definiert
+
+    #TODO
+
+    
     return matrix
 
-def transform_instance(instance: GTSPInstance):
+"""def transform_instance(instance: GTSPInstance):
     return transformed_matrix"""
 
 from typing import List
