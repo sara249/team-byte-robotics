@@ -4,6 +4,9 @@ from copy import deepcopy
 
 INF = 10**9
 
+
+#Die Matrix ist in TSP instance von der Noon-Bean-Transformation
+
 instance = GTSPInstance(
     filepath="data/testinstances/TestInstance.gtsp",
     name="TestInstance",
@@ -14,12 +17,12 @@ instance = GTSPInstance(
     edge_weight_type="EXPLICIT",
     edge_weight_format="FULL_MATRIX",
     edge_weights=[
-        [0, 10, 15, 20, 25, 30],
-        [10, 0, 35, 25, 17, 28],
-        [15, 35, 0, 30, 20, 22],
-        [20, 25, 30, 0, 14, 19],
-        [25, 17, 20, 14, 0, 16],
-        [30, 28, 22, 19, 16, 0]
+        [0, 25, 30, 0, 1000000000, 19],
+        [15, 0, 0, 30, 20, 1000000000],
+        [30, 1000000000, 0, 19, 16, 0],
+        [1000000000, 17, 20, 0, 0, 16],
+        [0, 10, 15, 1000000000, 0, 30],
+        [10, 0, 1000000000, 25, 17, 0],
     ],
     gtsp_set_section=[
         [1, 2, 5],
