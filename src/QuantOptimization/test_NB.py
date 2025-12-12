@@ -6,14 +6,16 @@ INF = 10**9
 
 
 #Die Matrix ist in TSP instance von der Noon-Bean-Transformation
+#TODO: kleine matrix als GTSP erstellen -> mit NoonBean in ATSP umwandeln -> ATSP dann hier reinkopieren und bruteforcen lassen
+#TODO: vorherige GTSP matrix durch klassichen solver lösen lassen -> Kosten vergleichen
 
 instance = GTSPInstance(
     filepath="data/testinstances/TestInstance.gtsp",
-    name="TestInstance",
+    name="ATSP Instance",
     problem_type="GTSP",
-    comment="Kleine Testinstanz",
+    comment="Kleine ATSPTestinstanz",
     dimension=6,
-    gtsp_sets=3,
+    gtsp_sets=0,
     edge_weight_type="EXPLICIT",
     edge_weight_format="FULL_MATRIX",
     edge_weights=[
@@ -24,13 +26,11 @@ instance = GTSPInstance(
         [0, 10, 15, 1000000000, 0, 30],
         [10, 0, 1000000000, 25, 17, 0],
     ],
-    gtsp_set_section=[
-        [1, 2, 5],
-        [0, 3, 4],
-        #[5, 3]
-    ]
+    gtsp_set_section=[]
 )
 
+
+# Läuft aktuell noch nicht zurück zum Startknoten
 def brute_force_tsp(instance: GTSPInstance):
     dimension = instance.dimension
     nodes = range(dimension)
@@ -44,7 +44,7 @@ def brute_force_tsp(instance: GTSPInstance):
         cost = 0
         valid = True
 
-        for i in range(dimension-1):
+        for i in range(dimension - 1):
             u = tour[i]
             v = tour[i+1]
             c = cost_matrix[u][v]
@@ -63,7 +63,7 @@ def brute_force_tsp(instance: GTSPInstance):
 
         if valid and cost < best_cost:
             best_cost = cost
-            best_tour = tour
+            best_tour = tour + (tour[0],)
 
     return best_cost, best_tour
 
