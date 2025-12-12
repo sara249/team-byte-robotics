@@ -30,7 +30,6 @@ instance = GTSPInstance(
 )
 
 
-# Läuft aktuell noch nicht zurück zum Startknoten
 def brute_force_tsp(instance: GTSPInstance):
     dimension = instance.dimension
     nodes = range(dimension)
