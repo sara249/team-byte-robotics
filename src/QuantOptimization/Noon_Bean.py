@@ -1,5 +1,7 @@
 from Util.Dataclasses import GTSPInstance
 from copy import deepcopy
+from typing import List
+
 
 INF = 10**9
 
@@ -22,7 +24,7 @@ instance = GTSPInstance(
     ],
     gtsp_set_section=[
         [1, 2, 5],
-        [0, 4, 3],
+        [0, 3, 4],
         #[5, 3]
     ]
 )
@@ -48,20 +50,54 @@ def zero_cost_matrix(instance: GTSPInstance):
     return matrix
 
 def swap_edges_to_pred(instance: GTSPInstance, base):
-    dimension = instance.dimension
-    matrix = deepcopy(instance.edge_weights)
-    cluster = deepcopy(instance.gtsp_set_section)
-    #INF ist ja schon definiert
+    n = instance.dimension
+    C_orig = instance.edge_weights
+    matrix = deepcopy(base)
+    clusters = instance.gtsp_set_section
 
-    #TODO
+    cluster_of = [-1] * n
+    for cid, cl in enumerate(clusters):
+        for v in cl:
+            cluster_of[v] = cid
 
-    
+    pred = [-1] * n
+    for cl in clusters:
+        k = len(cl)
+        if k == 1:
+            v = cl[0]
+            pred[v] = v
+            continue
+        for i, v in enumerate(cl):
+            pred[v] = cl[(i - 1) % k]
+
+    for u in range(n):
+        for w in range(n):
+            if cluster_of[u] != cluster_of[w]:
+                matrix[u][w] = INF
+
+    for u in range(n):
+        for w in range(n):
+            if u == w:
+                continue
+            if cluster_of[u] == cluster_of[w]:
+                continue
+
+            cost = C_orig[u][w]
+            if cost >= INF:
+                continue
+
+            p = pred[u]
+
+            if cost < matrix[p][w]:
+                matrix[p][w] = cost
+
     return matrix
 
-"""def transform_instance(instance: GTSPInstance):
-    return transformed_matrix"""
 
-from typing import List
+def transform_instance(instance: GTSPInstance):
+    base = zero_cost_matrix(instance)
+    transformed_matrix = swap_edges_to_pred(instance, base)
+    return transformed_matrix
 
 def print_matrix_like_instance(matrix: List[List[int]]) -> None:
     print("edge_weights=[")
@@ -71,5 +107,5 @@ def print_matrix_like_instance(matrix: List[List[int]]) -> None:
 
 if __name__ == "__main__":
     base = zero_cost_matrix(instance)
-    print("Zero-cost-Matrix:")
-    print_matrix_like_instance(base)
+    transformed = swap_edges_to_pred(instance, base)
+    print_matrix_like_instance(transformed)
