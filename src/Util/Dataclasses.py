@@ -29,10 +29,26 @@ def calculateSolutionCost(solution: List, instance: GTSPInstance):
     return cost
 
 def validateSolution(solution: List, instance: GTSPInstance) -> bool:
-    for i in range(len(solution)-1):
-        if instance.edge_weights[solution[i]][solution[i+1]] == 0:
-            raise ValueError(f"SOLUTIOn 0 {solution}, {instance.name}")
-            return False
+
+    visited = []
+    for i in range(len(solution)):
+        if solution[i] in visited:
+            raise ValueError(f"Node is visited twice: {solution[i]}", solution)
+        if instance.edge_weights[solution[i]][solution[(i+1)%instance.gtsp_sets]] == 0:
+            raise ValueError(f"edge is zero {solution}, {instance.name}", solution)
+
+        for cluster in instance.gtsp_set_section:
+            represented = False
+            for node in cluster:
+                if node in solution:
+                    represented = True
+
+            if represented == False:
+                raise ValueError(f"Cluster {cluster} is not represented in the solution {solution}.")
+        visited.append(solution[i])
+
+
+
 
     return True
 
