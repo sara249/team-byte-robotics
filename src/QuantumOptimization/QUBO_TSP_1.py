@@ -2,6 +2,72 @@ import itertools
 import dimod
 import neal 
 
+import itertools
+
+def build_tsp_qubo_alternative(D, lam):
+    """
+    QUBO for TSP with variables x_{i,j}:
+      x_{i,j} = 1 if city i is visited at position j
+
+    Objective:
+      Minimize tour length + penalties
+
+    Constraints:
+      - Each city appears exactly once
+      - Each position is occupied by exactly one city
+    """
+    N = len(D)
+    Q = {}
+
+    def v(i, j):
+        return f"x_{i}_{j}"
+
+    def add(a, b, val):
+        if (a, b) in Q:
+            Q[(a, b)] += val
+        else:
+            Q[(a, b)] = val
+
+    # --------------------------------------------------
+    # Cost term: tour length
+    # --------------------------------------------------
+    for j in range(N):
+        jp = (j + 1) % N
+        for u in range(N):
+            for w in range(N):
+                if u != w:
+                    add(v(u, j), v(w, jp), D[u][w])
+
+    # --------------------------------------------------
+    # Constraint 1: each city exactly once
+    #   (1 - Σ_j x_{i,j})²
+    # --------------------------------------------------
+    for i in range(N):
+        # linear terms
+        for j in range(N):
+            add(v(i, j), v(i, j), -lam)
+
+        # quadratic terms
+        for j, k in itertools.combinations(range(N), 2):
+            add(v(i, j), v(i, k), 2 * lam)
+
+    # --------------------------------------------------
+    # Constraint 2: each position exactly once
+    #   (1 - Σ_i x_{i,j})²
+    # --------------------------------------------------
+    for j in range(N):
+        # linear terms
+        for i in range(N):
+            add(v(i, j), v(i, j), -lam)
+
+        # quadratic terms
+        for i, k in itertools.combinations(range(N), 2):
+            add(v(i, j), v(k, j), 2 * lam)
+
+    return Q
+
+
+
 def build_tsp_qubo(D, lam):
     """
     Builds a QUBO-Dict based on the formula:
@@ -132,21 +198,21 @@ def brute_force_tsp(D, start=0):
 
 
 
+if __name__=="__main__":
+    lam = 100
 
-lam = 100
+    Q = build_tsp_qubo(D, lam)
 
-Q = build_tsp_qubo(D, lam)
+    bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
 
-bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
-
-sampler = neal.SimulatedAnnealingSampler()
-sampleset_sa = sampler.sample(bqm, num_reads=1000)
-best_sa = sampleset_sa.first
-tour_sa, cost_sa = decode_tour(best_sa.sample, D)
-print("Simulated Annealing: ")
-print("Tour (Reihenfolge der Städte):", tour_sa)
-print("Kosten (inkl. Rückweg):", cost_sa)
-print("Energy aus QUBO:", best_sa.energy)
+    sampler = neal.SimulatedAnnealingSampler()
+    sampleset_sa = sampler.sample(bqm, num_reads=1000)
+    best_sa = sampleset_sa.first
+    tour_sa, cost_sa = decode_tour(best_sa.sample, D)
+    print("Simulated Annealing: ")
+    print("Tour (Reihenfolge der Städte):", tour_sa)
+    print("Kosten (inkl. Rückweg):", cost_sa)
+    print("Energy aus QUBO:", best_sa.energy)
 
 
 

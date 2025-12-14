@@ -37,15 +37,18 @@ def validateSolution(solution: List, instance: GTSPInstance) -> bool:
         if instance.edge_weights[solution[i]][solution[(i+1)%instance.gtsp_sets]] == 0:
             raise ValueError(f"edge is zero {solution}, {instance.name}", solution)
 
-        for cluster in instance.gtsp_set_section:
-            represented = False
-            for node in cluster:
-                if node in solution:
-                    represented = True
-
-            if represented == False:
-                raise ValueError(f"Cluster {cluster} is not represented in the solution {solution}.")
         visited.append(solution[i])
+
+
+    for cluster in instance.gtsp_set_section:
+        represented = False
+        for node in cluster:
+            if node in solution:
+                represented = True
+
+        if represented == False:
+            raise ValueError(f"Cluster {cluster} is not represented in the solution {solution}.")
+
 
 
 
