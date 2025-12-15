@@ -1,8 +1,43 @@
 import itertools
 import dimod
-import neal 
+import neal
+import networkx as nx
+from dwave_networkx.algorithms.tsp import traveling_salesperson_qubo
 
 import itertools
+
+def build_dwave_tsp_qubo(D, lam):
+    n = len(D)
+
+    # ----- 2. Create a directed graph -----
+    G = nx.DiGraph()
+    G.add_nodes_from(range(n))
+
+    # Add edges, ignore zeros off-diagonal
+    for i in range(n):
+        for j in range(n):
+            if i != j and D[i][j] != 0:
+                G.add_edge(i, j, weight=D[i][j])
+
+    # ----- 3. Handle missing edges -----
+    missing_edge_weight = sum(
+        D[i][j]
+        for i in range(n)
+        for j in range(n)
+        if D[i][j] != 0
+    )
+
+    # ----- 4. Build the TSP QUBO -----
+    Q = traveling_salesperson_qubo(
+        G,
+        lagrange=100,               # Constraint strength
+        weight='weight',
+        missing_edge_weight=missing_edge_weight
+    )
+
+    return Q
+
+
 
 def build_tsp_qubo_alternative(D, lam):
     """
@@ -120,30 +155,64 @@ def build_tsp_qubo(D, lam):
 
     return Q
 
-##### makes the return values more readable for debugging
-def decode_tour(sample, D):   
+def decode_tour(sample: dict, D):
     """
-    sample: dict like {'x_0_0':1, 'x_0_1':0, ...}
-    D: distance matrix
-    Return: (tour_liste, costs)
+    Decode TSP tour from QUBO sample (tuple or string keys), allowing incomplete or noisy samples.
+    Chooses the city with highest assignment for each position.
     """
-    N = len(D)
-    pos_to_city = [None] * N
+    n = len(D)
+    tour = [None] * n
+
+    # Step 1: collect assignments per position
+    position_values = {j: [] for j in range(n)}
 
     for name, val in sample.items():
-        if not name.startswith("x_") or val == 0:
+        if val == 0:
             continue
-        _, i, j = name.split("_")
-        i, j = int(i), int(j)
-        pos_to_city[j] = i
 
-    tour = pos_to_city
-    cost = 0.0
-    for k in range(N - 1):
-        cost += D[tour[k]][tour[k + 1]]
-    cost += D[tour[-1]][tour[0]]  
+        if isinstance(name, tuple):
+            i, j = name
+        elif isinstance(name, str):
+            parts = name.split("_")
+            if len(parts) != 3:
+                continue
+            _, i, j = parts
+            i, j = int(i), int(j)
+        else:
+            continue
+
+        position_values[j].append((i, val))
+
+    # Step 2: pick the city with largest value for each position
+    for j in range(n):
+        if not position_values[j]:
+            # fallback: pick city not already used
+            for i in range(n):
+                if i not in tour:
+                    tour[j] = i
+                    break
+        else:
+            # pick max value
+            i, _ = max(position_values[j], key=lambda x: x[1])
+            tour[j] = i
+
+    # Step 3: check for duplicates and fix
+    seen = set()
+    for idx in range(n):
+        if tour[idx] in seen:
+            # pick first unused city
+            for i in range(n):
+                if i not in seen:
+                    tour[idx] = i
+                    break
+        seen.add(tour[idx])
+
+    # Step 4: compute cost
+    cost = sum(D[tour[i]][tour[(i + 1) % n]] for i in range(n))
 
     return tour, cost
+
+
 
 ####### Test Instances
 # Best Cost: 21
