@@ -8,7 +8,7 @@ from scipy.stats import energy_distance
 from InputParsing.InstanceParser import readInstance
 from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
 from QuantumOptimization.Noon_Bean import transform_instance
-from QuantumOptimization.QUBO_TSP_1 import build_tsp_qubo, build_tsp_qubo_alternative, decode_tour
+from QuantumOptimization.QUBO_TSP_1 import build_tsp_qubo, build_tsp_qubo_alternative, decode_tour, build_dwave_tsp_qubo
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost, validateSolution
 from Util.Normalizer import calculateLowerBoundSolutionCost
 
@@ -24,6 +24,7 @@ def decodeSolutionVector(x: np.ndarray, instance: GTSPInstance):
 
     return tour
 
+#Solves QUBO directly from GTSP instance
 def solve_qubo(instance):
     Q = build_gtsp_qubo(instance)
     n = Q.shape[0]
@@ -35,8 +36,9 @@ def solve_qubo(instance):
     x = np.array([best.sample[i] for i in range(n)], dtype=int)
     return x, best.energy
 
-
+#Solves TSP QUBO from Noon-Bean
 def solve_tsp_qubo(D, lam):
+    #Q = build_dwave_tsp_qubo(D,lam)
     Q = build_tsp_qubo_alternative(D, lam)
     bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
     sampler = neal.SimulatedAnnealingSampler()
@@ -80,8 +82,14 @@ def project_noon_bean_tour_to_gtsp(tour, instance):
 if __name__ == "__main__":
     from pathlib import Path
     import matplotlib.pyplot as plt
+    import yaml
 
-    dataset_path = Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/GTSPLIB")
+    with open("config.yml", "r") as f:
+        config = yaml.safe_load(f) 
+
+    dataset_path = Path(config["dataset_path"])
+    print("Dataset path:", dataset_path)
+
     gtsp_problems = [
         readInstance(path)
         for path in dataset_path.rglob("*.tmp")

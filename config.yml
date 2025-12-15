@@ -1,5 +1,5 @@
 seed: 1
-#dataset_path: "Dataset/GTSPLIB"
+dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
 group: "Test"
 
