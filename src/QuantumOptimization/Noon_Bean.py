@@ -3,7 +3,8 @@ from copy import deepcopy
 from typing import List
 
 
-INF = 10**9
+#TODO try out different INFs, Never mix 10^9 with annealing-based solvers.
+INF = 10_000
 
 instance = GTSPInstance(
     filepath="data/testinstances/TestInstance.gtsp",
