@@ -46,7 +46,7 @@ def zero_cost_matrix(instance: GTSPInstance):
                 v = cluster[(idx + 1) % k]
                 matrix[u][v] = 0
                 
-    print(matrix)
+    #print(matrix)
     return matrix
 
 def swap_edges_to_pred(instance: GTSPInstance, base):

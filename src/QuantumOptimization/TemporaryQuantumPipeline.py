@@ -1,17 +1,24 @@
 from pathlib import Path
 
 import dimod
+from dwave.samplers import TabuSampler
 import neal
 import numpy as np
-from scipy.stats import energy_distance
-
 from InputParsing.InstanceParser import readInstance
 from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
-from QuantumOptimization.Noon_Bean import transform_instance
+from QuantumOptimization.Noon_Bean import INF, transform_instance
 from QuantumOptimization.QUBO_TSP_1 import build_tsp_qubo, build_tsp_qubo_alternative, decode_tour
+from QuantumOptimization.QuantumClassicalHybrid import build_cluster_tsp_matrix,  solve_gtsp_dp
+from tqdm import tqdm
+
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost, validateSolution
 from Util.Normalizer import calculateLowerBoundSolutionCost
 
+
+NUM_READS = 10
+SA_NUM_SWEEPS = 1000
+
+SA_SEED = 0
 
 def decodeSolutionVector(x: np.ndarray, instance: GTSPInstance):
     N = instance.dimension
@@ -28,23 +35,52 @@ def solve_qubo(instance):
     Q = build_gtsp_qubo(instance)
     n = Q.shape[0]
     Q_dict = {(i, j): Q[i, j] for i in range(n) for j in range(i, n) if Q[i, j] != 0}
+
     bqm = dimod.BinaryQuadraticModel.from_qubo(Q_dict)
     sampler = neal.SimulatedAnnealingSampler()
-    sampleset = sampler.sample(bqm, num_reads=1)
+
+    sampler = TabuSampler()
+    sampleset = sampler.sample(
+        bqm,
+        num_reads=NUM_READS
+    )
     best = sampleset.first
     x = np.array([best.sample[i] for i in range(n)], dtype=int)
     return x, best.energy
 
 
+
 def solve_tsp_qubo(D, lam):
     Q = build_tsp_qubo_alternative(D, lam)
     bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
-    sampler = neal.SimulatedAnnealingSampler()
-    ss = sampler.sample(bqm, num_reads=1)
-    best = ss.first
+
+    sampler = TabuSampler()
+    sampleset = sampler.sample(
+        bqm,
+        num_reads=NUM_READS
+    )
+
+    best = sampleset.first
     tour, cost = decode_tour(best.sample, D)
     return tour, cost, best.energy
 
+
+def solve_cluster_tsp(instance):
+    W = build_cluster_tsp_matrix(instance)
+    lam = np.max(W[W < INF]) * len(W) + 1
+
+    Q = build_tsp_qubo_alternative(W, lam)
+    bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
+
+    sampler = TabuSampler()
+    sampleset = sampler.sample(
+        bqm,
+        num_reads=NUM_READS
+    )
+
+    best = sampleset.first
+    tour, cost = decode_tour(best.sample, W)
+    return tour, cost
 
 
 def validateSolutionVector(x, instance):
@@ -76,7 +112,6 @@ def project_noon_bean_tour_to_gtsp(tour, instance):
 
     return gtsp_tour
 
-
 if __name__ == "__main__":
     from pathlib import Path
     import matplotlib.pyplot as plt
@@ -103,16 +138,25 @@ if __name__ == "__main__":
 
     instance_labels = []  # for optional tick labels
 
+    cluster_energies = []
+    cluster_costs = []
+    actual_problems = []
+    for problem in gtsp_problems:
+        if problem.dimension < 100:
+            actual_problems.append(problem)
     # ------------------------------------------------------------
     # Main loop
     # ------------------------------------------------------------
-    for instance in gtsp_problems[:20]:
-        if instance.dimension > 50:
-            continue
-
-        print("\n" + "=" * 80)
-        print("INSTANCE:", instance.name)
-        print("N:", instance.dimension, "K:", instance.gtsp_sets)
+    for instance in tqdm(
+            actual_problems,
+            total=len(actual_problems),
+            desc="Solving GTSP instances",
+            unit="instance",
+            dynamic_ncols=True
+    ):
+        #print("\n" + "=" * 80)
+        #print("INSTANCE:", instance.name)
+        #print("N:", instance.dimension, "K:", instance.gtsp_sets)
 
         LB = calculateLowerBoundSolutionCost(instance)
 
@@ -136,46 +180,56 @@ if __name__ == "__main__":
         cost_nb_gtsp = calculateSolutionCost(tour_nb_gtsp, instance)
         valid_nb = validateSolution(tour_nb_gtsp, instance)
 
-        print("\nLower Bound:", LB)
-        print("\n[Direct GTSP-QUBO]")
-        print("  Energy:", e_gtsp)
-        print("  Cost:", cost_gtsp)
-        print("  Valid:", valid_gtsp)
-        print("\n[Noon–Bean → TSP-QUBO]")
-        print("  Energy:", energy_nb)
-        print("  Cost:", cost_nb_gtsp)
-        print("  Valid:", valid_nb)
+        # Quantum–Classical Hybrid
+        cluster_order, _ = solve_cluster_tsp(instance)
+        tour_h, cost_h = solve_gtsp_dp(cluster_order, instance)
+        valid_h = validateSolution(tour_h, instance)
+
+        #print("\nLower Bound:", LB)
+        #print("\n[Quantum–Classical Hybrid]")
+        #print("  Cost:", cost_h)
+        #print("  Valid:", valid_h)
+
+        #print("\n[Direct GTSP-QUBO]")
+        #print("  Energy:", e_gtsp)
+        #print("  Cost:", cost_gtsp)
+        #print("  Valid:", valid_gtsp)
+        #print("\n[Noon–Bean → TSP-QUBO]")
+        #print("  Energy:", energy_nb)
+        #print("  Cost:", cost_nb_gtsp)
+        #print("  Valid:", valid_nb)
 
         # --------------------------------------------------
         # Collect metrics (ONLY aligned valid instances)
         # --------------------------------------------------
-        if valid_gtsp and valid_nb:
+        if valid_gtsp and valid_nb and valid_h:
             gtsp_energies.append(e_gtsp)
             nb_energies.append(energy_nb)
 
-            gtsp_costs.append(cost_gtsp)
-            nb_costs.append(cost_nb_gtsp)
-            lower_bounds.append(LB)
+            gtsp_costs.append(cost_gtsp / LB)
+            nb_costs.append(cost_nb_gtsp / LB)
+            cluster_costs.append(cost_h / LB)
 
+            lower_bounds.append(LB)
             instance_labels.append(instance.name)
 
     # ------------------------------------------------------------
     # X-axis = instance index (original order)
     # ------------------------------------------------------------
-    x = list(range(len(gtsp_energies)))
+    x = list(range(len(gtsp_costs)))
 
     # ------------------------------------------------------------
     # Energy comparison
     # ------------------------------------------------------------
-    plt.figure()
-    plt.plot(x, gtsp_energies, marker='o')
-    plt.plot(x, nb_energies, marker='x')
-    plt.xlabel("Instance index (sorted by LB)")
-    plt.ylabel("QUBO Energy")
-    plt.title("QUBO Energy: Direct GTSP vs Noon–Bean → TSP")
-    plt.legend(["Direct GTSP-QUBO", "Noon–Bean → TSP-QUBO"])
-    plt.grid(True)
-    plt.show()
+    #plt.figure()
+    #plt.plot(x, gtsp_energies, marker='o')
+    #plt.plot(x, nb_energies, marker='x')
+    #plt.xlabel("Instance index (sorted by LB)")
+    #plt.ylabel("QUBO Energy")
+    #plt.title("QUBO Energy: Direct GTSP vs Noon–Bean → TSP")
+    #plt.legend(["Direct GTSP-QUBO", "Noon–Bean → TSP-QUBO"])
+    #plt.grid(True)
+    #plt.show()
 
     # ------------------------------------------------------------
     # Cost comparison
@@ -183,15 +237,26 @@ if __name__ == "__main__":
     plt.figure()
     plt.plot(x, gtsp_costs, marker='o')
     plt.plot(x, nb_costs, marker='x')
-    plt.plot(x, lower_bounds, linestyle='--')
+    plt.plot(x, cluster_costs, marker='s')
+
+    # LB baseline = 1
+    plt.axhline(1.0, linestyle='--', color='red')
+
     plt.xlabel("Instance index (sorted by LB)")
-    plt.ylabel("GTSP Tour Cost")
-    plt.title("GTSP Cost Comparison")
+    plt.ylabel("Cost / Lower Bound")
+    plt.title("GTSP Cost vs Lower Bound (normalized)")
+
     plt.legend([
         "Direct GTSP-QUBO",
         "Noon–Bean → TSP-QUBO",
+        "Quantum–Classical Hybrid",
         "Lower Bound"
     ])
+
     plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(Path(__file__).resolve().parent / "gtsp_cost_vs_lb.png", dpi=300, bbox_inches="tight")
+
     plt.show()
+
 

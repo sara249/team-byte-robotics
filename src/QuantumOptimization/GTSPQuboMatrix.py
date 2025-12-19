@@ -52,6 +52,7 @@ def build_gtsp_qubo(instance: GTSPInstance):
                 for u in cluster:
                     for v in cluster:
                         QUBO[idx(currentStepInSolution, u), idx(nextStepInSolution, v)] += PenaltyFactor
+                        pass
 
     # Constraint 3: If edge weights are zero they should not be selected, since they do not exist!
     for c in range(K):
