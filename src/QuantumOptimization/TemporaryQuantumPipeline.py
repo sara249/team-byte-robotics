@@ -7,7 +7,7 @@ import numpy as np
 from InputParsing.InstanceParser import readInstance
 from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
 from QuantumOptimization.Noon_Bean import INF, transform_instance
-from QuantumOptimization.QUBO_TSP_1 import build_tsp_qubo, build_tsp_qubo_alternative, decode_tour
+from QuantumOptimization.QUBO_TSP import build_tsp_qubo, build_tsp_qubo_alternative, decode_tour
 from QuantumOptimization.QuantumClassicalHybrid import build_cluster_tsp_matrix,  solve_gtsp_dp
 from tqdm import tqdm
 
@@ -66,10 +66,10 @@ def solve_tsp_qubo(D, lam):
 
 
 def solve_cluster_tsp(instance):
-    W = build_cluster_tsp_matrix(instance)
-    lam = np.max(W[W < INF]) * len(W) + 1
+    weightMatrix = build_cluster_tsp_matrix(instance)
+    lam = np.max(weightMatrix[weightMatrix < INF]) * len(weightMatrix) + 1
 
-    Q = build_tsp_qubo_alternative(W, lam)
+    Q = build_tsp_qubo_alternative(weightMatrix, lam)
     bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
 
     sampler = TabuSampler()
@@ -79,7 +79,7 @@ def solve_cluster_tsp(instance):
     )
 
     best = sampleset.first
-    tour, cost = decode_tour(best.sample, W)
+    tour, cost = decode_tour(best.sample, weightMatrix)
     return tour, cost
 
 

@@ -2,32 +2,6 @@ import dimod
 import neal
 import numpy as np
 
-from QuantumOptimization.QUBO_TSP_1 import build_tsp_qubo_alternative, decode_tour
-
-INF = 10**9
-
-def build_cluster_tsp_matrix(instance):
-    D = instance.edge_weights
-    clusters = instance.gtsp_set_section
-    K = instance.gtsp_sets
-
-    W = np.full((K, K), INF)
-
-    for a in range(K):
-        for b in range(K):
-            if a == b:
-                W[a][b] = 0
-                continue
-
-            best = INF
-            for i in clusters[a]:
-                for j in clusters[b]:
-                    if D[i][j] > 0:
-                        best = min(best, D[i][j])
-
-            W[a][b] = best
-
-    return W
 
 
 def solve_gtsp_dp(cluster_order, instance):
@@ -67,7 +41,6 @@ def solve_gtsp_dp(cluster_order, instance):
 
     # close the cycle
     best_end = None
-    best_cost = INF
 
     for v in dp:
         for u0 in clusters[first_cluster]:

@@ -1,0 +1,42 @@
+import dimod
+from dwave.samplers import TabuSampler
+
+from QuantumOptimization.Noon_Bean import transform_instance
+from QuantumOptimization.QUBO_TSP import build_tsp_qubo
+from Util.Dataclasses import calculateSolutionCost
+from .SolverInterface import SolverInterface
+
+
+class NoonBeanTSPSolver(SolverInterface):
+    def solve(self, instance, penalty):
+        distance_matrix = transform_instance(instance)
+        QUBO = build_tsp_qubo(distance_matrix, penalty)
+
+        bqm = dimod.BinaryQuadraticModel.from_qubo(QUBO)
+        sampler = TabuSampler()
+        sampleset = sampler.sample(bqm, num_reads=10)
+        best = sampleset.first
+
+        tsp_tour, _ = self.decode_tour(best.sample, distance_matrix)
+        gtsp_tour = self._project_to_gtsp(tsp_tour, instance)
+        cost = calculateSolutionCost(gtsp_tour, instance)
+
+        return gtsp_tour, cost
+
+    @staticmethod
+    def _project_to_gtsp(tour, instance):
+        cluster_of = {}
+        for cid, cluster in enumerate(instance.gtsp_set_section):
+            for v in cluster:
+                cluster_of[v] = cid
+
+        seen = set()
+        gtsp_tour = []
+
+        for v in tour:
+            cid = cluster_of.get(v)
+            if cid is not None and cid not in seen:
+                seen.add(cid)
+                gtsp_tour.append(v)
+
+        return gtsp_tour

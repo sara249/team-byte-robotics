@@ -17,16 +17,16 @@ def build_tsp_qubo_alternative(D, lam):
       - Each position is occupied by exactly one city
     """
     N = len(D)
-    Q = {}
+    QUBO = {}
 
     def v(i, j):
         return f"x_{i}_{j}"
 
     def add(a, b, val):
-        if (a, b) in Q:
-            Q[(a, b)] += val
+        if (a, b) in QUBO:
+            QUBO[(a, b)] += val
         else:
-            Q[(a, b)] = val
+            QUBO[(a, b)] = val
 
     # --------------------------------------------------
     # Cost term: tour length
@@ -40,7 +40,6 @@ def build_tsp_qubo_alternative(D, lam):
 
     # --------------------------------------------------
     # Constraint 1: each city exactly once
-    #   (1 - Σ_j x_{i,j})²
     # --------------------------------------------------
     for i in range(N):
         # linear terms
@@ -53,7 +52,6 @@ def build_tsp_qubo_alternative(D, lam):
 
     # --------------------------------------------------
     # Constraint 2: each position exactly once
-    #   (1 - Σ_i x_{i,j})²
     # --------------------------------------------------
     for j in range(N):
         # linear terms
@@ -64,7 +62,7 @@ def build_tsp_qubo_alternative(D, lam):
         for i, k in itertools.combinations(range(N), 2):
             add(v(i, j), v(k, j), 2 * lam)
 
-    return Q
+    return QUBO
 
 
 
@@ -120,30 +118,11 @@ def build_tsp_qubo(D, lam):
 
     return Q
 
-##### makes the return values more readable for debugging
-def decode_tour(sample, D):   
-    """
-    sample: dict like {'x_0_0':1, 'x_0_1':0, ...}
-    D: distance matrix
-    Return: (tour_liste, costs)
-    """
-    N = len(D)
-    pos_to_city = [None] * N
 
-    for name, val in sample.items():
-        if not name.startswith("x_") or val == 0:
-            continue
-        _, i, j = name.split("_")
-        i, j = int(i), int(j)
-        pos_to_city[j] = i
 
-    tour = pos_to_city
-    cost = 0.0
-    for k in range(N - 1):
-        cost += D[tour[k]][tour[k + 1]]
-    cost += D[tour[-1]][tour[0]]  
 
-    return tour, cost
+
+
 
 ####### Test Instances
 # Best Cost: 21

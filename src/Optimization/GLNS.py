@@ -61,3 +61,20 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
         )
     log_best_solution(run, "GLNS", instance.dimension, cost/lowerBound)
     return cost, tour
+
+def gLargeNeighborhoodSearch_simple(instance: GTSPInstance) -> tuple[int, list]:
+    """
+    Minimal GLNS wrapper.
+    Calls GLNS_dev.solver and returns (cost, tour).
+    No logging, no config, no side effects.
+    """
+    instance_path = str(Path(instance.filepath).resolve())
+    current_seed = Randomizer.getSeed()
+
+    cost, tour = GLNS_dev.solver(
+        instance_path,
+        trials=1000,
+        seed=current_seed,
+    )
+
+    return cost, tour
