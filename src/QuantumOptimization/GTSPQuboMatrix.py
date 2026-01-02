@@ -8,7 +8,7 @@ from InputParsing.InstanceParser import readInstance
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost, validateSolution
 from Util.Normalizer import calculateLowerBoundSolutionCost
 
-
+# Returns a valid qubo matrix
 def build_gtsp_qubo(instance: GTSPInstance):
     N = instance.dimension
     K = instance.gtsp_sets
