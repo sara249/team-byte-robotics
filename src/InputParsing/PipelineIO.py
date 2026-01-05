@@ -6,16 +6,8 @@ def saveResults(results, filename="results.csv"):
     out_dir = Path(__file__).parent.parent.parent / "results"
     os.makedirs(out_dir, exist_ok=True)
     out_path = out_dir / filename
-
-    # Create DataFrame directly from list of dicts
     df = pd.DataFrame(results)
-
-    # Ensure error column always exists
-    if "error" not in df.columns:
-        df["error"] = None
-
     df.to_csv(out_path, index=False)
-
     print(f"Results saved to: {out_path}")
 
 

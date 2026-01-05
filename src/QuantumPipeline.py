@@ -62,6 +62,7 @@ def runPipeline():
                     "lower_bound": lb,
                     "normalized_cost": cost / lb,
                     "valid": valid,
+                    "error": None,
                 })
             except Exception as e:
                 traceback.print_exc()
@@ -74,7 +75,7 @@ def runPipeline():
                     "lower_bound": lb,
                     "normalized_cost": None,
                     "valid": False,
-                    "error": e.__class__.__name__,
+                    "error": str(e),
                 })
     return results
 
@@ -83,5 +84,5 @@ if __name__=="__main__":
     Randomizer.setSeed(5)
     results = runPipeline()
     saveResults(results, filename="QuantumPipelineResults.csv")
-    print(readResults(filename="QuantumPipelineResults.csv"))
+    #print(readResults(filename="QuantumPipelineResults.csv"))
     plot_normalized_costs("QuantumPipelineResults.csv", location=Path(__file__).parent.parent / "results" )
