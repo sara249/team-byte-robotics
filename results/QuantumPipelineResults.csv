@@ -1,0 +1,17 @@
+instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error
+4br17,17,4,DirectGTSPQuboSolver,67.0,19,3.526315789473684,True,
+4br17,17,4,NoonBeanTSPSolver,31.0,19,1.631578947368421,True,
+4br17,17,4,ClusterDynProgSolver,31.0,19,1.631578947368421,True,
+4br17,17,4,Simulated Annealing,31.0,19,1.631578947368421,True,
+4gr17,17,4,DirectGTSPQuboSolver,1401.0,512,2.736328125,True,
+4gr17,17,4,NoonBeanTSPSolver,1323.0,512,2.583984375,True,
+4gr17,17,4,ClusterDynProgSolver,1309.0,512,2.556640625,True,
+4gr17,17,4,Simulated Annealing,1309.0,512,2.556640625,True,
+3burma14,14,3,DirectGTSPQuboSolver,1810.0,553,3.2730560578661843,True,
+3burma14,14,3,NoonBeanTSPSolver,1935.0,553,3.4990958408679926,True,
+3burma14,14,3,ClusterDynProgSolver,1805.0,553,3.264014466546112,True,
+3burma14,14,3,Simulated Annealing,1805.0,553,3.264014466546112,True,
+4ulysses16.tsp,16,4,DirectGTSPQuboSolver,4807.0,1845,2.605420054200542,True,
+4ulysses16.tsp,16,4,NoonBeanTSPSolver,,1845,,False,IndexError
+4ulysses16.tsp,16,4,ClusterDynProgSolver,4206.0,1845,2.2796747967479676,True,
+4ulysses16.tsp,16,4,Simulated Annealing,4539.0,1845,2.460162601626016,True,

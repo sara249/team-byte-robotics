@@ -1,24 +1,25 @@
+import os
 from pathlib import Path
 from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
+from InputParsing.PipelineIO import readResults, saveResults
 from Optimization.SimulatedAnnealing import simulatedAnnealing_simple
 from Plotting.QuantumPlots import plot_normalized_costs
 from QuboSolver.ClusterDynProgSolver import ClusterDynProgSolver
 from QuboSolver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
+from QuboSolver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Util.Normalizer import calculateLowerBoundSolutionCost
 
 import traceback
 from Util.Dataclasses import validateSolution
 from Util.Randomizer import Randomizer
+from pathlib import Path
+
+
 
 
 def run_classical_baselines(instance, lb,  results):
-    """
-    Runs GLNS and Simulated Annealing on one instance
-    and appends results to the shared results list.
-    """
-
     # -------------------------
     # Simulated Annealing
     # -------------------------
@@ -53,13 +54,14 @@ def runPipeline():
         if readInstance(path) is not None
     ]
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
-    gtsp_problems = [problem for problem in gtsp_problems if problem.dimension <50]
+    gtsp_problems = [problem for problem in gtsp_problems if problem.dimension <20] # Uncomment this line for full GTSPLIB
 
-    solvers = [
-        DirectGTSPQuboSolver(),
-        #NoonBeanTSPSolver(), # Doesnt work yet. Still has a fatal bug
-        ClusterDynProgSolver(),
+    solver_classes = [
+        DirectGTSPQuboSolver,
+        NoonBeanTSPSolver, # Has fatal Bug
+        ClusterDynProgSolver,
     ]
+
     results = []
 
 
@@ -76,8 +78,9 @@ def runPipeline():
                 reverse=True
             )
         )
-        for solver in solvers:
+        for SolverClass in solver_classes:
             try:
+                solver = SolverClass() # This is in here just in case the construction of the solver already fails
                 tour, cost = solver.solve(instance, penalty)
                 valid = validateSolution(tour, instance)
 
@@ -92,14 +95,6 @@ def runPipeline():
                     "valid": valid,
                 })
             except Exception as e:
-                print("\n" + "!" * 80)
-                print("SOLVER FAILURE")
-                print(f"Instance : {instance.name}")
-                print(f"Solver   : {solver.__class__.__name__}")
-                print("-" * 80)
-                traceback.print_exc()
-                print("!" * 80 + "\n")
-
                 results.append({
                     "instance": instance.name,
                     "dimension": instance.dimension,
@@ -109,7 +104,7 @@ def runPipeline():
                     "lower_bound": lb,
                     "normalized_cost": None,
                     "valid": False,
-                    "error": str(e),
+                    "error": e.__class__.__name__,
                 })
         run_classical_baselines(instance, lb, results)
     return results
@@ -118,4 +113,6 @@ def runPipeline():
 if __name__=="__main__":
     Randomizer.setSeed(0)
     results = runPipeline()
-    plot_normalized_costs(results)
+    saveResults(results, filename="QuantumPipelineResults.csv")
+    print(readResults(filename="QuantumPipelineResults.csv"))
+    plot_normalized_costs("QuantumPipelineResults.csv", location=Path(__file__).parent.parent / "results" )

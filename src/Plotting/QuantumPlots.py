@@ -1,46 +1,78 @@
+import os
 from pathlib import Path
-
-import matplotlib.pyplot as plt
 from collections import defaultdict
 
+import pandas as pd
+import matplotlib.pyplot as plt
 
-def plot_normalized_costs(results):
-    """
-    Plots normalized cost (cost / lower_bound) per instance,
-    grouped by solver.
-    """
+
+def plot_normalized_costs(filename, location: Path):
+
+    path = location/ filename
+    if not path.exists():
+        raise FileNotFoundError(f"Results file not found: {path}")
+
+    df = pd.read_csv(path)
 
     # --------------------------------------------------
-    # Group results by solver
+    # Define global instance order
     # --------------------------------------------------
-    by_solver = defaultdict(list)
+    # Assumes pipeline sorted instances by lower bound before solving
+    instance_order = (
+        df[["instance", "lower_bound"]]
+        .drop_duplicates()
+        .sort_values("lower_bound")
+        .reset_index(drop=True)
+    )
 
-    for r in results:
-        if not r.get("valid", False):
+    instance_to_x = {
+        inst: idx
+        for idx, inst in enumerate(instance_order["instance"])
+    }
+
+    # --------------------------------------------------
+    # Prepare per-solver y arrays with NaNs
+    # --------------------------------------------------
+    solvers = sorted(df["solver"].unique())
+    n_instances = len(instance_order)
+
+    solver_curves = {
+        solver: [float("nan")] * n_instances
+        for solver in solvers
+    }
+
+    for _, row in df.iterrows():
+        if not row.get("valid", False):
             continue
-        if r.get("normalized_cost") is None:
+        if pd.isna(row.get("normalized_cost")):
             continue
 
-        by_solver[r["solver"]].append(r["normalized_cost"])
+        x = instance_to_x[row["instance"]]
+        solver_curves[row["solver"]][x] = row["normalized_cost"]
 
     # --------------------------------------------------
     # Plot
     # --------------------------------------------------
     plt.figure(figsize=(8, 4))
 
-    for solver, values in by_solver.items():
-        x = list(range(len(values)))
-        plt.plot(x, values, marker="o", label=solver)
+    for solver, y in solver_curves.items():
+        plt.plot(
+            range(n_instances),
+            y,
+            marker="o",
+            label=solver,
+        )
 
     plt.axhline(1.0, linestyle="--", linewidth=1)
 
-    plt.xlabel("Instance index (sorted by LB)")
+    plt.xlabel("Instance index (sorted by lower bound)")
     plt.ylabel("Cost / Lower Bound")
     plt.title("GTSP Solver Comparison (normalized)")
     plt.legend()
     plt.grid(True)
     plt.tight_layout()
-    import os
-    os.makedirs(Path(__file__).parent/"plots/", exist_ok=True)
-    plt.savefig(Path(__file__).parent/"plots/normalized_costs.svg")
+
+    os.makedirs(location, exist_ok=True)
+    plt.savefig(location / "normalized_costs.svg")
+    print("success")
     plt.show()
