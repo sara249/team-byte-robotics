@@ -4,6 +4,7 @@ from dwave.samplers import TabuSampler
 from QuantumOptimization.Noon_Bean import transform_instance
 from QuantumOptimization.QUBO_TSP import build_tsp_qubo
 from Util.Dataclasses import calculateSolutionCost
+from Util.Randomizer import Randomizer
 from .SolverInterface import SolverInterface
 
 
@@ -14,7 +15,7 @@ class NoonBeanTSPSolver(SolverInterface):
 
         bqm = dimod.BinaryQuadraticModel.from_qubo(QUBO)
         sampler = TabuSampler()
-        sampleset = sampler.sample(bqm, num_reads=10)
+        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
         best = sampleset.first
 
         tsp_tour, _ = self.decode_tour(best.sample, distance_matrix)

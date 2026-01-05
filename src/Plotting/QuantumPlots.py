@@ -74,5 +74,4 @@ def plot_normalized_costs(filename, location: Path):
 
     os.makedirs(location, exist_ok=True)
     plt.savefig(location / "normalized_costs.svg")
-    print("success")
     plt.show()

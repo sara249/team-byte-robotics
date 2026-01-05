@@ -3,6 +3,7 @@ from dwave.samplers import TabuSampler
 import numpy as np
 
 from QuantumOptimization.QUBO_TSP import build_tsp_qubo_alternative
+from Util.Randomizer import Randomizer
 from .SolverInterface import SolverInterface
 
 
@@ -20,7 +21,7 @@ class ClusterDynProgSolver(SolverInterface):
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
 
         sampler = TabuSampler()
-        sampleset = sampler.sample(bqm, num_reads=10)
+        sampleset = sampler.sample(bqm, num_reads=10,seed = Randomizer.getSeed())
         best = sampleset.first
 
         # decode cluster order (tour over clusters 0..K-1)

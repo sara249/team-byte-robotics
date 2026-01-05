@@ -4,6 +4,7 @@ from dwave.samplers import TabuSampler
 
 from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
 from Util.Dataclasses import calculateSolutionCost
+from Util.Randomizer import Randomizer
 from .SolverInterface import SolverInterface
 
 class DirectGTSPQuboSolver(SolverInterface):
@@ -15,7 +16,7 @@ class DirectGTSPQuboSolver(SolverInterface):
 
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q_dict)
         sampler = TabuSampler()
-        sampleset = sampler.sample(bqm, num_reads=10)
+        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
 
         best = sampleset.first
         x = np.array([best.sample[i] for i in range(n)])

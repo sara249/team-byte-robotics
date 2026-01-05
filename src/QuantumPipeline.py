@@ -111,7 +111,7 @@ def runPipeline():
 
 
 if __name__=="__main__":
-    Randomizer.setSeed(0)
+    Randomizer.setSeed(5)
     results = runPipeline()
     saveResults(results, filename="QuantumPipelineResults.csv")
     print(readResults(filename="QuantumPipelineResults.csv"))
