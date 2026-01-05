@@ -126,7 +126,7 @@ def simulatedAnnealing_simple(
     instance: GTSPInstance,
     iteration_limit: int = 1000,
     initial_temperature: float = 200,
-) -> tuple[int, list]:
+):
     # Initial solution: pick one node from each cluster and shuffle
     solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
     Randomizer.shuffle(solution)
@@ -162,4 +162,4 @@ def simulatedAnnealing_simple(
             best_cost = cost
             best_solution = solution.copy()
 
-    return best_cost, best_solution
+    return best_solution, best_cost

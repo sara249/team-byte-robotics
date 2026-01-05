@@ -19,13 +19,13 @@ class NoonBeanTSPSolver(SolverInterface):
         best = sampleset.first
 
         tsp_tour, _ = self.decode_tour(best.sample, distance_matrix)
-        gtsp_tour = self._project_to_gtsp(tsp_tour, instance)
+        gtsp_tour = self.project_to_gtsp(tsp_tour, instance)
         cost = calculateSolutionCost(gtsp_tour, instance)
 
         return gtsp_tour, cost
 
     @staticmethod
-    def _project_to_gtsp(tour, instance):
+    def project_to_gtsp(tour, instance):
         cluster_of = {}
         for cid, cluster in enumerate(instance.gtsp_set_section):
             for v in cluster:

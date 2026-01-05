@@ -1,14 +1,12 @@
 import os
 from pathlib import Path
-from collections import defaultdict
-
 import pandas as pd
 import matplotlib.pyplot as plt
 
 
 def plot_normalized_costs(filename, location: Path):
 
-    path = location/ filename
+    path = location / filename
     if not path.exists():
         raise FileNotFoundError(f"Results file not found: {path}")
 
@@ -17,7 +15,6 @@ def plot_normalized_costs(filename, location: Path):
     # --------------------------------------------------
     # Define global instance order
     # --------------------------------------------------
-    # Assumes pipeline sorted instances by lower bound before solving
     instance_order = (
         df[["instance", "lower_bound"]]
         .drop_duplicates()
@@ -56,14 +53,21 @@ def plot_normalized_costs(filename, location: Path):
     plt.figure(figsize=(8, 4))
 
     for solver, y in solver_curves.items():
+        # --- line style logic ---
+        if "Classical" in solver:
+            linestyle = "--"
+            marker = "s"   # square
+        else:
+            linestyle = "-"
+            marker = "o"   # circle
+
         plt.plot(
             range(n_instances),
             y,
-            marker="o",
+            marker=marker,
+            linestyle=linestyle,
             label=solver,
         )
-
-    plt.axhline(1.0, linestyle="--", linewidth=1)
 
     plt.xlabel("Instance index (sorted by lower bound)")
     plt.ylabel("Cost / Lower Bound")

@@ -30,22 +30,29 @@ def calculateSolutionCost(solution: List, instance: GTSPInstance):
 
 def validateSolution(solution: List, instance: GTSPInstance) -> bool:
 
-    visited = []
+    # Check duplicates and validates edges
+    visited = set()
     for i in range(len(solution)):
-        if solution[i] in visited:
-            raise ValueError(f"Node is visited twice: {solution[i]}", solution)
-        if instance.edge_weights[solution[i]][solution[(i+1)%instance.gtsp_sets]] == 0:
-            raise ValueError(f"edge is zero {solution}, {instance.name}", solution)
+        u = solution[i]
 
-        visited.append(solution[i])
+        # check if node has already been visited
+        if u in visited:
+            raise ValueError(f"Node is visited twice: {u}", solution)
+        visited.add(u)
 
+        # edge validity check
+        v = solution[(i + 1) % len(solution)]
+        if instance.edge_weights[u][v] == 0:
+            raise ValueError(f"Zero edge has been traversed: {u} -> {v} in instance {instance.name}; Solution: {solution}")
 
+    # This checks if every cluster has been visited exactly once
     for cluster in instance.gtsp_set_section:
         represented = False
         for node in cluster:
             if node in solution:
+                if represented: # This cluster has already been visited
+                    raise ValueError(f"Cluster {cluster} has been visited twice {solution}.")
                 represented = True
-
         if represented == False:
             raise ValueError(f"Cluster {cluster} is not represented in the solution {solution}.")
 
@@ -55,3 +62,19 @@ def validateSolution(solution: List, instance: GTSPInstance) -> bool:
 
     return True
 
+def printInstanceToConsole(instance: GTSPInstance):
+        print(f"NAME: {instance.name}")
+        print(f"TYPE: {instance.problem_type}")
+        print(f"COMMENT: {instance.comment}")
+        print(f"DIMENSION: {instance.dimension}")
+        print(f"GTSP_SETS: {instance.gtsp_sets}")
+        print(f"EDGE_WEIGHT_TYPE: {instance.edge_weight_type}")
+        print(f"EDGE_WEIGHT_FORMAT: {instance.edge_weight_format}")
+        print("EDGE_WEIGHT_SECTION")
+        for row in instance.edge_weights:
+            print(" ".join(str(x) for x in row))
+        print("GTSP_SET_SECTION")
+        for idx, cluster in enumerate(instance.gtsp_set_section):
+            nodes = " ".join(str(x) for x in cluster)
+            print(f"{idx + 1} {nodes} -1")
+        print("EOF")

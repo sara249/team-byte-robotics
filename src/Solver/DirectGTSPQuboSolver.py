@@ -21,12 +21,13 @@ class DirectGTSPQuboSolver(SolverInterface):
         best = sampleset.first
         x = np.array([best.sample[i] for i in range(n)])
 
-        tour = self._decode(x, instance)
+        tour = self.decodeTour(x, instance)
         cost = calculateSolutionCost(tour, instance)
 
         return tour, cost
 
-    def _decode(self, x, instance):
+    @staticmethod
+    def decodeTour(x, instance):
         N = instance.dimension
         K = instance.gtsp_sets
         tour = []
