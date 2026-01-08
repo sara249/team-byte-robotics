@@ -14,7 +14,7 @@ class ClusterDynProgSolver(SolverInterface):
     Returns a GTSP tour (nodes) and true GTSP cost.
     """
 
-    def solve(self, instance, penalty):
+    def solve(self, instance, penalty, config, wandb_run):
 
         # Solve cluster-order via TSP-QUBO
         Q, weightMatrix = self.build_cluster_tsp_qubo(instance, penalty)

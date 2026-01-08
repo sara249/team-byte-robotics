@@ -9,7 +9,7 @@ from .SolverInterface import SolverInterface
 
 class DirectGTSPQuboSolver(SolverInterface):
 
-    def solve(self, instance, penalty):
+    def solve(self, instance, penalty, config, wandb_run):
         Q = build_gtsp_qubo(instance)
         n = Q.shape[0]
         Q_dict = {(i, j): Q[i, j] for i in range(n) for j in range(i, n) if Q[i, j] != 0}

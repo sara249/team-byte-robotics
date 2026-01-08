@@ -1,7 +1,7 @@
-from Optimization.SimulatedAnnealing import simulatedAnnealing_simple
+from Optimization.SimulatedAnnealing import simulatedAnnealing_simple, simulatedAnnealing
 from .SolverInterface import SolverInterface
 
 class ClassicalSimulatedAnnealing(SolverInterface):
 
-    def solve(self, instance, penalty):
-        return simulatedAnnealing_simple(instance)
+    def solve(self, instance, penalty, config, wandb_run):
+        return simulatedAnnealing(instance, config)

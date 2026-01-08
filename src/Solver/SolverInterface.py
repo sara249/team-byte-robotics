@@ -8,7 +8,9 @@ class SolverInterface(ABC):
     def solve(
         self,
         instance: GTSPInstance,
-        penalty: float
+        penalty: float,
+        config,
+        wandb_run
     ) -> Tuple[list, float, Optional[float], Dict[str, Any]]:
         """
         Returns:
