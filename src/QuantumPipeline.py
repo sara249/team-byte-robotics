@@ -2,12 +2,14 @@ from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
+from Plotting.LogWandb import initialize_run_wandb
 from Plotting.QuantumPlots import plot_normalized_costs
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Util.Normalizer import calculateLowerBoundSolutionCost
+from Util.ConfigLoader import load_config
 
 import traceback
 from Util.Dataclasses import validateSolution
@@ -16,41 +18,52 @@ from pathlib import Path
 
 
 def runPipeline():
-    dataset_path = Path("/home/michael/PycharmProjects/QCP_Byte_Robotics/Dataset/GTSPLIB")
+    config = load_config()
+    dataset_path = Path("Dataset/GTSPLIB")
+    group = config["group"]
+
     gtsp_problems = [
         readInstance(path)
         for path in dataset_path.rglob("*.tmp")
         if readInstance(path) is not None
     ]
+
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
-    gtsp_problems = [problem for problem in gtsp_problems if problem.dimension < 50] # Uncomment this line for full GTSPLIB
+    gtsp_problems = [
+        problem for problem in gtsp_problems if problem.dimension < 50
+    ]  # Uncomment this line for full GTSPLIB
 
     solvers = [
         DirectGTSPQuboSolver(),
-        NoonBeanTSPSolver(), # Has fatal Bug
+        NoonBeanTSPSolver(),  # Has fatal Bug
         ClusterDynProgSolver(),
         ClassicalSimulatedAnnealing(),
     ]
 
     results = []
 
-
-    for instance in tqdm(
-        gtsp_problems,
-        desc="Solving GTSP instances",
-        unit="instance",
-        dynamic_ncols=True,
-    ):
-        lb = calculateLowerBoundSolutionCost(instance)
-        penalty = sum(
-            sorted(
-                [w for row in instance.edge_weights for w in row],
-                reverse=True
+    for solver in solvers:
+        wandb_run = initialize_run_wandb(
+        config,
+        solver.__class__.__name__,
+        group,
+    ) # TODO check that WandB is logging correctly, implement logs for new quantum solvers
+        for instance in tqdm(
+            gtsp_problems,
+            desc=f"Solving GTSP instances with {solver.__class__.__name__}",
+            unit="instance",
+            dynamic_ncols=True,
+        ):
+            lb = calculateLowerBoundSolutionCost(instance)
+            penalty = sum(
+                sorted(
+                    [w for row in instance.edge_weights for w in row],
+                    reverse=True,
+                )
             )
-        )
-        for solver in solvers:
+
             try:
-                tour, cost = solver.solve(instance, penalty)
+                tour, cost = solver.solve(instance, penalty, config, wandb_run)
                 valid = validateSolution(tour, instance)
 
                 results.append({
@@ -64,6 +77,7 @@ def runPipeline():
                     "valid": valid,
                     "error": None,
                 })
+
             except Exception as e:
                 traceback.print_exc()
                 results.append({
@@ -77,8 +91,8 @@ def runPipeline():
                     "valid": False,
                     "error": str(e),
                 })
-    return results
 
+    return results
 
 if __name__=="__main__":
     Randomizer.setSeed(5)
