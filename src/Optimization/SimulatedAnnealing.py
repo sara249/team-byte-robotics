@@ -74,7 +74,7 @@ def pick_neighbor(solution, instance, T, T0):
         return neighbour_replace_within_cluster(solution, instance)
 
 
-def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
+def simulatedAnnealing(instance: GTSPInstance, config, wandb_run) -> tuple[int, list]:
     # Initial solution: pick one node from each cluster and shuffle
     solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
     Randomizer.shuffle(solution)
@@ -115,10 +115,10 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
             best_cost = cost
             best_solution = solution.copy()
 
-        log_data_step(run, "Simulated Annealing", instance, i, best_cost / lowerBound, T)
+        log_data_step(wandb_run, "Simulated Annealing", instance, i, best_cost / lowerBound, T)
         all_costs.append((best_cost / lowerBound, i))
 
-    log_best_solution(run, "Simulated Annealing", instance.dimension, best_cost / lowerBound)
+    log_best_solution(wandb_run, "Simulated Annealing", instance.dimension, best_cost / lowerBound)
 
     return best_cost, best_solution
 

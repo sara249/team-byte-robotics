@@ -15,7 +15,7 @@ wandb.login(key=api_key, relogin=True)
 
 def initialize_run_wandb(config, algo_name, group):
 
-    run =wandb.init(
+    wandb_run =wandb.init(
         project="qcp-byte-robotics-team-project",
         entity="qcp-byte-robotics-team",
         config=config,
@@ -23,11 +23,11 @@ def initialize_run_wandb(config, algo_name, group):
         group=f"{group}",
         job_type="eval"
     )
-    return run
+    return wandb_run
 
 
-def log_data_step(run, algo_name, instance, step, current_cost, current_temp = None):
-    run.log({
+def log_data_step(wandb_run, algo_name, instance, step, current_cost, current_temp = None):
+    wandb_run.log({
         "algorithm": algo_name,
         "instance": instance.name,
         "step": step,
@@ -37,7 +37,7 @@ def log_data_step(run, algo_name, instance, step, current_cost, current_temp = N
 
 
 def log_table(group, config, *algorithmData: Tuple[str, List[Tuple]]):
-    run = wandb.init(
+    wandb_run = wandb.init(
             project="qcp-byte-robotics-team-project",
             entity="qcp-byte-robotics-team",
             config=config,
@@ -56,11 +56,11 @@ def log_table(group, config, *algorithmData: Tuple[str, List[Tuple]]):
 
     wandb.log({"algorithm_results_table": table})
 
-    run.finish()
+    wandb_run.finish()
 
 
-def log_best_solution(run, algo_name, instance_dimension, normalized_best_cost):
-    run.log({
+def log_best_solution(wandb_run, algo_name, instance_dimension, normalized_best_cost):
+    wandb_run.log({
         "algorithm": algo_name,
         "instance_dimension": instance_dimension,
         "normalized_best_cost": normalized_best_cost
