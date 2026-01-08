@@ -4,4 +4,4 @@ from .SolverInterface import SolverInterface
 class ClassicalSimulatedAnnealing(SolverInterface):
 
     def solve(self, instance, penalty, config, wandb_run):
-        return simulatedAnnealing(instance, config)
+        return simulatedAnnealing_simple(instance, config, wandb_run)

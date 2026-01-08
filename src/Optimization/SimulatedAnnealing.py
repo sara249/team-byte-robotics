@@ -124,6 +124,8 @@ def simulatedAnnealing(instance: GTSPInstance, config, wandb_run) -> tuple[int, 
 
 def simulatedAnnealing_simple(
     instance: GTSPInstance,
+    config,
+    wandb,
     iteration_limit: int = 1000,
     initial_temperature: float = 200,
 ):
