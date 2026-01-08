@@ -16,7 +16,7 @@ print("Main imported:", Main)
 
 from julia import GLNS_dev
 
-def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
+def gLargeNeighborhoodSearch (instance: GTSPInstance, config, wandb_run) -> tuple[int, list]:
     """
     Calls GLNS_dev with the path to the current instance, reads the generated log files, 
     and returns the logs in the correct format for further processing.
@@ -52,14 +52,14 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, run, t0) -> tuple[
 
     for step, best_cost in logs:
         log_data_step(
-            run,
+            wandb_run,
             "GLNS",
             instance,
             step,
             best_cost / lowerBound,
             current_temp=None
         )
-    log_best_solution(run, "GLNS", instance.dimension, cost/lowerBound)
+    log_best_solution(wandb_run, "GLNS", instance.dimension, cost/lowerBound)
     return cost, tour
 
 def gLargeNeighborhoodSearch_simple(instance: GTSPInstance) -> tuple[int, list]:

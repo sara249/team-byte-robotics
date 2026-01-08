@@ -91,7 +91,7 @@ def swapNodeInCluster(solution: List, instance: GTSPInstance):
     neighbor[i] = new_node
     return neighbor
 
-def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
+def stochasticLocalSearch(instance: GTSPInstance, config, wandb_run) -> tuple[int, list]:
     # Initialise the solver
     solution =  generateRandomSolution(instance)
     cost = calculateSolutionCost(solution, instance)
@@ -125,9 +125,9 @@ def stochasticLocalSearch(instance: GTSPInstance, config, run, t0) -> tuple[int,
         else:
             mutationStrength = mutationStrength/2
         best_cost = min(best_cost, cost)
-        log_data_step(run, "Stochastic Local Search", instance, i, best_cost/lowerBound, i)
+        log_data_step(wandb_run, "Stochastic Local Search", instance, i, best_cost/lowerBound, i)
 
-    log_best_solution(run, "Stochastic Local Search", instance.dimension, cost/lowerBound)
+    log_best_solution(wandb_run, "Stochastic Local Search", instance.dimension, cost/lowerBound)
     # Return the solutions cost and the solution
     return cost, solution
 
