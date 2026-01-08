@@ -1,4 +1,4 @@
-import gurobipy as gp
+'''import gurobipy as gp
 from gurobipy import GRB
 import os
 from  Util.Dataclasses import GTSPInstance
@@ -155,4 +155,4 @@ def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, run=None, t0=None
     lower_bound = calculateLowerBoundSolutionCost(instance)
     log_best_solution(run, "Gurobi", instance.dimension, int(best_cost)/lower_bound)
 
-    return int(best_cost), path_1based
+    return int(best_cost), path_1based'''

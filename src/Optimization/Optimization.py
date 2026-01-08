@@ -31,7 +31,9 @@ def optimize(gtsp_problems):
         run = initialize_run_wandb(config, algo_name, group)
         t0 = time.time() 
 
-        for problem in gtsp_problems:
+        for problem in gtsp_problems[:20]:
+            #if problem.dimension > 50:
+                #continue
             lowerBound = calculateLowerBoundSolutionCost(problem)
             inst_copy = copy.deepcopy(problem)
 
