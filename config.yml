@@ -1,15 +1,15 @@
 seed: 1
 dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "Test"
+group: "Test D-Wave TSP QUBO"
 
 simulated_annealing:
   initial_temperature: 200
 
 algorithms:
-  - Stochastic Local Search
+#  - Stochastic Local Search
   - Simulated Annealing
-  - Random Search
+#  - Random Search
   - Random Sampling
 #  - GLNS
 #  - Gurobi
