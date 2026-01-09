@@ -106,6 +106,7 @@ def main() -> None:
 
     else:
         from QAOA.run_ibm import compile_once_ibm, run_counts_ibm_compiled
+        from QAOA.transpile_utils import circuit_metrics
 
         compiled = compile_once_ibm(
             qc,
@@ -113,6 +114,9 @@ def main() -> None:
             shots=args.shots,
             optimization_level=args.ibm_opt_level,
         )
+        meta_extra["transpiled_metrics"] = circuit_metrics(compiled.isa_circuit)
+        print("Transpiled metrics:", meta_extra["transpiled_metrics"])
+
         meta_extra["backend_name"] = compiled.backend_name
         meta_extra["ibm_opt_level"] = int(args.ibm_opt_level)
 
