@@ -1,0 +1,1161 @@
+{
+  "meta": {
+    "mode": "local",
+    "p": 1,
+    "shots": 4000,
+    "grid": 11,
+    "gamma_range": [
+      0.0,
+      3.141592653589793
+    ],
+    "beta_range": [
+      0.0,
+      1.5707963267948966
+    ],
+    "ising_file": null
+  },
+  "ising": {
+    "n": 4,
+    "h": [
+      [
+        0,
+        0.7
+      ],
+      [
+        1,
+        -0.2
+      ],
+      [
+        2,
+        0.3
+      ]
+    ],
+    "J": [
+      [
+        0,
+        1,
+        0.9
+      ],
+      [
+        1,
+        2,
+        -0.4
+      ]
+    ],
+    "offset": 0.0
+  },
+  "circuit_metrics": {
+    "num_qubits": 4,
+    "depth": 6,
+    "size": 17,
+    "op_counts": {
+      "h": 4,
+      "rx": 4,
+      "measure": 4,
+      "rz": 3,
+      "rzz": 2,
+      "barrier": 1
+    },
+    "two_qubit_gate_count_est": 2
+  },
+  "best": {
+    "gamma": 3.141592653589793,
+    "beta": 0.9424777960769379,
+    "shots": 4000,
+    "expected_energy": -1.2561500000000005,
+    "energy_std": 0.9341772730590263,
+    "best_bitstring": "1001",
+    "best_energy": -1.9
+  },
+  "rows": [
+    {
+      "gamma": 0.0,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": 0.021149999999999926,
+      "energy_std": 1.2632389629440663,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.0046499999999999875,
+      "energy_std": 1.258490515458897,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": -0.02840000000000001,
+      "energy_std": 1.2709183451347297,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": -0.013600000000000043,
+      "energy_std": 1.2567080170031542,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": 0.003499999999999996,
+      "energy_std": 1.2501870859995314,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -0.02620000000000007,
+      "energy_std": 1.266575524791159,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": 0.012099999999999982,
+      "energy_std": 1.2665202682941952,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.004049999999999998,
+      "energy_std": 1.2630770354574579,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": 0.0014999999999999597,
+      "energy_std": 1.2729877257852882,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -2.0816681711721685e-17,
+      "energy_std": 1.2635505530053002,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.0,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.003449999999999967,
+      "energy_std": 1.2540925394483455,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": -0.010700000000000029,
+      "energy_std": 1.2572690682586602,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.41905000000000003,
+      "energy_std": 1.1369771754525242,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": 0.6783499999999999,
+      "energy_std": 0.962424686663845,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": 0.7415999999999999,
+      "energy_std": 0.8684062643716938,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": 0.5902499999999999,
+      "energy_std": 1.0044127326453007,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": 0.2883499999999999,
+      "energy_std": 1.1571837699777854,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.05160000000000006,
+      "energy_std": 1.2162472774892448,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.2722000000000001,
+      "energy_std": 1.21365858461101,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.3324500000000001,
+      "energy_std": 1.2052207256349352,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.20215000000000008,
+      "energy_std": 1.2395141699472418,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.3141592653589793,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.014299999999999966,
+      "energy_std": 1.2560475747359254,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": -0.008199999999999999,
+      "energy_std": 1.2570253617170977,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.5098,
+      "energy_std": 1.0960036313808452,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": 0.85905,
+      "energy_std": 0.8148331715756297,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": 0.89695,
+      "energy_std": 0.7642255540741881,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": 0.6688000000000001,
+      "energy_std": 0.9896497158085783,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": 0.19835000000000003,
+      "energy_std": 1.2317293848487987,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.23310000000000008,
+      "energy_std": 1.253405118068376,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.5260000000000004,
+      "energy_std": 1.1853370828587115,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.5418500000000002,
+      "energy_std": 1.1774882494105832,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.3603,
+      "energy_std": 1.237434406342413,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.6283185307179586,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": -0.06435000000000005,
+      "energy_std": 1.27426805559113,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": -0.02350000000000002,
+      "energy_std": 1.2681118838651422,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.2616,
+      "energy_std": 1.2331688611054044,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": 0.4132499999999998,
+      "energy_std": 1.2042443429387577,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": 0.33914999999999995,
+      "energy_std": 1.273128932001783,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": 0.10119999999999993,
+      "energy_std": 1.336622070744008,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -0.23035000000000003,
+      "energy_std": 1.34351735288384,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.5213500000000001,
+      "energy_std": 1.2821365674139398,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.6542500000000001,
+      "energy_std": 1.217939628019386,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.5241000000000001,
+      "energy_std": 1.2143060528548806,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.33145,
+      "energy_std": 1.2538743547501081,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 0.9424777960769379,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.02974999999999998,
+      "energy_std": 1.2611799782346687,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": -0.007150000000000059,
+      "energy_std": 1.2609555414446618,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": -0.10205000000000003,
+      "energy_std": 1.316550719683826,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": -0.1945000000000001,
+      "energy_std": 1.3537982678375682,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": -0.3895,
+      "energy_std": 1.3491737286205951,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": -0.56205,
+      "energy_std": 1.337482634466706,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -0.6456,
+      "energy_std": 1.3017145001881174,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.6622999999999999,
+      "energy_std": 1.2910068590057917,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.64025,
+      "energy_std": 1.2872917064519604,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.47245,
+      "energy_std": 1.308308448914093,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.222,
+      "energy_std": 1.3179362655303175,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.2566370614359172,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.024949999999999972,
+      "energy_std": 1.2577112138722466,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": 0.00819999999999993,
+      "energy_std": 1.2715237945079911,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": -0.24609999999999996,
+      "energy_std": 1.3006439904908644,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": -0.48895,
+      "energy_std": 1.2893982695428128,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": -0.7131000000000001,
+      "energy_std": 1.244197890208788,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": -0.8176999999999999,
+      "energy_std": 1.198151371905904,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -0.8187,
+      "energy_std": 1.2030753550796396,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.7229,
+      "energy_std": 1.2395223233165267,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.5097499999999999,
+      "energy_std": 1.3141137460280978,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.2826,
+      "energy_std": 1.340498877284125,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.09325000000000001,
+      "energy_std": 1.3055054337305534,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.5707963267948966,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": -0.002600000000000019,
+      "energy_std": 1.2510608458424395,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": -0.006000000000000047,
+      "energy_std": 1.2664848992388342,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": -0.11640000000000005,
+      "energy_std": 1.2806213491895253,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": -0.22495000000000004,
+      "energy_std": 1.2917730054076837,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": -0.38999999999999996,
+      "energy_std": 1.2505598746161657,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": -0.4764999999999999,
+      "energy_std": 1.2311408327238602,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -0.5900500000000001,
+      "energy_std": 1.1934575809386774,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.5579000000000001,
+      "energy_std": 1.2269586749357126,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.5025000000000002,
+      "energy_std": 1.2598387793682175,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.27615,
+      "energy_std": 1.2743473535500436,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.19345000000000004,
+      "energy_std": 1.2967872213667129,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 1.8849555921538759,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.015199999999999908,
+      "energy_std": 1.260225757552987,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": 0.0004499999999999782,
+      "energy_std": 1.267296254827576,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.11729999999999992,
+      "energy_std": 1.2090164225518196,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": 0.17714999999999992,
+      "energy_std": 1.170033280509576,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": 0.14665000000000003,
+      "energy_std": 1.154960509065137,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": -0.053649999999999996,
+      "energy_std": 1.1993421853249389,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -0.24315000000000006,
+      "energy_std": 1.1756606982884135,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.4485000000000001,
+      "energy_std": 1.164314283172718,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.47280000000000005,
+      "energy_std": 1.1690680732959906,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.4020000000000001,
+      "energy_std": 1.2118316714791706,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.20290000000000005,
+      "energy_std": 1.2500366354631371,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.199114857512855,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": -0.0012000000000000899,
+      "energy_std": 1.2514385961764165,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": -0.002600000000000019,
+      "energy_std": 1.2633341759012142,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.24345,
+      "energy_std": 1.1882138265059872,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": 0.37584999999999985,
+      "energy_std": 1.0935340769724555,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": 0.2946,
+      "energy_std": 1.1128570618008407,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": 0.08024999999999995,
+      "energy_std": 1.1699657847561185,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -0.24175000000000002,
+      "energy_std": 1.1884514872303371,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.54105,
+      "energy_std": 1.1247243651224066,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.6356,
+      "energy_std": 1.1041615099250652,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.5963999999999998,
+      "energy_std": 1.1273451290532108,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.33345000000000014,
+      "energy_std": 1.2322544775735247,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.5132741228718345,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.029099999999999918,
+      "energy_std": 1.2486525497511305,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": -0.02370000000000004,
+      "energy_std": 1.2619660494640892,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.06469999999999998,
+      "energy_std": 1.2542304054678313,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": 0.049049999999999906,
+      "energy_std": 1.2751290513120623,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": -0.11049999999999999,
+      "energy_std": 1.2871789891075753,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": -0.40275,
+      "energy_std": 1.283367615884085,
+      "best_bitstring": "1101",
+      "best_energy": -1.7000000000000002
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -0.6953,
+      "energy_std": 1.1886538226077432,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -0.8985500000000001,
+      "energy_std": 1.059305384438312,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -0.9149500000000002,
+      "energy_std": 1.0450294242268972,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.6998500000000001,
+      "energy_std": 1.1712258439344652,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.40269999999999995,
+      "energy_std": 1.256197719310141,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 2.827433388230814,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.010349999999999991,
+      "energy_std": 1.2592906247169475,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 0.0,
+      "shots": 4000,
+      "expected_energy": -0.021150000000000016,
+      "energy_std": 1.2690203613417714,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 0.15707963267948966,
+      "shots": 4000,
+      "expected_energy": -0.22400000000000003,
+      "energy_std": 1.3308057709523207,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 0.3141592653589793,
+      "shots": 4000,
+      "expected_energy": -0.5336,
+      "energy_std": 1.3266616147307497,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 0.47123889803846897,
+      "shots": 4000,
+      "expected_energy": -0.8045000000000001,
+      "energy_std": 1.2564313550687918,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 0.6283185307179586,
+      "shots": 4000,
+      "expected_energy": -1.0681500000000002,
+      "energy_std": 1.1154351516336574,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 0.7853981633974483,
+      "shots": 4000,
+      "expected_energy": -1.2445500000000003,
+      "energy_std": 0.9566374953450236,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 0.9424777960769379,
+      "shots": 4000,
+      "expected_energy": -1.2561500000000005,
+      "energy_std": 0.9341772730590263,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 1.0995574287564276,
+      "shots": 4000,
+      "expected_energy": -1.0951500000000005,
+      "energy_std": 1.064756534377695,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 1.2566370614359172,
+      "shots": 4000,
+      "expected_energy": -0.8115500000000001,
+      "energy_std": 1.2165058970263973,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 1.413716694115407,
+      "shots": 4000,
+      "expected_energy": -0.3887500000000001,
+      "energy_std": 1.3077742303241795,
+      "best_bitstring": "1001",
+      "best_energy": -1.9
+    },
+    {
+      "gamma": 3.141592653589793,
+      "beta": 1.5707963267948966,
+      "shots": 4000,
+      "expected_energy": 0.020649999999999995,
+      "energy_std": 1.2448427922834273,
+      "best_bitstring": "0001",
+      "best_energy": -1.9
+    }
+  ]
+}
