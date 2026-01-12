@@ -1,109 +1,145 @@
+# qaoa_tsp_edge_based.py
 import numpy as np
-from qiskit import QuantumCircuit
-from Noon_Bean import transform_instance
-from QuantumBackends import get_aer_sampler, get_ibm_sampler
-from Util.Dataclasses import GTSPInstance
+from scipy.optimize import minimize
+import matplotlib.pyplot as plt
 
+from qiskit.circuit.library import QAOAAnsatz
+from qiskit.quantum_info import SparsePauliOp
+from qiskit_aer import AerSimulator
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit_ibm_runtime import Session, EstimatorV2 as Estimator
 
-from EdgeBasedEncoding import (
-    edge_based_encoding_params,
-    tsp_cost_from_bitstring
-)
+# --------------------------
+# 1. Helper functions
+# --------------------------
+def create_init_params(reps, gamma=np.pi, beta=np.pi/2):
+    return [gamma, beta] * reps
 
+def build_tsp_hamiltonian(distances, penalty=20):
+    """
+    Edge-based Hamiltonian for TSP using SparsePauliOp.
+    distances: NxN symmetric matrix
+    penalty: penalty for invalid tours
+    """
+    N = len(distances)
+    num_qubits = N * N  # edge-based encoding
+    terms = []
 
-def apply_cost_phase(qc, gamma, cost_matrix, bits_per_city):
-    n = qc.num_qubits
+    # Objective: sum of distances for selected edges
+    for i in range(N):
+        for j in range(N):
+            if i != j:
+                terms.append(("Z"*num_qubits, [i*N + j], distances[i,j]/2))
 
-    for z in range(2 ** n):
-        bitstring = format(z, f"0{n}b")
-        cost = tsp_cost_from_bitstring(bitstring, cost_matrix, bits_per_city)
-        qc.global_phase += -gamma * cost
+    # Constraint: each city leaves exactly once
+    for i in range(N):
+        for j in range(N):
+            if i != j:
+                for k in range(j+1, N):
+                    if i != k:
+                        terms.append(("Z"*num_qubits, [i*N + j, i*N + k], penalty/4))
 
+    # Constraint: each city entered exactly once
+    for j in range(N):
+        for i in range(N):
+            for k in range(i+1, N):
+                if i != k:
+                    terms.append(("Z"*num_qubits, [i*N + j, k*N + j], penalty/4))
 
-def apply_mixer(qc, beta):
-    for q in range(qc.num_qubits):
-        qc.rx(2 * beta, q)
+    return SparsePauliOp.from_sparse_list(terms, num_qubits=num_qubits)
 
+# --------------------------
+# 2. Cost function using paper's Estimator
+# --------------------------
+objective_func_vals = []
 
-def build_qaoa_circuit(cost_matrix, gamma, beta):
-    N = len(cost_matrix)
-    bits_per_city, _, total_qubits = edge_based_encoding_params(N)
+def cost_func_estimator(params, ansatz, hamiltonian, estimator):
+    """
+    Compute expectation using Qiskit Runtime Estimator
+    """
+    isa_hamiltonian = hamiltonian.apply_layout(ansatz.layout)
+    pub = (ansatz, isa_hamiltonian, params)
+    job = estimator.run([pub])
+    results = job.result()[0]
+    cost = results.data.evs
+    objective_func_vals.append(cost)
+    return cost
 
-    qc = QuantumCircuit(total_qubits)
-    qc.h(range(total_qubits))
-
-    apply_cost_phase(qc, gamma, cost_matrix, bits_per_city)
-    apply_mixer(qc, beta)
-
-    qc.measure_all()
-    return qc
-
-
-def run_qaoa(cost_matrix, shots=1024):
-    gamma = 0.5
-    beta = 0.7
-
-    qc = build_qaoa_circuit(cost_matrix, gamma, beta)
-
-    sampler = get_aer_sampler()  # Aer simulator
-    result = sampler.run([qc], shots=shots).result()
-
-    # Modern Qiskit: get counts
-    counts = result.quasi_dists[0].binary_probabilities()
-
-    bits_per_city, _, _ = edge_based_encoding_params(len(cost_matrix))
-
-    best_bitstring = min(
-        counts,
-        key=lambda bitstr: tsp_cost_from_bitstring(
-            bitstr,
-            cost_matrix,
-            bits_per_city
-        )
-    )
-
-    best_cost = tsp_cost_from_bitstring(
-        best_bitstring,
-        cost_matrix,
-        bits_per_city
-    )
-
-    return best_bitstring, best_cost
-
-
-#Sara Tesing 
+# --------------------------
+# 3. Main
+# --------------------------
 def main():
-    instance = GTSPInstance(
-        filepath="data/testinstances/TestInstance.gtsp",
-        name="TestInstance",
-        problem_type="GTSP",
-        comment="Kleine Testinstanz",
-        dimension=6,
-        gtsp_sets=3,
-        edge_weight_type="EXPLICIT",
-        edge_weight_format="FULL_MATRIX",
-        edge_weights=[
-            [0, 10, 15, 20, 25, 30],
-            [10, 0, 35, 25, 17, 28],
-            [15, 35, 0, 30, 20, 22],
-            [20, 25, 30, 0, 14, 19],
-            [25, 17, 20, 14, 0, 16],
-            [30, 28, 22, 19, 16, 0]
-        ],
-        gtsp_set_section=[
-            [1, 2, 5],
-            [0, 3, 4],
-            #[5, 3]
-        ]
-    )
+    # --------------------------
+    # Input your TSP distance matrix here
+    # --------------------------
+    tsp_distances = np.array([
+        [0, 2, 10, 3],
+        [2, 0, 2, 5],
+        [10, 2, 0, 1],
+        [3, 5, 1, 0]
+    ])
 
-    atsp_matrix = transform_instance(instance)
+    # --------------------------
+    # Build Hamiltonian
+    # --------------------------
+    penalty = 20
+    cost_hamiltonian = build_tsp_hamiltonian(tsp_distances, penalty)
 
-    bitstring, cost = run_qaoa(atsp_matrix)
+    # --------------------------
+    # Build QAOA ansatz
+    # --------------------------
+    reps = 2  # reduce for demo; increase for larger TSP
+    circuit = QAOAAnsatz(cost_operator=cost_hamiltonian, reps=reps)
+    circuit.measure_all()
 
-    print("Best bitstring:", bitstring)
-    print("Cost:", cost)
+    backend = AerSimulator()
+    pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
+    candidate_circuit = pm.run(circuit)
 
+    init_params = create_init_params(reps)
 
+    # --------------------------
+    # Optimize using Estimator
+    # --------------------------
+    with Session(backend=backend) as session:
+        estimator = Estimator(mode=session)
+        estimator.options.default_shots = 1000
+
+        res = minimize(
+            cost_func_estimator,
+            init_params,
+            args=(candidate_circuit, cost_hamiltonian, estimator),
+            method="COBYLA",
+            tol=1e-2
+        )
+
+    print("Optimization Result:", res)
+
+    # --------------------------
+    # Plot convergence
+    # --------------------------
+    plt.figure(figsize=(10,5))
+    plt.plot(objective_func_vals)
+    plt.xlabel("Iteration")
+    plt.ylabel("Cost")
+    plt.title("QAOA Cost Convergence")
+    plt.show()
+
+    # --------------------------
+    # Sample optimized circuit
+    # --------------------------
+    optimized_circuit = candidate_circuit.assign_parameters(res.x)
+    job = backend.run(optimized_circuit)
+    result = job.result()
+    counts = result.get_counts()
+    sorted_counts = dict(sorted(counts.items(), key=lambda x: x[1], reverse=True))
+
+    print("Most likely bitstrings (sorted):")
+    for k, v in sorted_counts.items():
+        print(f"{k}: {v}")
+
+# --------------------------
+# Run main
+# --------------------------
 if __name__ == "__main__":
     main()

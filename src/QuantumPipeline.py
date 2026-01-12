@@ -4,10 +4,12 @@ from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
 from Plotting.LogWandb import initialize_run_wandb
 from Plotting.QuantumPlots import plot_normalized_costs
+from Solver import EdgeBasedQAOASolver
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
+from Solver.EdgeBasedQAOASolver import EdgeBasedQAOASolver
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.ConfigLoader import load_config
 
@@ -34,10 +36,11 @@ def runPipeline():
     ]  # Uncomment this line for full GTSPLIB
 
     solvers = [
-        DirectGTSPQuboSolver(),
-        NoonBeanTSPSolver(),  # Has fatal Bug
-        ClusterDynProgSolver(),
+        #DirectGTSPQuboSolver(),
+        #NoonBeanTSPSolver(),  # Has fatal Bug
+        #ClusterDynProgSolver(),
         ClassicalSimulatedAnnealing(),
+        EdgeBasedQAOASolver()
     ]
 
     results = []
