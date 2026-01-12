@@ -1,3 +1,5 @@
+import time
+
 import dimod
 from dwave.samplers import TabuSampler
 
@@ -15,14 +17,17 @@ class NoonBeanTSPSolver(SolverInterface):
 
         bqm = dimod.BinaryQuadraticModel.from_qubo(QUBO)
         sampler = TabuSampler()
+        start = time.time()
         sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
+        classical_time = time.time() - start
+        quantum_time = 0
         best = sampleset.first
 
         tsp_tour, _ = self.decode_tour(best.sample, distance_matrix)
         gtsp_tour = self.project_to_gtsp(tsp_tour, instance)
         cost = calculateSolutionCost(gtsp_tour, instance)
 
-        return gtsp_tour, cost
+        return gtsp_tour, cost, classical_time, quantum_time
 
     @staticmethod
     def project_to_gtsp(tour, instance):

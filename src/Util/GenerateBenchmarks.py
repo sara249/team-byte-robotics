@@ -8,7 +8,7 @@ from Util.Randomizer import Randomizer
 
 
 def generateRandomGTSP(name:str) -> GTSPInstance:
-    dimension = Randomizer.randInt(10, 500)
+    dimension = Randomizer.randInt(10, 20)
     setSize = Randomizer.randInt(2, int(dimension/2))
     numOfSets = int(math.ceil(dimension / setSize))
 
@@ -43,4 +43,4 @@ def generateRandomGTSP(name:str) -> GTSPInstance:
 if __name__ == '__main__':
     Randomizer.setSeed(0)
     for i in range(100):
-        writeInstance(generateRandomGTSP(str(i)), RANDOM_SAMPLED_INSTANCES / (str(i) + ".tmp"))
+        writeInstance(generateRandomGTSP(str(i)),  Path(__file__).parent.parent.parent / "Dataset" / "RandomSampledSmall" / (str(i) + ".tmp"))

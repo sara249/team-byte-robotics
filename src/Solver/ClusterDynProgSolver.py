@@ -1,3 +1,5 @@
+import time
+
 import dimod
 from dwave.samplers import TabuSampler
 import numpy as np
@@ -21,7 +23,9 @@ class ClusterDynProgSolver(SolverInterface):
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
 
         sampler = TabuSampler()
-        sampleset = sampler.sample(bqm, num_reads=10,seed = Randomizer.getSeed())
+        start = time.time()
+        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
+
         best = sampleset.first
 
         # decode cluster order (tour over clusters 0..K-1)
@@ -30,7 +34,9 @@ class ClusterDynProgSolver(SolverInterface):
         # DP picks concrete nodes for that cluster order
         gtsp_tour, gtsp_cost = self.solve_gtsp_dp(cluster_order, instance)
 
-        return gtsp_tour, gtsp_cost
+        classical_time = time.time() - start
+        quantum_time = 0
+        return gtsp_tour, gtsp_cost, classical_time, quantum_time
 
     @staticmethod
     def build_cluster_tsp_qubo(instance, penalty):

@@ -1,3 +1,5 @@
+import time
+
 import numpy as np
 import dimod
 from dwave.samplers import TabuSampler
@@ -16,7 +18,9 @@ class DirectGTSPQuboSolver(SolverInterface):
 
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q_dict)
         sampler = TabuSampler()
+        start = time.time()
         sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
+        classical_time = time.time() - start
 
         best = sampleset.first
         x = np.array([best.sample[i] for i in range(n)])
@@ -24,7 +28,9 @@ class DirectGTSPQuboSolver(SolverInterface):
         tour = self.decodeTour(x, instance)
         cost = calculateSolutionCost(tour, instance)
 
-        return tour, cost
+        quantum_time = 0
+
+        return tour, cost, classical_time, quantum_time
 
     @staticmethod
     def decodeTour(x, instance):
