@@ -1,3 +1,4 @@
+
 from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
@@ -97,7 +98,7 @@ def runPipeline():
 
 if __name__=="__main__":
     Randomizer.setSeed(5)
-    justPlot = True
+    justPlot = False
     if justPlot:
         plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
         plot_runtime("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
