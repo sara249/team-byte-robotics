@@ -1,6 +1,7 @@
 import time
 
 import dimod
+from dimod import SimulatedAnnealingSampler
 from dwave.samplers import TabuSampler
 import numpy as np
 
@@ -21,10 +22,9 @@ class ClusterDynProgSolver(SolverInterface):
         # Solve cluster-order via TSP-QUBO
         Q, weightMatrix = self.build_cluster_tsp_qubo(instance, penalty)
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
-
-        sampler = TabuSampler()
+        sampler = SimulatedAnnealingSampler()
         start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
+        sampleset = sampler.sample(bqm, num_reads=1, num_sweeps=1000, seed = Randomizer.getSeed())
 
         best = sampleset.first
 

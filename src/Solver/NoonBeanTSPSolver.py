@@ -1,6 +1,7 @@
 import time
 
 import dimod
+from dimod import SimulatedAnnealingSampler
 from dwave.samplers import TabuSampler
 
 from QuantumOptimization.Noon_Bean import transform_instance
@@ -16,9 +17,9 @@ class NoonBeanTSPSolver(SolverInterface):
         QUBO = build_tsp_qubo(distance_matrix, penalty)
 
         bqm = dimod.BinaryQuadraticModel.from_qubo(QUBO)
-        sampler = TabuSampler()
+        sampler = SimulatedAnnealingSampler()
         start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
+        sampleset = sampler.sample(bqm, num_reads=1, num_sweeps=1000, seed = Randomizer.getSeed())
         classical_time = time.time() - start
         quantum_time = 0
         best = sampleset.first

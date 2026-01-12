@@ -26,20 +26,14 @@ def generateRandomGTSP(name: str) -> GTSPInstance:
         target_set = Randomizer.randInt(0, numOfSets - 1)
         gtsp_set_section[target_set].append(node)
 
-    # --------------------------------------------------
-    # Weight matrix (no zero edges, no self-loops)
-    # --------------------------------------------------
     weightMatrix = [
-        [Randomizer.randInt(1, 1000) for _ in range(dimension)]
+        [Randomizer.randInt(0, 1000) for _ in range(dimension)]
         for _ in range(dimension)
     ]
 
     for i in range(dimension):
         weightMatrix[i][i] = sys.maxsize
 
-    # --------------------------------------------------
-    # Construct instance
-    # --------------------------------------------------
     return GTSPInstance(
         name=name,
         problem_type="GTSP",
