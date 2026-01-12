@@ -2,19 +2,24 @@ import os
 from pathlib import Path
 import pandas as pd
 
-def saveResults(results, filename="results.csv"):
-    out_dir = Path(__file__).parent.parent.parent / "results"
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = out_dir / filename
+def saveResults(results, location=None, filename="results.csv"):
+    if location is None:
+        location =  Path(__file__).parent.parent.parent / "results"
+
+    os.makedirs(location, exist_ok=True)
+    out_path = location / filename
     df = pd.DataFrame(results)
-    df.to_csv(out_path, index=False)
+    df.to_csv(out_path, index=False, header=not out_path.exists(), mode="a")
     print(f"Results saved to: {out_path}")
 
 
 
 
-def readResults(filename):
-    path = Path(__file__).parent.parent.parent / "results" / filename
+def readResults(filename, location=None):
+    if location is None:
+        location = Path(__file__).parent.parent.parent / "results"
+
+    path = location / filename
     if not path.exists():
         raise FileNotFoundError(f"Results file not found: {path}")
 

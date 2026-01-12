@@ -1,10 +1,10 @@
+
 from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
 from Plotting.LogWandb import initialize_run_wandb
-from Plotting.QuantumPlots import plot_normalized_costs
-from Solver import EdgeBasedQAOASolver
+from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
@@ -21,7 +21,7 @@ from pathlib import Path
 
 def runPipeline():
     config = load_config()
-    dataset_path = Path("Dataset/GTSPLIB")
+    dataset_path = Path(__file__).parent.parent / "Dataset"/"RandomSampledSmall"
     group = config["group"]
 
     gtsp_problems = [
@@ -31,9 +31,6 @@ def runPipeline():
     ]
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
-    gtsp_problems = [
-        problem for problem in gtsp_problems if problem.dimension < 50
-    ]  # Uncomment this line for full GTSPLIB
 
     solvers = [
         #DirectGTSPQuboSolver(),
@@ -66,7 +63,7 @@ def runPipeline():
             )
 
             try:
-                tour, cost = solver.solve(instance, penalty, config, wandb_run)
+                tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config, wandb_run)
                 valid = validateSolution(tour, instance)
 
                 results.append({
@@ -79,6 +76,8 @@ def runPipeline():
                     "normalized_cost": cost / lb,
                     "valid": valid,
                     "error": None,
+                    "classical_time": classical_time,
+                    "quantum_time": quantum_time
                 })
 
             except Exception as e:
@@ -93,13 +92,23 @@ def runPipeline():
                     "normalized_cost": None,
                     "valid": False,
                     "error": str(e),
+                    "classical_time": classical_time,
+                    "quantum_time": quantum_time
                 })
 
     return results
 
 if __name__=="__main__":
     Randomizer.setSeed(5)
-    results = runPipeline()
-    saveResults(results, filename="QuantumPipelineResults.csv")
-    #print(readResults(filename="QuantumPipelineResults.csv"))
-    plot_normalized_costs("QuantumPipelineResults.csv", location=Path(__file__).parent.parent / "results" )
+    justPlot = False
+    if justPlot:
+        plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
+        plot_runtime("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
+    else:
+        results = runPipeline()
+        if (Path(__file__).parent.parent / "results" / "QuantumPipelineResults.csv").is_file():
+            (Path(__file__).parent.parent / "results" / "QuantumPipelineResults.csv").unlink(missing_ok=True)
+        saveResults(results, filename="QuantumPipelineResults.csv")
+        #print(readResults(filename="QuantumPipelineResults.csv"))
+        plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
+        plot_runtime("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")

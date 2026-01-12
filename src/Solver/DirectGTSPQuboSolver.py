@@ -1,3 +1,6 @@
+import time
+
+from dimod import SimulatedAnnealingSampler
 import numpy as np
 import dimod
 from dwave.samplers import TabuSampler
@@ -15,8 +18,10 @@ class DirectGTSPQuboSolver(SolverInterface):
         Q_dict = {(i, j): Q[i, j] for i in range(n) for j in range(i, n) if Q[i, j] != 0}
 
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q_dict)
-        sampler = TabuSampler()
-        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
+        sampler = SimulatedAnnealingSampler()
+        start = time.time()
+        sampleset = sampler.sample(bqm, num_reads=1, num_sweeps=1000, seed = Randomizer.getSeed())
+        classical_time = time.time() - start
 
         best = sampleset.first
         x = np.array([best.sample[i] for i in range(n)])
@@ -24,7 +29,9 @@ class DirectGTSPQuboSolver(SolverInterface):
         tour = self.decodeTour(x, instance)
         cost = calculateSolutionCost(tour, instance)
 
-        return tour, cost
+        quantum_time = 0
+
+        return tour, cost, classical_time, quantum_time
 
     @staticmethod
     def decodeTour(x, instance):
