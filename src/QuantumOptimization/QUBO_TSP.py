@@ -66,15 +66,15 @@ def build_tsp_qubo_alternative(D, lam):
 
 
 
+import itertools
+
 def build_tsp_qubo(D, lam):
     """
-    Builds a QUBO-Dict based on the formula:
-        f(x) = Σ_{i,j} d_ij x_ij + λ[ (Σ_i (1 − Σ_j x_ij))² + (Σ_j (1 − Σ_i x_ij))² ]     
-    Input:
-      D   = Distance matrix
-      lam = Penalty λ
-    Return:
-      QUBO-Dict Q
+    Same encoding as build_tsp_qubo_alternative():
+      - cost terms for transitions (including wrap-around)
+      - constraints via (sum - 1)^2 expansion
+        * linear: -lam
+        * quadratic: +2*lam using combinations (unordered pairs)
     """
     N = len(D)
     Q = {}
@@ -82,41 +82,48 @@ def build_tsp_qubo(D, lam):
     def v(i, j):
         return f"x_{i}_{j}"
 
-    # Costs: Transition j -> j+1
-    for j in range(N - 1):
+    def add(a, b, val):
+        Q[(a, b)] = Q.get((a, b), 0.0) + float(val)
+
+    # -----------------------------
+    # Cost term: tour length
+    # -----------------------------
+    for j in range(N):
+        jp = (j + 1) % N
         for u in range(N):
-            for w in range(N):          
+            for w in range(N):
                 if u == w:
                     continue
-                Q[(v(u, j), v(w, j+1))] = Q.get((v(u, j), v(w, j+1)), 0.0) + D[u][w]
+                add(v(u, j), v(w, jp), D[u][w])
 
-    # Transition from last to start
-    j = N - 1
-    for u in range(N):
-        for w in range(N):             
-            if u == w:
-                continue
-            Q[(v(u, j), v(w, 0))] = Q.get((v(u, j), v(w, 0)), 0.0) + D[u][w]
-
-
-    # side condition 1: each city only once
+    # -----------------------------
+    # Constraint 1: each city exactly once
+    #   sum_j x_{i,j} = 1
+    # -----------------------------
     for i in range(N):
+        # linear: -lam * x_{i,j}
         for j in range(N):
-            Q[(v(i, j), v(i, j))] = Q.get((v(i, j), v(i, j)), 0) - 2 * lam
+            add(v(i, j), v(i, j), -lam)
 
-        for j, k in itertools.permutations(range(N), 2):
-            Q[(v(i, j), v(i, k))] = Q.get((v(i, j), v(i, k)), 0) + lam
+        # quadratic: +2*lam * x_{i,j} x_{i,k} for j<k
+        for j, k in itertools.combinations(range(N), 2):
+            add(v(i, j), v(i, k), 2 * lam)
 
-    # side condition 2: each position only once
+    # -----------------------------
+    # Constraint 2: each position exactly once
+    #   sum_i x_{i,j} = 1
+    # -----------------------------
     for j in range(N):
-        # linear: -2λ x_ij
+        # linear: -lam * x_{i,j}
         for i in range(N):
-            Q[(v(i, j), v(i, j))] = Q.get((v(i, j), v(i, j)), 0) - 2 * lam
+            add(v(i, j), v(i, j), -lam)
 
-        for i, k in itertools.permutations(range(N), 2):
-            Q[(v(i, j), v(k, j))] = Q.get((v(i, j), v(k, j)), 0) + lam
+        # quadratic: +2*lam * x_{i,j} x_{k,j} for i<k
+        for i, k in itertools.combinations(range(N), 2):
+            add(v(i, j), v(k, j), 2 * lam)
 
     return Q
+
 
 
 

@@ -18,9 +18,9 @@ class DirectGTSPQuboSolver(SolverInterface):
         Q_dict = {(i, j): Q[i, j] for i in range(n) for j in range(i, n) if Q[i, j] != 0}
 
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q_dict)
-        sampler = SimulatedAnnealingSampler()
+        sampler = TabuSampler()
         start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=1, num_sweeps=1000, seed = Randomizer.getSeed())
+        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
         classical_time = time.time() - start
 
         best = sampleset.first

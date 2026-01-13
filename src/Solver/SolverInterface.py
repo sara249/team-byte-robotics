@@ -25,6 +25,8 @@ class SolverInterface(ABC):
         sample: dict like {'x_0_0':1, 'x_0_1':0, ...}
         Return: tour, costs
         """
+        #print ("WEIGHT", weightMatrix)
+        #print("SAMPLE", sample)
         N = len(weightMatrix)
         pos_to_city = [None] * N
 

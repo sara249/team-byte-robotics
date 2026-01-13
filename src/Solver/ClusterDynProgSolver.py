@@ -18,22 +18,19 @@ class ClusterDynProgSolver(SolverInterface):
     """
 
     def solve(self, instance, penalty, config, wandb_run):
-
         # Solve cluster-order via TSP-QUBO
         Q, weightMatrix = self.build_cluster_tsp_qubo(instance, penalty)
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
-        sampler = SimulatedAnnealingSampler()
+        sampler = TabuSampler()
         start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=1, num_sweeps=1000, seed = Randomizer.getSeed())
+        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
 
         best = sampleset.first
 
         # decode cluster order (tour over clusters 0..K-1)
         cluster_order, _ = self.decode_tour(best.sample, weightMatrix)
-
         # DP picks concrete nodes for that cluster order
         gtsp_tour, gtsp_cost = self.solve_gtsp_dp(cluster_order, instance)
-
         classical_time = time.time() - start
         quantum_time = 0
         return gtsp_tour, gtsp_cost, classical_time, quantum_time

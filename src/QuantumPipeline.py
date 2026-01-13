@@ -1,3 +1,4 @@
+import copy
 
 from tqdm import tqdm
 
@@ -5,6 +6,7 @@ from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
 from Plotting.LogWandb import initialize_run_wandb
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
+from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
@@ -31,11 +33,14 @@ def runPipeline():
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
+    #gtsp_problems = gtsp_problems[80:100]
+
     solvers = [
         DirectGTSPQuboSolver(),
-        NoonBeanTSPSolver(),  # Has fatal Bug
         ClusterDynProgSolver(),
-        ClassicalSimulatedAnnealing(),
+        NoonBeanTSPSolver(),  # Has fatal Bug
+
+        ClassicalLocalSearch(),
     ]
 
     results = []
@@ -61,7 +66,8 @@ def runPipeline():
             )
 
             try:
-                tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config, wandb_run)
+                newInstance = copy.deepcopy(instance)
+                tour, cost, classical_time, quantum_time = solver.solve(newInstance, penalty, config, wandb_run)
                 valid = validateSolution(tour, instance)
 
                 results.append({
