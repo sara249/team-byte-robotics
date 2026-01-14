@@ -4,6 +4,7 @@ from Util.Dataclasses import GTSPInstance
 
 class SolverInterface(ABC):
     INF = 10 ** 9
+    reads = 10
     @abstractmethod
     def solve(
         self,

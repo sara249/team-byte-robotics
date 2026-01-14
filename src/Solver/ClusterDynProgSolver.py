@@ -23,7 +23,7 @@ class ClusterDynProgSolver(SolverInterface):
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
         sampler = TabuSampler()
         start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
+        sampleset = sampler.sample(bqm, num_reads=SolverInterface.reads, seed = Randomizer.getSeed())
 
         best = sampleset.first
 

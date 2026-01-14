@@ -37,13 +37,13 @@ def validateSolution(solution: List, instance: GTSPInstance) -> bool:
 
         # check if node has already been visited
         if u in visited:
-            raise ValueError(f"Node is visited twice: {u}", solution)
+            raise ValueError(f"Node is visited twice: {u}", solution, instance.name)
         visited.add(u)
 
         # edge validity check
         v = solution[(i + 1) % len(solution)]
         if instance.edge_weights[u][v] == 0:
-            raise ValueError(f"Zero edge has been traversed: {u} -> {v} in instance {instance.name}; Solution: {solution}")
+            raise ValueError(f"Zero edge has been traversed: {u} -> {v}; Solution: {solution}", instance.name)
 
     # This checks if every cluster has been visited exactly once
     for cluster in instance.gtsp_set_section:
@@ -51,10 +51,10 @@ def validateSolution(solution: List, instance: GTSPInstance) -> bool:
         for node in cluster:
             if node in solution:
                 if represented: # This cluster has already been visited
-                    raise ValueError(f"Cluster {cluster} has been visited twice {solution}.")
+                    raise ValueError(f"Cluster {cluster} has been visited twice {solution}.", instance.name)
                 represented = True
         if represented == False:
-            raise ValueError(f"Cluster {cluster} is not represented in the solution {solution}.")
+            raise ValueError(f"Cluster {cluster} is not represented in the solution {solution}.", instance.name)
 
 
 

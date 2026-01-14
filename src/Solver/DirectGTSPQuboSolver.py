@@ -20,7 +20,7 @@ class DirectGTSPQuboSolver(SolverInterface):
         bqm = dimod.BinaryQuadraticModel.from_qubo(Q_dict)
         sampler = TabuSampler()
         start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=10, seed = Randomizer.getSeed())
+        sampleset = sampler.sample(bqm, num_reads=SolverInterface.reads, seed = Randomizer.getSeed())
         classical_time = time.time() - start
 
         best = sampleset.first
