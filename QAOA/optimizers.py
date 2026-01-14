@@ -129,3 +129,109 @@ def spsa_optimize_2d(
         "best_value": best_val,
         "trace": trace,
     }
+
+
+
+
+def spsa_optimize_2d_batched(
+    objective_batch: Callable[[List[Tuple[float, float]]], List[float]],
+    x0: Tuple[float, float],
+    *,
+    cfg: SPSAConfig = SPSAConfig(),
+    bounds_gamma: Tuple[float, float] = (0.0, math.pi),
+    bounds_beta: Tuple[float, float] = (0.0, math.pi / 2.0),
+    wrap: bool = True,
+    seed: Optional[int] = None,
+) -> Dict[str, Any]:
+    """SPSA optimizer for 2D parameters (gamma, beta) with batched objective evaluation.
+
+    Unlike spsa_optimize_2d(), this evaluates (g_plus,b_plus) and (g_minus,b_minus)
+    together in one call via objective_batch(), which is substantially faster on
+    IBM backends (EstimatorV2), and also reduces scheduling/queue overhead.
+
+    objective_batch(points) must return a list of energies in the same order.
+
+    Returns:
+        dict with keys: best_params, best_value, trace
+    """
+
+    rng = random.Random(seed)
+    g, b = float(x0[0]), float(x0[1])
+
+    if wrap:
+        g = _wrap_angle(g, math.pi)
+        b = _wrap_angle(b, math.pi / 2.0)
+    g = _clip(g, *bounds_gamma)
+    b = _clip(b, *bounds_beta)
+
+    # Evaluate initial
+    y0 = float(objective_batch([(g, b)])[0])
+    best_params = {"gamma": g, "beta": b}
+    best_val = y0
+
+    trace: List[Dict[str, Any]] = []
+    trace.append({"iter": 0, "gamma": g, "beta": b, "y_curr": y0, "best_so_far": best_val})
+
+    for k in range(cfg.iters):
+        ak = cfg.a / ((k + 1 + cfg.A) ** cfg.alpha)
+        ck = cfg.c / ((k + 1) ** cfg.gamma)
+
+        dg = 1.0 if rng.random() < 0.5 else -1.0
+        db = 1.0 if rng.random() < 0.5 else -1.0
+
+        g_plus = g + ck * dg
+        b_plus = b + ck * db
+        g_minus = g - ck * dg
+        b_minus = b - ck * db
+
+        if wrap:
+            g_plus = _wrap_angle(g_plus, math.pi)
+            g_minus = _wrap_angle(g_minus, math.pi)
+            b_plus = _wrap_angle(b_plus, math.pi / 2.0)
+            b_minus = _wrap_angle(b_minus, math.pi / 2.0)
+
+        g_plus = _clip(g_plus, *bounds_gamma)
+        g_minus = _clip(g_minus, *bounds_gamma)
+        b_plus = _clip(b_plus, *bounds_beta)
+        b_minus = _clip(b_minus, *bounds_beta)
+
+        y_plus, y_minus = objective_batch([(g_plus, b_plus), (g_minus, b_minus)])
+        y_plus = float(y_plus)
+        y_minus = float(y_minus)
+
+        ghat_gamma = (y_plus - y_minus) / (2.0 * ck) * dg
+        ghat_beta = (y_plus - y_minus) / (2.0 * ck) * db
+
+        g_new = g - ak * ghat_gamma
+        b_new = b - ak * ghat_beta
+
+        if wrap:
+            g_new = _wrap_angle(g_new, math.pi)
+            b_new = _wrap_angle(b_new, math.pi / 2.0)
+
+        g_new = _clip(g_new, *bounds_gamma)
+        b_new = _clip(b_new, *bounds_beta)
+
+        y_curr = float(objective_batch([(g_new, b_new)])[0])
+
+        g, b = g_new, b_new
+
+        if y_curr < best_val:
+            best_val = y_curr
+            best_params = {"gamma": g, "beta": b}
+
+        trace.append(
+            {
+                "iter": k + 1,
+                "gamma": g,
+                "beta": b,
+                "ak": ak,
+                "ck": ck,
+                "y_plus": y_plus,
+                "y_minus": y_minus,
+                "y_curr": y_curr,
+                "best_so_far": best_val,
+            }
+        )
+
+    return {"best_params": best_params, "best_value": best_val, "trace": trace}

@@ -19,8 +19,8 @@ from __future__ import annotations
 from typing import Dict, List
 
 from qiskit import transpile
-from .qaoa_circuit import IsingModel, build_qaoa_p1_circuit
 from qiskit import QuantumCircuit
+from qiskit.circuit import Parameter
 
 from QAOA.qaoa_circuit import IsingModel, build_qaoa_p1_circuit
 

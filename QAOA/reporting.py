@@ -160,3 +160,27 @@ def save_grid_results(
     json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     return {"csv": csv_path, "json": json_path}
+
+
+def save_trace_results(outdir: Path, *, meta, ising, trace_rows, best, qc) -> Dict[str, Path]:
+    outdir.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    stem = f"spsa_p1_{ts}"
+
+    csv_path = outdir / f"{stem}.csv"
+    json_path = outdir / f"{stem}.json"
+
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(trace_rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(trace_rows)
+
+    payload = {
+        "meta": meta,
+        "ising": ising_to_jsonable(ising),
+        "circuit_metrics": circuit_metrics(qc),
+        "best": best,
+        "trace": trace_rows,
+    }
+    json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return {"csv": csv_path, "json": json_path}

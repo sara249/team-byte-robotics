@@ -132,32 +132,36 @@ class OneHotConstraints:
 
 
 def onehot_constraints_for_steps(n_nodes: int, n_steps: int) -> OneHotConstraints:
-    """Convenience helper for *step×node* encodings.
+    """Build one-hot constraints for a Step×Node encoding.
 
-    Many GTSP/TSP encodings use binary variables x[t,i] (choose node i at step t)
-    and map them to a flat index with:
+    Assumes variable index mapping:
+        idx(step, node) = step * n_nodes + node
 
-        idx(t, i) = t * n_nodes + i
+    Returns disjoint one-hot groups per step:
+        {step*n_nodes + 0, ..., step*n_nodes + (n_nodes-1)}
 
-    For these encodings, the natural one-hot constraints are per-step:
-
-        ∑_i x[t,i] = 1   for each step t
-
-    This helper builds disjoint one-hot partitions (one partition per step), which
-    can be used with the constraint-preserving XY mixer.
-
-    Args:
-        n_nodes: number of nodes (columns) per step.
-        n_steps: number of steps (rows).
-
-    Returns:
-        OneHotConstraints suitable for mixer='xy_onehot' (or alias 'xy_step').
+    This matches your directGTSP QUBO encoding with an N×K assignment matrix.
     """
-
+    n_nodes = int(n_nodes)
+    n_steps = int(n_steps)
     if n_nodes <= 0 or n_steps <= 0:
-        raise ValueError(f"n_nodes and n_steps must be positive, got {n_nodes=}, {n_steps=}")
-    partitions = [[t * n_nodes + i for i in range(n_nodes)] for t in range(n_steps)]
-    return OneHotConstraints.from_partitions(partitions)
+        raise ValueError(f"n_nodes and n_steps must be positive, got n_nodes={n_nodes}, n_steps={n_steps}")
+    parts = [[t * n_nodes + i for i in range(n_nodes)] for t in range(n_steps)]
+    return OneHotConstraints.from_partitions(parts)
+
+
+
+def onehot_constraints_for_steps(N: int, K: int) -> OneHotConstraints:
+    """Convenience helper for step×node encodings.
+
+    For encodings with variables x[t,i] flattened as idx(t,i)=t*N+i, this returns
+    disjoint one-hot partitions per step t:
+        partitions[t] = { idx(t,0), ..., idx(t,N-1) }.
+
+    This is suitable for mixer='xy_onehot' (or the alias mixer='xy_step').
+    """
+    return OneHotConstraints.from_partitions([[t * int(N) + i for i in range(int(N))] for t in range(int(K))])
+
 
 
 def _validate_one_hot_constraints(n: int, constraints: OneHotConstraints) -> None:
@@ -338,9 +342,8 @@ def build_qaoa_circuit(
         mixer:
             - 'x': standard RX mixer
             - 'xy_onehot': constraint-preserving XY mixer within one-hot partitions
-            - 'xy_step': alias for 'xy_onehot' (intended for step×node encodings; use
-              onehot_constraints_for_steps(...) to generate partitions)
-        constraints: required when mixer in {'xy_onehot','xy_step'}.
+            - 'xy_step': alias for 'xy_onehot' (use with onehot_constraints_for_steps)
+        constraints: required when mixer='xy_onehot'.
         initial_state:
             - 'uniform': applies H^{⊗n} (compatible with mixer='x')
             - 'onehot_basis': prepares a feasible basis state (required for 'xy_onehot')
@@ -367,8 +370,8 @@ def build_qaoa_circuit(
     qc = QuantumCircuit(n)
 
     mixer = mixer.lower().strip()
-    # Convenience aliases.
-    if mixer in {"xy_step", "step_xy", "xy_steps"}:
+    if mixer == "xy_step":
+        # Alias: step-preserving XY mixer. Requires step one-hot constraints.
         mixer = "xy_onehot"
     initial_state = initial_state.lower().strip()
 
