@@ -1,4 +1,4 @@
-# QAOA/optimize_p1.py
+# QAOA/optimize_p1.py (with postprocessing: decode/feasibility hooks)
 from __future__ import annotations
 
 import argparse
@@ -17,7 +17,6 @@ from QAOA.qaoa_circuit import (
 from QAOA.reporting import energy_stats_from_counts, save_grid_results
 from QAOA.transpile_utils import circuit_metrics
 
-# Execution backends
 from QAOA.run_local import run_counts_local
 from QAOA.run_ibm import (
     compile_once_ibm,
@@ -27,6 +26,7 @@ from QAOA.run_ibm import (
 )
 
 from QAOA.optimizers import SPSAConfig, spsa_optimize_2d_batched
+from QAOA.postprocess import postprocess_counts_step_cluster
 
 
 # -----------------------------
@@ -76,7 +76,7 @@ def wrap_beta(b: float) -> float:
     return float(b) % (math.pi / 2.0)
 
 
-def batched(points: List[Tuple[float, float]], batch_size: int) -> List[List[Tuple[float, float]]]:
+def _batched(points: List[Tuple[float, float]], batch_size: int) -> List[List[Tuple[float, float]]]:
     if batch_size <= 0:
         return [points]
     return [points[i : i + batch_size] for i in range(0, len(points), batch_size)]
@@ -95,7 +95,7 @@ def grid_search_energy(
     points: List[Tuple[float, float]] = [(float(g), float(b)) for g in gammas for b in betas]
 
     energies: List[float] = []
-    for chunk in batched(points, batch_size=batch_size):
+    for chunk in _batched(points, batch_size=batch_size):
         energies.extend(objective_batch(chunk))
 
     rows: List[Dict[str, Any]] = []
@@ -123,6 +123,19 @@ def main() -> None:
     ap.add_argument("--shots", type=int, default=4000)
     ap.add_argument("--outdir", type=str, default="results")
 
+    ap.add_argument(
+        "--problem-meta",
+        type=str,
+        default=None,
+        help="Optional JSON with extra info for decoding/feasibility (e.g., clusters).",
+    )
+    ap.add_argument(
+        "--bit-order",
+        choices=["qiskit", "direct"],
+        default="qiskit",
+        help="How to interpret count keys when converting to x[0..n-1]. Use 'qiskit' for standard Qiskit counts.",
+    )
+
     # Mixer selection
     ap.add_argument("--mixer", choices=["x", "xy_step"], default="x")
     ap.add_argument("--n-nodes", type=int, default=None, help="Required for --mixer xy_step (Step×Node encoding).")
@@ -144,7 +157,12 @@ def main() -> None:
     ap.add_argument("--spsa-stability", type=float, default=10.0)         # cfg.A
     ap.add_argument("--spsa-alpha", type=float, default=0.602)            # cfg.alpha
     ap.add_argument("--spsa-gamma", type=float, default=0.101)            # cfg.gamma
-    ap.add_argument("--warmstart-grid", type=int, default=7, help="If >=2, do a coarse grid first and start SPSA from its best.")
+    ap.add_argument(
+        "--warmstart-grid",
+        type=int,
+        default=7,
+        help="If >=2, do a coarse grid first and start SPSA from its best.",
+    )
 
     # IBM options
     ap.add_argument("--backend-name", type=str, default=None)
@@ -157,6 +175,11 @@ def main() -> None:
     outdir.mkdir(parents=True, exist_ok=True)
 
     ising = load_ising_json(Path(args.ising_file))
+
+    # Optional problem meta (clusters, encoding_type, etc.)
+    problem_meta: Dict[str, Any] = {}
+    if args.problem_meta is not None:
+        problem_meta = json.loads(Path(args.problem_meta).read_text(encoding="utf-8"))
 
     # -----------------------------
     # Mixer / constraints
@@ -180,10 +203,9 @@ def main() -> None:
         ising,
         mixer=("xy_step" if args.mixer == "xy_step" else "x"),
         constraints=constraints,
-        measure=False if args.mode == "ibm" else True,  # local objective uses counts anyway
+        measure=False,
         xy_topology="ring",
     )
-
     qc_sample, gamma_s, beta_s = build_qaoa_p1_circuit(
         ising,
         mixer=("xy_step" if args.mixer == "xy_step" else "x"),
@@ -198,7 +220,6 @@ def main() -> None:
     meta_extra: Dict[str, Any] = {}
 
     if args.mode == "ibm":
-        # Build observable for Estimator
         observable, offset = ising_to_sparse_pauli_op(ising)
 
         compiled_est = compile_once_ibm_estimator(
@@ -210,7 +231,6 @@ def main() -> None:
             optimization_level=int(args.ibm_opt_level),
             resilience_level=int(args.resilience_level),
         )
-
         try:
             meta_extra["transpiled_metrics_objective"] = circuit_metrics(compiled_est.isa_circuit)
         except Exception:
@@ -220,7 +240,6 @@ def main() -> None:
             pts = [(wrap_gamma(g), wrap_beta(b)) for (g, b) in points]
             return run_energies_ibm_compiled(compiled_est, pts)
 
-        # Final sampling compiled separately (measurement circuit)
         compiled_sampler = compile_once_ibm(
             qc_sample,
             backend_name=args.backend_name,
@@ -237,7 +256,7 @@ def main() -> None:
             return run_counts_ibm_compiled(compiled_sampler, gamma_val=wrap_gamma(g), beta_val=wrap_beta(b))
 
     else:
-        # Local: objective is shot-based expectation from counts
+        # Local: objective uses shot-based expected energy from counts.
         def objective_batch(points: List[Tuple[float, float]]) -> List[float]:
             out: List[float] = []
             for (g, b) in points:
@@ -282,7 +301,7 @@ def main() -> None:
         if int(args.warmstart_grid) >= 2:
             g0s = make_grid(int(args.warmstart_grid), float(args.gamma_min), float(args.gamma_max))
             b0s = make_grid(int(args.warmstart_grid), float(args.beta_min), float(args.beta_max))
-            warm_best, warm_rows = grid_search_energy(objective_batch, g0s, b0s, batch_size=int(args.grid_batch))
+            warm_best, _warm_rows = grid_search_energy(objective_batch, g0s, b0s, batch_size=int(args.grid_batch))
             init_gamma = float(warm_best["gamma"])
             init_beta = float(warm_best["beta"])
             meta_extra["warmstart"] = {"grid": int(args.warmstart_grid), "gamma": init_gamma, "beta": init_beta}
@@ -315,7 +334,7 @@ def main() -> None:
             "objective": float(result["best_value"]),
         }
 
-        # Convert trace into rows compatible with save_grid_results
+        # Convert trace into rows compatible with save_grid_results (generic rows list)
         trace_rows = []
         for t in result["trace"]:
             trace_rows.append(
@@ -333,10 +352,22 @@ def main() -> None:
             )
 
     # -----------------------------
-    # Final sampling + stats (counts-based)
+    # Final sampling + stats + postprocess
     # -----------------------------
     counts = final_counts(best_params["gamma"], best_params["beta"])
     final_stats = energy_stats_from_counts(ising, counts)
+
+    postproc = None
+    if args.mixer == "xy_step":
+        clusters = problem_meta.get("clusters", None)
+        postproc = postprocess_counts_step_cluster(
+            counts,
+            ising=ising,
+            n_nodes=int(args.n_nodes),
+            n_steps=int(args.n_steps),
+            clusters=clusters,
+            bit_order=args.bit_order,
+        )
 
     best = {
         "gamma": float(best_params["gamma"]),
@@ -346,9 +377,12 @@ def main() -> None:
         "final_energy_std": float(final_stats["energy_std"]),
         "final_best_bitstring": str(final_stats["best_bitstring"]),
         "final_best_energy": float(final_stats["best_energy"]),
+        "feasible_rate": (None if postproc is None else float(postproc.feasible_rate)),
+        "best_feasible_bitstring": (None if postproc is None else postproc.best_feasible_bitstring),
+        "best_feasible_energy": (None if postproc is None else postproc.best_feasible_energy),
+        "best_feasible_chosen_nodes": (None if postproc is None else postproc.best_feasible_chosen_nodes),
     }
 
-    # Shared meta
     meta: Dict[str, Any] = {
         "mode": args.mode,
         "optimizer": args.optimizer,
@@ -356,16 +390,17 @@ def main() -> None:
         "shots": int(args.shots),
         "mixer": args.mixer,
         "ising_file": args.ising_file,
+        "problem_meta": args.problem_meta,
+        "bit_order": args.bit_order,
         "grid": int(args.grid),
         "gamma_range": [float(args.gamma_min), float(args.gamma_max)],
         "beta_range": [float(args.beta_min), float(args.beta_max)],
     }
     meta.update(meta_extra)
 
-    # Save
     paths = save_grid_results(outdir, meta=meta, ising=ising, rows=trace_rows, best=best, qc=qc_sample)
 
-    print("Best params:")
+    print("Best summary:")
     print(best)
     print(f"Saved CSV to:  {paths['csv']}")
     print(f"Saved JSON to: {paths['json']}")
