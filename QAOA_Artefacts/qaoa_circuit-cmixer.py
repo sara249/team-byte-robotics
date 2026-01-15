@@ -33,11 +33,6 @@ from qiskit import QuantumCircuit
 from qiskit.circuit import Parameter, ParameterVector
 
 
-# -----------------------------
-# Problem model
-# -----------------------------
-
-
 @dataclass(frozen=True)
 class IsingModel:
     """Ising cost model in Z-basis eigenvalues.
@@ -107,11 +102,6 @@ def qubo_terms_to_ising(
     J = {k: val for k, val in J.items() if val != 0.0}
 
     return IsingModel(n=n, h=h, J=J, offset=offset)
-
-
-# -----------------------------
-# Constraint specification (one-hot)
-# -----------------------------
 
 
 @dataclass(frozen=True)
@@ -190,11 +180,6 @@ def _prepare_one_hot_basis_state(
         return
 
     raise ValueError("choice must be 'first' or a mapping {partition_index: qubit}")
-
-
-# -----------------------------
-# Circuit layers
-# -----------------------------
 
 
 def add_cost_layer(qc: QuantumCircuit, ising: IsingModel, gamma: Parameter) -> None:
@@ -282,11 +267,6 @@ def add_xy_onehot_mixer_layer(
                 from qiskit.circuit.library import RYYGate
 
                 qc.append(RYYGate(2.0 * beta), [u, v])
-
-
-# -----------------------------
-# Public builders
-# -----------------------------
 
 
 def build_qaoa_circuit(
