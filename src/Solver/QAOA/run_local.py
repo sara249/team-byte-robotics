@@ -55,6 +55,19 @@ def run_counts_local(
         tqc = transpile(bound, backend=backend, optimization_level=1)
         result = backend.run(tqc, shots=int(shots)).result()
         return result.get_counts()
+    
+        """from qiskit_aer import AerSimulator  # type: ignore
+
+        n = bound.num_qubits
+        method = "matrix_product_state" if n > 30 else "automatic"
+        backend = AerSimulator(method=method)
+
+        # WICHTIG: nicht gegen backend-target transpilen (sonst coupling_map-limit)
+        tqc = transpile(bound, basis_gates=backend.configuration().basis_gates, optimization_level=1)
+
+        result = backend.run(tqc, shots=int(shots)).result()
+        return result.get_counts()"""
+        
 
     except ImportError:
         # Aer nicht installiert: Statevector nur für kleine n praktikabel
