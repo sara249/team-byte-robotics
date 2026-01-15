@@ -1,0 +1,14 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 2,
+  "n_steps": 2,
+  "clusters": [
+    [
+      1
+    ],
+    [
+      0
+    ]
+  ],
+  "source_file": "Dataset/RandomSampledSmall/88.tmp"
+}
