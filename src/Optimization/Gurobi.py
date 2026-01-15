@@ -114,7 +114,7 @@ def build_gtsp_model_from_instance(instance, env=None):
     return m, x, y
 
 
-def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, run=None, t0=None):
+def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, wandb_run=None):
     """
     Solve a GTSP instance with Gurobi using subtour-elimination callbacks.
     Builds the GTSP model, applies optional time/MIP gap limits, extracts the
@@ -153,6 +153,6 @@ def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, run=None, t0=None
     path_1based = [i + 1 for i in tour] + [tour[0] + 1]
 
     lower_bound = calculateLowerBoundSolutionCost(instance)
-    log_best_solution(run, "Gurobi", instance.dimension, int(best_cost)/lower_bound)
+    log_best_solution(wandb_run, "Gurobi", instance.dimension, int(best_cost)/lower_bound)
 
     return int(best_cost), path_1based

@@ -28,8 +28,7 @@ def optimize(gtsp_problems):
 
     for algo_name, algo_func in ALGORITHMS.items():
         group = config["group"]
-        run = initialize_run_wandb(config, algo_name, group)
-        t0 = time.time() 
+        wandb_run = initialize_run_wandb(config, algo_name, group)
 
         for problem in gtsp_problems:
             lowerBound = calculateLowerBoundSolutionCost(problem)
@@ -39,8 +38,8 @@ def optimize(gtsp_problems):
             # if algo_name == "GLNS":
             #     cost, sol = algo_func(inst_copy.filepath)
             # else:
-            #     cost, sol = algo_func(inst_copy, config, run, t0)
-            cost, sol = algo_func(inst_copy, config, run, t0)
+            #     cost, sol = algo_func(inst_copy, config, wandb_run)
+            cost, sol = algo_func(inst_copy, config, wandb_run)
 
             normalized_cost = cost  / lowerBound
 
@@ -49,6 +48,6 @@ def optimize(gtsp_problems):
 
         # Finish the run for this algorithm
 
-        run.finish()
+        wandb_run.finish()
 
     return algorithm_results

@@ -26,11 +26,9 @@ def generateRandomSolution(instance: GTSPInstance) -> List:
                 break
         if old == node:
             return generateRandomSolution(instance)
-    #solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
-    #solution = Randomizer.shuffle(solution)
     return solution
 
-def randomSearch(instance: GTSPInstance, config, run, t0) -> Tuple[int, List]:
+def randomSearch(instance: GTSPInstance, config, wandb_run) -> Tuple[int, List]:
     """
     Classical Random Search:
       - Ziehe ITERATION_LIMIT mal eine zufällige GTSP-Feasible-Lösung
@@ -49,7 +47,7 @@ def randomSearch(instance: GTSPInstance, config, run, t0) -> Tuple[int, List]:
             best_cost = candidate_cost
             best_solution = candidate
         
-        log_data_step(run, "Random Search", instance, i, best_cost/lowerBound)
+        log_data_step(wandb_run, "Random Search", instance, i, best_cost/lowerBound)
 
         if i % max(1, config["iteration_limit"] // 10) == 0:
             logging.debug(f"[RandomSearch] iter={i} best_cost={best_cost}")
@@ -58,16 +56,16 @@ def randomSearch(instance: GTSPInstance, config, run, t0) -> Tuple[int, List]:
         best_solution = generateRandomSolution(instance)
         best_cost = calculateSolutionCost(best_solution, instance)
     
-    log_best_solution(run, "Random Search", lowerBound, int(best_cost)/lowerBound)
+    log_best_solution(wandb_run, "Random Search", lowerBound, int(best_cost)/lowerBound)
     return int(best_cost), best_solution
 
 
-def OneShotRandom(instance: GTSPInstance, config, run, t0) -> Tuple[int, List[int]]:
+def OneShotRandom(instance: GTSPInstance, config, wandb_run) -> Tuple[int, List[int]]:
     """does not search, just generates a random solution and returns its cost"""
     solution = generateRandomSolution(instance)
     cost = calculateSolutionCost(solution, instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
-    log_data_step(run, "Stochastic Local Search", instance, 1, cost/lowerBound,)
+    log_data_step(wandb_run, "Stochastic Local Search", instance, 1, cost/lowerBound,)
     for i in range(int(config["iteration_limit"])):
-        log_best_solution(run, "Random Search", instance.dimension, cost/lowerBound)
+        log_best_solution(wandb_run, "Random Search", instance.dimension, cost/lowerBound)
     return cost, solution

@@ -74,7 +74,7 @@ def pick_neighbor(solution, instance, T, T0):
         return neighbour_replace_within_cluster(solution, instance)
 
 
-def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, list]:
+def simulatedAnnealing(instance: GTSPInstance, config, wandb_run) -> tuple[int, list]:
     # Initial solution: pick one node from each cluster and shuffle
     solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
     Randomizer.shuffle(solution)
@@ -115,10 +115,53 @@ def simulatedAnnealing(instance: GTSPInstance, config, run, t0) -> tuple[int, li
             best_cost = cost
             best_solution = solution.copy()
 
-        log_data_step(run, "Simulated Annealing", instance, i, best_cost / lowerBound, T)
+        log_data_step(wandb_run, "Simulated Annealing", instance, i, best_cost / lowerBound, T)
         all_costs.append((best_cost / lowerBound, i))
 
-    log_best_solution(run, "Simulated Annealing", instance.dimension, best_cost / lowerBound)
+    log_best_solution(wandb_run, "Simulated Annealing", instance.dimension, best_cost / lowerBound)
 
     return best_cost, best_solution
 
+def simulatedAnnealing_simple(
+    instance: GTSPInstance,
+    config,
+    wandb,
+    iteration_limit: int = 1000,
+    initial_temperature: float = 200,
+):
+    # Initial solution: pick one node from each cluster and shuffle
+    solution = [Randomizer.choice(cluster) for cluster in instance.gtsp_set_section]
+    Randomizer.shuffle(solution)
+
+    # Fix the start node
+    start_node = solution[0]
+
+    cost = calculateSolutionCost(solution, instance)
+
+    best_cost = cost
+    best_solution = solution.copy()
+
+    T0 = initial_temperature
+
+    for i in range(1, iteration_limit + 1):
+        # Logarithmic cooling schedule
+        T = max(T0 / math.log(1 + i), 1e-6)
+
+        # Generate neighbor while respecting fixed start node
+        neighbor = pick_neighbor(solution, instance, T, T0)
+        neighbor[0] = start_node
+
+        neighbor_cost = calculateSolutionCost(neighbor, instance)
+
+        # Metropolis criterion
+        delta = neighbor_cost - cost
+        if delta < 0 or Randomizer.rand() < math.exp(-delta / T):
+            solution = neighbor
+            cost = neighbor_cost
+
+        # Update best solution
+        if cost < best_cost:
+            best_cost = cost
+            best_solution = solution.copy()
+
+    return best_solution, best_cost

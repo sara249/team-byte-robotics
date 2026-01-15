@@ -4,8 +4,6 @@ from typing import List
 import re
 from Util.Dataclasses import GTSPInstance
 
-
-
 def parseHeader(lines: List) -> dict:
     header = {}
     for line in lines:
@@ -39,7 +37,6 @@ def parseMatrixUpperRow(lines: List[str], dimension: int) -> List[List[int]]:
         if not re.match(r"^\s*[-\d]", line):
             nextIdx = idx
             break
-
     middle_lines = lines[edge_idx + 1:nextIdx]
 
     flat_weights: List[int] = []
@@ -117,15 +114,15 @@ def convertDegreesToRadians(x: float) -> float:
         return math.pi * (deg + 5.0 * minutes / 3.0) / 180.0
 
 def coordsToMatrix(coords: List[tuple[float, float]]):
-    rad_coords = [(convertDegreesToRadians(lattitude), convertDegreesToRadians(longitude)) for lattitude, longitude in coords]
-    n = len(rad_coords)
+    coords = [(convertDegreesToRadians(lattitude), convertDegreesToRadians(longitude)) for lattitude, longitude in coords]
+    n = len(coords)
     RRR = 6378.388
 
     matrix: List[List[int]] = [[0] * n for _ in range(n)]
     for i in range(n):
-        lat_i, lon_i = rad_coords[i]
+        lat_i, lon_i = coords[i]
         for j in range(i + 1, n):
-            lat_j, lon_j = rad_coords[j]
+            lat_j, lon_j = coords[j]
             q1 = math.cos(lon_i - lon_j)
             q2 = math.cos(lat_i - lat_j)
             q3 = math.cos(lat_i + lat_j)
@@ -134,7 +131,7 @@ def coordsToMatrix(coords: List[tuple[float, float]]):
             matrix[j][i] = dij
     return matrix
 
-def coordsToMatrix_ATT(coords: List[tuple[float, float]]):
+def coordsToMatrixATT(coords: List[tuple[float, float]]):
     n = len(coords)
     matrix = [[0]*n for _ in range(n)]
     for i in range(n):
@@ -148,7 +145,7 @@ def coordsToMatrix_ATT(coords: List[tuple[float, float]]):
 
     return matrix
 
-def coordsToMatrix_EUC2D(coords: List[tuple[float, float]]):
+def coordsToMatrixEuclidean(coords: List[tuple[float, float]]):
     n = len(coords)
     matrix: List[List[int]] = [[0] * n for _ in range(n)]
 
@@ -172,6 +169,7 @@ def readInstance(path: Path) -> GTSPInstance | None:
     edge_format = header.get("EDGE_WEIGHT_FORMAT", "")
     dim = int(header["DIMENSION"])
 
+    # This file is oriented by the parse_print-jl file of the GLNS internal instance parser. See there for more details.
     if "EXPLICIT" in edge_type and "FULL_MATRIX" in edge_format:
         matrix = parseMatrix(lines, dim)
 
@@ -185,10 +183,10 @@ def readInstance(path: Path) -> GTSPInstance | None:
         matrix = coordsToMatrix(coordsToList(lines, dim))
 
     elif "ATT" in edge_type:
-        matrix = coordsToMatrix_ATT(coordsToList(lines, dim))
+        matrix = coordsToMatrixATT(coordsToList(lines, dim))
 
     elif "EUC_2D" in edge_type:
-        matrix = coordsToMatrix_EUC2D(coordsToList(lines, dim))
+        matrix = coordsToMatrixEuclidean(coordsToList(lines, dim))
 
     else:
         print("FAILED TO READ: ", path)
