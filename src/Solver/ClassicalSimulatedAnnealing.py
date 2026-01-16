@@ -5,9 +5,9 @@ from .SolverInterface import SolverInterface
 
 class ClassicalSimulatedAnnealing(SolverInterface):
 
-    def solve(self, instance, penalty, config, wandb_run):
+    def solve(self, instance, penalty, config):
         start = time.time()
-        tour, cost = simulatedAnnealing_simple(instance, config, wandb_run)
+        tour, cost = simulatedAnnealing(instance, config)
         classical_time = time.time() - start
         quantum_time = 0
         return tour, cost, classical_time, quantum_time

@@ -12,7 +12,7 @@ from .SolverInterface import SolverInterface
 
 
 class NoonBeanTSPSolver(SolverInterface):
-    def solve(self, instance, penalty, config, wandb_run):
+    def solve(self, instance, penalty, config):
         distance_matrix = transform_instance(instance)
         QUBO = build_tsp_qubo(distance_matrix, penalty)
 
