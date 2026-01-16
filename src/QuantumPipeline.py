@@ -40,8 +40,8 @@ def runPipeline():
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
-    # cap at 1 instance
-    gtsp_problems = gtsp_problems[:1]
+    #cap at 1 instance
+    #gtsp_problems = gtsp_problems[:4]
 
 
     solvers = [
@@ -107,19 +107,31 @@ def runPipeline():
 
     return results
 
-if __name__=="__main__":
+if __name__ == "__main__":
     Randomizer.setSeed(5)
     config = load_config()
     group = config["group"]
     justPlot = False
+
+    # Base results folder for this group (relative to current working directory)
+    results_folder = Path("results") / group
+    results_folder.mkdir(parents=True, exist_ok=True)  # ensure folder exists
+
+    results_file = results_folder / "QuantumPipelineResults.csv"
+
     if justPlot:
-        plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
-        plot_runtime("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
+        plot_normalized_costs(results_file.name, results_folder)
+        plot_runtime(results_file.name, results_folder)
     else:
         results = runPipeline()
-        if (Path(__file__).parent.parent / "results" / "QuantumPipelineResults.csv").is_file():
-            (Path(__file__).parent.parent / "results" / "QuantumPipelineResults.csv").unlink(missing_ok=True)
-        saveResults(results, filename=f"{group}/QuantumPipelineResults.csv")
-        #print(readResults(filename="QuantumPipelineResults.csv"))
-        plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
-        plot_runtime("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
+
+        # Remove old results file if it exists
+        if results_file.is_file():
+            results_file.unlink(missing_ok=True)
+
+        # Save new results
+        saveResults(results, location=results_folder, filename="QuantumPipelineResults.csv")
+
+        # Plot results
+        plot_normalized_costs("QuantumPipelineResults.csv", results_folder)
+        plot_runtime("QuantumPipelineResults.csv", results_folder)
