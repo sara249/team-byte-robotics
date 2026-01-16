@@ -1,6 +1,7 @@
 import time
 
 from dimod import SimulatedAnnealingSampler
+from luna_quantum import LunaSolve
 import numpy as np
 import dimod
 from dwave.samplers import TabuSampler
@@ -9,36 +10,42 @@ from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
 from Util.Dataclasses import calculateSolutionCost
 from Util.Randomizer import Randomizer
 from .SolverInterface import SolverInterface
-
+from luna_quantum.algorithms import QBSolvLikeQpu
+from luna_quantum.algorithms import QuantumAnnealing
 class DirectGTSPQuboSolver(SolverInterface):
 
     def solve(self, instance, penalty, config, wandb_run):
+
+        time_start = time.time()
         Q = build_gtsp_qubo(instance)
-        n = Q.shape[0]
-        Q_dict = {(i, j): Q[i, j] for i in range(n) for j in range(i, n) if Q[i, j] != 0}
+        solution, lunaTime = SolverInterface.sampleWithLunaQuantum(Q)
 
-        bqm = dimod.BinaryQuadraticModel.from_qubo(Q_dict)
-        sampler = TabuSampler()
-        start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=SolverInterface.reads, seed = Randomizer.getSeed())
-        classical_time = time.time() - start
 
-        best = sampleset.first
-        x = np.array([best.sample[i] for i in range(n)])
+        tour = self.decode_tour(solution, instance)
+        time_end = time.time()
 
-        tour = self.decodeTour(x, instance)
         cost = calculateSolutionCost(tour, instance)
 
-        quantum_time = 0
+        quantum_time = lunaTime
 
-        return tour, cost, classical_time, quantum_time
+        return tour, cost, time_end - time_start - quantum_time, quantum_time
 
     @staticmethod
-    def decodeTour(x, instance):
+    def decode_tour(solution, instance):
+        """
+        Decodes your GTSP encoding from build_gtsp_qubo():
+          idx(step, node) = step * N + node
+        Returns: tour (list of node indices, length K)
+        """
         N = instance.dimension
         K = instance.gtsp_sets
+
+        bits = [int(b) for b in solution.samples[solution.best_sample_idx]]  # length N*K
+
         tour = []
-        for k in range(K):
-            row = x[k * N:(k + 1) * N]
-            tour.append(int(np.argmax(row)))
+        for step in range(K):
+            row = bits[step * N: (step + 1) * N]
+            chosen = row.index(1)  # assumes exactly one 1 per step
+            tour.append(chosen)
+
         return tour

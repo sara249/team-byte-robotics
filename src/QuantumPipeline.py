@@ -34,12 +34,13 @@ def runPipeline():
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
-    #gtsp_problems = gtsp_problems[80:100]
+    gtsp_problems = gtsp_problems[80:85]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
-        DirectGTSPQuboSolver(),
         ClusterDynProgSolver(),
-        NoonBeanTSPSolver(),  # Has fatal Bug
+        NoonBeanTSPSolver(),
+        DirectGTSPQuboSolver(),
+
 
         ClassicalLocalSearch(),
     ]
@@ -82,7 +83,8 @@ def runPipeline():
                     "valid": valid,
                     "error": None,
                     "classical_time": classical_time,
-                    "quantum_time": quantum_time
+                    "quantum_time": quantum_time,
+                    "tour": tour,
                 })
 
             except Exception as e:
@@ -97,8 +99,9 @@ def runPipeline():
                     "normalized_cost": None,
                     "valid": False,
                     "error": str(e),
-                    "classical_time": classical_time,
-                    "quantum_time": quantum_time
+                    "classical_time": 0,
+                    "quantum_time": 0,
+                    "tour": [],
                 })
 
     return results
