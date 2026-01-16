@@ -34,14 +34,12 @@ def runPipeline():
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
-    gtsp_problems = gtsp_problems[80:85]
+    gtsp_problems = gtsp_problems[0:3]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
         ClusterDynProgSolver(),
         NoonBeanTSPSolver(),
         DirectGTSPQuboSolver(),
-
-
         ClassicalLocalSearch(),
     ]
 

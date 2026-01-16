@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from contextlib import redirect_stderr, redirect_stdout
 import os
 import time
 from typing import Tuple, Dict, Any, Optional
@@ -17,6 +18,10 @@ from luna_quantum import Vtype
 
 from Util.Randomizer import Randomizer
 
+
+class DevNull:
+    def write(self, *_): pass
+    def flush(self): pass
 
 class SolverInterface(ABC):
     INF = 10 ** 9
@@ -58,8 +63,9 @@ class SolverInterface(ABC):
             initial_states_generator='random'
         )
         time_start = time.time()
-        solve_job = algorithm.run(model, name="qubo_solve")
-        solution = solve_job.result()
+        with redirect_stdout(DevNull()):
+            solve_job = algorithm.run(model, name="qubo_solve")
+            solution = solve_job.result()
         #print(solution)
         time_diff = time.time() - time_start
         return solution, time_diff
