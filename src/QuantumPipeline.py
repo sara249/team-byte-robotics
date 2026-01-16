@@ -3,13 +3,12 @@ from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
-from Plotting.LogWandb import initialize_run_wandb
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
-from Solver.EdgeBasedQAOASolver import EdgeBasedQAOASolver
+from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.ConfigLoader import load_config
 
@@ -25,29 +24,31 @@ def runPipeline():
     group = config["group"]
 
     gtsp_problems = [
-        readInstance(path)
+        inst
         for path in dataset_path.rglob("*.tmp")
-        if readInstance(path) is not None
+        if (inst := readInstance(path)) is not None
+    ]
+
+    # keep only small instances
+    gtsp_problems = [
+        inst for inst in gtsp_problems
+        if inst.dimension <= 4
     ]
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
+
 
     solvers = [
         #DirectGTSPQuboSolver(),
         #NoonBeanTSPSolver(),  # Has fatal Bug
         #ClusterDynProgSolver(),
         ClassicalSimulatedAnnealing(),
-        EdgeBasedQAOASolver()
+        DirectGTSPQAOASolver()
     ]
 
     results = []
 
     for solver in solvers:
-        wandb_run = initialize_run_wandb(
-        config,
-        solver.__class__.__name__,
-        group,
-    ) # TODO check that WandB is logging correctly, implement logs for new quantum solvers
         for instance in tqdm(
             gtsp_problems,
             desc=f"Solving GTSP instances with {solver.__class__.__name__}",
@@ -63,7 +64,7 @@ def runPipeline():
             )
 
             try:
-                tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config, wandb_run)
+                tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
                 valid = validateSolution(tour, instance)
 
                 results.append({
