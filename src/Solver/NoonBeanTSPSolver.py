@@ -26,7 +26,7 @@ class NoonBeanTSPSolver(SolverInterface):
         time_end = time.time()
         cost = calculateSolutionCost(gtsp_tour, instance)
 
-        return gtsp_tour, cost, time_end - time_start - quantum_time, lunaTime
+        return gtsp_tour, cost, time_end - time_start - lunaTime, lunaTime
 
     @staticmethod
     def decode_tour(solution, instance):
