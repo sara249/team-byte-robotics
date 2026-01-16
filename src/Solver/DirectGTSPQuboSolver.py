@@ -15,6 +15,7 @@ from luna_quantum.algorithms import QuantumAnnealing
 class DirectGTSPQuboSolver(SolverInterface):
 
     def solve(self, instance, penalty, config):
+        time_start = time.time()
         Q = build_gtsp_qubo(instance)
         solution, lunaTime = SolverInterface.sampleWithLunaQuantum(Q)
 
@@ -27,6 +28,7 @@ class DirectGTSPQuboSolver(SolverInterface):
         quantum_time = lunaTime
 
         return tour, cost, time_end - time_start - quantum_time, quantum_time
+
 
     @staticmethod
     def decode_tour(solution, instance):
