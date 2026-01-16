@@ -8,8 +8,9 @@ import dimod
 from dns.dnssecalgs import algorithms
 from dwave.samplers import TabuSampler
 from luna_quantum import LunaSolve, translator
+from luna_quantum.client.schemas.qpu_token.qpu_token import GroupQpuToken
 from luna_quantum.solve.parameters.algorithms import SimulatedAnnealing
-from luna_quantum.solve.parameters.backends import DWave
+from luna_quantum.solve.parameters.backends import DWave, DWaveQpu
 from Util.Dataclasses import GTSPInstance
 from luna_quantum.algorithms import TabuSearch
 import numpy as np
@@ -47,27 +48,53 @@ class SolverInterface(ABC):
     ):
         model = QuboTranslator.to_aq(QUBO, name="QUBO", vtype=Vtype.Binary)
         LunaSolve.authenticate(os.environ["LUNA_API_KEY"])
+        group_qpu_token = GroupQpuToken(name="D-Wave-QuCUN-11-2025-until-10-2026-50-hours-per-month-Robotics")
+        backend = DWaveQpu(token=group_qpu_token)
+        from luna_quantum.algorithms import QuantumAnnealing
 
-        algorithm = TabuSearch(
+        algorithm = QuantumAnnealing(
+            #backend=backend,
             backend=None,
-            num_reads=None,
-            tenure=None,
-            timeout=100,
-            seed=Randomizer.getSeed(),
-            num_restarts=1000,
-            energy_threshold=None,
-            coefficient_z_first=None,
-            coefficient_z_restart=None,
-            lower_bound_z=None,
-            initial_states=None,
-            initial_states_generator='random'
+            anneal_offsets=None,
+            anneal_schedule=None,
+            annealing_time=None,
+            auto_scale=None,
+            fast_anneal=False,
+            flux_biases=None,
+            flux_drift_compensation=True,
+            h_gain_schedule=None,
+            initial_state=None,
+            max_answers=None,
+            num_reads=1,
+            programming_thermalization=None,
+            readout_thermalization=None,
+            reduce_intersample_correlation=False,
+            reinitialize_state=None
         )
         time_start = time.time()
-        with redirect_stdout(DevNull()):
-            solve_job = algorithm.run(model, name="qubo_solve")
-            solution = solve_job.result()
+
+        #with redirect_stdout(DevNull()), redirect_stderr(DevNull()):
+        solve_job = algorithm.run(model, name="Quantum_qubo_solve")
+        solution = solve_job.result()
+        print("STATUS:", getattr(solve_job, "status", None))
+        print("ERROR:", getattr(solve_job, "error", None))
+        print("TIMELINE:", getattr(solve_job, "timeline", None))
+
+        if not luna_has_samples(solution):
+            print("No valid samples returned (job failed / timed out / invalid model).")
         #print(solution)
         time_diff = time.time() - time_start
         return solution, time_diff
 
 
+def luna_has_samples(solution) -> bool:
+    if solution is None:
+        return False
+    samples = getattr(solution, "samples", None)
+    if samples is None:
+        return False
+    try:
+        return len(samples) > 0
+    except TypeError:
+        # samples exists but isn't a sized container
+        return True
