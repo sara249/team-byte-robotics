@@ -8,8 +8,13 @@ from Util.Randomizer import Randomizer
 
 
 def generateRandomGTSP(name: str) -> GTSPInstance:
-    dimension = Randomizer.randInt(2, 20)
-    numOfSets = Randomizer.randInt(2, min(20, dimension))
+    maxdimension = 20
+    dimension = Randomizer.randInt(3, maxdimension)
+
+    minRatio = 0.25  # for dimension = 5 => 0.7 else for dimension = 20 => 0.25
+    minNumOfSets = max(2, int(dimension * minRatio))
+    maxNumOfSets = Randomizer.randInt(minNumOfSets, dimension - 1)
+    numOfSets = Randomizer.randInt(minNumOfSets, maxNumOfSets)
 
     gtsp_set_section: List[List[int]] = [[] for _ in range(numOfSets)]
 
@@ -49,5 +54,5 @@ def generateRandomGTSP(name: str) -> GTSPInstance:
 
 if __name__ == '__main__':
     Randomizer.setSeed(0)
-    for i in range(100):
-        writeInstance(generateRandomGTSP(str(i)),  Path(__file__).parent.parent.parent / "Dataset" / "RandomSampledSmall" / (str(i) + ".tmp"))
+    for i in range(10):
+        writeInstance(generateRandomGTSP(str(i)),  Path(__file__).parent.parent.parent / "Dataset" / "Annealing_instances" / (str(i) + ".tmp"))
