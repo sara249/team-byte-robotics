@@ -131,3 +131,39 @@ def stochasticLocalSearch(instance: GTSPInstance, config, wandb_run) -> tuple[in
     # Return the solutions cost and the solution
     return cost, solution
 
+def stochasticLocalSearch_simple(instance: GTSPInstance) -> tuple[int, list]:
+    # Initialise the solver
+    solution =  generateRandomSolution(instance)
+    cost = calculateSolutionCost(solution, instance)
+    lowerBound = calculateLowerBoundSolutionCost(instance)
+    best_cost = cost
+    mutationStrength = 1
+
+    # iteratively compare and generate other solution
+    for i in range(1000):
+        #neighbor = generateRandomSolution(instance)
+        if mutationStrength > instance.dimension:
+            mutationStrength = instance.dimension
+        if mutationStrength < 1:
+            mutationStrength = 1
+
+        for _ in range(int(mutationStrength)):
+            if Randomizer.randInt(0, 1) == 0:
+                neighbor =  swapNodeInCluster(solution, instance)
+                validateSolution(neighbor, instance)
+            else:
+                neighbor = swapClusters(solution, instance)
+                #print(instance.name)
+                validateSolution(neighbor, instance)
+
+
+        neighbor_cost = calculateSolutionCost(neighbor, instance)
+        if neighbor_cost <= cost:
+            solution = neighbor
+            cost = neighbor_cost
+            mutationStrength *= 2
+        else:
+            mutationStrength = mutationStrength/2
+        best_cost = min(best_cost, cost)
+    # Return the solutions cost and the solution
+    return cost, solution

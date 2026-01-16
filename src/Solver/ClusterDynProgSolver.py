@@ -7,6 +7,8 @@ import numpy as np
 
 from QuantumOptimization.QUBO_TSP import build_tsp_qubo_alternative
 from Util.Randomizer import Randomizer
+from .DirectGTSPQuboSolver import DirectGTSPQuboSolver
+from .NoonBeanTSPSolver import NoonBeanTSPSolver
 from .SolverInterface import SolverInterface
 
 
@@ -18,25 +20,38 @@ class ClusterDynProgSolver(SolverInterface):
     """
 
     def solve(self, instance, penalty, config):
-
         # Solve cluster-order via TSP-QUBO
-        Q, weightMatrix = self.build_cluster_tsp_qubo(instance, penalty)
-        bqm = dimod.BinaryQuadraticModel.from_qubo(Q)
-        sampler = SimulatedAnnealingSampler()
         start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=1, num_sweeps=1000, seed = Randomizer.getSeed())
-
-        best = sampleset.first
+        Q, weightMatrix = self.build_cluster_tsp_qubo(instance, penalty)
+        solution, lunaTime = SolverInterface.sampleWithLunaQuantum(Q)
 
         # decode cluster order (tour over clusters 0..K-1)
-        cluster_order, _ = self.decode_tour(best.sample, weightMatrix)
-
+        cluster_order = self.decode_tour(solution, len(weightMatrix))
         # DP picks concrete nodes for that cluster order
         gtsp_tour, gtsp_cost = self.solve_gtsp_dp(cluster_order, instance)
+        time_end = time.time()
+        return gtsp_tour, gtsp_cost, time_end - start - lunaTime, lunaTime
 
-        classical_time = time.time() - start
-        quantum_time = 0
-        return gtsp_tour, gtsp_cost, classical_time, quantum_time
+
+    @staticmethod
+    def decode_tour(solution, num_nodes):
+        """
+        Decodes your GTSP encoding from build_gtsp_qubo():
+          idx(step, node) = step * N + node
+        Returns: tour (list of node indices, length K)
+        """
+        N = num_nodes
+
+        bits = [int(b) for b in solution.samples[solution.best_sample_idx]]  # length N*K
+
+        tour = []
+        for step in range(N):
+            row = bits[step * N: (step + 1) * N]
+            chosen = row.index(1)  # assumes exactly one 1 per step
+            tour.append(chosen)
+
+        return tour
+
 
     @staticmethod
     def build_cluster_tsp_qubo(instance, penalty):

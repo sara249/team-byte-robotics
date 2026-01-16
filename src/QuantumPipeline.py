@@ -1,9 +1,11 @@
+import copy
 
 from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
+from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
@@ -21,6 +23,7 @@ from pathlib import Path
 def runPipeline():
     config = load_config()
     dataset_path = Path(__file__).parent.parent / "Dataset"/"RandomSampledSmall"
+    #dataset_path = Path(__file__).parent.parent / "Dataset"/"GTSPLIB"
     group = config["group"]
 
     gtsp_problems = [
@@ -81,7 +84,8 @@ def runPipeline():
                     "valid": valid,
                     "error": None,
                     "classical_time": classical_time,
-                    "quantum_time": quantum_time
+                    "quantum_time": quantum_time,
+                    "tour": tour,
                 })
 
             except Exception as e:
@@ -96,8 +100,9 @@ def runPipeline():
                     "normalized_cost": None,
                     "valid": False,
                     "error": str(e),
-                    "classical_time": classical_time,
-                    "quantum_time": quantum_time
+                    "classical_time": 0,
+                    "quantum_time": 0,
+                    "tour": [],
                 })
 
     return results
