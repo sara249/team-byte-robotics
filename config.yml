@@ -1,7 +1,7 @@
 seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "Test"
+group: "TestSara"
 
 simulated_annealing:
   initial_temperature: 200

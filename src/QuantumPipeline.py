@@ -37,6 +37,9 @@ def runPipeline():
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
+    # cap at 1 instance
+    gtsp_problems = gtsp_problems[:1]
+
 
     solvers = [
         #DirectGTSPQuboSolver(),
@@ -101,6 +104,8 @@ def runPipeline():
 
 if __name__=="__main__":
     Randomizer.setSeed(5)
+    config = load_config()
+    group = config["group"]
     justPlot = False
     if justPlot:
         plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
@@ -109,7 +114,7 @@ if __name__=="__main__":
         results = runPipeline()
         if (Path(__file__).parent.parent / "results" / "QuantumPipelineResults.csv").is_file():
             (Path(__file__).parent.parent / "results" / "QuantumPipelineResults.csv").unlink(missing_ok=True)
-        saveResults(results, filename="QuantumPipelineResults.csv")
+        saveResults(results, filename=f"{group}/QuantumPipelineResults.csv")
         #print(readResults(filename="QuantumPipelineResults.csv"))
         plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
         plot_runtime("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
