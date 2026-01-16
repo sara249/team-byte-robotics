@@ -1,15 +1,16 @@
-seed: 1
+#seed: 1
 #dataset_path: "Dataset/GTSPLIB"
-iteration_limit: 1000
-group: "TestSara"
+#iteration_limit: 1000
+group: "TestSara1"
+useRealIBMQ: False #Set to false to use Simulator, set to true to use real IBM Quantum hardware
 
 simulated_annealing:
   initial_temperature: 200
 
-algorithms:
-  - Stochastic Local Search
-  - Simulated Annealing
-  - Random Search
-  - Random Sampling
+#algorithms:
+ # - Stochastic Local Search
+ # - Simulated Annealing
+ # - Random Search
+ # - Random Sampling
 #  - GLNS
 #  - Gurobi

@@ -14,6 +14,7 @@ from qiskit_algorithms.optimizers import SPSA
 
 # Classical baseline / utilities
 from Optimization.SimulatedAnnealing import simulatedAnnealing
+from QuantumOptimization.IBMQuantumBackend import get_backend
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.ConfigLoader import load_config
 
@@ -248,7 +249,7 @@ def cost_func_estimator(params, ansatz, hamiltonian, estimator):
 # ============================================================
 # Main QAOA execution routine
 # ============================================================
-def run_tsp_qaoa(gtsp_instance, distance_matrix, reps, penalty_g, shots):
+def run_tsp_qaoa(gtsp_instance, distance_matrix, useRealIBMQ, reps, penalty_g, shots):
 
     # Build GTSP Hamiltonian
     H, edge_to_qubit, node_to_qubit, num_qubits = build_gtsp_hamiltonian(
@@ -264,7 +265,8 @@ def run_tsp_qaoa(gtsp_instance, distance_matrix, reps, penalty_g, shots):
     circuit.measure_all()
 
     # Transpile circuit for simulator backend
-    backend = AerSimulator()
+    backend = get_backend(useRealIBMQ) 
+    #backend = AerSimulator()
     pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
     candidate_circuit = pm.run(circuit)
 
@@ -324,11 +326,12 @@ def run_tsp_qaoa(gtsp_instance, distance_matrix, reps, penalty_g, shots):
 # ============================================================
 # Convenience wrapper
 # ============================================================
-def directGTSPQAOAAgrorithm(instance, penalty):
+def directGTSPQAOAAgrorithm(instance, penalty, useRealIBMQ):
 
     tour, cost = run_tsp_qaoa(
         instance,
         instance.edge_weights,
+        useRealIBMQ,
         reps=5,
         penalty_g=penalty,
         shots=2000
@@ -384,13 +387,14 @@ if __name__ == "__main__":
     )
 
     config = load_config()
+    useRealIBMQ = config["useRealIBMQ"]
 
     # Penalty chosen as sum of all finite edge weights
     penalty = sum(
         w for row in instance2.edge_weights for w in row if w < 1e18
     )
 
-    tour, cost = directGTSPQAOAAgrorithm(instance2, penalty)
+    tour, cost = directGTSPQAOAAgrorithm(instance2, penalty, useRealIBMQ)
     print("Final tour QAOA:", tour)
     print("Final tour cost QAOA:", cost)
 
