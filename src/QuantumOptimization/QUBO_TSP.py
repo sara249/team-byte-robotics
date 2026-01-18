@@ -4,6 +4,9 @@ import neal
 
 import itertools
 
+import numpy as np
+
+
 def build_tsp_qubo_alternative(D, lam):
     """
     QUBO for TSP with variables x_{i,j}:
@@ -17,16 +20,14 @@ def build_tsp_qubo_alternative(D, lam):
       - Each position is occupied by exactly one city
     """
     N = len(D)
-    QUBO = {}
 
-    def v(i, j):
-        return f"x_{i}_{j}"
+    # same style as GTSP: dense matrix
+    QUBO = np.zeros((N * N, N * N), dtype=float)
 
-    def add(a, b, val):
-        if (a, b) in QUBO:
-            QUBO[(a, b)] += val
-        else:
-            QUBO[(a, b)] = val
+    def idx(city, position):
+        # row-major flattening: (position block) then city
+        # consistent with GTSP's idx(step, node) = step*N + node
+        return position * N + city
 
     # --------------------------------------------------
     # Cost term: tour length
@@ -36,31 +37,37 @@ def build_tsp_qubo_alternative(D, lam):
         for u in range(N):
             for w in range(N):
                 if u != w:
-                    add(v(u, j), v(w, jp), D[u][w])
+                    QUBO[idx(u, j), idx(w, jp)] += D[u][w]
 
     # --------------------------------------------------
     # Constraint 1: each city exactly once
+    #   sum_j x_{i,j} = 1
     # --------------------------------------------------
     for i in range(N):
         # linear terms
         for j in range(N):
-            add(v(i, j), v(i, j), -lam)
+            QUBO[idx(i, j), idx(i, j)] += -lam
 
         # quadratic terms
         for j, k in itertools.combinations(range(N), 2):
-            add(v(i, j), v(i, k), 2 * lam)
+            a = idx(i, j)
+            b = idx(i, k)
+            QUBO[min(a, b), max(a, b)] += 2 * lam
 
     # --------------------------------------------------
     # Constraint 2: each position exactly once
+    #   sum_i x_{i,j} = 1
     # --------------------------------------------------
     for j in range(N):
         # linear terms
         for i in range(N):
-            add(v(i, j), v(i, j), -lam)
+            QUBO[idx(i, j), idx(i, j)] += -lam
 
         # quadratic terms
         for i, k in itertools.combinations(range(N), 2):
-            add(v(i, j), v(k, j), 2 * lam)
+            a = idx(i, j)
+            b = idx(k, j)
+            QUBO[min(a, b), max(a, b)] += 2 * lam
 
     return QUBO
 

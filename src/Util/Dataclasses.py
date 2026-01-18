@@ -57,7 +57,44 @@ def validateSolution(solution: List, instance: GTSPInstance) -> bool:
             raise ValueError(f"Cluster {cluster} is not represented in the solution {solution}.", instance.name)
 
 
+    if len(solution) == 0:
+        raise ValueError("Empty solution is not a valid tour.", instance.name)
 
+    succ = {}
+    for i in range(len(solution)):
+        u = solution[i]
+        v = solution[(i + 1) % len(solution)]
+        succ[u] = v
+
+    start = solution[0]
+    seen_cycle = set()
+    cur = start
+
+    # Walk exactly len(solution) steps
+    for _ in range(len(solution)):
+        if cur in seen_cycle:
+            raise ValueError(
+                f"Tour closes too early (subcycle detected). Seen={seen_cycle}, start={start}",
+                instance.name
+            )
+        seen_cycle.add(cur)
+        cur = succ[cur]
+
+    # After exactly N steps, we must be back at start
+    if cur != start:
+        raise ValueError(
+            f"Tour does not return to start after full traversal. Ended at {cur}, expected {start}.",
+            instance.name
+        )
+
+    # And the cycle must include every node in the solution
+    if seen_cycle != set(solution):
+        missing = set(solution) - seen_cycle
+        extra = seen_cycle - set(solution)
+        raise ValueError(
+            f"Solution is not one single cycle over all nodes. Missing={missing}, Extra={extra}",
+            instance.name
+        )
 
 
     return True

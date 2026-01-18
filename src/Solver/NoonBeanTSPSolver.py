@@ -14,22 +14,38 @@ from .SolverInterface import SolverInterface
 
 class NoonBeanTSPSolver(SolverInterface):
     def solve(self, instance, penalty, config, wandb_run):
+
+        time_start = time.time()
         distance_matrix = NoonBeanTSPSolver.build_noonbean_weightmatrix(instance)
         QUBO = build_tsp_qubo_alternative(distance_matrix, penalty)
 
-        bqm = dimod.BinaryQuadraticModel.from_qubo(QUBO)
-        sampler = TabuSampler()
-        start = time.time()
-        sampleset = sampler.sample(bqm, num_reads=SolverInterface.reads,  seed = Randomizer.getSeed())
-        classical_time = time.time() - start
-        quantum_time = 0
-        best = sampleset.first
+        solution, lunaTime = SolverInterface.sampleWithLunaQuantum(QUBO)
 
-        tsp_tour, _ = self.decode_tour(best.sample, distance_matrix)
+        tsp_tour = self.decode_tour(solution, instance)
         gtsp_tour = self.project_to_gtsp(tsp_tour, instance)
+        time_end = time.time()
         cost = calculateSolutionCost(gtsp_tour, instance)
 
-        return gtsp_tour, cost, classical_time, quantum_time
+        return gtsp_tour, cost, time_end - time_start - lunaTime, lunaTime
+
+    @staticmethod
+    def decode_tour(solution, instance):
+        """
+        Decodes your GTSP encoding from build_gtsp_qubo():
+          idx(step, node) = step * N + node
+        Returns: tour (list of node indices, length K)
+        """
+        N = instance.dimension
+
+        bits = [int(b) for b in solution.samples[solution.best_sample_idx]]  # length N*K
+
+        tour = []
+        for step in range(N):
+            row = bits[step * N: (step + 1) * N]
+            chosen = row.index(1)  # assumes exactly one 1 per step
+            tour.append(chosen)
+
+        return tour
 
     @staticmethod
     def project_to_gtsp(tour, instance):
