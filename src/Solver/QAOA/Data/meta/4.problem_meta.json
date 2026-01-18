@@ -1,25 +1,16 @@
 {
   "encoding_type": "direct_gtsp_step",
-  "n_nodes": 9,
-  "n_steps": 4,
+  "n_nodes": 4,
+  "n_steps": 2,
   "clusters": [
     [
-      1,
-      5
-    ],
-    [
-      7,
       2,
-      4
-    ],
-    [
-      8,
       0
     ],
     [
       3,
-      6
+      1
     ]
   ],
-  "source_file": "Dataset/RandomSampledSmall/4.tmp"
+  "source_file": "Dataset/QAOA_instances/4.tmp"
 }
