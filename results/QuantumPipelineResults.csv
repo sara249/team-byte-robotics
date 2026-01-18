@@ -1,5 +1,2 @@
 instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour
-20,12,2,DirectGTSPQuboSolver,1013,24,42.208333333333336,True,,0.7110373973846436,10.437482118606567,"[4, 6]"
-20,12,2,ClusterDynProgSolver,64,24,2.6666666666666665,True,,0.8132784366607666,11.586635112762451,"[7, 6]"
-20,12,2,NoonBeanTSPSolver,1235,24,51.458333333333336,True,,0.7079555988311768,116.39885592460632,"[11, 1]"
-20,12,2,ClassicalLocalSearch,472,24,19.666666666666668,True,,0.44724082946777344,0.0,"[2, 4]"
+20,12,2,QAOAGTSPSolver,,24,,False,"('Cluster [11, 0, 2, 3, 6] is not represented in the solution [].', '20')",0,0,[]

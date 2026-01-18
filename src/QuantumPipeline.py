@@ -6,11 +6,13 @@ from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
 from Plotting.LogWandb import initialize_run_wandb
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
-from Solver.ClassicalLocalSearch import ClassicalLocalSearch
-from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
-from Solver.ClusterDynProgSolver import ClusterDynProgSolver
-from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
-from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
+#from Solver.ClassicalLocalSearch import ClassicalLocalSearch
+#from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
+#from Solver.ClusterDynProgSolver import ClusterDynProgSolver
+#from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
+#from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
+from Solver.QAOAGTSPSolver import QAOAGTSPSolver
+
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.ConfigLoader import load_config
 
@@ -37,11 +39,12 @@ def runPipeline():
     gtsp_problems = gtsp_problems[0:1]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
-        DirectGTSPQuboSolver(),
-        ClusterDynProgSolver(),
-        NoonBeanTSPSolver(),
+        #DirectGTSPQuboSolver(),
+        #ClusterDynProgSolver(),
+        #NoonBeanTSPSolver(),
+        QAOAGTSPSolver(),
 
-        ClassicalLocalSearch(),
+        #ClassicalLocalSearch(),
     ]
 
     results = []
