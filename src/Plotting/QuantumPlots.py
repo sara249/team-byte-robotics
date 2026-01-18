@@ -82,7 +82,7 @@ def plot_normalized_costs(filename: str, location: Path):
 
     os.makedirs(location, exist_ok=True)
     plt.savefig(location / "normalized_costs.svg")
-    plt.show()
+    #plt.show()
 
 
 # ============================================================
@@ -143,4 +143,4 @@ def plot_runtime(filename: str, location: Path):
 
     os.makedirs(location, exist_ok=True)
     plt.savefig(location / "total_runtime.svg")
-    plt.show()
+    #plt.show()

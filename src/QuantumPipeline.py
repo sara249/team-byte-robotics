@@ -22,7 +22,7 @@ from pathlib import Path
 
 def runPipeline():
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset"/"RandomSampledSmall"
+    dataset_path = Path(__file__).parent.parent / "Dataset"/"Annealing_instances"
     #dataset_path = Path(__file__).parent.parent / "Dataset"/"GTSPLIB"
     group = config["group"]
 
@@ -34,13 +34,11 @@ def runPipeline():
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
-    gtsp_problems = gtsp_problems[0:1]
+    #gtsp_problems = gtsp_problems[0:1]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
-        DirectGTSPQuboSolver(),
         ClusterDynProgSolver(),
-        NoonBeanTSPSolver(),
-
+        DirectGTSPQuboSolver(),
         ClassicalLocalSearch(),
     ]
 
