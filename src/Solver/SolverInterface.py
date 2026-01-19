@@ -53,7 +53,7 @@ class SolverInterface(ABC):
         from luna_quantum.algorithms import QuantumAnnealing
 
         algorithm = QuantumAnnealing(
-            backend=backend,
+            #backend=backend,
             anneal_offsets=None,
             anneal_schedule=None,
             annealing_time=None,
@@ -70,6 +70,7 @@ class SolverInterface(ABC):
             reduce_intersample_correlation=False,
             reinitialize_state=None
         )
+        algorithm =  TabuSearch(num_reads=10)
         time_start = time.time()
 
         #with redirect_stdout(DevNull()), redirect_stderr(DevNull()):

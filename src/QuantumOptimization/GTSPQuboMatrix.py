@@ -22,7 +22,6 @@ def build_gtsp_qubo(instance: GTSPInstance):
     QUBO = np.zeros((N * K, N * K)) # A solution is encoded in a N*K matrix. Therefore the QUBO has (N*K)² entries
 
     # Notice that the loops using i and j are used to calculate all possible combinations for a specific solution step configuration.
-
     def idx(stepInSolution, node):
         return stepInSolution * N + node # Row based collapse of the matrix
 
