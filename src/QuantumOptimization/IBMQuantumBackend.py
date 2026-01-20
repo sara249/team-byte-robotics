@@ -15,9 +15,11 @@ def get_backend(use_real: bool, backend_name: str = None):
         load_dotenv()
         api_token = os.getenv("API_KEY")
         #load_ibmq_account(api_token) #Login only has to happen once
-        service = QiskitRuntimeService()
         
-        backend = service.least_busy(simulator=False, operational=True)
+        service = QiskitRuntimeService()
+        backend = service.least_busy(
+        operational=True, simulator=False, min_num_qubits=127
+)
         return backend
     else:
         backend = AerSimulator()

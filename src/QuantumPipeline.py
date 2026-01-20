@@ -35,13 +35,13 @@ def runPipeline():
     # keep only small instances
     gtsp_problems = [
         inst for inst in gtsp_problems
-        if inst.dimension <= 4
+        if inst.dimension == 4
     ]
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
-    #cap at 1 instance
-    #gtsp_problems = gtsp_problems[:4]
+    #Cap at 1 instance
+    #gtsp_problems = gtsp_problems[:2]
 
 
     solvers = [
