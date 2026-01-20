@@ -33,7 +33,6 @@ class SolverInterface(ABC):
         instance: GTSPInstance,
         penalty: float,
         config,
-        wandb_run
     ) -> Tuple[list, float, Optional[float], Dict[str, Any]]:
         """
         Returns:

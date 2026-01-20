@@ -4,13 +4,13 @@ from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
-from Plotting.LogWandb import initialize_run_wandb
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
 from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
+from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 from Util.Normalizer import calculateLowerBoundSolutionCost
 from Util.ConfigLoader import load_config
 
@@ -27,9 +27,15 @@ def runPipeline():
     group = config["group"]
 
     gtsp_problems = [
-        readInstance(path)
+        inst
         for path in dataset_path.rglob("*.tmp")
-        if readInstance(path) is not None
+        if (inst := readInstance(path)) is not None
+    ]
+
+    # keep only small instances
+    gtsp_problems = [
+        inst for inst in gtsp_problems
+        if inst.dimension == 4
     ]
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
@@ -45,11 +51,6 @@ def runPipeline():
     results = []
 
     for solver in solvers:
-        wandb_run = initialize_run_wandb(
-        config,
-        solver.__class__.__name__,
-        group,
-    ) # TODO check that WandB is logging correctly, implement logs for new quantum solvers
         for instance in tqdm(
             gtsp_problems,
             desc=f"Solving GTSP instances with {solver.__class__.__name__}",
@@ -65,8 +66,7 @@ def runPipeline():
             )
 
             try:
-                newInstance = copy.deepcopy(instance)
-                tour, cost, classical_time, quantum_time = solver.solve(newInstance, penalty, config, wandb_run)
+                tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
                 valid = validateSolution(tour, instance)
 
                 results.append({
@@ -103,17 +103,31 @@ def runPipeline():
 
     return results
 
-if __name__=="__main__":
+if __name__ == "__main__":
     Randomizer.setSeed(5)
+    config = load_config()
+    group = config["group"]
     justPlot = False
+
+    # Base results folder for this group (relative to current working directory)
+    results_folder = Path("results") / group
+    results_folder.mkdir(parents=True, exist_ok=True)  # ensure folder exists
+
+    results_file = results_folder / "QuantumPipelineResults.csv"
+
     if justPlot:
-        plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
-        plot_runtime("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
+        plot_normalized_costs(results_file.name, results_folder)
+        plot_runtime(results_file.name, results_folder)
     else:
         results = runPipeline()
-        if (Path(__file__).parent.parent / "results" / "QuantumPipelineResults.csv").is_file():
-            (Path(__file__).parent.parent / "results" / "QuantumPipelineResults.csv").unlink(missing_ok=True)
-        saveResults(results, filename="QuantumPipelineResults.csv")
-        #print(readResults(filename="QuantumPipelineResults.csv"))
-        plot_normalized_costs("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
-        plot_runtime("QuantumPipelineResults.csv", Path(__file__).parent.parent / "results")
+
+        # Remove old results file if it exists
+        if results_file.is_file():
+            results_file.unlink(missing_ok=True)
+
+        # Save new results
+        saveResults(results, location=results_folder, filename="QuantumPipelineResults.csv")
+
+        # Plot results
+        plot_normalized_costs("QuantumPipelineResults.csv", results_folder)
+        plot_runtime("QuantumPipelineResults.csv", results_folder)
