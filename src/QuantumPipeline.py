@@ -40,6 +40,7 @@ def runPipeline():
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
+<<<<<<< HEAD
     #Cap at 1 instance
     #gtsp_problems = gtsp_problems[:2]
 
@@ -50,6 +51,14 @@ def runPipeline():
         #ClusterDynProgSolver(),
         ClassicalSimulatedAnnealing(),
         DirectGTSPQAOASolver()
+=======
+    #gtsp_problems = gtsp_problems[0:1]
+    #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
+    solvers = [
+        ClusterDynProgSolver(),
+        DirectGTSPQuboSolver(),
+        ClassicalLocalSearch(),
+>>>>>>> 4bc14045654111791f69154cdf24274b18e809af
     ]
 
     results = []
