@@ -17,17 +17,17 @@ class DirectGTSPQuboSolver(SolverInterface):
     def solve(self, instance, penalty, config):
         time_start = time.time()
         Q = build_gtsp_qubo(instance)
-        solution, lunaTime = SolverInterface.sampleWithLunaQuantum(Q)
+        time_interval = time.time() - time_start
 
+        solution, quantumTime = SolverInterface.sampleWithLunaQuantum(Q)
 
+        time_start_2 = time.time()
         tour = self.decode_tour(solution, instance)
-        time_end = time.time()
-
         cost = calculateSolutionCost(tour, instance)
+        time_interval_2 = time.time() - time_start_2
 
-        quantum_time = lunaTime
-
-        return tour, cost, time_end - time_start - quantum_time, quantum_time
+        classical_time = time_interval + time_interval_2
+        return tour, cost, classical_time, quantumTime
 
 
     @staticmethod
@@ -40,7 +40,7 @@ class DirectGTSPQuboSolver(SolverInterface):
         N = instance.dimension
         K = instance.gtsp_sets
 
-        bits = [int(b) for b in solution.samples[solution.best_sample_idx]]  # length N*K
+        bits = [int(b) for b in solution.sample]  # length N*K
 
         tour = []
         for step in range(K):

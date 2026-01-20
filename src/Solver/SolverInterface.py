@@ -53,7 +53,6 @@ class SolverInterface(ABC):
 
         algorithm = QuantumAnnealing(
             #backend=backend,
-            backend=None,
             anneal_offsets=None,
             anneal_schedule=None,
             annealing_time=None,
@@ -64,17 +63,19 @@ class SolverInterface(ABC):
             h_gain_schedule=None,
             initial_state=None,
             max_answers=None,
-            num_reads=1,
+            num_reads=10,
             programming_thermalization=None,
             readout_thermalization=None,
             reduce_intersample_correlation=False,
             reinitialize_state=None
         )
+        algorithm =  TabuSearch(num_reads=10)
         time_start = time.time()
 
         #with redirect_stdout(DevNull()), redirect_stderr(DevNull()):
         solve_job = algorithm.run(model, name="Quantum_qubo_solve")
         solution = solve_job.result()
+        model.evaluate(solution)
         print("STATUS:", getattr(solve_job, "status", None))
         print("ERROR:", getattr(solve_job, "error", None))
         print("TIMELINE:", getattr(solve_job, "timeline", None))
@@ -83,7 +84,7 @@ class SolverInterface(ABC):
             print("No valid samples returned (job failed / timed out / invalid model).")
         #print(solution)
         time_diff = time.time() - time_start
-        return solution, time_diff
+        return solution.best(), solution.runtime.total_seconds
 
 
 def luna_has_samples(solution) -> bool:

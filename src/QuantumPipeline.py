@@ -22,7 +22,7 @@ from pathlib import Path
 
 def runPipeline():
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset"/"RandomSampledSmall"
+    dataset_path = Path(__file__).parent.parent / "Dataset"/"QAOA_instances"
     #dataset_path = Path(__file__).parent.parent / "Dataset"/"GTSPLIB"
     group = config["group"]
 
