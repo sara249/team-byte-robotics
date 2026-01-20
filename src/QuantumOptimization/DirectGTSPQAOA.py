@@ -1,404 +1,294 @@
-import math
-from pathlib import PosixPath
+import matplotlib
+from matplotlib import pyplot as plt
 import numpy as np
-import matplotlib.pyplot as plt
+from pathlib import PosixPath
+from scipy.optimize import minimize
 
-# Qiskit imports for defining Hamiltonians, QAOA circuits,
-# simulators, and classical optimizers
 from qiskit.quantum_info import SparsePauliOp
 from qiskit.circuit.library import QAOAAnsatz
-from qiskit_aer.primitives import Estimator as AerEstimator, Sampler as AerSampler
-from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
-from qiskit_aer import AerSimulator
 from qiskit_algorithms.optimizers import SPSA
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+from qiskit_ibm_runtime import Sampler, Session
+from qiskit_aer.primitives import Sampler as AerSampler
+from qiskit_ibm_runtime import Session, EstimatorV2 as Estimator
+from qiskit_ibm_runtime import QiskitRuntimeService
+from qiskit_aer import AerSimulator
 
-# Classical baseline / utilities
 from Optimization.SimulatedAnnealing import simulatedAnnealing
-from QuantumOptimization.IBMQuantumBackend import get_backend
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
 from Util.ConfigLoader import load_config
+from QuantumOptimization.IBMQuantumBackend import get_backend
 
 
 # ============================================================
-# Edge + Node based GTSP Hamiltonian
+# HARDWARE-FEASIBLE GTSP QUBO HAMILTONIAN
 # ============================================================
-# This function constructs the *problem Hamiltonian* H_C
-# for the Generalized Traveling Salesman Problem (GTSP).
-#
-# The Hamiltonian is diagonal (Z and ZZ terms only) and encodes:
-#   1. Travel cost (objective)
-#   2. Logical constraints via penalty terms
-#
-# The ground state of this Hamiltonian corresponds (ideally)
-# to a valid, low-cost GTSP tour.
-def build_gtsp_hamiltonian(distance_matrix, gtsp_sets, penalty=100.0):
+def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
+    """
+    One qubit per node.
+    Enforces exactly one node per GTSP cluster.
+    Approximates tour cost using pairwise distances.
+    """
 
-    # Number of nodes in the GTSP instance
+    # >>> HARDWARE CHANGE <<<
     N = len(distance_matrix)
+    num_qubits = N
+    pauli_terms = []
 
-    # --------------------------------------------------------
-    # Define binary decision variables
-    # --------------------------------------------------------
-    # Edge variables x_{i,j} ∈ {0,1} indicate whether edge i→j is selected
-    edges = [(i, j) for i in range(N) for j in range(N) if i != j]
-    E = len(edges)
-
-    # Node variables y_i ∈ {0,1} indicate whether node i is active
-    node_offset = E
-    num_qubits = E + N
-
-    # Map logical variables to physical qubit indices
-    edge_to_qubit = {e: k for k, e in enumerate(edges)}
-    node_to_qubit = {i: node_offset + i for i in range(N)}
-
-    # Initialize empty Hamiltonian on num_qubits
-    H = SparsePauliOp.from_sparse_list([("", [], 0.0)], num_qubits)
-
-    # --------------------------------------------------------
-    # Cost term: minimize travel distance
-    # --------------------------------------------------------
-    # Each selected edge contributes its distance to the objective.
-    # Binary variables are mapped as x = (1 - Z) / 2,
-    # which introduces a linear Z term.
-    for (i, j), q in edge_to_qubit.items():
-        H += SparsePauliOp.from_sparse_list(
-            [("Z", [q], distance_matrix[i][j] / 2)],
-            num_qubits
-        )
-
-    # --------------------------------------------------------
-    # Constraint: edge implies node activation
-    # --------------------------------------------------------
-    # If an edge x_{i,j} is selected, both nodes i and j
-    # must be active: x_{i,j} ≤ y_i and x_{i,j} ≤ y_j.
-    #
-    # These are encoded as quadratic penalty terms.
-    for (i, j), q in edge_to_qubit.items():
-        qi = node_to_qubit[i]
-        qj = node_to_qubit[j]
-
-        # x_{i,j} ≤ y_i
-        H += SparsePauliOp.from_sparse_list(
-            [("Z", [q], penalty / 2),
-             ("Z", [qi], penalty / 2),
-             ("ZZ", [q, qi], -penalty / 2)],
-            num_qubits
-        )
-
-        # x_{i,j} ≤ y_j
-        H += SparsePauliOp.from_sparse_list(
-            [("Z", [q], penalty / 2),
-             ("Z", [qj], penalty / 2),
-             ("ZZ", [q, qj], -penalty / 2)],
-            num_qubits
-        )
-
-    # --------------------------------------------------------
-    # Degree constraints
-    # --------------------------------------------------------
-    # Each active node must have:
-    #   - exactly one outgoing edge
-    #   - exactly one incoming edge
-    #
-    # These are enforced using (sum_edges - y_i)^2 penalty terms.
+    # ------------------------------------------------------------
+    # Approximate cost term
+    # ------------------------------------------------------------
     for i in range(N):
-        out_edges = [edge_to_qubit[(i, j)] for j in range(N) if (i, j) in edge_to_qubit]
-        in_edges  = [edge_to_qubit[(j, i)] for j in range(N) if (j, i) in edge_to_qubit]
-        yi = node_to_qubit[i]
+        for j in range(i + 1, N):
+            weight = distance_matrix[i][j]
+            if weight > 1e18:
+                continue
+            pauli_terms.append(("ZZ", [i, j], weight / 4))
 
-        # (sum_out - y_i)^2
-        for q in out_edges:
-            H += SparsePauliOp.from_sparse_list(
-                [("Z", [q], -penalty),
-                 ("Z", [yi], -penalty),
-                 ("ZZ", [q, yi], penalty)],
-                num_qubits
-            )
-
-        # Quadratic cross-terms for outgoing edges
-        for a in range(len(out_edges)):
-            for b in range(a + 1, len(out_edges)):
-                H += SparsePauliOp.from_sparse_list(
-                    [("ZZ", [out_edges[a], out_edges[b]], penalty)],
-                    num_qubits
-                )
-
-        # (sum_in - y_i)^2
-        for q in in_edges:
-            H += SparsePauliOp.from_sparse_list(
-                [("Z", [q], -penalty),
-                 ("Z", [yi], -penalty),
-                 ("ZZ", [q, yi], penalty)],
-                num_qubits
-            )
-
-        # Quadratic cross-terms for incoming edges
-        for a in range(len(in_edges)):
-            for b in range(a + 1, len(in_edges)):
-                H += SparsePauliOp.from_sparse_list(
-                    [("ZZ", [in_edges[a], in_edges[b]], penalty)],
-                    num_qubits
-                )
-
-    # --------------------------------------------------------
-    # Cluster constraint: exactly one node per GTSP cluster
-    # --------------------------------------------------------
-    # For each cluster, enforce:
-    #   sum y_i = 1
-    # again via a quadratic penalty formulation.
+    # ------------------------------------------------------------
+    # Cluster constraints (exactly one node per cluster)
+    # ------------------------------------------------------------
     for cluster in gtsp_sets:
-        qubits = [node_to_qubit[i] for i in cluster]
+        for i in cluster:
+            pauli_terms.append(("Z", [i], -penalty))
 
-        # Linear terms
-        for q in qubits:
-            H += SparsePauliOp.from_sparse_list(
-                [("Z", [q], -penalty)],
-                num_qubits
-            )
+        for a in range(len(cluster)):
+            for b in range(a + 1, len(cluster)):
+                pauli_terms.append(("ZZ", [cluster[a], cluster[b]], penalty))
 
-        # Quadratic cross-terms
-        for i in range(len(qubits)):
-            for j in range(i + 1, len(qubits)):
-                H += SparsePauliOp.from_sparse_list(
-                    [("ZZ", [qubits[i], qubits[j]], penalty)],
-                    num_qubits
-                )
-
-    return H, edge_to_qubit, node_to_qubit, num_qubits
+    H = SparsePauliOp.from_sparse_list(pauli_terms, num_qubits)
+    return H, num_qubits
 
 
 # ============================================================
-# GTSP Decoder
+# Decode bitstring → GTSP solution
 # ============================================================
-# Converts a measured bitstring into a GTSP tour.
-# This is *classical post-processing* applied after QAOA sampling.
-def bitstring_to_tour(bitlist, edge_to_qubit, node_to_qubit):
+def bitstring_to_gtsp_solution(bitlist, gtsp_sets):
+    selected = [i for i, b in enumerate(bitlist) if b == 1]
 
-    # Reverse lookup maps
-    qubit_to_edge = {v: k for k, v in edge_to_qubit.items()}
-    qubit_to_node = {v: k for k, v in node_to_qubit.items()}
+    solution = []
+    for cluster in gtsp_sets:
+        chosen = [i for i in cluster if i in selected]
+        if len(chosen) != 1:
+            return None
+        solution.append(chosen[0])
 
-    # Identify active nodes
-    active_nodes = [qubit_to_node[q] for q in node_to_qubit.values() if bitlist[q] == 1]
+    return solution
 
-    # Identify selected edges
-    selected_edges = [qubit_to_edge[q] for q in edge_to_qubit.values() if bitlist[q] == 1]
-
-    if not active_nodes or not selected_edges:
-        return []
-
-    # Build successor mapping (at most one outgoing edge per node)
-    successor = {}
-    for i, j in selected_edges:
-        if i not in successor:
-            successor[i] = j
-
-    # Pick a valid start node
-    start = None
-    for n in active_nodes:
-        if n in successor:
-            start = n
-            break
-
-    if start is None:
-        return []
-
-    # Reconstruct tour by following successors
-    tour = [start]
-
-    while True:
-        current = tour[-1]
-        if current not in successor:
-            break
-        nxt = successor[current]
-        if nxt in tour:
-            break
-        tour.append(nxt)
-
-    return tour
+def to_bitstring(integer, num_bits):
+    result = np.binary_repr(integer, width=num_bits)
+    return [int(digit) for digit in result]
 
 
 # ============================================================
-# Initial parameters for QAOA
+# Sampler-based objective
 # ============================================================
-# Generates random (γ, β) parameters for p QAOA layers
-def create_init_params(reps):
-    return np.random.uniform(0, 2 * np.pi, size=2 * reps)
+'''def cost_function(params, circuit, sampler, instance, shots):
+    bound = circuit.assign_parameters(params)
+    job = sampler.run([bound], shots=shots)
+    dist = job.result().quasi_dists[0]
 
+    avg_cost = 0.0
+    norm = 0.0
 
-# ============================================================
-# Cost function used by classical optimizer
-# ============================================================
-# Evaluates ⟨ψ(γ,β)| H |ψ(γ,β)⟩ using an Estimator primitive.
+    for bit_int, prob in dist.items():
+        bitstring = format(bit_int, f"0{circuit.num_qubits}b")[::-1]
+        bitlist = [int(x) for x in bitstring]
+
+        solution = bitstring_to_gtsp_solution(
+            bitlist, instance.gtsp_set_section
+        )
+
+        if solution is None:
+            continue
+
+        cost = calculateSolutionCost(solution, instance)
+        avg_cost += prob * cost
+        norm += prob
+
+    return avg_cost / norm if norm > 0 else 1e6'''
+
 objective_func_vals = []
 
 def cost_func_estimator(params, ansatz, hamiltonian, estimator):
-    params = np.mod(params, 2 * np.pi)
-
-    job = estimator.run(
-        circuits=[ansatz],
-        observables=[hamiltonian],
-        parameter_values=[params]
-    )
-
-    cost = job.result().values[0]
+    # transform the observable defined on virtual qubits to
+    # an observable defined on all physical qubits
+    isa_hamiltonian = hamiltonian.apply_layout(ansatz.layout)
+ 
+    pub = (ansatz, isa_hamiltonian, params)
+    job = estimator.run([pub])
+ 
+    results = job.result()[0]
+    cost = results.data.evs
+ 
     objective_func_vals.append(cost)
+ 
     return cost
 
 
 # ============================================================
-# Main QAOA execution routine
+# Main QAOA routine (SIMULATOR + HARDWARE SAFE)
 # ============================================================
-def run_tsp_qaoa(gtsp_instance, distance_matrix, useRealIBMQ, reps, penalty_g, shots):
+def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
 
-    # Build GTSP Hamiltonian
-    H, edge_to_qubit, node_to_qubit, num_qubits = build_gtsp_hamiltonian(
-        distance_matrix,
-        gtsp_instance.gtsp_set_section,
-        penalty_g
+    #penalty = 5.0
+
+    H, num_qubits = build_gtsp_qubo_hamiltonian(
+        instance.edge_weights,
+        instance.gtsp_set_section,
+        penalty
     )
 
-    print("Number of qubits:", num_qubits)
+    print(f"Using {num_qubits} logical qubits")
 
-    # Construct QAOA circuit (cost + mixer layers)
+
     circuit = QAOAAnsatz(cost_operator=H, reps=reps)
     circuit.measure_all()
+ 
+    circuit.draw("mpl")
+    
+    backend = get_backend(use_real_ibm)
 
-    # Transpile circuit for simulator backend
-    backend = get_backend(useRealIBMQ) 
-    #backend = AerSimulator()
-    pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
+    # Create pass manager for transpilation
+    pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
+    
     candidate_circuit = pm.run(circuit)
+    candidate_circuit.draw("mpl", fold=False, idle_wires=False)
 
-    # Random initialization of QAOA parameters
-    init_params = create_init_params(reps)
+    initial_gamma = np.pi
+    initial_beta = np.pi / 2
+    init_params = [initial_beta, initial_gamma]
 
-    global objective_func_vals
-    objective_func_vals = []
+    backend = AerSimulator()
 
-    # SPSA optimizer for noisy objective functions
-    optimizer = SPSA(maxiter=300, learning_rate=0.05, perturbation=0.1)
-    estimator = AerEstimator()
+    # -------- IBM Quantum Runtime --------
+    #service = QiskitRuntimeService()
+    #backend = service.least_busy(operational=True, simulator=False, min_num_qubits=127)
 
-    # Classical optimization loop
-    res = optimizer.minimize(
-        fun=lambda p: cost_func_estimator(p, candidate_circuit, H, estimator),
-        x0=init_params
+    print(backend)
+    
+    # Create pass manager for transpilation
+    pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
+    
+    candidate_circuit = pm.run(circuit)
+    candidate_circuit.draw("mpl", fold=False, idle_wires=False)
+
+    #TODO always use Aer backend
+    estimator = Estimator(backend)
+    estimator.options.default_shots = 1000s
+ 
+    # Set simple error suppression/mitigation options
+    estimator.options.dynamical_decoupling.enable = True
+    estimator.options.dynamical_decoupling.sequence_type = "XY4"
+    estimator.options.twirling.enable_gates = True
+    estimator.options.twirling.num_randomizations = "auto"
+ 
+    result = minimize(
+        cost_func_estimator,
+        init_params,
+        args=(candidate_circuit, H, estimator),
+        method="COBYLA",
+        tol=1e-2,
     )
+    print(result)
 
-    # Sample from optimized QAOA circuit
-    optimized_circuit = candidate_circuit.assign_parameters(res.x)
-    sampler = AerSampler()
-    job = sampler.run([optimized_circuit], shots=shots)
-    counts = job.result().quasi_dists[0]
+    optimized_circuit = candidate_circuit.assign_parameters(result.x)
+    optimized_circuit.draw("mpl", fold=False, idle_wires=False)
 
-    tour = []
-    best_bitstring = None
+    #Run Quantum Sampler
+    sampler = Sampler(mode=backend)
+    sampler.options.default_shots = 10000
+    
+    # Set simple error suppression/mitigation options
+    sampler.options.dynamical_decoupling.enable = True
+    sampler.options.dynamical_decoupling.sequence_type = "XY4"
+    sampler.options.twirling.enable_gates = True
+    sampler.options.twirling.num_randomizations = "auto"
+    
+    pub = (optimized_circuit,)
+    job = sampler.run([pub], shots=int(1e4))
+    counts_int = job.result()[0].data.meas.get_int_counts()
+    counts_bin = job.result()[0].data.meas.get_counts()
+    shots = sum(counts_int.values())
+    final_distribution_int = {key: val / shots for key, val in counts_int.items()}
+    final_distribution_bin = {key: val / shots for key, val in counts_bin.items()}
+    print(final_distribution_int)
 
-    # --------------------------------------------------------
-    # Post-selection: pick first feasible GTSP tour
-    # --------------------------------------------------------
-    for b in sorted(counts, key=counts.get, reverse=True):
-        bitstring = format(b, f"0{num_qubits}b")
-        bitlist = [int(x) for x in bitstring[::-1]]
+    keys = list(final_distribution_int.keys())
+    values = list(final_distribution_int.values())
+    most_likely = keys[np.argmax(np.abs(values))]
+    most_likely_bitstring = to_bitstring(most_likely, num_qubits)
+    most_likely_bitstring.reverse()
+    
+    print("Result bitstring:", most_likely_bitstring)
 
-        candidate_tour = bitstring_to_tour(bitlist, edge_to_qubit, node_to_qubit)
+    #Bitstring Probabilities visualization
+    matplotlib.rcParams.update({"font.size": 10})
+    final_bits = final_distribution_bin
+    values = np.abs(list(final_bits.values()))
+    top_4_values = sorted(values, reverse=True)[:4]
+    positions = []
+    for value in top_4_values:
+        positions.append(np.where(values == value)[0])
+    fig = plt.figure(figsize=(11, 6))
+    ax = fig.add_subplot(1, 1, 1)
+    plt.xticks(rotation=45)
+    plt.title("Result Distribution")
+    plt.xlabel("Bitstrings (reversed)")
+    plt.ylabel("Probability")
+    ax.bar(list(final_bits.keys()), list(final_bits.values()), color="tab:grey")
+    for p in positions:
+        ax.get_children()[int(p[0])].set_color("tab:purple")
+    plt.show()
 
-        if len(candidate_tour) == gtsp_instance.gtsp_sets:
-            tour = candidate_tour
-            best_bitstring = bitstring
-            break
-
-    # Fallback if no feasible tour was found
-    if not tour:
-        best = max(counts, key=counts.get)
-        bitstring = format(best, f"0{num_qubits}b")
-        bitlist = [int(x) for x in bitstring[::-1]]
-        tour = bitstring_to_tour(bitlist, edge_to_qubit, node_to_qubit)
-
-    cost = calculateSolutionCost(tour, gtsp_instance)
-
-    print("Selected bitstring:", best_bitstring)
-
-    return tour, cost
+    #My functions
+    solution = bitstring_to_gtsp_solution(most_likely_bitstring, instance.gtsp_set_section)
+    cost = calculateSolutionCost(solution, instance)
+    return solution, cost
 
 
 # ============================================================
-# Convenience wrapper
-# ============================================================
-def directGTSPQAOAAgrorithm(instance, penalty, useRealIBMQ):
-
-    tour, cost = run_tsp_qaoa(
-        instance,
-        instance.edge_weights,
-        useRealIBMQ,
-        reps=5,
-        penalty_g=penalty,
-        shots=2000
-    )
-
-    return tour, cost
-
-
-# ============================================================
-# Test instances and execution
+# Entry point
 # ============================================================
 if __name__ == "__main__":
 
-    # Small GTSP test instance
-    instance1 = GTSPInstance(
-        name="40",
+    instance = GTSPInstance(
+        name="hardware_feasible",
         problem_type="GTSP",
-        comment="testing",
-        dimension=4,
-        gtsp_sets=3,
-        edge_weight_type="EXPLICIT",
-        edge_weight_format="FULL_MATRIX",
-        edge_weights=[
-            [9223372036854775807, 236, 48, 757],
-            [532, 9223372036854775807, 452, 535],
-            [724, 18, 9223372036854775807, 837],
-            [391, 326, 43, 9223372036854775807]
-        ],
-        gtsp_set_section=[[3], [2, 0], [1]],
-        filepath=PosixPath(".")
-    )
-
-    # Second test instance
-    instance2 = GTSPInstance(
-        name="41",
-        problem_type="GTSP",
-        comment="testing second instance",
+        comment="IBM Quantum + Aer compatible",
         dimension=4,
         gtsp_sets=2,
         edge_weight_type="EXPLICIT",
         edge_weight_format="FULL_MATRIX",
         edge_weights=[
-            [9223372036854775807, 120, 340, 560],
-            [415, 9223372036854775807, 225, 310],
-            [198, 440, 9223372036854775807, 150],
-            [360, 275, 490, 9223372036854775807]
+            [0, 120, 340, 560],
+            [415, 0, 225, 310],
+            [198, 440, 0, 150],
+            [360, 275, 490, 0]
         ],
-        gtsp_set_section=[
-            [0, 2],
-            [1, 3]
-        ],
+        gtsp_set_section=[[0, 2], [1, 3]],
         filepath=PosixPath(".")
     )
 
     config = load_config()
-    useRealIBMQ = config["useRealIBMQ"]
-
-    # Penalty chosen as sum of all finite edge weights
     penalty = sum(
-        w for row in instance2.edge_weights for w in row if w < 1e18
+    sorted(
+        [w for row in instance.edge_weights for w in row],
+        reverse=True,
+        )
     )
 
-    tour, cost = directGTSPQAOAAgrorithm(instance2, penalty, useRealIBMQ)
-    print("Final tour QAOA:", tour)
-    print("Final tour cost QAOA:", cost)
+    tour, cost = run_gtsp_qaoa(
+        instance,
+        penalty,
+        use_real_ibm=config["useRealIBMQ"],
+        reps=1,
+        shots=256
+    )
 
-    # Classical baseline comparison
-    cost_sa, tour_sa = simulatedAnnealing(instance2, config)
-    print("Final tour SA:", tour_sa)
+    print("Final tour QAOA:", tour)
+    print("Final cost QAOA:", cost)
+          
+    cost_sa, tour_sa = simulatedAnnealing(instance, config) 
+    print("Final tour SA:", tour_sa) 
     print("Final tour cost SA:", cost_sa)
