@@ -17,18 +17,22 @@ class NoonBeanTSPSolver(SolverInterface):
         distance_matrix = transform_instance(instance)
         QUBO = build_tsp_qubo(distance_matrix, penalty)
 
-        time_start = time.time()
+        time_start_0 = time.time()
         distance_matrix = NoonBeanTSPSolver.build_noonbean_weightmatrix(instance)
         QUBO = build_tsp_qubo_alternative(distance_matrix, penalty)
+        time_interval_0 = time.time() - time_start_0
 
-        solution, lunaTime = SolverInterface.sampleWithLunaQuantum(QUBO)
+        solution, quantumTime = SolverInterface.sampleWithLunaQuantum(QUBO)
 
+        time_start_1 = time.time()
         tsp_tour = self.decode_tour(solution, instance)
         gtsp_tour = self.project_to_gtsp(tsp_tour, instance)
-        time_end = time.time()
         cost = calculateSolutionCost(gtsp_tour, instance)
+        time_interval_1 = time.time() - time_start_1
 
-        return gtsp_tour, cost, time_end - time_start - lunaTime, lunaTime
+        classical_time = time_interval_0 + time_interval_1
+
+        return gtsp_tour, cost, classical_time, quantumTime
 
     @staticmethod
     def decode_tour(solution, instance):
@@ -39,7 +43,7 @@ class NoonBeanTSPSolver(SolverInterface):
         """
         N = instance.dimension
 
-        bits = [int(b) for b in solution.samples[solution.best_sample_idx]]  # length N*K
+        bits = [int(b) for b in solution.sample]  # length N*K
 
         tour = []
         for step in range(N):
