@@ -175,7 +175,7 @@ def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
 
     #TODO always use Aer backend
     estimator = Estimator(backend)
-    estimator.options.default_shots = 1000s
+    estimator.options.default_shots = 1000
  
     # Set simple error suppression/mitigation options
     estimator.options.dynamical_decoupling.enable = True
