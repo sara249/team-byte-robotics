@@ -1,7 +1,7 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "Quantum_RandomSampledSmall_Trial_0"
+group: "Quantum_ReducedGTSPLIBTrial_0"
 useRealIBMQ: True
 
 simulated_annealing:
