@@ -7,7 +7,8 @@ from typing import Tuple, Dict, Any, Optional
 import dimod
 from dns.dnssecalgs import algorithms
 from dwave.samplers import TabuSampler
-from luna_quantum import LunaSolve, translator
+from luna_quantum import LunaSolve, Sense, translator
+from luna_quantum.client.schemas.enums.status import StatusEnum
 from luna_quantum.client.schemas.qpu_token.qpu_token import GroupQpuToken
 from luna_quantum.solve.parameters.algorithms import SimulatedAnnealing
 from luna_quantum.solve.parameters.backends import DWave, DWaveQpu
@@ -46,13 +47,15 @@ class SolverInterface(ABC):
         QUBO
     ):
         model = QuboTranslator.to_aq(QUBO, name="QUBO", vtype=Vtype.Binary)
+        model.set_sense(Sense.Min)
+
         LunaSolve.authenticate(os.environ["LUNA_API_KEY"])
         group_qpu_token = GroupQpuToken(name="D-Wave-QuCUN-11-2025-until-10-2026-50-hours-per-month-Robotics")
         backend = DWaveQpu(token=group_qpu_token)
         from luna_quantum.algorithms import QuantumAnnealing
 
         algorithm = QuantumAnnealing(
-            #backend=backend,
+            backend=backend,
             anneal_offsets=None,
             anneal_schedule=None,
             annealing_time=None,
@@ -63,28 +66,32 @@ class SolverInterface(ABC):
             h_gain_schedule=None,
             initial_state=None,
             max_answers=None,
-            num_reads=10,
+            num_reads=1000,
             programming_thermalization=None,
             readout_thermalization=None,
             reduce_intersample_correlation=False,
             reinitialize_state=None
         )
-        algorithm =  TabuSearch(num_reads=10)
-        time_start = time.time()
+
+        #algorithm =  TabuSearch(num_reads=10, num_restarts=0, timeout=10)
 
         #with redirect_stdout(DevNull()), redirect_stderr(DevNull()):
         solve_job = algorithm.run(model, name="Quantum_qubo_solve")
         solution = solve_job.result()
-        model.evaluate(solution)
         print("STATUS:", getattr(solve_job, "status", None))
         print("ERROR:", getattr(solve_job, "error", None))
         print("TIMELINE:", getattr(solve_job, "timeline", None))
+        if not (solve_job.status == StatusEnum.DONE):
+            raise ValueError(solve_job.error_message)
+
 
         if not luna_has_samples(solution):
             print("No valid samples returned (job failed / timed out / invalid model).")
-        #print(solution)
-        time_diff = time.time() - time_start
-        return solution.best(), solution.runtime.total_seconds
+
+        if solution is None:
+            raise ValueError(solve_job.error_message)
+
+        return solution, solution.runtime.total_seconds
 
 
 def luna_has_samples(solution) -> bool:

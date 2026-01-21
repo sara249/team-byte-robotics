@@ -1,3 +1,4 @@
+import sys
 import time
 
 from dimod import SimulatedAnnealingSampler
@@ -7,7 +8,7 @@ import dimod
 from dwave.samplers import TabuSampler
 
 from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
-from Util.Dataclasses import calculateSolutionCost
+from Util.Dataclasses import calculateSolutionCost, validateSolution
 from Util.Randomizer import Randomizer
 from .SolverInterface import SolverInterface
 from luna_quantum.algorithms import QBSolvLikeQpu
@@ -19,15 +20,29 @@ class DirectGTSPQuboSolver(SolverInterface):
         Q = build_gtsp_qubo(instance)
         time_interval = time.time() - time_start
 
-        solution, quantumTime = SolverInterface.sampleWithLunaQuantum(Q)
+        solveJobResult, quantumTime = SolverInterface.sampleWithLunaQuantum(Q)
 
         time_start_2 = time.time()
-        tour = self.decode_tour(solution, instance)
-        cost = calculateSolutionCost(tour, instance)
+        bestCost = sys.maxsize
+        bestSolution = None
+        for sample in solveJobResult.samples:
+            try:
+                tour = self.decode_tour(sample, instance)
+                cost = calculateSolutionCost(tour, instance)
+                validateSolution(tour, instance)
+                if cost < bestCost:
+                    bestCost = cost
+                    bestSolution = tour
+            except Exception as e:
+                continue
+
+
+        if bestSolution is None:
+            raise ValueError("No valid solution found by quantum solver!")
         time_interval_2 = time.time() - time_start_2
 
-        classical_time = time_interval + time_interval_2
-        return tour, cost, classical_time, quantumTime
+        classicalTime = time_interval + time_interval_2
+        return bestSolution, bestCost, classicalTime, quantumTime
 
 
     @staticmethod
@@ -40,7 +55,7 @@ class DirectGTSPQuboSolver(SolverInterface):
         N = instance.dimension
         K = instance.gtsp_sets
 
-        bits = [int(b) for b in solution.sample]  # length N*K
+        bits = [int(b) for b in solution]  # length N*K
 
         tour = []
         for step in range(K):

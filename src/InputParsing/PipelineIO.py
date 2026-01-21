@@ -15,12 +15,12 @@ def saveResults(results, location=None, filename="results.csv"):
     os.makedirs(out_path.parent, exist_ok=True)
 
     # Convert results to DataFrame
-    df = pd.DataFrame(results)
+    df = pd.DataFrame([results])
 
     # Save CSV
     df.to_csv(out_path, index=False, header=not out_path.exists(), mode="a")
 
-    print(f"Results saved to: {out_path}")
+    #print(f"Results saved to: {out_path}")
 
 
 

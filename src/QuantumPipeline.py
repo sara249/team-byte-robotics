@@ -1,4 +1,5 @@
 import copy
+from fileinput import filename
 
 from tqdm import tqdm
 
@@ -10,8 +11,8 @@ from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
-from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
-from Util.Normalizer import calculateLowerBoundSolutionCost
+#from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
+from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
 from Util.ConfigLoader import load_config
 
 import traceback
@@ -20,11 +21,11 @@ from Util.Randomizer import Randomizer
 from pathlib import Path
 
 
-def runPipeline():
+
+def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset"/"QAOA_instances"
+    dataset_path = Path(__file__).parent.parent / "Dataset"/"Annealing_instances"
     #dataset_path = Path(__file__).parent.parent / "Dataset"/"GTSPLIB"
-    group = config["group"]
 
     gtsp_problems = [
         inst
@@ -35,7 +36,7 @@ def runPipeline():
     # keep only small instances
     gtsp_problems = [
         inst for inst in gtsp_problems
-        if inst.dimension == 4
+        if inst.dimension <= 20
     ]
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
@@ -58,18 +59,21 @@ def runPipeline():
             dynamic_ncols=True,
         ):
             lb = calculateLowerBoundSolutionCost(instance)
-            penalty = sum(
-                sorted(
-                    [w for row in instance.edge_weights for w in row],
-                    reverse=True,
-                )
-            )
+
+            # TODO: Prove that this is an upper bound for solution cost
+            penalty = 10 * calculateUpperBoundWorstInterClusterSum(instance)
+
+            # Proof: most expensive valid tour costs at most the edge weight of the k+1 most expensive edges
+            # => Therefore the cheapest invalid solution (violating any cosntraint must at least cost more than the most expensive valid tour)
+            # The cheapest invalid tour is (K + 1) * 0 since a zero edge weight is a lower bound for all edges.
+            # Therefore 0 + penalty must be greater than most expensive valid tour.
+            # sum over #gtspsets
 
             try:
                 tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
                 valid = validateSolution(tour, instance)
 
-                results.append({
+                row = {
                     "instance": instance.name,
                     "dimension": instance.dimension,
                     "clusters": instance.gtsp_sets,
@@ -82,11 +86,11 @@ def runPipeline():
                     "classical_time": classical_time,
                     "quantum_time": quantum_time,
                     "tour": tour,
-                })
+                }
 
             except Exception as e:
                 traceback.print_exc()
-                results.append({
+                row = {
                     "instance": instance.name,
                     "dimension": instance.dimension,
                     "clusters": instance.gtsp_sets,
@@ -99,8 +103,10 @@ def runPipeline():
                     "classical_time": 0,
                     "quantum_time": 0,
                     "tour": [],
-                })
-
+                }
+            finally:
+                results.append(row)
+                saveResults(row, results_folder, filename)
     return results
 
 if __name__ == "__main__":
@@ -110,23 +116,23 @@ if __name__ == "__main__":
     justPlot = False
 
     # Base results folder for this group (relative to current working directory)
-    results_folder = Path("results") / group
+    results_folder = Path(__file__).parent.parent/ "results" / group
     results_folder.mkdir(parents=True, exist_ok=True)  # ensure folder exists
-
-    results_file = results_folder / "QuantumPipelineResults.csv"
+    filename = "QuantumPipelineResults.csv"
+    results_file = results_folder / filename
 
     if justPlot:
         plot_normalized_costs(results_file.name, results_folder)
         plot_runtime(results_file.name, results_folder)
     else:
-        results = runPipeline()
-
         # Remove old results file if it exists
         if results_file.is_file():
             results_file.unlink(missing_ok=True)
+        results = runPipeline(results_folder, filename)
 
-        # Save new results
-        saveResults(results, location=results_folder, filename="QuantumPipelineResults.csv")
+
+
+
 
         # Plot results
         plot_normalized_costs("QuantumPipelineResults.csv", results_folder)
