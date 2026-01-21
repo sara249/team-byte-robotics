@@ -140,7 +140,7 @@ def build_reduced_gtsp(original_gtsp: GTSPInstance, reduced_sets, edge_weights, 
         reduced_edge_weights.append(row)
 
     new_gtsp_instance = GTSPInstance (
-        name      = (instance_name + original_gtsp.name),
+        name      = (str(len(all_nodes)) + "_" + instance_name + original_gtsp.name),
         problem_type = "GTSP",
         comment   = ("Mapping: "+ str(mapping)),
         dimension = len(all_nodes),
@@ -202,17 +202,17 @@ def writeInstance_Cluster1based(instance: GTSPInstance, path: Path):
 
 if __name__ == "__main__":
 
-    dataset_path = Path(__file__).parent.parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals" 
-    print("Pfad: ", dataset_path)
+    dataset_path = Path(__file__).parent.parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals/3_100" 
+    #print("Pfad: ", dataset_path)
     gtsp_problems = [readInstance(path) for path in dataset_path.rglob("*.tmp") if readInstance(path) is not None]
-    print("Reading erfolgreich: ", len(gtsp_problems))
+    #print("Reading erfolgreich: ", len(gtsp_problems))
 
 
     for i in range(len(gtsp_problems)): 
             inst = gtsp_problems[i]
             reduced_sets = nn2c_extended_reduction_InOut(inst.gtsp_set_section, inst.edge_weights)
             reduced_gtsp_instance = build_reduced_gtsp(inst, reduced_sets, inst.edge_weights)
-            printInstanceToConsole(reduced_gtsp_instance)
+            #printInstanceToConsole(reduced_gtsp_instance)
 
-            writeInstance_Cluster1based(reduced_gtsp_instance,  Path(__file__).parent.parent.parent / "Dataset" / "PreprocessInstances"/ "3_20_Nodes"/ (reduced_gtsp_instance.name + ".tmp"))
+            writeInstance_Cluster1based(reduced_gtsp_instance,  Path(__file__).parent.parent.parent / "Dataset" / "PreprocessInstances"/ "3_100_Nodes"/ (reduced_gtsp_instance.name + ".tmp"))
 
