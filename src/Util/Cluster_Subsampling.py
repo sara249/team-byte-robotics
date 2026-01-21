@@ -40,8 +40,8 @@ def cluster_subsample_instances( instance: GTSPInstance, max_nodes: int, min_clu
                 comment=f"Cluster-subsampled from {instance.name} (k={k})",
                 dimension=len(selected_nodes),
                 gtsp_sets=k,
-                edge_weight_type=instance.edge_weight_type,
-                edge_weight_format=instance.edge_weight_format,
+                edge_weight_type   = "EXPLICIT",
+                edge_weight_format = "FULL_MATRIX",
                 edge_weights=new_edge_weights,
                 gtsp_set_section=new_clusters,
             )
@@ -55,9 +55,6 @@ def cluster_subsample_instances( instance: GTSPInstance, max_nodes: int, min_clu
 if __name__ == "__main__":
     max_nodes = 10
     max_clusters = max_nodes - 1
-    # clustered = cluster_subsample_instances(instance_4br17, max_nodes, 2, max_clusters, 0)
-    # for inst in clustered:
-    #     printInstanceToConsole(inst)
     dataset_path = Path(__file__).parent.parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals" 
     print("Pfad: ", dataset_path)
     gtsp_problems = [readInstance(path) for path in dataset_path.rglob("*.tmp") if readInstance(path) is not None]
