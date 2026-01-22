@@ -34,18 +34,18 @@ def runPipeline(results_folder: Path, filename: str):
     ]
 
     # keep only small instances
-    gtsp_problems = [
-        inst for inst in gtsp_problems
-        if inst.dimension <= 50
-    ]
+    #gtsp_problems = [
+        #inst for inst in gtsp_problems
+        #if inst.dimension <= 50
+    #]
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
     #gtsp_problems = gtsp_problems[0:1]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
-        ClusterDynProgSolver(),
-        DirectGTSPQuboSolver(),
+        #ClusterDynProgSolver(),
+        #DirectGTSPQuboSolver(),
         ClassicalLocalSearch(),
     ]
 
@@ -128,6 +128,7 @@ if __name__ == "__main__":
         # Remove old results file if it exists
         if results_file.is_file():
             results_file.unlink(missing_ok=True)
+
         results = runPipeline(results_folder, filename)
 
 

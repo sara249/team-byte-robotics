@@ -55,7 +55,7 @@ class SolverInterface(ABC):
         from luna_quantum.algorithms import QuantumAnnealing
 
         algorithm = QuantumAnnealing(
-            backend=backend,
+            #backend=backend,
             anneal_offsets=None,
             anneal_schedule=None,
             annealing_time=None,
@@ -73,7 +73,7 @@ class SolverInterface(ABC):
             reinitialize_state=None
         )
 
-        #algorithm =  TabuSearch(num_reads=10, num_restarts=0, timeout=10)
+        algorithm =  TabuSearch(num_reads=10, num_restarts=0, timeout=10)
 
         #with redirect_stdout(DevNull()), redirect_stderr(DevNull()):
         solve_job = algorithm.run(model, name="Quantum_qubo_solve")
