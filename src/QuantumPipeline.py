@@ -24,7 +24,7 @@ from pathlib import Path
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset"/"Cluster_subsample_Instances" / "3_20_Nodes"
+    dataset_path = Path(__file__).parent.parent / "Dataset"/"Cluster_subsample_Instances" / "3_100_Nodes"
     #dataset_path = Path(__file__).parent.parent / "Dataset"/"GTSPLIB"
 
     gtsp_problems = [
@@ -36,7 +36,7 @@ def runPipeline(results_folder: Path, filename: str):
     # keep only small instances
     gtsp_problems = [
         inst for inst in gtsp_problems
-        if inst.dimension <= 20
+        if inst.dimension <= 50
     ]
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)

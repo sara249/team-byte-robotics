@@ -1,5 +1,7 @@
 import itertools
 from copy import deepcopy
+import os
+from os.path import exists
 from pathlib import Path
 from Dataclasses import GTSPInstance, printInstanceToConsole
 from src.InputParsing.InstanceParser import readInstance
@@ -55,7 +57,7 @@ def cluster_subsample_instances( instance: GTSPInstance, max_nodes: int, min_clu
 if __name__ == "__main__":
     max_nodes = 100
     max_clusters = max_nodes - 1
-    dataset_path = Path(__file__).parent.parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals/temp" 
+    dataset_path = Path(__file__).parent.parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals/GTSPLIB Instances_14_100_Nodes"
     print("Pfad: ", dataset_path)
     gtsp_problems = [readInstance(path) for path in dataset_path.rglob("*.tmp") if readInstance(path) is not None]
     print("Reading erfolgreich: ", len(gtsp_problems))
@@ -66,4 +68,5 @@ if __name__ == "__main__":
             clustered = cluster_subsample_instances(inst, max_nodes, min_clusters, max_clusters, 0)
             for smallerGTSP in clustered:
                 printInstanceToConsole(smallerGTSP)
+                os.makedirs(Path(__file__).parent.parent.parent / "Dataset" / "Cluster_subsample_Instances"/ "3_100_Nodes", exist_ok=True)
                 writeInstance_Cluster1based(smallerGTSP,  Path(__file__).parent.parent.parent / "Dataset" / "Cluster_subsample_Instances"/ "3_100_Nodes"/ (smallerGTSP.name + ".tmp"))
