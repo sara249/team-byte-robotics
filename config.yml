@@ -14,6 +14,7 @@ algorithms:
 #  - GLNS
 #  - Gurobi
 
+group: "qaoa_pipeline_test"
 qaoa:
   mode: local                 # local | ibm
   backend_name: ibm_boston    # nur relevant wenn mode: ibm
@@ -21,10 +22,10 @@ qaoa:
   optimizer: grid             # grid | spsa
   mixer: xy_step              # xy_step für Step-Cluster
 
-  shots: 200
+  shots: 800
 
   # grid-Parameter
-  grid: 1
+  grid: 5
   grid_batch: 1
   gamma_min: 1.2
   gamma_max: 1.2

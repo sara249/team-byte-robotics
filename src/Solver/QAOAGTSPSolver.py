@@ -55,7 +55,8 @@ class QAOAGTSPSolver:
         # --- QAOA-Konfiguration lesen (nested unter config['qaoa']) ---
         qcfg: Dict[str, Any] = config.get("qaoa", {}) if isinstance(config, dict) else {}
 
-        mode = str(qcfg.get("mode", "ibm"))  # "ibm" oder "local"
+        mode = str(qcfg.get("mode", "local"))  # "ibm" oder "local"
+
         optimizer = str(qcfg.get("optimizer", "grid"))  # "grid" oder "spsa"
         mixer = str(qcfg.get("mixer", "xy_step"))  # "xy_step" für Step-Cluster
 
@@ -82,8 +83,14 @@ class QAOAGTSPSolver:
         resilience_level = int(qcfg.get("resilience_level", 1))
 
         # Für xy_step: n_nodes=dimension, n_steps=#cluster
-        n_nodes = int(qcfg.get("n_nodes", getattr(instance, "dimension")))
-        n_steps = int(qcfg.get("n_steps", len(getattr(instance, "gtsp_sets"))))
+        meta_json = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta_n_nodes = int(meta_json["n_nodes"])
+        meta_n_steps = int(meta_json["n_steps"])
+
+        # Config darf überschreiben, Default kommt aus Meta (Single Source of Truth)
+        n_nodes = int(qcfg.get("n_nodes", meta_n_nodes))
+        n_steps = int(qcfg.get("n_steps", meta_n_steps))
+
 
         if mixer == "xy_step":
             # Konsistenzcheck: ising.n == n_nodes*n_steps (sonst läuft QAOA nicht sinnvoll)

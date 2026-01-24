@@ -58,13 +58,16 @@ def runPipeline():
 
         try:
             ising_n = int(json.loads(ising_path.read_text(encoding="utf-8"))["n"])
-            expected = int(ins.dimension) * int(len(ins.gtsp_sets))
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            expected = int(meta["n_nodes"]) * int(meta["n_steps"])
+
             if ising_n != expected:
                 mismatch.append(
                     f"{inst_id}: ising.n={ising_n} != dimension*clusters={ins.dimension}*{len(ins.gtsp_sets)}={expected}"
                 )
         except Exception as e:
-            mismatch.append(f"{inst_id}: could not parse ising.n ({e})")
+            mismatch.append(f"{inst_id}: could not validate ising/meta dimensions ({e})")
+
 
     if missing or mismatch:
         parts = []
