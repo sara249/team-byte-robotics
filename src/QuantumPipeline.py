@@ -20,11 +20,13 @@ import traceback
 from Util.Dataclasses import validateSolution
 from Util.Randomizer import Randomizer
 from pathlib import Path
+import json 
+
 
 
 def runPipeline():
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset"/"RandomSampledSmall"
+    dataset_path = Path(__file__).parent.parent / "Dataset"/"QAOA_instances"
     #dataset_path = Path(__file__).parent.parent / "Dataset"/"GTSPLIB"
     group = config["group"]
 
@@ -34,9 +36,48 @@ def runPipeline():
         if readInstance(path) is not None
     ]
 
+        # --- QAOA: existieren ising/meta und passen Dimensionen? ---
+    repo_root = Path(__file__).parent.parent
+    ising_dir = repo_root / "src" / "Solver" / "QAOA" / "Data" / "isings"
+    meta_dir  = repo_root / "src" / "Solver" / "QAOA" / "Data" / "meta"
+
+    missing = []
+    mismatch = []
+
+    for ins in gtsp_problems:
+        inst_id = Path(str(ins.name)).stem
+        ising_path = ising_dir / f"{inst_id}.ising.json"
+        meta_path  = meta_dir  / f"{inst_id}.problem_meta.json"
+
+        if not ising_path.is_file():
+            missing.append(f"missing ising: {ising_path}")
+            continue
+        if not meta_path.is_file():
+            missing.append(f"missing meta:  {meta_path}")
+            continue
+
+        try:
+            ising_n = int(json.loads(ising_path.read_text(encoding="utf-8"))["n"])
+            expected = int(ins.dimension) * int(len(ins.gtsp_sets))
+            if ising_n != expected:
+                mismatch.append(
+                    f"{inst_id}: ising.n={ising_n} != dimension*clusters={ins.dimension}*{len(ins.gtsp_sets)}={expected}"
+                )
+        except Exception as e:
+            mismatch.append(f"{inst_id}: could not parse ising.n ({e})")
+
+    if missing or mismatch:
+        parts = []
+        if missing:
+            parts.append("QAOA artifacts missing:\n  - " + "\n  - ".join(missing[:50]))
+        if mismatch:
+            parts.append("QAOA dimension mismatch:\n  - " + "\n  - ".join(mismatch[:50]))
+        raise RuntimeError("\n\n".join(parts))
+
+
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
-    gtsp_problems = gtsp_problems[0:1]
+    gtsp_problems = gtsp_problems[0:10]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
         #DirectGTSPQuboSolver(),

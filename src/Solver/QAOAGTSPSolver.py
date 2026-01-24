@@ -238,7 +238,6 @@ class QAOAGTSPSolver:
                     }
                 )
         except Exception:
-            # Niemals Pipeline wegen Logging killen
             pass
 
         total_time = time.time() - t0_total

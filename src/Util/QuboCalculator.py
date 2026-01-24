@@ -26,7 +26,7 @@ def save_qubo(qubo, path):
 
 
 if __name__=="__main__":
-    dataset_path = Path(__file__).parent.parent.parent / "Dataset" / "RandomSampledSmall"
+    dataset_path = Path(__file__).parent.parent.parent / "Dataset" / "QAOA_instances"
     gtsp_problems = [
         readInstance(path)
         for path in dataset_path.rglob("*.tmp")
@@ -34,4 +34,4 @@ if __name__=="__main__":
     ]
 
     for problem in gtsp_problems:
-        save_qubo(build_gtsp_qubo(problem), Path(__file__).parent.parent.parent / "Dataset" / "RandomSampledSmall" / str(problem.name + ".gtsp_qubo"))
+        save_qubo(build_gtsp_qubo(problem), Path(__file__).parent.parent.parent / "Dataset" / "QAOA_instances" / str(problem.name + ".gtsp_qubo"))
