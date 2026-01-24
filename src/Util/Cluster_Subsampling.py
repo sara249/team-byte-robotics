@@ -5,7 +5,7 @@ from os.path import exists
 from pathlib import Path
 from Dataclasses import GTSPInstance, printInstanceToConsole
 from src.InputParsing.InstanceParser import readInstance
-from NN2_extended import writeInstance_Cluster1based
+from NN2_extended import writeInstance_Cluster1based, diagonal_to_zero
 import random
 from typing import List
 
@@ -63,7 +63,8 @@ if __name__ == "__main__":
     print("Reading erfolgreich: ", len(gtsp_problems))
 
     for i in range(5): 
-            inst = gtsp_problems[i]
+            inst_temp = gtsp_problems[i]
+            inst = diagonal_to_zero(inst_temp)
             min_clusters = inst.gtsp_sets // 2
             clustered = cluster_subsample_instances(inst, max_nodes, min_clusters, max_clusters, 0)
             for smallerGTSP in clustered:
