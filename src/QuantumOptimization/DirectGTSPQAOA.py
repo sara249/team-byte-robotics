@@ -1,7 +1,8 @@
 import matplotlib
+matplotlib.use("Agg")  # prevent figures from popping up
 from matplotlib import pyplot as plt
 import numpy as np
-from pathlib import PosixPath
+from pathlib import Path, PosixPath
 from scipy.optimize import minimize
 
 from qiskit.quantum_info import SparsePauliOp
@@ -64,51 +65,35 @@ def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
 # Decode bitstring → GTSP solution
 # ============================================================
 def bitstring_to_gtsp_solution(bitlist, gtsp_sets):
+    """
+    Decode a bitstring into a GTSP solution.
+    - If a cluster has multiple selected nodes, pick the first (or highest-weight) one.
+    - If a cluster has no selected node, pick a default node (e.g., the first node).
+    """
     selected = [i for i, b in enumerate(bitlist) if b == 1]
 
     solution = []
     for cluster in gtsp_sets:
+        # Nodes in this cluster that are selected
         chosen = [i for i in cluster if i in selected]
-        if len(chosen) != 1:
-            return None
-        solution.append(chosen[0])
+
+        if len(chosen) == 0:
+            # No node selected → pick first node in cluster
+            solution.append(cluster[0])
+        else:
+            # Multiple nodes selected → pick the first one
+            solution.append(chosen[0])
 
     return solution
+
 
 def to_bitstring(integer, num_bits):
     result = np.binary_repr(integer, width=num_bits)
     return [int(digit) for digit in result]
-
-
-# ============================================================
-# Sampler-based objective
-# ============================================================
-'''def cost_function(params, circuit, sampler, instance, shots):
-    bound = circuit.assign_parameters(params)
-    job = sampler.run([bound], shots=shots)
-    dist = job.result().quasi_dists[0]
-
-    avg_cost = 0.0
-    norm = 0.0
-
-    for bit_int, prob in dist.items():
-        bitstring = format(bit_int, f"0{circuit.num_qubits}b")[::-1]
-        bitlist = [int(x) for x in bitstring]
-
-        solution = bitstring_to_gtsp_solution(
-            bitlist, instance.gtsp_set_section
-        )
-
-        if solution is None:
-            continue
-
-        cost = calculateSolutionCost(solution, instance)
-        avg_cost += prob * cost
-        norm += prob
-
-    return avg_cost / norm if norm > 0 else 1e6'''
+    
 
 objective_func_vals = []
+
 
 def cost_func_estimator(params, ansatz, hamiltonian, estimator):
     # transform the observable defined on virtual qubits to
@@ -129,7 +114,7 @@ def cost_func_estimator(params, ansatz, hamiltonian, estimator):
 # ============================================================
 # Main QAOA routine (SIMULATOR + HARDWARE SAFE)
 # ============================================================
-def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
+def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=256):
 
     #penalty = 5.0
 
@@ -145,7 +130,7 @@ def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
     circuit = QAOAAnsatz(cost_operator=H, reps=reps)
     circuit.measure_all()
  
-    circuit.draw("mpl")
+    #circuit.draw("mpl")
     
     backend = get_backend(use_real_ibm)
 
@@ -153,17 +138,31 @@ def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
     pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
     
     candidate_circuit = pm.run(circuit)
-    candidate_circuit.draw("mpl", fold=False, idle_wires=False)
+    fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
+    #fig.savefig(results_folder / "candidate_circuit.png")
+    fig.savefig(f"{results_folder}/candidate_circuit.png")
+    plt.close(fig)
 
-    initial_gamma = np.pi
-    initial_beta = np.pi / 2
-    init_params = [initial_beta, initial_gamma]
+    #initial_gamma = np.pi
+    #initial_beta = np.pi / 2
+    #init_params = [initial_beta, initial_gamma]
+    
+    #TODO Ask Jonas: What is T?
+    T = 7.5
+    initial_beta = [-(1 - i / reps) * T / reps for i in range(reps)]
+    initial_gamma = [(i / reps) * T / reps for i in range(reps)]
+    init_params = np.concatenate([initial_beta, initial_gamma])
 
-    backend = AerSimulator()
-
-    # -------- IBM Quantum Runtime --------
-    #service = QiskitRuntimeService()
-    #backend = service.least_busy(operational=True, simulator=False, min_num_qubits=127)
+    if use_real_ibm:
+        # -------- IBM Quantum Runtime --------
+        #service = QiskitRuntimeService()
+        #backend = service.least_busy(operational=True, simulator=False, min_num_qubits=127)
+        sim_backend = AerSimulator()
+        estimator = Estimator(sim_backend)
+        pass
+    else: 
+        backend = AerSimulator()
+        estimator = Estimator(backend)
 
     print(backend)
     
@@ -171,10 +170,10 @@ def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
     pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
     
     candidate_circuit = pm.run(circuit)
-    candidate_circuit.draw("mpl", fold=False, idle_wires=False)
+    fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
+    fig.savefig(f"{results_folder}/candidate_circuit.png")
 
-    #TODO always use Aer backend
-    estimator = Estimator(backend)
+    
     estimator.options.default_shots = 1000
  
     # Set simple error suppression/mitigation options
@@ -193,7 +192,9 @@ def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
     print(result)
 
     optimized_circuit = candidate_circuit.assign_parameters(result.x)
-    optimized_circuit.draw("mpl", fold=False, idle_wires=False)
+    fig = optimized_circuit.draw("mpl", fold=False, idle_wires=False)
+    fig.savefig(f"{results_folder}/optimized_circuit.png")
+    plt.close(fig)
 
     #Run Quantum Sampler
     sampler = Sampler(mode=backend)
@@ -209,6 +210,12 @@ def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
     job = sampler.run([pub], shots=int(1e4))
     counts_int = job.result()[0].data.meas.get_int_counts()
     counts_bin = job.result()[0].data.meas.get_counts()
+
+    #Get run time in seconds
+    metrics = job.metrics()
+    quantum_seconds = metrics["usage"]["quantum_seconds"]
+
+
     shots = sum(counts_int.values())
     final_distribution_int = {key: val / shots for key, val in counts_int.items()}
     final_distribution_bin = {key: val / shots for key, val in counts_bin.items()}
@@ -239,12 +246,15 @@ def run_gtsp_qaoa(instance, penalty, use_real_ibm, reps=1, shots=256):
     ax.bar(list(final_bits.keys()), list(final_bits.values()), color="tab:grey")
     for p in positions:
         ax.get_children()[int(p[0])].set_color("tab:purple")
-    plt.show()
+    #fig.savefig(results_folder / "result_distribution.png")
+    fig.savefig(f"{results_folder}/result_distribution.png")
+
+    plt.close(fig)
 
     #My functions
     solution = bitstring_to_gtsp_solution(most_likely_bitstring, instance.gtsp_set_section)
     cost = calculateSolutionCost(solution, instance)
-    return solution, cost
+    return solution, cost, quantum_seconds
 
 
 # ============================================================
@@ -272,22 +282,37 @@ if __name__ == "__main__":
 
     config = load_config()
     penalty = sum(
-    sorted(
-        [w for row in instance.edge_weights for w in row],
-        reverse=True,
+        sorted(
+            [w for row in instance.edge_weights for w in row],
+            reverse=True,
         )
     )
+    
+    group = config["group"]
+    
+    #results_folder = Path(__file__).parent.parent / "results" / group
+    results_folder = f"results/{group}"
+    #results_folder.mkdir(parents=True, exist_ok=True)
 
-    tour, cost = run_gtsp_qaoa(
+    useRealIBM = config["useRealIBMQ"]
+
+    if useRealIBM:
+        reps = 5
+    else: 
+        reps = 5
+
+    tour, cost, quantum_seconds = run_gtsp_qaoa(
+        results_folder,
         instance,
         penalty,
-        use_real_ibm=config["useRealIBMQ"],
-        reps=1,
+        useRealIBM,
+        reps,
         shots=256
     )
 
     print("Final tour QAOA:", tour)
     print("Final cost QAOA:", cost)
+    print("Quantum seconds: ", quantum_seconds)
           
     cost_sa, tour_sa = simulatedAnnealing(instance, config) 
     print("Final tour SA:", tour_sa) 
