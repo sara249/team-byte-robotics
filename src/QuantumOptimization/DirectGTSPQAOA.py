@@ -1,3 +1,5 @@
+import json
+import os
 import matplotlib
 matplotlib.use("Agg")  # prevent figures from popping up
 from matplotlib import pyplot as plt
@@ -14,6 +16,7 @@ from qiskit_aer.primitives import Sampler as AerSampler
 from qiskit_ibm_runtime import Session, EstimatorV2 as Estimator
 from qiskit_ibm_runtime import QiskitRuntimeService
 from qiskit_aer import AerSimulator
+from qiskit_ibm_runtime import RuntimeEncoder
 
 from Optimization.SimulatedAnnealing import simulatedAnnealing
 from Util.Dataclasses import GTSPInstance, calculateSolutionCost
@@ -130,7 +133,8 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     circuit = QAOAAnsatz(cost_operator=H, reps=reps)
     circuit.measure_all()
  
-    #circuit.draw("mpl")
+    fig = circuit.draw("mpl")
+    fig.savefig(f"{results_folder}/circuit.png")
     
     backend = get_backend(use_real_ibm)
 
@@ -139,7 +143,6 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     
     candidate_circuit = pm.run(circuit)
     fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
-    #fig.savefig(results_folder / "candidate_circuit.png")
     fig.savefig(f"{results_folder}/candidate_circuit.png")
     plt.close(fig)
 
@@ -167,11 +170,11 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     print(backend)
     
     # Create pass manager for transpilation
-    pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
+    #pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
     
-    candidate_circuit = pm.run(circuit)
-    fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
-    fig.savefig(f"{results_folder}/candidate_circuit.png")
+    #candidate_circuit = pm.run(circuit)
+    #fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
+    #fig.savefig(f"{results_folder}/candidate_circuit.png")
 
     
     estimator.options.default_shots = 1000
@@ -214,6 +217,27 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     #Get run time in seconds
     metrics = job.metrics()
     quantum_seconds = metrics["usage"]["quantum_seconds"]
+
+
+    #Save Job Info & Results
+    file_path = f"{results_folder}/job_result.json"
+    os.makedirs(results_folder, exist_ok=True)
+
+    with open(file_path, "w") as f:
+        json.dump(job.result(), f, cls=RuntimeEncoder, indent=4)
+
+    job_info = {
+        "job_id": job.job_id(),
+        "backend_name": str(backend),
+        "status": job.status().name,
+        "quantum_seconds": metrics["usage"]["quantum_seconds"],
+        }
+    
+    file_path = f"{results_folder}/job_info.json"
+    os.makedirs(results_folder, exist_ok=True)
+
+    with open(file_path, "w") as f:
+        json.dump(job_info, f, indent=4)
 
 
     shots = sum(counts_int.values())
