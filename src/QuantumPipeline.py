@@ -5,12 +5,13 @@ from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
-from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
+from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot
 from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
+from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 #from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
 from Util.ConfigLoader import load_config
@@ -24,8 +25,7 @@ from pathlib import Path
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset"/"Cluster_subsample_Instances" / "3_100_Nodes"
-    #dataset_path = Path(__file__).parent.parent / "Dataset"/"GTSPLIB"
+    dataset_path = Path(__file__).parent.parent / "Dataset/PreprocessInstances/3_5_Nodes"
 
     gtsp_problems = [
         inst
@@ -35,18 +35,23 @@ def runPipeline(results_folder: Path, filename: str):
 
     # keep only small instances
     #gtsp_problems = [
-        #inst for inst in gtsp_problems
-        #if inst.dimension <= 50
+    #    inst for inst in gtsp_problems
+    #    if inst.dimension <= 4
     #]
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
+    #only use 1 instance
     #gtsp_problems = gtsp_problems[0:1]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
+
     solvers = [
         #ClusterDynProgSolver(),
         #DirectGTSPQuboSolver(),
+        ClassicalSimulatedAnnealing(),
         ClassicalLocalSearch(),
+        #DirectGTSPQAOASolver()
+
     ]
 
     results = []
@@ -113,7 +118,8 @@ if __name__ == "__main__":
     Randomizer.setSeed(5)
     config = load_config()
     group = config["group"]
-    justPlot = False
+    justPlot = config["justPlot"]
+    #justPlot = False
 
     # Base results folder for this group (relative to current working directory)
     results_folder = Path(__file__).parent.parent/ "results" / group
@@ -124,6 +130,7 @@ if __name__ == "__main__":
     if justPlot:
         plot_normalized_costs(results_file.name, results_folder)
         plot_runtime(results_file.name, results_folder)
+        plot_normalized_costs_by_dimension_boxplot("QuantumPipelineResults.csv", results_folder)
     else:
         # Remove old results file if it exists
         if results_file.is_file():
@@ -132,9 +139,7 @@ if __name__ == "__main__":
         results = runPipeline(results_folder, filename)
 
 
-
-
-
         # Plot results
         plot_normalized_costs("QuantumPipelineResults.csv", results_folder)
         plot_runtime("QuantumPipelineResults.csv", results_folder)
+        plot_normalized_costs_by_dimension_boxplot("QuantumPipelineResults.csv", results_folder)
