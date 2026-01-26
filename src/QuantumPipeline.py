@@ -21,12 +21,13 @@ import traceback
 from Util.Dataclasses import validateSolution
 from Util.Randomizer import Randomizer
 from pathlib import Path
+from Util.NN2_extended import nn2c_get_reducedInstance
 
 
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+    dataset_path = Path(__file__).parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
     
     gtsp_problems = [
         inst
@@ -47,12 +48,12 @@ def runPipeline(results_folder: Path, filename: str):
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
 
     solvers = [
-        #ClusterDynProgSolver(),
-        #DirectGTSPQuboSolver(),
-        #ClassicalSimulatedAnnealing(),
+        # ClusterDynProgSolver(),
+        # DirectGTSPQuboSolver(),
+        ClassicalSimulatedAnnealing(),
         ClassicalLocalSearch(),
-        ClassicalGLNS(),
-        #DirectGTSPQAOASolver()
+        # ClassicalGLNS(),
+        # DirectGTSPQAOASolver()
 
     ]
 
@@ -78,8 +79,18 @@ def runPipeline(results_folder: Path, filename: str):
             # sum over #gtspsets
 
             try:
-                tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
-                valid = validateSolution(tour, instance)
+                ### Command in, if you want to use preprocessed instances
+                if isinstance(solver, ( ClusterDynProgSolver, DirectGTSPQAOASolver, DirectGTSPQuboSolver )):
+                    reduced_instance = nn2c_get_reducedInstance(instance)
+                    tour, cost, classical_time, quantum_time = solver.solve(reduced_instance, penalty, config)
+                    valid = validateSolution(tour, reduced_instance)
+
+                else:
+                    tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
+                    valid = validateSolution(tour, instance)
+                     
+                # tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
+                # valid = validateSolution(tour, instance)
 
                 row = {
                     "instance": instance.name,

@@ -1,5 +1,5 @@
 from pathlib import Path
-from Dataclasses import GTSPInstance, printInstanceToConsole
+from Util.Dataclasses import GTSPInstance, printInstanceToConsole
 from typing import List, Any
 from src.InputParsing.InstanceParser import readInstance
 
@@ -71,8 +71,8 @@ def nn2c_extended_reduction_InOut(gtsp_sets, weight_matrix):
         [v for v in cluster if v in kept_nodes]
         for cluster in gtsp_sets
     ]
-    print("reduced_sets :", reduced_sets)
-    print("kept_nodes :", len(kept_nodes))
+    #print("reduced_sets :", reduced_sets)
+    #print("kept_nodes :", len(kept_nodes))
     return reduced_sets
 
 
@@ -208,6 +208,13 @@ def writeInstance_Cluster1based(instance: GTSPInstance, path: Path):
             nodes = " ".join(str(x + 1) for x in cluster)
             f.write(f"{idx} {(nodes)} -1\n")
         f.write("EOF\n")
+
+def nn2c_get_reducedInstance(gtspInstance : GTSPInstance):
+    inst = diagonal_to_zero(gtspInstance)
+    reduced_sets = nn2c_extended_reduction_InOut(inst.gtsp_set_section, inst.edge_weights)
+    reduced_gtsp_instance = build_reduced_gtsp(inst, reduced_sets, inst.edge_weights)
+    return reduced_gtsp_instance
+
 
 if __name__ == "__main__":
 
