@@ -1,7 +1,7 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "DEFAULT"
+group: "ClusterSubSampleAnnealing3_5_n_trial_0"
 useRealIBMQ: False
 justPlot : True
 

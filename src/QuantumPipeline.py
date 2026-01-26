@@ -25,7 +25,7 @@ from pathlib import Path
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset/PreprocessInstances/3_5_Nodes"
+    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
 
     gtsp_problems = [
         inst
@@ -46,9 +46,9 @@ def runPipeline(results_folder: Path, filename: str):
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
 
     solvers = [
-        #ClusterDynProgSolver(),
-        #DirectGTSPQuboSolver(),
-        ClassicalSimulatedAnnealing(),
+        ClusterDynProgSolver(),
+        DirectGTSPQuboSolver(),
+        #ClassicalSimulatedAnnealing(),
         ClassicalLocalSearch(),
         #DirectGTSPQAOASolver()
 
