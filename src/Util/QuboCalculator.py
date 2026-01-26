@@ -9,6 +9,7 @@ from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
 from pathlib import Path
 import numpy as np
 
+
 def save_qubo(qubo, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -26,7 +27,7 @@ def save_qubo(qubo, path):
 
 
 if __name__=="__main__":
-    dataset_path = Path(__file__).parent.parent.parent / "Dataset" / "QAOA_instances"
+    dataset_path = Path(__file__).parent.parent.parent / "Dataset" / "Cluster_subsample_Instances" / "3_20_Nodes"
     gtsp_problems = [
         readInstance(path)
         for path in dataset_path.rglob("*.tmp")
@@ -34,4 +35,4 @@ if __name__=="__main__":
     ]
 
     for problem in gtsp_problems:
-        save_qubo(build_gtsp_qubo(problem), Path(__file__).parent.parent.parent / "Dataset" / "QAOA_instances" / str(problem.name + ".gtsp_qubo"))
+        save_qubo(build_gtsp_qubo(problem), Path(__file__).parent.parent.parent / "Dataset" / "Cluster_subsample_Instances" / "3_20_Nodes" / str(problem.name + ".gtsp_qubo"))

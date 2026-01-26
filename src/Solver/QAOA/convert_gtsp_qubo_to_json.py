@@ -1,8 +1,8 @@
 import ast, json
 from pathlib import Path
 
-in_dir = Path("Dataset/QAOA_instances")     
-out_dir = Path("src/Solver/QAOA/Data/qubos_json")          
+in_dir = Path("Dataset/Cluster_subsample_Instances/3_20_Nodes")     
+out_dir = Path("src/Solver/QAOA/Data_subsample_3_20/qubos_json")          
 out_dir.mkdir(parents=True, exist_ok=True)
 
 for f in sorted(in_dir.glob("*.gtsp_qubo")):
