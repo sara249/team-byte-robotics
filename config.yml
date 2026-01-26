@@ -1,9 +1,9 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "Classical_GLNS_Trial_0"
+group: "Experiments_3_5_nodes_clustersubsampling"
 useRealIBMQ: False
-justPlot : False
+justPlot : True
 
 simulated_annealing:
   initial_temperature: 200

@@ -5,7 +5,7 @@ from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
-from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot
+from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot, plot_normalized_cost_bar_chart, plot_classical_vs_quantum_time, plot_scaling_behavior, plot_normalized_cost_boxplot
 from Solver.ClassicalGLNS import ClassicalGLNS
 from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
@@ -26,8 +26,8 @@ from pathlib import Path
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances"
-
+    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+    
     gtsp_problems = [
         inst
         for path in dataset_path.rglob("*.tmp")
@@ -47,11 +47,11 @@ def runPipeline(results_folder: Path, filename: str):
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
 
     solvers = [
-        ClassicalGLNS(),
         #ClusterDynProgSolver(),
         #DirectGTSPQuboSolver(),
         #ClassicalSimulatedAnnealing(),
         ClassicalLocalSearch(),
+        ClassicalGLNS(),
         #DirectGTSPQAOASolver()
 
     ]
@@ -59,12 +59,13 @@ def runPipeline(results_folder: Path, filename: str):
     results = []
 
     for solver in solvers:
-        for instance in tqdm(
+        for original_instance in tqdm(
             gtsp_problems,
             desc=f"Solving GTSP instances with {solver.__class__.__name__}",
             unit="instance",
             dynamic_ncols=True,
         ):
+            instance = copy.deepcopy(original_instance)
             lb = calculateLowerBoundSolutionCost(instance)
 
             # TODO: Prove that this is an upper bound for solution cost
@@ -132,7 +133,11 @@ if __name__ == "__main__":
     if justPlot:
         plot_normalized_costs(results_file.name, results_folder)
         plot_runtime(results_file.name, results_folder)
-        plot_normalized_costs_by_dimension_boxplot("QuantumPipelineResults.csv", results_folder)
+        plot_normalized_costs_by_dimension_boxplot(results_file.name, results_folder)
+        plot_normalized_cost_bar_chart(results_file.name, results_folder)
+        plot_classical_vs_quantum_time(results_file.name, results_folder)
+        plot_scaling_behavior(results_file.name, results_folder)
+        plot_normalized_cost_boxplot(results_file.name, results_folder)
     else:
         # Remove old results file if it exists
         if results_file.is_file():
@@ -142,6 +147,10 @@ if __name__ == "__main__":
 
 
         # Plot results
-        plot_normalized_costs("QuantumPipelineResults.csv", results_folder)
-        plot_runtime("QuantumPipelineResults.csv", results_folder)
-        plot_normalized_costs_by_dimension_boxplot("QuantumPipelineResults.csv", results_folder)
+        plot_normalized_costs(results_file.name, results_folder)
+        plot_runtime(results_file.name, results_folder)
+        plot_normalized_costs_by_dimension_boxplot(results_file.name, results_folder)
+        plot_normalized_cost_bar_chart(results_file.name, results_folder)
+        plot_classical_vs_quantum_time(results_file.name, results_folder)
+        plot_scaling_behavior(results_file.name, results_folder)
+        plot_normalized_cost_boxplot(results_file.name, results_folder)

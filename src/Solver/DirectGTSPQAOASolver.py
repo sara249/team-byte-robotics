@@ -27,10 +27,7 @@ class DirectGTSPQAOASolver(SolverInterface):
 
         useRealIBM = config["useRealIBMQ"]
 
-        if useRealIBM:
-            reps = 1
-        else: 
-            reps = 1
+        reps = 5
 
         gtsp_tour, gtsp_cost, quantum_time = run_gtsp_qaoa(
             results_folder,
