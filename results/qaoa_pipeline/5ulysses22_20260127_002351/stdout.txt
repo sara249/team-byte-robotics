@@ -1,0 +1,4 @@
+Best summary:
+{'gamma': 2.1861561152066478, 'beta': 0.36820811613232324, 'objective_expected_energy': -0.8654712278962149, 'final_expected_energy': -0.8405529003470497, 'final_energy_std': 0.47706064873433646, 'final_best_bitstring': '000100101000', 'final_best_energy': -1.4474301768302753, 'feasible_rate': 0.1, 'best_feasible_bitstring': '000100101000', 'best_feasible_energy': -1.4474301768302753, 'best_feasible_chosen_nodes': [3, 1, 0], 'best_feasible_tour_cost': 3749.0}
+Saved CSV to:  /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/5ulysses22_20260127_002351/grid_p1_20260127_002407.csv
+Saved JSON to: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/5ulysses22_20260127_002351/grid_p1_20260127_002407.json
