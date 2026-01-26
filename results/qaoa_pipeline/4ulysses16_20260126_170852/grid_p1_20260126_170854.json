@@ -1,0 +1,361 @@
+{
+  "meta": {
+    "mode": "local",
+    "optimizer": "grid",
+    "p": 1,
+    "shots": 800,
+    "mixer": "xy_step",
+    "ising_file": "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/Data_subsample_3_5/ising_scaled/4ulysses16.ising.json",
+    "problem_meta": "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/Data_subsample_3_5/problem_meta/4ulysses16.problem_meta.json",
+    "bit_order": "qiskit",
+    "grid": 5,
+    "gamma_range": [
+      1.2,
+      1.2
+    ],
+    "beta_range": [
+      0.7,
+      0.7
+    ],
+    "ibm_sample_only": false
+  },
+  "ising": {
+    "n": 8,
+    "h": [
+      [
+        0,
+        -0.9827757865392274
+      ],
+      [
+        1,
+        -0.8778375149342891
+      ],
+      [
+        2,
+        -1.0
+      ],
+      [
+        3,
+        -0.9750099561927519
+      ],
+      [
+        4,
+        -0.9827757865392274
+      ],
+      [
+        5,
+        -0.8778375149342891
+      ],
+      [
+        6,
+        -1.0
+      ],
+      [
+        7,
+        -0.9750099561927519
+      ]
+    ],
+    "J": [
+      [
+        0,
+        1,
+        0.18334328952608522
+      ],
+      [
+        0,
+        2,
+        0.18334328952608522
+      ],
+      [
+        0,
+        3,
+        0.18334328952608522
+      ],
+      [
+        0,
+        4,
+        0.18334328952608522
+      ],
+      [
+        0,
+        5,
+        0.14974113898845082
+      ],
+      [
+        0,
+        6,
+        0.24308044603743528
+      ],
+      [
+        0,
+        7,
+        0.22326762246117085
+      ],
+      [
+        1,
+        2,
+        0.18334328952608522
+      ],
+      [
+        1,
+        3,
+        0.18334328952608522
+      ],
+      [
+        1,
+        4,
+        0.14974113898845082
+      ],
+      [
+        1,
+        5,
+        0.18334328952608522
+      ],
+      [
+        1,
+        6,
+        0.18329350856232576
+      ],
+      [
+        1,
+        7,
+        0.1781162883313421
+      ],
+      [
+        2,
+        3,
+        0.18334328952608522
+      ],
+      [
+        2,
+        4,
+        0.24308044603743528
+      ],
+      [
+        2,
+        5,
+        0.18329350856232576
+      ],
+      [
+        2,
+        6,
+        0.18334328952608522
+      ],
+      [
+        2,
+        7,
+        0.2069394663480685
+      ],
+      [
+        3,
+        4,
+        0.22326762246117085
+      ],
+      [
+        3,
+        5,
+        0.1781162883313421
+      ],
+      [
+        3,
+        6,
+        0.2069394663480685
+      ],
+      [
+        3,
+        7,
+        0.18334328952608522
+      ],
+      [
+        4,
+        5,
+        0.18334328952608522
+      ],
+      [
+        4,
+        6,
+        0.18334328952608522
+      ],
+      [
+        4,
+        7,
+        0.18334328952608522
+      ],
+      [
+        5,
+        6,
+        0.18334328952608522
+      ],
+      [
+        5,
+        7,
+        0.18334328952608522
+      ],
+      [
+        6,
+        7,
+        0.18334328952608522
+      ]
+    ],
+    "offset": 2.3688769414575868
+  },
+  "circuit_metrics": {
+    "num_qubits": 8,
+    "depth": 23,
+    "size": 62,
+    "op_counts": {
+      "rzz": 28,
+      "rz": 8,
+      "rxx": 8,
+      "ryy": 8,
+      "measure": 8,
+      "x": 2,
+      "barrier": 1
+    },
+    "two_qubit_gate_count_est": 28
+  },
+  "best": {
+    "gamma": 1.2,
+    "beta": 0.7,
+    "objective_expected_energy": -0.7333547391477497,
+    "final_expected_energy": -0.7284266726403821,
+    "final_energy_std": 0.06407670869139787,
+    "final_best_bitstring": "00010010",
+    "final_best_energy": -0.8677817602548782,
+    "feasible_rate": 0.06125,
+    "best_feasible_bitstring": "00010010",
+    "best_feasible_energy": -0.8677817602548782,
+    "best_feasible_chosen_nodes": [
+      1,
+      0
+    ],
+    "best_feasible_tour_cost": 3008.0
+  },
+  "rows": [
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7295275786539226
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7268774890481878
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7304241338112304
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7286317702110712
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7302929609717242
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7288378634010353
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7296960872162483
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7333547391477497
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.725999352847471
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7300134408602149
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7260185185185183
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7285386798088409
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7291544703305454
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7311892672242132
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7304106929510154
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.728650438072481
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7309276682596574
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7290237953006768
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7286877737953005
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7275306152927119
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7248235264834726
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7277167960971723
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7277359617682198
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7308164078056549
+    },
+    {
+      "gamma": 1.2,
+      "beta": 0.7,
+      "expected_energy": -0.7279408104340899
+    }
+  ]
+}

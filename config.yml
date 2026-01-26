@@ -17,6 +17,7 @@ simulated_annealing:
 #  - Gurobi
 
 group: "qaoa_pipeline_test"
+justPlot: false
 qaoa:
   mode: local                 # local | ibm
   backend_name: ibm_boston    # nur relevant wenn mode: ibm
@@ -29,10 +30,10 @@ qaoa:
   # grid-Parameter
   grid: 5
   grid_batch: 1
-  gamma_min: 1.2
-  gamma_max: 1.2
-  beta_min: 0.7
-  beta_max: 0.7
+  gamma_min: 0.5
+  gamma_max: 2.0
+  beta_min: 0.1
+  beta_max: 1.2
 
   # IBM-spezifisch
   ibm_opt_level: 1

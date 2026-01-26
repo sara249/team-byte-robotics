@@ -5,9 +5,8 @@ from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
-<<<<<<< HEAD
 from Plotting.LogWandb import initialize_run_wandb
-from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
+from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot
 #from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 #from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 #from Solver.ClusterDynProgSolver import ClusterDynProgSolver
@@ -15,18 +14,7 @@ from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime
 #from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Solver.QAOAGTSPSolver import QAOAGTSPSolver
 
-from Util.Normalizer import calculateLowerBoundSolutionCost
-=======
-from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot
-from Solver.ClassicalLocalSearch import ClassicalLocalSearch
-from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
-from Solver.ClusterDynProgSolver import ClusterDynProgSolver
-from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
-from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
-from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
-#from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
->>>>>>> origin/dev
 from Util.ConfigLoader import load_config
 
 import traceback
@@ -40,13 +28,7 @@ import json
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-<<<<<<< HEAD
-    dataset_path = Path(__file__).parent.parent / "Dataset"/"QAOA_instances"
-    #dataset_path = Path(__file__).parent.parent / "Dataset"/"GTSPLIB"
-    group = config["group"]
-=======
     dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
->>>>>>> origin/dev
 
     gtsp_problems = [
         inst
@@ -54,11 +36,10 @@ def runPipeline(results_folder: Path, filename: str):
         if (inst := readInstance(path)) is not None
     ]
 
-<<<<<<< HEAD
         # --- QAOA: existieren ising/meta und passen Dimensionen? ---
     repo_root = Path(__file__).parent.parent
-    ising_dir = repo_root / "src" / "Solver" / "QAOA" / "Data" / "isings"
-    meta_dir  = repo_root / "src" / "Solver" / "QAOA" / "Data" / "meta"
+    ising_dir = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_5" / "ising_scaled"
+    meta_dir  = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_5" / "problem_meta"
 
     missing = []
     mismatch = []
@@ -108,27 +89,6 @@ def runPipeline(results_folder: Path, filename: str):
         QAOAGTSPSolver(),
 
         #ClassicalLocalSearch(),
-=======
-    # keep only small instances
-    #gtsp_problems = [
-    #    inst for inst in gtsp_problems
-    #    if inst.dimension <= 4
-    #]
-
-    gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
-
-    #only use 1 instance
-    #gtsp_problems = gtsp_problems[0:1]
-    #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
-
-    solvers = [
-        ClusterDynProgSolver(),
-        DirectGTSPQuboSolver(),
-        #ClassicalSimulatedAnnealing(),
-        ClassicalLocalSearch(),
-        #DirectGTSPQAOASolver()
-
->>>>>>> origin/dev
     ]
 
     results = []

@@ -1,0 +1,31 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 15,
+  "n_steps": 4,
+  "clusters": [
+    [
+      3,
+      4,
+      5,
+      12
+    ],
+    [
+      0,
+      7,
+      8,
+      10,
+      11
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      2,
+      6,
+      13,
+      14
+    ]
+  ],
+  "source_file": "Dataset/Cluster_subsample_Instances/3_20_Nodes/20kroD100_nodes_15.tmp"
+}
