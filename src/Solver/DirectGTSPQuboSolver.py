@@ -1,3 +1,4 @@
+import sys
 import time
 
 from dimod import SimulatedAnnealingSampler
@@ -7,28 +8,42 @@ import dimod
 from dwave.samplers import TabuSampler
 
 from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
-from Util.Dataclasses import calculateSolutionCost
+from Util.Dataclasses import calculateSolutionCost, validateSolution
 from Util.Randomizer import Randomizer
 from .SolverInterface import SolverInterface
 from luna_quantum.algorithms import QBSolvLikeQpu
 from luna_quantum.algorithms import QuantumAnnealing
 class DirectGTSPQuboSolver(SolverInterface):
 
-    def solve(self, instance, penalty, config, wandb_run):
-
+    def solve(self, instance, penalty, config):
         time_start = time.time()
         Q = build_gtsp_qubo(instance)
-        solution, lunaTime = SolverInterface.sampleWithLunaQuantum(Q)
+        time_interval = time.time() - time_start
+
+        solveJobResult, quantumTime = SolverInterface.sampleWithLunaQuantum(Q)
+
+        time_start_2 = time.time()
+        bestCost = sys.maxsize
+        bestSolution = None
+        for sample in solveJobResult.samples:
+            try:
+                tour = self.decode_tour(sample, instance)
+                cost = calculateSolutionCost(tour, instance)
+                validateSolution(tour, instance)
+                if cost < bestCost:
+                    bestCost = cost
+                    bestSolution = tour
+            except Exception as e:
+                continue
 
 
-        tour = self.decode_tour(solution, instance)
-        time_end = time.time()
+        if bestSolution is None:
+            raise ValueError("No valid solution found by quantum solver!")
+        time_interval_2 = time.time() - time_start_2
 
-        cost = calculateSolutionCost(tour, instance)
+        classicalTime = time_interval + time_interval_2
+        return bestSolution, bestCost, classicalTime, quantumTime
 
-        quantum_time = lunaTime
-
-        return tour, cost, time_end - time_start - quantum_time, quantum_time
 
     @staticmethod
     def decode_tour(solution, instance):
@@ -40,7 +55,7 @@ class DirectGTSPQuboSolver(SolverInterface):
         N = instance.dimension
         K = instance.gtsp_sets
 
-        bits = [int(b) for b in solution.samples[solution.best_sample_idx]]  # length N*K
+        bits = [int(b) for b in solution]  # length N*K
 
         tour = []
         for step in range(K):

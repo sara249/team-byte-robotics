@@ -36,3 +36,33 @@ def calculateLowerBoundSolutionCost(instance: GTSPInstance) -> int:
                     heapq.heappush(pq, (cost, v))
 
     return total
+
+import math
+from Util.Dataclasses import GTSPInstance  # :contentReference[oaicite:0]{index=0}
+
+
+def calculateUpperBoundWorstInterClusterSum(instance: GTSPInstance) -> int:
+    total = 0
+    k = len(instance.gtsp_set_section)
+
+    for ci in range(k):
+        worst_for_ci = 0
+
+        for cj in range(k):
+            if cj == ci:
+                continue
+
+            for u in instance.gtsp_set_section[ci]:
+                for v in instance.gtsp_set_section[cj]:
+                    if u == v:
+                        continue
+                    cost = instance.edge_weights[u][v]
+                    if cost > 0 and cost > worst_for_ci:
+                        worst_for_ci = cost
+
+        if worst_for_ci == 0:
+            raise ValueError(f"No valid inter-cluster edge found for cluster {ci}.")
+
+        total += worst_for_ci
+
+    return total

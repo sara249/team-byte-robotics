@@ -1,16 +1,18 @@
-seed: 1
+#seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "Test"
+group: "Quantum_Scaling_Trial_1"
+useRealIBMQ: False
+justPlot : True
 
 simulated_annealing:
   initial_temperature: 200
 
-algorithms:
-  - Stochastic Local Search
-  - Simulated Annealing
-  - Random Search
-  - Random Sampling
+#algorithms:
+ # - Stochastic Local Search
+ # - Simulated Annealing
+ # - Random Search
+ # - Random Sampling
 #  - GLNS
 #  - Gurobi
 

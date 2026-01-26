@@ -4,13 +4,23 @@ import pandas as pd
 
 def saveResults(results, location=None, filename="results.csv"):
     if location is None:
-        location =  Path(__file__).parent.parent.parent / "results"
+        location = Path(__file__).parent.parent.parent / "results"
+    else:
+        location = Path(location)
 
-    os.makedirs(location, exist_ok=True)
+    # Full file path
     out_path = location / filename
-    df = pd.DataFrame(results)
+
+    # Make sure all parent directories exist
+    os.makedirs(out_path.parent, exist_ok=True)
+
+    # Convert results to DataFrame
+    df = pd.DataFrame([results])
+
+    # Save CSV
     df.to_csv(out_path, index=False, header=not out_path.exists(), mode="a")
-    print(f"Results saved to: {out_path}")
+
+    #print(f"Results saved to: {out_path}")
 
 
 
