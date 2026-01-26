@@ -14,7 +14,9 @@ color_map = {
     "DirectGTSPQAOASolver": "#DC4BDC",
     "ClusterDynProgSolver": "#FFB83D",
     "DirectGTSPQuboSolver": "#23A849",
+    "ClassicalGLNS": "#013220",
     "Tommy_QAOA": "#87CEBF",
+
 }
 
 

@@ -26,7 +26,7 @@ from pathlib import Path
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances"
 
     gtsp_problems = [
         inst
