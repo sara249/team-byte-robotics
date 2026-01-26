@@ -151,11 +151,11 @@ def main() -> None:
     # SPSA config
     ap.add_argument("--iters", type=int, default=60)
     ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--spsa-learning-rate", type=float, default=0.2)      # cfg.a
-    ap.add_argument("--spsa-perturbation", type=float, default=0.1)       # cfg.c
-    ap.add_argument("--spsa-stability", type=float, default=10.0)         # cfg.A
-    ap.add_argument("--spsa-alpha", type=float, default=0.602)            # cfg.alpha
-    ap.add_argument("--spsa-gamma", type=float, default=0.101)            # cfg.gamma
+    ap.add_argument("--spsa-learning-rate", type=float, default=0.2)  # cfg.a
+    ap.add_argument("--spsa-perturbation", type=float, default=0.1)  # cfg.c
+    ap.add_argument("--spsa-stability", type=float, default=10.0)  # cfg.A
+    ap.add_argument("--spsa-alpha", type=float, default=0.602)  # cfg.alpha
+    ap.add_argument("--spsa-gamma", type=float, default=0.101)  # cfg.gamma
     ap.add_argument(
         "--warmstart-grid",
         type=int,
@@ -167,6 +167,15 @@ def main() -> None:
     ap.add_argument("--backend-name", type=str, default=None)
     ap.add_argument("--ibm-opt-level", type=int, default=1)
     ap.add_argument("--resilience-level", type=int, default=1)
+
+    ap.add_argument(
+        "--ibm-sample-only",
+        action="store_true",
+        help=(
+            "IBM mode: skip Estimator-based energy evaluation and only sample once at fixed "
+            "(gamma_min,beta_min). Requires: --optimizer grid, --grid 1, and gamma/beta min==max."
+        ),
+    )
 
     args = ap.parse_args()
 
@@ -219,25 +228,35 @@ def main() -> None:
     meta_extra: Dict[str, Any] = {}
 
     if args.mode == "ibm":
-        observable, offset = ising_to_sparse_pauli_op(ising)
+        if args.ibm_sample_only:
+            meta_extra["objective_mode"] = "sampler_only"
 
-        compiled_est = compile_once_ibm_estimator(
-            qc_obj,
-            observable,
-            offset=offset,
-            backend_name=args.backend_name,
-            shots=int(args.shots),
-            optimization_level=int(args.ibm_opt_level),
-            resilience_level=int(args.resilience_level),
-        )
-        try:
-            meta_extra["transpiled_metrics_objective"] = circuit_metrics(compiled_est.isa_circuit)
-        except Exception:
-            meta_extra["transpiled_metrics_objective"] = {"error": "failed_to_extract_metrics"}
+            def objective_batch(points: List[Tuple[float, float]]) -> List[float]:
+                raise RuntimeError(
+                    "Objective evaluation is disabled by --ibm-sample-only. "
+                    "Use --optimizer grid --grid 1 with fixed gamma/beta."
+                )
 
-        def objective_batch(points: List[Tuple[float, float]]) -> List[float]:
-            pts = [(wrap_gamma(g), wrap_beta(b)) for (g, b) in points]
-            return run_energies_ibm_compiled(compiled_est, pts)
+        else:
+            observable, offset = ising_to_sparse_pauli_op(ising)
+
+            compiled_est = compile_once_ibm_estimator(
+                qc_obj,
+                observable,
+                offset=offset,
+                backend_name=args.backend_name,
+                shots=int(args.shots),
+                optimization_level=int(args.ibm_opt_level),
+                resilience_level=int(args.resilience_level),
+            )
+            try:
+                meta_extra["transpiled_metrics_objective"] = circuit_metrics(compiled_est.isa_circuit)
+            except Exception:
+                meta_extra["transpiled_metrics_objective"] = {"error": "failed_to_extract_metrics"}
+
+            def objective_batch(points: List[Tuple[float, float]]) -> List[float]:
+                pts = [(wrap_gamma(g), wrap_beta(b)) for (g, b) in points]
+                return run_energies_ibm_compiled(compiled_est, pts)
 
         compiled_sampler = compile_once_ibm(
             qc_sample,
@@ -290,65 +309,80 @@ def main() -> None:
     trace_rows: List[Dict[str, Any]] = []
     best_params: Dict[str, Any]
 
-    if args.optimizer == "grid":
-        best, rows = grid_search_energy(objective_batch, gammas, betas, batch_size=int(args.grid_batch))
-        best_params = {"gamma": best["gamma"], "beta": best["beta"], "objective": best["expected_energy"]}
-        trace_rows = rows
-
-    else:
-        # Warmstart grid for SPSA if requested
-        if int(args.warmstart_grid) >= 2:
-            g0s = make_grid(int(args.warmstart_grid), float(args.gamma_min), float(args.gamma_max))
-            b0s = make_grid(int(args.warmstart_grid), float(args.beta_min), float(args.beta_max))
-            warm_best, _warm_rows = grid_search_energy(objective_batch, g0s, b0s, batch_size=int(args.grid_batch))
-            init_gamma = float(warm_best["gamma"])
-            init_beta = float(warm_best["beta"])
-            meta_extra["warmstart"] = {"grid": int(args.warmstart_grid), "gamma": init_gamma, "beta": init_beta}
-        else:
-            init_gamma = float(math.pi / 2.0)
-            init_beta = float(math.pi / 4.0)
-
-        cfg = SPSAConfig(
-            iters=int(args.iters),
-            a=float(args.spsa_learning_rate),
-            c=float(args.spsa_perturbation),
-            A=float(args.spsa_stability),
-            alpha=float(args.spsa_alpha),
-            gamma=float(args.spsa_gamma),
-        )
-
-        result = spsa_optimize_2d_batched(
-            objective_batch,
-            x0=(init_gamma, init_beta),
-            cfg=cfg,
-            bounds_gamma=(float(args.gamma_min), float(args.gamma_max)),
-            bounds_beta=(float(args.beta_min), float(args.beta_max)),
-            wrap=True,
-            seed=int(args.seed),
-        )
+    if args.mode == "ibm" and args.ibm_sample_only:
+        # In sampler-only mode we do not run an Estimator-based objective.
+        # We only sample once at a fixed parameter point.
+        if args.optimizer != "grid" or int(args.grid) != 1:
+            raise ValueError("--ibm-sample-only requires --optimizer grid and --grid 1")
+        if float(args.gamma_min) != float(args.gamma_max) or float(args.beta_min) != float(args.beta_max):
+            raise ValueError("--ibm-sample-only requires gamma_min==gamma_max and beta_min==beta_max")
 
         best_params = {
-            "gamma": float(result["best_params"]["gamma"]),
-            "beta": float(result["best_params"]["beta"]),
-            "objective": float(result["best_value"]),
+            "gamma": float(args.gamma_min),
+            "beta": float(args.beta_min),
+            "objective": float("nan"),
         }
-
-        # Convert trace into rows compatible with save_grid_results (generic rows list)
         trace_rows = []
-        for t in result["trace"]:
-            trace_rows.append(
-                {
-                    "iter": int(t.get("iter", -1)),
-                    "gamma": float(t["gamma"]),
-                    "beta": float(t["beta"]),
-                    "expected_energy": float(t["y_curr"]),
-                    "y_plus": float(t.get("y_plus", float("nan"))),
-                    "y_minus": float(t.get("y_minus", float("nan"))),
-                    "ak": float(t.get("ak", float("nan"))),
-                    "ck": float(t.get("ck", float("nan"))),
-                    "best_so_far": float(t.get("best_so_far", float("nan"))),
-                }
+    else:
+        if args.optimizer == "grid":
+            best, rows = grid_search_energy(objective_batch, gammas, betas, batch_size=int(args.grid_batch))
+            best_params = {"gamma": best["gamma"], "beta": best["beta"], "objective": best["expected_energy"]}
+            trace_rows = rows
+
+        else:
+            # Warmstart grid for SPSA if requested
+            if int(args.warmstart_grid) >= 2:
+                g0s = make_grid(int(args.warmstart_grid), float(args.gamma_min), float(args.gamma_max))
+                b0s = make_grid(int(args.warmstart_grid), float(args.beta_min), float(args.beta_max))
+                warm_best, _warm_rows = grid_search_energy(objective_batch, g0s, b0s, batch_size=int(args.grid_batch))
+                init_gamma = float(warm_best["gamma"])
+                init_beta = float(warm_best["beta"])
+                meta_extra["warmstart"] = {"grid": int(args.warmstart_grid), "gamma": init_gamma, "beta": init_beta}
+            else:
+                init_gamma = float(math.pi / 2.0)
+                init_beta = float(math.pi / 4.0)
+
+            cfg = SPSAConfig(
+                iters=int(args.iters),
+                a=float(args.spsa_learning_rate),
+                c=float(args.spsa_perturbation),
+                A=float(args.spsa_stability),
+                alpha=float(args.spsa_alpha),
+                gamma=float(args.spsa_gamma),
             )
+
+            result = spsa_optimize_2d_batched(
+                objective_batch,
+                x0=(init_gamma, init_beta),
+                cfg=cfg,
+                bounds_gamma=(float(args.gamma_min), float(args.gamma_max)),
+                bounds_beta=(float(args.beta_min), float(args.beta_max)),
+                wrap=True,
+                seed=int(args.seed),
+            )
+
+            best_params = {
+                "gamma": float(result["best_params"]["gamma"]),
+                "beta": float(result["best_params"]["beta"]),
+                "objective": float(result["best_value"]),
+            }
+
+            # Convert trace into rows compatible with save_grid_results (generic rows list)
+            trace_rows = []
+            for t in result["trace"]:
+                trace_rows.append(
+                    {
+                        "iter": int(t.get("iter", -1)),
+                        "gamma": float(t["gamma"]),
+                        "beta": float(t["beta"]),
+                        "expected_energy": float(t["y_curr"]),
+                        "y_plus": float(t.get("y_plus", float("nan"))),
+                        "y_minus": float(t.get("y_minus", float("nan"))),
+                        "ak": float(t.get("ak", float("nan"))),
+                        "ck": float(t.get("ck", float("nan"))),
+                        "best_so_far": float(t.get("best_so_far", float("nan"))),
+                    }
+                )
 
     # -----------------------------
     # Final sampling + stats + postprocess
@@ -356,12 +390,20 @@ def main() -> None:
     counts = final_counts(best_params["gamma"], best_params["beta"])
     final_stats = energy_stats_from_counts(ising, counts)
 
+    if args.mode == "ibm" and args.ibm_sample_only:
+        # Use the shot-based expected energy as the recorded objective in sampler-only mode.
+        best_params["objective"] = float(final_stats["expected_energy"])
+        trace_rows = [
+            {
+                "gamma": float(best_params["gamma"]),
+                "beta": float(best_params["beta"]),
+                "expected_energy": float(best_params["objective"]),
+            }
+        ]
+
     postproc = None
     if args.mixer == "xy_step":
         clusters = problem_meta.get("clusters", None)
-        inst_id = Path(args.ising_file).name.split(".")[0]  # "13" aus "13.ising.json"
-        source_file = Path("Dataset/RandomSampledSmall") / f"{inst_id}.tmp"
-        source_file = str(source_file) if source_file.exists() else None
 
         postproc = postprocess_counts_step_cluster(
             counts,
@@ -370,7 +412,7 @@ def main() -> None:
             n_steps=int(args.n_steps),
             clusters=clusters,
             bit_order=args.bit_order,
-            source_file = problem_meta.get("source_file"),
+            source_file=problem_meta.get("source_file"),
         )
 
     best = {
@@ -400,6 +442,7 @@ def main() -> None:
         "grid": int(args.grid),
         "gamma_range": [float(args.gamma_min), float(args.gamma_max)],
         "beta_range": [float(args.beta_min), float(args.beta_max)],
+        "ibm_sample_only": bool(args.ibm_sample_only),
     }
     meta.update(meta_extra)
 
