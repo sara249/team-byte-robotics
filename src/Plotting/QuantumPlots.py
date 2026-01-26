@@ -9,17 +9,27 @@ from pathlib import Path
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
 
+sns.set_theme(style="whitegrid", context="paper", font_scale=1.2)
 
-color_map = {
+SOLVER_ORDER = [
+    "ClassicalSimulatedAnnealing",
+    "ClassicalLocalSearch",
+    "DirectGTSPQAOASolver",
+    #"ClusterDynProgSolver",
+    #"DirectGTSPQuboSolver",
+    #"Tommy_QAOA"
+]
+
+COLOR_MAP = {
     "ClassicalSimulatedAnnealing": "#F8634A",
     "ClassicalLocalSearch": "#33C1F2",
     "DirectGTSPQAOASolver": "#DC4BDC",
     "ClusterDynProgSolver": "#FFB83D",
-    "DirectGTSPQuboSolver": "#23A849",
+    "ClassicalGLNS": "#23A849",
     "Tommy_QAOA": "#87CEBF",
 }
-
 
 # ============================================================
 # COST PLOT
@@ -77,7 +87,7 @@ def plot_normalized_costs(filename: str, location: Path):
     for solver, y in curves.items():
         linestyle = "--" if "Classical" in solver else "-"
         marker = "s" if "Classical" in solver else "o"
-        color = color_map.get(solver, None)  # Use color_map if available
+        color = COLOR_MAP.get(solver, None)  # Use color_map if available
 
         plt.plot(
             range(n_instances),
@@ -138,7 +148,7 @@ def plot_runtime(filename: str, location: Path):
     plt.figure(figsize=(9, 4))
 
     # Use color_map for each solver
-    colors = [color_map.get(solver, None) for solver in solvers]
+    colors = [COLOR_MAP.get(solver, None) for solver in solvers]
 
     plt.bar(
         x,
@@ -199,7 +209,7 @@ def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path):
         x='dimension',
         y='normalized_cost',
         hue='solver',
-        palette=color_map,  # assign the color_map
+        palette=COLOR_MAP,  # assign the color_map
     )
 
     # Improve readability
@@ -213,5 +223,156 @@ def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path):
     plt.savefig(location / "normalized_cost_by_dimension.svg")
 
     #plt.show()
+
+
+# -----------------------------
+# Figure 1 — Box plot
+# -----------------------------
+def plot_normalized_cost_boxplot(csv_name, data_dir):
+    df = pd.read_csv(os.path.join(data_dir, csv_name))
+    solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
+
+    plt.figure(figsize=(6, 4))
+    sns.boxplot(
+        data=df,
+        x="solver",
+        y="normalized_cost",
+        hue="solver",
+        order=solver_order,
+        palette=COLOR_MAP,
+        legend=False
+    )
+    sns.stripplot(
+        data=df,
+        x="solver",
+        y="normalized_cost",
+        hue="solver",
+        order=solver_order,
+        color="black",
+        alpha=0.4,
+        jitter=True
+    )
+
+    plt.ylabel("Normalized Cost")
+    plt.xlabel("")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig(
+        os.path.join(data_dir, "fig1_normalized_cost_boxplot.svg"),
+        format="svg"
+    )
+    plt.close()
+
+
+# -----------------------------
+# Figure 2 — Scaling behavior
+# -----------------------------
+def plot_scaling_behavior(csv_name, data_dir):
+    df = pd.read_csv(os.path.join(data_dir, csv_name))
+    solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
+
+    plt.figure(figsize=(6, 4))
+    ax = sns.lineplot(
+        data=df,
+        x="dimension",
+        y="normalized_cost",
+        hue="solver",
+        hue_order=solver_order,
+        palette=COLOR_MAP,
+        errorbar="sd",
+        marker="o"
+    )
+
+
+    # Force x-axis ticks to be integers
+    ax.xaxis.set_major_locator(mticker.MultipleLocator(2))
+
+    plt.xlabel("Problem Dimension")
+    plt.ylabel("Mean Normalized Cost")
+    plt.tight_layout()
+    plt.savefig(
+        os.path.join(data_dir, "fig2_dimension_vs_normalized_cost.svg"),
+        format="svg"
+    )
+    plt.close()
+
+
+def plot_classical_vs_quantum_time(csv_name, data_dir):
+
+    # Load your CSV data
+    df = pd.read_csv(os.path.join(data_dir, csv_name))
+
+    # Melt to long format
+    df_long = df.melt(
+        id_vars=['solver'], 
+        value_vars=['classical_time', 'quantum_time'], 
+        var_name='time_type', 
+        value_name='time'
+    )
+
+    # Filter out zeros
+    df_long = df_long[df_long['time'] != 0]
+
+    # Plot barplot: bars colored by solver
+    plt.figure(figsize=(10,6))
+    sns.barplot(
+        data=df_long,
+        x='solver',
+        y='time',
+        hue = 'solver',
+        ci='sd',
+        palette=COLOR_MAP
+    )
+
+    plt.yscale('log')  # optional if times vary a lot
+    plt.ylabel("Time (s)")
+    plt.title("Solver Times (Classical vs Quantum)")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.show()
+
+
+    # Save as SVG
+    plt.savefig(os.path.join(data_dir, "fig3_classical_vs_quantum_time.svg"), format="svg")
+    plt.close()
+
+
+
+# -----------------------------
+# Figure 5 — Bar chart
+# -----------------------------
+def plot_normalized_cost_bar_chart(csv_name, data_dir):
+    df = pd.read_csv(os.path.join(data_dir, csv_name))
+    solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
+
+    stats = (
+        df.groupby("solver")["normalized_cost"]
+        .agg(["mean", "std"])
+        .reindex(solver_order)
+        .reset_index()
+    )
+
+    plt.figure(figsize=(6, 4))
+    plt.bar(
+        stats["solver"],
+        stats["mean"],
+        yerr=stats["std"],
+        capsize=5,
+        color=[COLOR_MAP[s] for s in stats["solver"]],
+        edgecolor="black",
+        linewidth=0.8
+    )
+
+    plt.ylabel("Mean Normalized Cost")
+    plt.xlabel("")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig(
+        os.path.join(data_dir, "fig4_bar_mean_normalized_cost.svg"),
+        format="svg"
+    )
+    plt.close()
+
+
 
 
