@@ -114,12 +114,44 @@ def cost_func_estimator(params, ansatz, hamiltonian, estimator):
     return cost
 
 
+def save_json_by_key(
+    file_path,
+    key,
+    new_data,
+    encoder=None,
+    indent=4,
+):
+    """
+    Save data to a JSON file under a given key.
+    If the file exists, it appends/updates; otherwise, it creates it.
+    """
+
+    os.makedirs(os.path.dirname(file_path), exist_ok=True)
+
+    # Load existing data
+    if os.path.exists(file_path):
+        with open(file_path, "r") as f:
+            data = json.load(f)
+    else:
+        data = {}
+
+    # Add or update entry
+    data[str(key)] = new_data
+
+    # Write back to file
+    with open(file_path, "w") as f:
+        if encoder:
+            json.dump(data, f, cls=encoder, indent=indent)
+        else:
+            json.dump(data, f, indent=indent)
+
+
 # ============================================================
 # Main QAOA routine (SIMULATOR + HARDWARE SAFE)
 # ============================================================
 def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=256):
 
-    #penalty = 5.0
+    instance_key = instance.name
 
     H, num_qubits = build_gtsp_qubo_hamiltonian(
         instance.edge_weights,
@@ -134,7 +166,15 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     circuit.measure_all()
  
     fig = circuit.draw("mpl")
-    fig.savefig(f"{results_folder}/circuit.png")
+    out_dir = os.path.join(results_folder, "circuits")
+    os.makedirs(out_dir, exist_ok=True)
+
+    fig.savefig(
+        os.path.join(out_dir, f"{instance_key}_circuit.png"),
+        dpi=500,
+        bbox_inches="tight"
+    )
+
     
     backend = get_backend(use_real_ibm)
 
@@ -143,7 +183,14 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     
     candidate_circuit = pm.run(circuit)
     fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
-    fig.savefig(f"{results_folder}/candidate_circuit.png")
+
+    out_dir = os.path.join(results_folder, "candidate_circuits")
+    os.makedirs(out_dir, exist_ok=True)
+
+    fig.savefig(
+        os.path.join(out_dir, f"{instance_key}_candidate_circuit.png")
+    )
+
     plt.close(fig)
 
     #initial_gamma = np.pi
@@ -169,14 +216,7 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
 
     print(backend)
     
-    # Create pass manager for transpilation
-    #pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
-    
-    #candidate_circuit = pm.run(circuit)
-    #fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
-    #fig.savefig(f"{results_folder}/candidate_circuit.png")
 
-    
     estimator.options.default_shots = 1000
  
     # Set simple error suppression/mitigation options
@@ -192,11 +232,17 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
         method="COBYLA",
         tol=1e-2,
     )
-    print(result)
+    #print(result)
 
     optimized_circuit = candidate_circuit.assign_parameters(result.x)
     fig = optimized_circuit.draw("mpl", fold=False, idle_wires=False)
-    fig.savefig(f"{results_folder}/optimized_circuit.png")
+
+    out_dir = os.path.join(results_folder, "optimized_circuits")
+    os.makedirs(out_dir, exist_ok=True)
+
+    fig.savefig(
+        os.path.join(out_dir, f"{instance_key}_optimized_circuit.png")
+    )
     plt.close(fig)
 
     #Run Quantum Sampler
@@ -208,6 +254,7 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     sampler.options.dynamical_decoupling.sequence_type = "XY4"
     sampler.options.twirling.enable_gates = True
     sampler.options.twirling.num_randomizations = "auto"
+    sampler.options.max_execution_time = 30
     
     pub = (optimized_circuit,)
     job = sampler.run([pub], shots=int(1e4))
@@ -219,31 +266,33 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     quantum_seconds = metrics["usage"]["quantum_seconds"]
 
 
-    #Save Job Info & Results
-    file_path = f"{results_folder}/job_result.json"
-    os.makedirs(results_folder, exist_ok=True)
+    # Save job result
+    save_json_by_key(
+        file_path=f"{results_folder}/job_result.json",
+        key=instance_key,
+        new_data=job.result(),
+        encoder=RuntimeEncoder,
+    )
 
-    with open(file_path, "w") as f:
-        json.dump(job.result(), f, cls=RuntimeEncoder, indent=4)
-
+    # Save job info
     job_info = {
         "job_id": job.job_id(),
         "backend_name": str(backend),
-        "status": job.status().name,
+        #"status": job.status(),
         "quantum_seconds": metrics["usage"]["quantum_seconds"],
-        }
-    
-    file_path = f"{results_folder}/job_info.json"
-    os.makedirs(results_folder, exist_ok=True)
+    }
 
-    with open(file_path, "w") as f:
-        json.dump(job_info, f, indent=4)
+    save_json_by_key(
+        file_path=f"{results_folder}/job_info.json",
+        key=instance_key,
+        new_data=job_info,
+    )
 
 
     shots = sum(counts_int.values())
     final_distribution_int = {key: val / shots for key, val in counts_int.items()}
     final_distribution_bin = {key: val / shots for key, val in counts_bin.items()}
-    print(final_distribution_int)
+    #print(final_distribution_int)
 
     keys = list(final_distribution_int.keys())
     values = list(final_distribution_int.values())
@@ -270,8 +319,16 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     ax.bar(list(final_bits.keys()), list(final_bits.values()), color="tab:grey")
     for p in positions:
         ax.get_children()[int(p[0])].set_color("tab:purple")
-    #fig.savefig(results_folder / "result_distribution.png")
-    fig.savefig(f"{results_folder}/result_distribution.png")
+
+
+    out_dir = os.path.join(results_folder, "result_distributions")
+    os.makedirs(out_dir, exist_ok=True)
+
+    fig.savefig(
+        os.path.join(out_dir, f"{instance_key}_result_distribution.png"),
+        dpi=500,
+        bbox_inches="tight"
+    )
 
     plt.close(fig)
 
@@ -320,10 +377,7 @@ if __name__ == "__main__":
 
     useRealIBM = config["useRealIBMQ"]
 
-    if useRealIBM:
-        reps = 5
-    else: 
-        reps = 5
+    reps = 5
 
     tour, cost, quantum_seconds = run_gtsp_qaoa(
         results_folder,
