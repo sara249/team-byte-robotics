@@ -6,6 +6,7 @@ from tqdm import tqdm
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot
+from Solver.ClassicalGLNS import ClassicalGLNS
 from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
@@ -46,8 +47,9 @@ def runPipeline(results_folder: Path, filename: str):
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
 
     solvers = [
-        ClusterDynProgSolver(),
-        DirectGTSPQuboSolver(),
+        ClassicalGLNS(),
+        #ClusterDynProgSolver(),
+        #DirectGTSPQuboSolver(),
         #ClassicalSimulatedAnnealing(),
         ClassicalLocalSearch(),
         #DirectGTSPQAOASolver()

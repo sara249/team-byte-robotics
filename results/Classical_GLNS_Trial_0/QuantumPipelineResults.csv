@@ -1,0 +1,8 @@
+instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour
+9ftv44_nodes_5,5,2,ClassicalGLNS,107,43,2.488372093023256,True,,11.039419651031494,0,"[2, 1]"
+16eil76_nodes_4,4,2,ClassicalGLNS,138,69,2.0,True,,6.2677764892578125,0,"[0, 3]"
+6fri26_nodes_3,3,2,ClassicalGLNS,370,185,2.0,True,,6.09525990486145,0,"[1, 0]"
+12ftv55_nodes_3,3,2,ClassicalGLNS,431,187,2.304812834224599,True,,6.057595252990723,0,"[2, 1]"
+6fri26_nodes_4,4,3,ClassicalGLNS,376,191,1.968586387434555,True,,8.986839771270752,0,"[1, 3, 0]"
+9p43_nodes_5,5,3,ClassicalGLNS,5452,412,13.233009708737864,True,,8.795027017593384,0,"[4, 1, 2]"
+4ulysses16.tsp_nodes_4,4,2,ClassicalGLNS,3008,1504,2.0,True,,6.4848151206970215,0,"[0, 1]"

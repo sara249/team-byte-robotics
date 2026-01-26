@@ -1,9 +1,9 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "Quantum_Scaling_Trial_1"
+group: "Classical_GLNS_Trial_0"
 useRealIBMQ: False
-justPlot : True
+justPlot : False
 
 simulated_annealing:
   initial_temperature: 200

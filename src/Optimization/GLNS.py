@@ -71,10 +71,22 @@ def gLargeNeighborhoodSearch_simple(instance: GTSPInstance) -> tuple[int, list]:
     instance_path = str(Path(instance.filepath).resolve())
     current_seed = Randomizer.getSeed()
 
-    cost, tour = GLNS_dev.solver(
-        instance_path,
-        trials=1000,
-        seed=current_seed,
-    )
+    instance_path = str(Path(instance.filepath).resolve())
+    current_seed = Randomizer.getSeed()
+    cost, tour = GLNS_dev.solver(instance_path, trials = 10000, seed=current_seed)
+    logs = []
+    with open("glns_log.txt") as f:
+        for line in f:
+            if line.startswith("step"):
+                continue
+            step, best_cost = line.strip().split("\t")
+            step = int(step)
+            best_cost = float(best_cost)
+
+            log_tuple = (step, best_cost)
+            logs.append(log_tuple)
+            last_log = log_tuple
+
+    tour = [int(node -1) for node in tour]
 
     return cost, tour
