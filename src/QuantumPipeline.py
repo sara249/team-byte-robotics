@@ -26,7 +26,7 @@ from pathlib import Path
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_20_Nodes"
     
     gtsp_problems = [
         inst
@@ -50,7 +50,7 @@ def runPipeline(results_folder: Path, filename: str):
         #ClusterDynProgSolver(),
         #DirectGTSPQuboSolver(),
         #ClassicalSimulatedAnnealing(),
-        ClassicalLocalSearch(),
+        #ClassicalLocalSearch(),
         ClassicalGLNS(),
         #DirectGTSPQAOASolver()
 
@@ -142,6 +142,7 @@ if __name__ == "__main__":
         # Remove old results file if it exists
         if results_file.is_file():
             results_file.unlink(missing_ok=True)
+            pass
 
         results = runPipeline(results_folder, filename)
 

@@ -54,6 +54,7 @@ def build_gtsp_qubo(instance: GTSPInstance):
                         pass
 
     # Constraint 3: If edge weights are zero they should not be selected, since they do not exist!
+    # TODO: This is wrong! THis should be over all node combinations?!
     for c in range(K):
         c_next = (c + 1) % K
         for i in range(N):
