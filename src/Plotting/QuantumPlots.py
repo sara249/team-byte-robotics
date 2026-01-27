@@ -16,8 +16,8 @@ SOLVER_ORDER = [
     "ClassicalSimulatedAnnealing",
     "ClassicalLocalSearch",
     "DirectGTSPQAOASolver",
-    #"ClusterDynProgSolver",
-    #"DirectGTSPQuboSolver",
+    "ClusterDynProgSolver",
+    "DirectGTSPQuboSolver",
     #"Tommy_QAOA"
 ]
 
@@ -34,7 +34,7 @@ COLOR_MAP = {
 # ============================================================
 # COST PLOT
 # ============================================================
-def plot_normalized_costs(filename: str, location: Path):
+def plot_normalized_costs(filename: str, location: Path, output_name = None):
     path = location / filename
     if not path.exists():
         raise FileNotFoundError(f"Results file not found: {path}")
@@ -182,14 +182,17 @@ def plot_normalized_costs(filename: str, location: Path):
 
     plt.tight_layout()
     os.makedirs(location, exist_ok=True)
-    plt.savefig(location / "normalized_costs.svg", bbox_inches="tight")
-    plt.savefig(location / "normalized_costs.png", dpi=300, bbox_inches="tight")
+    #plt.savefig(location / "normalized_costs.svg", bbox_inches="tight")
+    folder_name = os.path.join(location, f"normalized_cost_vs_instance_index")
+    os.makedirs(folder_name, exist_ok=True)
+    plot_filename = f"fig7_normalized_costs" + (output_name if output_name else "") + ".png"
+    plt.savefig(os.path.join(folder_name, plot_filename), dpi=300)
     plt.close()
 
 # ============================================================
 # TIME PLOT (AVERAGED BAR PLOT)
 # ============================================================
-def plot_runtime(filename: str, location: Path):
+def plot_runtime(filename: str, location: Path, output_name = None):
     path = location / filename
     if not path.exists():
         raise FileNotFoundError(f"Results file not found: {path}")
@@ -244,14 +247,17 @@ def plot_runtime(filename: str, location: Path):
     plt.tight_layout()
 
     os.makedirs(location, exist_ok=True)
-    plt.savefig(location / "total_runtime.svg", bbox_inches="tight")
-    plt.savefig(location / "total_runtime.png", dpi=300, bbox_inches="tight")
+    #plt.savefig(location / "total_runtime.svg", bbox_inches="tight")
+    folder_name = os.path.join(location, f"time_plots")
+    os.makedirs(folder_name, exist_ok=True)
+    plot_filename = f"fig6total_runtime" + (output_name if output_name else "") + ".png"
+    plt.savefig(os.path.join(folder_name, plot_filename), dpi=300)
     plt.close()
 
 # ============================================================
 # BOXPLOTS, FIGURES, AND OTHER PLOTS
 # ============================================================
-def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path):
+def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path, output_name = None):
     file_path = location / filename
     df = pd.read_csv(file_path)
     df = df.dropna(subset=['dimension', 'solver', 'normalized_cost'])
@@ -274,11 +280,14 @@ def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path):
     plt.tight_layout()
 
     os.makedirs(location, exist_ok=True)
-    plt.savefig(location / "normalized_cost_by_dimension.svg", bbox_inches="tight")
-    plt.savefig(location / "normalized_cost_by_dimension.png", dpi=300, bbox_inches="tight")
+    #plt.savefig(location / "normalized_cost_by_dimension.svg", bbox_inches="tight")
+    folder_name = os.path.join(location, f"boxplots_normalized_cost_by_dimension")
+    os.makedirs(folder_name, exist_ok=True)
+    plot_filename = f"fig5_normalized_cost_by_dimension" + (output_name if output_name else "") + ".png"
+    plt.savefig(os.path.join(folder_name, plot_filename), dpi=300)
     plt.close()
 
-def plot_normalized_cost_boxplot(csv_name, data_dir):
+def plot_normalized_cost_boxplot(csv_name, data_dir, output_name = None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
 
@@ -307,11 +316,14 @@ def plot_normalized_cost_boxplot(csv_name, data_dir):
     plt.xlabel("")
     plt.xticks(rotation=45)
     plt.tight_layout()
-    plt.savefig(os.path.join(data_dir, "fig1_normalized_cost_boxplot.svg"), format="svg")
-    plt.savefig(os.path.join(data_dir, "fig1_normalized_cost_boxplot.png"), dpi=300)
+    #plt.savefig(os.path.join(data_dir, "fig1_normalized_cost_boxplot.svg"), format="svg")
+    folder_name = os.path.join(data_dir, f"normalized_cost")
+    os.makedirs(folder_name, exist_ok=True)
+    filename = f"fig1_normalized_cost_boxplot" + (output_name if output_name else "") + ".png"
+    plt.savefig(os.path.join(folder_name, filename), dpi=300)
     plt.close()
 
-def plot_scaling_behavior(csv_name, data_dir):
+def plot_scaling_behavior(csv_name, data_dir, output_name = None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
 
@@ -332,11 +344,14 @@ def plot_scaling_behavior(csv_name, data_dir):
     plt.ylabel("Mean Normalized Cost")
     plt.tight_layout()
     plt.xticks(rotation=45)
-    plt.savefig(os.path.join(data_dir, "fig2_dimension_vs_normalized_cost.svg"), format="svg")
-    plt.savefig(os.path.join(data_dir, "fig2_dimension_vs_normalized_cost.png"), dpi=300)
+    #plt.savefig(os.path.join(data_dir, f"fig2_dimension_vs_normalized_cost{output_name}.svg"), format="svg")
+    folder_name = os.path.join(data_dir, f"scaling_behavior")
+    os.makedirs(folder_name, exist_ok=True)
+    filename = f"fig2_dimension_vs_normalized_cost" + (output_name if output_name else "") + ".png"
+    plt.savefig(os.path.join(folder_name, filename), dpi=300)
     plt.close()
 
-def plot_classical_vs_quantum_time(csv_name, data_dir):
+def plot_classical_vs_quantum_time(csv_name, data_dir, output_name = None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
     df_long = df.melt(
         id_vars=['solver'], 
@@ -361,11 +376,14 @@ def plot_classical_vs_quantum_time(csv_name, data_dir):
     plt.title("Solver Times (Classical vs Quantum)")
     plt.xticks(rotation=45)
     plt.tight_layout()
-    plt.savefig(os.path.join(data_dir, "fig3_classical_vs_quantum_time.svg"), format="svg")
-    plt.savefig(os.path.join(data_dir, "fig3_classical_vs_quantum_time.png"), dpi=300)
+    #plt.savefig(os.path.join(data_dir, "fig3_classical_vs_quantum_time.svg"), format="svg")
+    folder_name = os.path.join(data_dir, f"time_plots")
+    os.makedirs(folder_name, exist_ok=True)
+    filename = f"fig3_classical_vs_quantum_time" + (output_name if output_name else "") + ".png"
+    plt.savefig(os.path.join(folder_name, filename), dpi=300)
     plt.close()
 
-def plot_normalized_cost_bar_chart(csv_name, data_dir):
+def plot_normalized_cost_bar_chart(csv_name, data_dir, output_name = None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
 
@@ -391,6 +409,9 @@ def plot_normalized_cost_bar_chart(csv_name, data_dir):
     plt.xlabel("")
     plt.xticks(rotation=45)
     plt.tight_layout()
-    plt.savefig(os.path.join(data_dir, "fig4_bar_mean_normalized_cost.svg"), format="svg")
-    plt.savefig(os.path.join(data_dir, "fig4_bar_mean_normalized_cost.png"), dpi=300)
+    #plt.savefig(os.path.join(data_dir, "fig4_bar_mean_normalized_cost.svg"), format="svg")
+    folder_name = os.path.join(data_dir, f"bar_mean_normalized_cost")
+    os.makedirs(folder_name, exist_ok=True)
+    filename = f"fig4_bar_mean_normalized_cost" + (output_name if output_name else "") + ".png"
+    plt.savefig(os.path.join(folder_name, filename), dpi=300)
     plt.close()

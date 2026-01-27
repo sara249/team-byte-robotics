@@ -1,6 +1,8 @@
 import copy
 from fileinput import filename
+import os
 
+import pandas as pd
 from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
@@ -13,12 +15,13 @@ from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
-#from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
+from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
 from Util.ConfigLoader import load_config
 
 import traceback
 from Util.Dataclasses import validateSolution
+from Util.PlottingUtil import gather_results_by_tokens
 from Util.Randomizer import Randomizer
 from pathlib import Path
 from Util.NN2_extended import nn2c_get_reducedInstance
@@ -52,7 +55,7 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
         DirectGTSPQuboSolver(),
         #ClassicalSimulatedAnnealing(),
         ClassicalLocalSearch(),
-        ClassicalGLNS(),
+        #ClassicalGLNS(),
         # DirectGTSPQAOASolver()
 
     ]
@@ -133,7 +136,7 @@ if __name__ == "__main__":
     config = load_config()
     group = config["group"]
     justPlot = config["justPlot"]
-    #justPlot = False
+    mergeExperimentResults = config["mergeExperimentResults"]
 
     # Base results folder for this group (relative to current working directory)
     results_folder = Path(__file__).parent.parent/ "results" / group
@@ -149,6 +152,39 @@ if __name__ == "__main__":
         plot_classical_vs_quantum_time(results_file.name, results_folder)
         plot_scaling_behavior(results_file.name, results_folder)
         plot_normalized_cost_boxplot(results_file.name, results_folder)
+
+    elif mergeExperimentResults:
+        configs = [
+            (["preprocess"], "3_5"),
+            (["preprocess"], "3_20"),
+            (["preprocess"], "3_105"),
+            (["cluster", "subsampling"], "3_5"),
+            (["cluster", "subsampling"], "3_20"),
+            (["cluster", "subsampling"], "3_105"),
+        ]
+
+        MERGED_PLOTS_DIR = "MERGED_PLOTS"
+        os.makedirs(MERGED_PLOTS_DIR, exist_ok=True)
+
+        for method_tokens, param in configs:
+            csv_path = gather_results_by_tokens(
+                base_folder="results",
+                method_tokens=method_tokens,
+                param_token=param,
+                merged_plots_dir = MERGED_PLOTS_DIR
+            )
+
+            if csv_path:
+                output_name = f"{'_'.join(method_tokens)}_{param}"
+                plot_scaling_behavior(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_runtime(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_normalized_costs_by_dimension_boxplot(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_normalized_cost_bar_chart(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_classical_vs_quantum_time(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_scaling_behavior(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_normalized_cost_boxplot(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_normalized_costs(csv_path, MERGED_PLOTS_DIR, output_name)
+
     else:
         # Remove old results file if it exists
         if results_file.is_file():

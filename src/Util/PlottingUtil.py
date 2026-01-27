@@ -1,68 +1,73 @@
 import os
-import re
-import tempfile
 import pandas as pd
-
-from InputParsing.PipelineIO import saveResults
-
-
+import tempfile
+from pathlib import Path
 
 def saveResults(df, location=None, filename="results.csv"):
-    if location is None:
-        location = tempfile.gettempdir()
-    os.makedirs(location, exist_ok=True)
-    path = os.path.join(location, filename)
+    location = Path(location) if location else Path(tempfile.gettempdir())
+    location.mkdir(parents=True, exist_ok=True)
+    path = location / filename
     df.to_csv(path, index=False)
     return path
 
 
-def gather_results_by_keyword(
+def gather_results_by_tokens(
     base_folder="results",
-    keyword=None,
-    filename_prefix="merged"
+    method_tokens=None,
+    param_token=None,
+    filename_prefix="merged",
+    merged_plots_dir = "MERGED_PLOTS"
 ):
     """
-    Collect all CSVs from experiment folders whose name contains `keyword`.
-
-    Example keyword:
-        'PreprocessInstances_3_20'
-        'ClusterSubsampling_3_5'
+    method_tokens: list[str]
+        e.g. ['preprocess'] or ['cluster', 'subsampling']
+    param_token: str
+        e.g. '3_5'
     """
-    if keyword is None:
-        raise ValueError("keyword must be provided")
+    if not method_tokens or not param_token:
+        raise ValueError("method_tokens and param_token must be provided")
 
     dfs = []
 
     for folder in os.listdir(base_folder):
-        folder_path = os.path.join(base_folder, folder)
-        if not os.path.isdir(folder_path):
+        folder_path = Path(base_folder) / folder
+        if not folder_path.is_dir():
             continue
 
-        if not folder.lower().startswith("experiment"):
+        folder_lower = folder.lower()
+
+        # must be experiment / experiments
+        if "experiment" not in folder_lower:
             continue
 
-        if keyword.lower() not in folder.lower():
+        # must contain all method tokens
+        if not all(tok.lower() in folder_lower for tok in method_tokens):
             continue
 
-        # Expect exactly one CSV per experiment folder
-        for file in os.listdir(folder_path):
-            if file.lower().endswith(".csv"):
-                csv_path = os.path.join(folder_path, file)
+        # must contain parameter token
+        if param_token.lower() not in folder_lower:
+            continue
+
+        # collect CSVs
+        for file in folder_path.iterdir():
+            if file.suffix.lower() == ".csv":
                 try:
-                    df = pd.read_csv(csv_path)
+                    df = pd.read_csv(file)
                     df["ExperimentFolder"] = folder
-                    df["Keyword"] = keyword
+                    df["Method"] = "_".join(method_tokens)
+                    df["Param"] = param_token
                     dfs.append(df)
                 except Exception as e:
-                    print(f"⚠️ Failed to read {csv_path}: {e}")
+                    print(f"⚠️ Failed to read {file}: {e}")
 
     if not dfs:
-        print(f"⚠️ No CSVs found for keyword: {keyword}")
+        print(f"⚠️ No results found for {method_tokens} {param_token}")
         return None
 
     merged_df = pd.concat(dfs, ignore_index=True)
 
-    safe_name = keyword.replace(" ", "_")
-    output_name = f"{filename_prefix}_{safe_name}.csv"
+    safe_name = "_".join(method_tokens) + "_" + param_token
+    output_name = Path(f"{filename_prefix}_{safe_name}.csv")    
 
-    return saveResults(merged_df, filename=output_name)
+    saveResults(merged_df, location=merged_plots_dir, filename=output_name)
+    return Path(f"{output_name}")

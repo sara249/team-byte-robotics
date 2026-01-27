@@ -5,6 +5,8 @@ group: "DEFAULT"
 useRealIBMQ: False
 justPlot : False
 preprocessing: True
+mergeExperimentResults : False
+
 simulated_annealing:
   initial_temperature: 200
 
