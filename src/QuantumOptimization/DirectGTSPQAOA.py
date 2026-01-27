@@ -254,7 +254,7 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     sampler.options.dynamical_decoupling.sequence_type = "XY4"
     sampler.options.twirling.enable_gates = True
     sampler.options.twirling.num_randomizations = "auto"
-    sampler.options.max_execution_time = 15
+    sampler.options.max_execution_time = 16
     
     pub = (optimized_circuit,)
     job = sampler.run([pub], shots=int(1e4))
