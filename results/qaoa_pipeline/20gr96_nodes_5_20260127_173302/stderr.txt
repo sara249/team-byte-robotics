@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/optimize_p1.py", line 458, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/optimize_p1.py", line 354, in main
+    result = spsa_optimize_2d_batched(
+        objective_batch,
+    ...<5 lines>...
+        seed=int(args.seed),
+    )
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/optimizers.py", line 197, in spsa_optimize_2d_batched
+    y_plus, y_minus = objective_batch([(g_plus, b_plus), (g_minus, b_minus)])
+                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/optimize_p1.py", line 259, in objective_batch
+    return run_energies_ibm_compiled(compiled_est, pts)
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/run_ibm.py", line 193, in run_energies_ibm_compiled
+    res = job.result()
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/qiskit_ibm_runtime/runtime_job_v2.py", line 133, in result
+    raise RuntimeInvalidStateError(
+        "Unable to retrieve result for job {}. " "Job was cancelled.".format(self.job_id())
+    )
+qiskit_ibm_runtime.exceptions.RuntimeInvalidStateError: 'Unable to retrieve result for job d5sei17eglic739vc6fg. Job was cancelled.'

@@ -15,10 +15,10 @@ simulated_annealing:
 #  - GLNS
 #  - Gurobi
 
-group: "Tommy_QAOA_3_20_aer_spsa"
+group: "Tommy_QAOA_3_5_aer_spsa"
 qaoa:
   mode: local               # local | ibm
-  backend_name: ibm_marrakesh    # nur relevant wenn mode: ibm
+  backend_name: #ibm_marrakesh    # nur relevant wenn mode: ibm
 
   optimizer: spsa             # grid | spsa
   mixer: xy_step              # xy_step für Step-Cluster
