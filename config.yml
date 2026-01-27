@@ -1,10 +1,10 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "DEFAULT"
+group: "Experiments_3_20_preprocessed"
 useRealIBMQ: False
-justPlot : True
-
+justPlot : False
+preprocessing: True
 simulated_annealing:
   initial_temperature: 200
 
