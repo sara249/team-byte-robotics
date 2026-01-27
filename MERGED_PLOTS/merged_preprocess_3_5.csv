@@ -1,0 +1,57 @@
+instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,ExperimentFolder,Method,Param
+4br17,17,4,ClassicalSimulatedAnnealing,31.0,19,1.631578947368421,True,,0.0030140876770019,0.0,"[11, 16, 4, 5]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5gr24,24,5,ClassicalSimulatedAnnealing,368.0,173,2.1271676300578033,True,,0.0021607875823974,0.0,"[7, 23, 9, 13, 19]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4gr17,17,4,ClassicalSimulatedAnnealing,1309.0,512,2.556640625,True,,0.0016100406646728,0.0,"[1, 8, 5, 10]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+3burma14,14,3,ClassicalSimulatedAnnealing,1805.0,553,3.264014466546112,True,,0.0015769004821777,0.0,"[4, 6, 7]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5gr21,21,5,ClassicalSimulatedAnnealing,1740.0,690,2.5217391304347827,True,,0.0017189979553222,0.0,"[15, 5, 14, 13, 2]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4ulysses16.tsp,16,4,ClassicalSimulatedAnnealing,4597.0,1845,2.49159891598916,True,,0.0014913082122802,0.0,"[9, 10, 13, 15]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5ulysses22.tsp,22,5,ClassicalSimulatedAnnealing,5851.0,2078,2.8156881616939367,True,,0.0015647411346435,0.0,"[1, 9, 10, 4, 14]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4br17,17,4,ClassicalLocalSearch,31.0,19,1.631578947368421,True,,0.0525379180908203,0.0,"[7, 4, 5, 0]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5gr24,24,5,ClassicalLocalSearch,334.0,173,1.930635838150289,True,,0.0097327232360839,0.0,"[9, 13, 19, 4, 23]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4gr17,17,4,ClassicalLocalSearch,1309.0,512,2.556640625,True,,0.0071408748626708,0.0,"[1, 10, 5, 8]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+3burma14,14,3,ClassicalLocalSearch,1805.0,553,3.264014466546112,True,,0.0362689495086669,0.0,"[4, 6, 7]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5gr21,21,5,ClassicalLocalSearch,1750.0,690,2.536231884057971,True,,0.0045909881591796,0.0,"[5, 15, 2, 1, 13]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4ulysses16.tsp,16,4,ClassicalLocalSearch,4543.0,1845,2.462330623306233,True,,0.0045831203460693,0.0,"[13, 10, 6, 15]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5ulysses22.tsp,22,5,ClassicalLocalSearch,5307.0,2078,2.553897978825794,True,,0.0064280033111572,0.0,"[20, 9, 10, 4, 21]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4br17,17,4,DirectGTSPQAOASolver,67.0,19,3.526315789473684,True,,0.0,4.0,"[1, 0, 3, 2]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5gr24,24,5,DirectGTSPQAOASolver,459.0,173,2.653179190751445,True,,0.0,4.0,"[3, 4, 2, 0, 1]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4gr17,17,4,DirectGTSPQAOASolver,1323.0,512,2.583984375,True,,0.0,4.0,"[0, 3, 1, 2]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+3burma14,14,3,DirectGTSPQAOASolver,1805.0,553,3.264014466546112,True,,0.0,4.0,"[0, 2, 1]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5gr21,21,5,DirectGTSPQAOASolver,2045.0,690,2.963768115942029,True,,0.0,4.0,"[2, 3, 1, 0, 4]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4ulysses16.tsp,16,4,DirectGTSPQAOASolver,4617.0,1845,2.502439024390244,True,,0.0,4.0,"[0, 3, 2, 1]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+5ulysses22.tsp,22,5,DirectGTSPQAOASolver,6506.0,2078,3.130895091434071,True,,0.0,4.0,"[3, 4, 0, 2, 1]",Experiment_PreprocessInstances_3_5_Nodes_QAOA_Sara_IBMQC,preprocess,3_5
+4br17,17,4,ClusterDynProgSolver,31.0,19,1.631578947368421,True,,0.0030932426452636,0.22483921,"[3, 0, 2, 1]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5gr24,24,5,ClusterDynProgSolver,334.0,173,1.930635838150289,True,,0.0126113891601562,0.788938522,"[3, 0, 4, 1, 2]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4gr17,17,4,ClusterDynProgSolver,1323.0,512,2.583984375,True,,0.0017671585083007,0.141872645,"[3, 0, 2, 1]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+3burma14,14,3,ClusterDynProgSolver,1805.0,553,3.264014466546112,True,,0.0003330707550048,0.054757356,"[1, 2, 0]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5gr21,21,5,ClusterDynProgSolver,1750.0,690,2.536231884057971,True,,0.0135252475738525,0.693364382,"[0, 3, 1, 4, 2]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4ulysses16.tsp,16,4,ClusterDynProgSolver,4547.0,1845,2.46449864498645,True,,0.0021929740905761,0.157989025,"[0, 3, 1, 2]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5ulysses22.tsp,22,5,ClusterDynProgSolver,5533.0,2078,2.6626564003849857,True,,0.0137720108032226,0.47962451,"[1, 4, 2, 3, 0]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4br17,17,4,DirectGTSPQuboSolver,31.0,19,1.631578947368421,True,,0.0023980140686035,0.152024984,"[1, 2, 0, 3]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5gr24,24,5,DirectGTSPQuboSolver,334.0,173,1.930635838150289,True,,0.0090126991271972,0.738836527,"[3, 0, 4, 1, 2]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4gr17,17,4,DirectGTSPQuboSolver,1323.0,512,2.583984375,True,,0.001772403717041,0.190858841,"[3, 1, 2, 0]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+3burma14,14,3,DirectGTSPQuboSolver,1805.0,553,3.264014466546112,True,,0.0003700256347656,0.050879717,"[1, 2, 0]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5gr21,21,5,DirectGTSPQuboSolver,1750.0,690,2.536231884057971,True,,0.0090765953063964,1.039572,"[0, 3, 1, 4, 2]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4ulysses16.tsp,16,4,DirectGTSPQuboSolver,4547.0,1845,2.46449864498645,True,,0.00205659866333,0.173121691,"[2, 1, 3, 0]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5ulysses22.tsp,22,5,DirectGTSPQuboSolver,5533.0,2078,2.6626564003849857,True,,0.010819673538208,0.721542597,"[1, 4, 2, 3, 0]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4br17,17,4,ClassicalLocalSearch,31.0,19,1.631578947368421,True,,0.0927715301513671,0.0,"[1, 15, 3, 7]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5gr24,24,5,ClassicalLocalSearch,334.0,173,1.930635838150289,True,,0.0257079601287841,0.0,"[4, 19, 13, 9, 23]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4gr17,17,4,ClassicalLocalSearch,1309.0,512,2.556640625,True,,0.0224499702453613,0.0,"[10, 1, 8, 5]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+3burma14,14,3,ClassicalLocalSearch,1805.0,553,3.264014466546112,True,,0.149266242980957,0.0,"[4, 7, 6]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5gr21,21,5,ClassicalLocalSearch,1740.0,690,2.5217391304347827,True,,0.0297317504882812,0.0,"[13, 2, 15, 5, 14]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4ulysses16.tsp,16,4,ClassicalLocalSearch,4543.0,1845,2.462330623306233,True,,0.0237061977386474,0.0,"[15, 6, 10, 13]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5ulysses22.tsp,22,5,ClassicalLocalSearch,5307.0,2078,2.553897978825794,True,,0.0328354835510253,0.0,"[21, 20, 9, 10, 4]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4br17,17,4,ClassicalGLNS,31.0,19,1.631578947368421,True,,10.360430479049684,0.0,"[7, 3, 6, 10]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5gr24,24,5,ClassicalGLNS,334.0,173,1.930635838150289,True,,2.4459850788116455,0.0,"[9, 13, 19, 4, 23]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4gr17,17,4,ClassicalGLNS,1309.0,512,2.556640625,True,,1.2955224514007568,0.0,"[8, 5, 10, 1]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+3burma14,14,3,ClassicalGLNS,1805.0,553,3.264014466546112,True,,1.0255577564239502,0.0,"[6, 7, 4]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5gr21,21,5,ClassicalGLNS,1740.0,690,2.5217391304347827,True,,2.0313880443573,0.0,"[15, 5, 14, 13, 2]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4ulysses16.tsp,16,4,ClassicalGLNS,4539.0,1845,2.460162601626016,True,,1.4426798820495603,0.0,"[5, 10, 15, 13]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+5ulysses22.tsp,22,5,ClassicalGLNS,5307.0,2078,2.553897978825794,True,,1.9746856689453125,0.0,"[9, 20, 21, 4, 10]",Experiments_3_5_Nodes_PreprocessInstances,preprocess,3_5
+4br17,4,4,QAOAGTSPSolver,31.0,19,1.631578947368421,True,,0.0014941692352294,2.558562755584717,"[1, 2, 0, 3]",Experiments_Preprocessed_3_5_Nodes_QAOA_Tommy_IBMQC,preprocess,3_5
+5gr24,5,5,QAOAGTSPSolver,338.0,206,1.6407766990291262,True,,0.0016188621520996,114.42677903175354,"[1, 3, 2, 4, 0]",Experiments_Preprocessed_3_5_Nodes_QAOA_Tommy_IBMQC,preprocess,3_5
+4gr17,4,4,QAOAGTSPSolver,1323.0,734,1.8024523160762944,True,,0.0019190311431884,2.603768110275269,"[2, 0, 3, 1]",Experiments_Preprocessed_3_5_Nodes_QAOA_Tommy_IBMQC,preprocess,3_5
+3burma14,3,3,QAOAGTSPSolver,1805.0,903,1.9988925802879292,True,,0.0018620491027832,2.0675690174102783,"[2, 0, 1]",Experiments_Preprocessed_3_5_Nodes_QAOA_Tommy_IBMQC,preprocess,3_5
+5gr21,5,5,QAOAGTSPSolver,1865.0,1165,1.6008583690987124,True,,0.0023493766784667,125.67303967475893,"[3, 4, 2, 0, 1]",Experiments_Preprocessed_3_5_Nodes_QAOA_Tommy_IBMQC,preprocess,3_5
+4ulysses16.tsp,4,4,QAOAGTSPSolver,4547.0,2299,1.9778164419312745,True,,0.002357006072998,2.738178014755249,"[1, 3, 0, 2]",Experiments_Preprocessed_3_5_Nodes_QAOA_Tommy_IBMQC,preprocess,3_5
+5ulysses22.tsp,5,5,QAOAGTSPSolver,5533.0,3283,1.6853487663722204,True,,0.0026919841766357,133.30070805549622,"[1, 0, 3, 2, 4]",Experiments_Preprocessed_3_5_Nodes_QAOA_Tommy_IBMQC,preprocess,3_5
