@@ -254,7 +254,7 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     sampler.options.dynamical_decoupling.sequence_type = "XY4"
     sampler.options.twirling.enable_gates = True
     sampler.options.twirling.num_randomizations = "auto"
-    sampler.options.max_execution_time = 30
+    sampler.options.max_execution_time = 15
     
     pub = (optimized_circuit,)
     job = sampler.run([pub], shots=int(1e4))
@@ -275,12 +275,19 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     )
 
     # Save job info
-    job_info = {
-        "job_id": job.job_id(),
-        "backend_name": str(backend),
-        #"status": job.status(),
-        "quantum_seconds": metrics["usage"]["quantum_seconds"],
-    }
+    if use_real_ibm:
+        job_info = {
+            "job_id": job.job_id(),
+            "backend_name": str(backend),
+            "status": job.status(),
+            "quantum_seconds": metrics["usage"]["quantum_seconds"],
+        }
+    else:
+        job_info = {
+            "job_id": job.job_id(),
+            "backend_name": str(backend),
+            "quantum_seconds": metrics["usage"]["quantum_seconds"],
+        }        
 
     save_json_by_key(
         file_path=f"{results_folder}/job_info.json",
