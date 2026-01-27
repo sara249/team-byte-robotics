@@ -25,7 +25,7 @@ from Util.NN2_extended import nn2c_get_reducedInstance
 
 
 
-def runPipeline(results_folder: Path, filename: str):
+def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=False):
     config = load_config()
     dataset_path = Path(__file__).parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
     
@@ -48,11 +48,11 @@ def runPipeline(results_folder: Path, filename: str):
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
 
     solvers = [
-        # ClusterDynProgSolver(),
-        # DirectGTSPQuboSolver(),
-        ClassicalSimulatedAnnealing(),
+        ClusterDynProgSolver(),
+        DirectGTSPQuboSolver(),
+        #ClassicalSimulatedAnnealing(),
         ClassicalLocalSearch(),
-        # ClassicalGLNS(),
+        ClassicalGLNS(),
         # DirectGTSPQAOASolver()
 
     ]
@@ -80,7 +80,7 @@ def runPipeline(results_folder: Path, filename: str):
 
             try:
                 ### Command in, if you want to use preprocessed instances
-                if isinstance(solver, ( ClusterDynProgSolver, DirectGTSPQAOASolver, DirectGTSPQuboSolver )):
+                if (isinstance(solver, ( ClusterDynProgSolver, DirectGTSPQAOASolver, DirectGTSPQuboSolver ))) and (use_instance_preprocessing == True): # if it is a quantum solver
                     reduced_instance = nn2c_get_reducedInstance(instance)
                     tour, cost, classical_time, quantum_time = solver.solve(reduced_instance, penalty, config)
                     valid = validateSolution(tour, reduced_instance)
@@ -154,7 +154,7 @@ if __name__ == "__main__":
         if results_file.is_file():
             results_file.unlink(missing_ok=True)
 
-        results = runPipeline(results_folder, filename)
+        results = runPipeline(results_folder, filename, use_instance_preprocessing=config["preprocessing"])
 
 
         # Plot results
