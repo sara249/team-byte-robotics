@@ -1,0 +1,29 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 13,
+  "n_steps": 4,
+  "clusters": [
+    [
+      2,
+      4
+    ],
+    [
+      0,
+      6,
+      10,
+      11
+    ],
+    [
+      7,
+      8,
+      9,
+      12
+    ],
+    [
+      1,
+      3,
+      5
+    ]
+  ],
+  "source_file": "Dataset/Cluster_subsample_Instances/3_20_Nodes/11ft53_nodes_13.tmp"
+}

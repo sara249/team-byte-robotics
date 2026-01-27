@@ -1,0 +1,23 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 5,
+  "n_steps": 5,
+  "clusters": [
+    [
+      3
+    ],
+    [
+      4
+    ],
+    [
+      2
+    ],
+    [
+      0
+    ],
+    [
+      1
+    ]
+  ],
+  "source_file": "Dataset/PreprocessInstances/3_5_Nodes/Reduced_5gr24.tmp"
+}

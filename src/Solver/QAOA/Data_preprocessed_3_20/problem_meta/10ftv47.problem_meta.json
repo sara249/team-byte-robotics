@@ -1,0 +1,43 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 15,
+  "n_steps": 10,
+  "clusters": [
+    [
+      8
+    ],
+    [
+      12,
+      14
+    ],
+    [
+      2
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      3
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      7,
+      13
+    ],
+    [
+      11
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      4
+    ]
+  ],
+  "source_file": "Dataset/PreprocessInstances/3_20_Nodes/Reduced_10ftv47.tmp"
+}

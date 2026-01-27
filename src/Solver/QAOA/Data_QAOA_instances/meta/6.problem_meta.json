@@ -1,0 +1,19 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 5,
+  "n_steps": 3,
+  "clusters": [
+    [
+      4
+    ],
+    [
+      3,
+      0,
+      1
+    ],
+    [
+      2
+    ]
+  ],
+  "source_file": "Dataset/QAOA_instances/6.tmp"
+}

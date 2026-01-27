@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/optimize_p1.py", line 458, in <module>
+    main()
+    ~~~~^^
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/optimize_p1.py", line 328, in main
+    best, rows = grid_search_energy(objective_batch, gammas, betas, batch_size=int(args.grid_batch))
+                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/optimize_p1.py", line 98, in grid_search_energy
+    energies.extend(objective_batch(chunk))
+                    ~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/optimize_p1.py", line 281, in objective_batch
+    counts = run_counts_local(
+        qc_sample,
+    ...<4 lines>...
+        shots=int(args.shots),
+    )
+  File "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/run_local.py", line 55, in run_counts_local
+    tqc = transpile(bound, backend=backend, optimization_level=1)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/qiskit/compiler/transpiler.py", line 264, in transpile
+    _check_circuits_coupling_map(circuits, coupling_map, backend)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/qiskit/compiler/transpiler.py", line 315, in _check_circuits_coupling_map
+    raise CircuitTooWideForTarget(
+    ...<2 lines>...
+    )
+qiskit.transpiler.exceptions.CircuitTooWideForTarget: 'Number of qubits (196) in circuit-49 is greater than maximum (63) in the coupling_map'

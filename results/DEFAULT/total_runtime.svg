@@ -6,11 +6,15 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+    <dc:date>2026-01-27T17:34:21.187481</dc:date>
+========
     <dc:date>2026-01-27T15:38:47.494526</dc:date>
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.10.7, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -30,16 +34,42 @@ z
   </g>
   <g id="axes_1">
    <g id="patch_2">
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+    <path d="M 62.57 277.2 
+L 637.2 277.2 
+L 637.2 26.16 
+L 62.57 26.16 
+========
     <path d="M 54.1617 192.612126 
 L 630.5085 192.612126 
 L 630.5085 21.9534 
 L 54.1617 21.9534 
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+      <path d="M 62.57 242.967273 
+L 637.2 242.967273 
+" clip-path="url(#pe43d0acf4e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m5139f41b18" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m5139f41b18" x="62.57" y="242.967273" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- −0.04 -->
+      <g transform="translate(24.924688 246.766491) scale(0.1 -0.1)">
+========
       <path d="M 196.792979 192.612126 
 L 196.792979 21.9534 
 " clip-path="url(#p0a00d1defb)" style="fill: none; stroke: #cccccc; stroke-width: 0.8; stroke-linecap: round"/>
@@ -47,6 +77,7 @@ L 196.792979 21.9534
      <g id="text_1">
       <!-- ClassicalLocalSearch -->
       <g style="fill: #262626" transform="translate(100.801729 262.64767) rotate(-30) scale(0.1056 -0.1056)">
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
        <defs>
         <path id="DejaVuSans-43" d="M 4122 4306 
 L 4122 3641 
@@ -76,7 +107,229 @@ L 603 0
 L 603 4863 
 z
 " transform="scale(0.015625)"/>
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+        <path id="DejaVuSans-2e" d="M 684 794 
+L 1344 794 
+L 1344 0 
+L 684 0 
+L 684 794 
+z
+" transform="scale(0.015625)"/>
+        <path id="DejaVuSans-34" d="M 2419 4116 
+L 825 1625 
+L 2419 1625 
+L 2419 4116 
+z
+M 2253 4666 
+L 3047 4666 
+L 3047 1625 
+L 3713 1625 
+L 3713 1100 
+L 3047 1100 
+L 3047 0 
+L 2419 0 
+L 2419 1100 
+L 313 1100 
+L 313 1709 
+L 2253 4666 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-2212"/>
+       <use xlink:href="#DejaVuSans-30" transform="translate(83.789062 0)"/>
+       <use xlink:href="#DejaVuSans-2e" transform="translate(147.412109 0)"/>
+       <use xlink:href="#DejaVuSans-30" transform="translate(179.199219 0)"/>
+       <use xlink:href="#DejaVuSans-34" transform="translate(242.822266 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_3">
+      <path d="M 62.57 197.323636 
+L 637.2 197.323636 
+" clip-path="url(#pe43d0acf4e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m5139f41b18" x="62.57" y="197.323636" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- −0.02 -->
+      <g transform="translate(24.924688 201.122855) scale(0.1 -0.1)">
+       <defs>
+        <path id="DejaVuSans-32" d="M 1228 531 
+L 3431 531 
+L 3431 0 
+L 469 0 
+L 469 531 
+Q 828 903 1448 1529 
+Q 2069 2156 2228 2338 
+Q 2531 2678 2651 2914 
+Q 2772 3150 2772 3378 
+Q 2772 3750 2511 3984 
+Q 2250 4219 1831 4219 
+Q 1534 4219 1204 4116 
+Q 875 4013 500 3803 
+L 500 4441 
+Q 881 4594 1212 4672 
+Q 1544 4750 1819 4750 
+Q 2544 4750 2975 4387 
+Q 3406 4025 3406 3419 
+Q 3406 3131 3298 2873 
+Q 3191 2616 2906 2266 
+Q 2828 2175 2409 1742 
+Q 1991 1309 1228 531 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#DejaVuSans-2212"/>
+       <use xlink:href="#DejaVuSans-30" transform="translate(83.789062 0)"/>
+       <use xlink:href="#DejaVuSans-2e" transform="translate(147.412109 0)"/>
+       <use xlink:href="#DejaVuSans-30" transform="translate(179.199219 0)"/>
+       <use xlink:href="#DejaVuSans-32" transform="translate(242.822266 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_5">
+      <path d="M 62.57 151.68 
+L 637.2 151.68 
+" clip-path="url(#pe43d0acf4e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m5139f41b18" x="62.57" y="151.68" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- 0.00 -->
+      <g transform="translate(33.304375 155.479219) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-30"/>
+       <use xlink:href="#DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#DejaVuSans-30" transform="translate(95.410156 0)"/>
+       <use xlink:href="#DejaVuSans-30" transform="translate(159.033203 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_7">
+      <path d="M 62.57 106.036364 
+L 637.2 106.036364 
+" clip-path="url(#pe43d0acf4e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m5139f41b18" x="62.57" y="106.036364" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- 0.02 -->
+      <g transform="translate(33.304375 109.835582) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-30"/>
+       <use xlink:href="#DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#DejaVuSans-30" transform="translate(95.410156 0)"/>
+       <use xlink:href="#DejaVuSans-32" transform="translate(159.033203 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9">
+      <path d="M 62.57 60.392727 
+L 637.2 60.392727 
+" clip-path="url(#pe43d0acf4e)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m5139f41b18" x="62.57" y="60.392727" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 0.04 -->
+      <g transform="translate(33.304375 64.191946) scale(0.1 -0.1)">
+       <use xlink:href="#DejaVuSans-30"/>
+       <use xlink:href="#DejaVuSans-2e" transform="translate(63.623047 0)"/>
+       <use xlink:href="#DejaVuSans-30" transform="translate(95.410156 0)"/>
+       <use xlink:href="#DejaVuSans-34" transform="translate(159.033203 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_6">
+     <!-- Average runtime (seconds) -->
+     <g transform="translate(18.845 219.419062) rotate(-90) scale(0.1 -0.1)">
+      <defs>
+       <path id="DejaVuSans-41" d="M 2188 4044 
+L 1331 1722 
+L 3047 1722 
+L 2188 4044 
+z
+M 1831 4666 
+L 2547 4666 
+L 4325 0 
+L 3669 0 
+L 3244 1197 
+L 1141 1197 
+L 716 0 
+L 50 0 
+L 1831 4666 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-76" d="M 191 3500 
+L 800 3500 
+L 1894 563 
+L 2988 3500 
+L 3597 3500 
+L 2284 0 
+L 1503 0 
+L 191 3500 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-65" d="M 3597 1894 
+L 3597 1613 
+L 953 1613 
+Q 991 1019 1311 708 
+Q 1631 397 2203 397 
+Q 2534 397 2845 478 
+Q 3156 559 3463 722 
+L 3463 178 
+Q 3153 47 2828 -22 
+Q 2503 -91 2169 -91 
+Q 1331 -91 842 396 
+Q 353 884 353 1716 
+Q 353 2575 817 3079 
+Q 1281 3584 2069 3584 
+Q 2775 3584 3186 3129 
+Q 3597 2675 3597 1894 
+z
+M 3022 2063 
+Q 3016 2534 2758 2815 
+Q 2500 3097 2075 3097 
+Q 1594 3097 1305 2825 
+Q 1016 2553 972 2059 
+L 3022 2063 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-72" d="M 2631 2963 
+Q 2534 3019 2420 3045 
+Q 2306 3072 2169 3072 
+Q 1681 3072 1420 2755 
+Q 1159 2438 1159 1844 
+L 1159 0 
+L 581 0 
+L 581 3500 
+L 1159 3500 
+L 1159 2956 
+Q 1341 3275 1631 3429 
+Q 1922 3584 2338 3584 
+Q 2397 3584 2469 3576 
+Q 2541 3569 2628 3553 
+L 2631 2963 
+z
+" transform="scale(0.015625)"/>
+       <path id="DejaVuSans-61" d="M 2194 1759 
+========
         <path id="DejaVuSans-61" d="M 2194 1759 
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
 Q 1497 1759 1228 1600 
 Q 959 1441 959 1056 
 Q 959 750 1161 570 
@@ -953,6 +1206,26 @@ z
     </g>
    </g>
    <g id="patch_3">
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+    <path d="M 62.57 277.2 
+L 62.57 26.16 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 637.2 277.2 
+L 637.2 26.16 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 62.57 277.2 
+L 637.2 277.2 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 62.57 26.16 
+L 637.2 26.16 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+========
     <path d="M 80.359282 192.612126 
 L 313.226676 192.612126 
 L 313.226676 78.409613 
@@ -983,6 +1256,7 @@ L 604.310918 30.080006
 L 371.443524 30.080006 
 z
 " clip-path="url(#p0a00d1defb)" style="fill: url(#h1c675ebe52); stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
    </g>
    <g id="patch_7">
     <path d="M 54.1617 192.612126 
@@ -1006,7 +1280,11 @@ L 630.5085 21.9534
    </g>
    <g id="text_9">
     <!-- GTSP Solver Comparison — Average Runtime -->
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+    <g transform="translate(214.347812 20.16) scale(0.12 -0.12)">
+========
     <g style="fill: #262626" transform="translate(212.2194 15.9534) scale(0.1152 -0.1152)">
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
      <defs>
       <path id="DejaVuSans-70" d="M 1159 525 
 L 1159 -1331 
@@ -1113,6 +1391,18 @@ z
     </g>
    </g>
    <g id="legend_1">
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+    <g id="patch_7">
+     <path d="M 525.75625 63.51625 
+L 630.2 63.51625 
+Q 632.2 63.51625 632.2 61.51625 
+L 632.2 33.16 
+Q 632.2 31.16 630.2 31.16 
+L 525.75625 31.16 
+Q 523.75625 31.16 523.75625 33.16 
+L 523.75625 61.51625 
+Q 523.75625 63.51625 525.75625 63.51625 
+========
     <g id="patch_11">
      <path d="M 61.5537 61.4016 
 L 171.8463 61.4016 
@@ -1123,20 +1413,33 @@ L 61.5537 27.2334
 Q 59.4417 27.2334 59.4417 29.3454 
 L 59.4417 59.2896 
 Q 59.4417 61.4016 61.5537 61.4016 
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
 z
 " style="fill: #ffffff; opacity: 0.8; stroke: #cccccc; stroke-width: 0.8; stroke-linejoin: miter"/>
     </g>
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+    <g id="patch_8">
+     <path d="M 527.75625 42.758437 
+L 547.75625 42.758437 
+L 547.75625 35.758437 
+L 527.75625 35.758437 
+========
     <g id="patch_12">
      <path d="M 63.6657 39.48135 
 L 84.7857 39.48135 
 L 84.7857 32.08935 
 L 63.6657 32.08935 
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
 z
 " style="fill: #33c1f2; stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
     </g>
     <g id="text_10">
      <!-- Classical time -->
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+     <g transform="translate(555.75625 42.758437) scale(0.1 -0.1)">
+========
      <g style="fill: #262626" transform="translate(93.2337 39.48135) scale(0.1056 -0.1056)">
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
       <use xlink:href="#DejaVuSans-43"/>
       <use xlink:href="#DejaVuSans-6c" transform="translate(69.824219 0)"/>
       <use xlink:href="#DejaVuSans-61" transform="translate(97.607422 0)"/>
@@ -1153,17 +1456,57 @@ z
       <use xlink:href="#DejaVuSans-65" transform="translate(631.103516 0)"/>
      </g>
     </g>
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+    <g id="patch_9">
+     <path d="M 527.75625 57.436562 
+L 547.75625 57.436562 
+L 547.75625 50.436562 
+L 527.75625 50.436562 
+========
     <g id="patch_13">
      <path d="M 63.6657 54.98145 
 L 84.7857 54.98145 
 L 84.7857 47.58945 
 L 63.6657 47.58945 
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
 z
 " style="fill: url(#h02233b7d26); stroke: #000000; stroke-width: 0.6; stroke-linejoin: miter"/>
     </g>
     <g id="text_11">
      <!-- Quantum time -->
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+     <g transform="translate(555.75625 57.436562) scale(0.1 -0.1)">
+      <defs>
+       <path id="DejaVuSans-51" d="M 2522 4238 
+Q 1834 4238 1429 3725 
+Q 1025 3213 1025 2328 
+Q 1025 1447 1429 934 
+Q 1834 422 2522 422 
+Q 3209 422 3611 934 
+Q 4013 1447 4013 2328 
+Q 4013 3213 3611 3725 
+Q 3209 4238 2522 4238 
+z
+M 3406 84 
+L 4238 -825 
+L 3475 -825 
+L 2784 -78 
+Q 2681 -84 2626 -87 
+Q 2572 -91 2522 -91 
+Q 1538 -91 948 567 
+Q 359 1225 359 2328 
+Q 359 3434 948 4092 
+Q 1538 4750 2522 4750 
+Q 3503 4750 4090 4092 
+Q 4678 3434 4678 2328 
+Q 4678 1516 4351 937 
+Q 4025 359 3406 84 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+========
      <g style="fill: #262626" transform="translate(93.2337 54.98145) scale(0.1056 -0.1056)">
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
       <use xlink:href="#DejaVuSans-51"/>
       <use xlink:href="#DejaVuSans-75" transform="translate(78.710938 0)"/>
       <use xlink:href="#DejaVuSans-61" transform="translate(142.089844 0)"/>
@@ -1182,8 +1525,13 @@ z
   </g>
  </g>
  <defs>
+<<<<<<<< HEAD:results/Tommy_ablation/Tommy_QAOA_sub_3_5_ibm_spsa/total_runtime.svg
+  <clipPath id="pe43d0acf4e">
+   <rect x="62.57" y="26.16" width="574.63" height="251.04"/>
+========
   <clipPath id="p0a00d1defb">
    <rect x="54.1617" y="21.9534" width="576.3468" height="170.658726"/>
+>>>>>>>> origin/dev:results/DEFAULT/total_runtime.svg
   </clipPath>
  </defs>
  <defs>

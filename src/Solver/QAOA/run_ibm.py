@@ -104,7 +104,7 @@ def compile_once_ibm_estimator(
     if backend_name:
         backend = service.backend(backend_name)
     else:
-        backend = service.least_busy(operational=True, simulator=False)
+        backend = service.least_busy(operational=True, simulator=False, min_num_qubits=int(circuit_no_measure.num_qubits))
 
     pm = generate_preset_pass_manager(backend=backend, optimization_level=int(optimization_level))
     isa_circuit = pm.run(circuit_no_measure)
@@ -217,3 +217,4 @@ def run_counts_ibm(
         optimization_level=optimization_level,
     )
     return run_counts_ibm_compiled(compiled, gamma_val=gamma_val, beta_val=beta_val)
+

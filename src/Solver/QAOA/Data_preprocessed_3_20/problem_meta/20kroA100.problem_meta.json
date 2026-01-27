@@ -1,0 +1,68 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 20,
+  "n_steps": 20,
+  "clusters": [
+    [
+      6
+    ],
+    [
+      11
+    ],
+    [
+      19
+    ],
+    [
+      10
+    ],
+    [
+      3
+    ],
+    [
+      0
+    ],
+    [
+      18
+    ],
+    [
+      15
+    ],
+    [
+      9
+    ],
+    [
+      7
+    ],
+    [
+      16
+    ],
+    [
+      1
+    ],
+    [
+      12
+    ],
+    [
+      2
+    ],
+    [
+      17
+    ],
+    [
+      13
+    ],
+    [
+      14
+    ],
+    [
+      8
+    ],
+    [
+      5
+    ],
+    [
+      4
+    ]
+  ],
+  "source_file": "Dataset/PreprocessInstances/3_20_Nodes/Reduced_20kroA100.tmp"
+}

@@ -1,0 +1,56 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 16,
+  "n_steps": 16,
+  "clusters": [
+    [
+      13
+    ],
+    [
+      15
+    ],
+    [
+      6
+    ],
+    [
+      11
+    ],
+    [
+      3
+    ],
+    [
+      14
+    ],
+    [
+      7
+    ],
+    [
+      1
+    ],
+    [
+      12
+    ],
+    [
+      4
+    ],
+    [
+      0
+    ],
+    [
+      5
+    ],
+    [
+      2
+    ],
+    [
+      8
+    ],
+    [
+      10
+    ],
+    [
+      9
+    ]
+  ],
+  "source_file": "Dataset/PreprocessInstances/3_20_Nodes/Reduced_16pr76.tmp"
+}

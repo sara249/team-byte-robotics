@@ -1,4 +1,8 @@
-# QAOA/optimize_p1.py
+"""
+Run with 'python3 -m QAOA.optimize_p1 --mode local --shots 4000 --grid 11 ' 
+or 'python3 -m QAOA.optimize_p1 --mode local --optimizer spsa --shots 4000 --iters 30'
+or 'python3 -m QAOA.optimize_p1 --mode ibm --backend-name <ibm_backend> --optimizer spsa --shots 2000 --iters 10'
+"""
 from __future__ import annotations
 
 import argparse

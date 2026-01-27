@@ -1,0 +1,696 @@
+{
+  "meta": {
+    "mode": "ibm",
+    "optimizer": "grid",
+    "p": 1,
+    "shots": 500,
+    "mixer": "xy_step",
+    "ising_file": "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/Data_subsample_3_5/ising_scaled/9p43_nodes_5.ising.json",
+    "problem_meta": "/Users/tommykiss/Desktop/team-byte-robotics/src/Solver/QAOA/Data_subsample_3_5/problem_meta/9p43_nodes_5.problem_meta.json",
+    "bit_order": "qiskit",
+    "grid": 1,
+    "gamma_range": [
+      0.5,
+      2.0
+    ],
+    "beta_range": [
+      0.1,
+      1.2
+    ],
+    "ibm_sample_only": false,
+    "transpiled_metrics_objective": {
+      "num_qubits": 156,
+      "depth": 678,
+      "size": 2814,
+      "op_counts": {
+        "rz": 1139,
+        "sx": 1062,
+        "cz": 600,
+        "x": 13
+      },
+      "two_qubit_gate_count": 600,
+      "swap_count": 0,
+      "layout": [
+        [
+          "layout_str",
+          "TranspileLayout(initial_layout=Layout({\n7: <Qubit register=(15, \"q\"), index=0>,\n6: <Qubit register=(15, \"q\"), index=1>,\n8: <Qubit register=(15, \"q\"), index=2>,\n5: <Qubit register=(15, \"q\"), index=3>,\n10: <Qubit register=(15, \"q\"), index=4>,\n9: <Qubit register=(15, \"q\"), index=5>,\n12: <Qubit register=(15, \"q\"), index=6>,\n11: <Qubit register=(15, \"q\"), index=7>,\n14: <Qubit register=(15, \"q\"), index=8>,\n13: <Qubit register=(15, \"q\"), index=9>,\n19: <Qubit register=(15, \"q\"), index=10>,\n15: <Qubit register=(15, \"q\"), index=11>,\n34: <Qubit register=(15, \"q\"), index=12>,\n35: <Qubit register=(15, \"q\"), index=13>,\n33: <Qubit register=(15, \"q\"), index=14>,\n114: <Qubit register=(141, \"ancilla\"), index=0>,\n47: <Qubit register=(141, \"ancilla\"), index=1>,\n98: <Qubit register=(141, \"ancilla\"), index=2>,\n146: <Qubit register=(141, \"ancilla\"), index=3>,\n124: <Qubit register=(141, \"ancilla\"), index=4>,\n153: <Qubit register=(141, \"ancilla\"), index=5>,\n77: <Qubit register=(141, \"ancilla\"), index=6>,\n151: <Qubit register=(141, \"ancilla\"), index=7>,\n75: <Qubit register=(141, \"ancilla\"), index=8>,\n17: <Qubit register=(141, \"ancilla\"), index=9>,\n148: <Qubit register=(141, \"ancilla\"), index=10>,\n122: <Qubit register=(141, \"ancilla\"), index=11>,\n139: <Qubit register=(141, \"ancilla\"), index=12>,\n22: <Qubit register=(141, \"ancilla\"), index=13>,\n112: <Qubit register=(141, \"ancilla\"), index=14>,\n45: <Qubit register=(141, \"ancilla\"), index=15>,\n87: <Qubit register=(141, \"ancilla\"), index=16>,\n109: <Qubit register=(141, \"ancilla\"), index=17>,\n136: <Qubit register=(141, \"ancilla\"), index=18>,\n155: <Qubit register=(141, \"ancilla\"), index=19>,\n104: <Qubit register=(141, \"ancilla\"), index=20>,\n20: <Qubit register=(141, \"ancilla\"), index=21>,\n123: <Qubit register=(141, \"ancilla\"), index=22>,\n53: <Qubit register=(141, \"ancilla\"), index=23>,\n140: <Qubit register=(141, \"ancilla\"), index=24>,\n2: <Qubit register=(141, \"ancilla\"), index=25>,\n57: <Qubit register=(141, \"ancilla\"), index=26>,\n21: <Qubit register=(141, \"ancilla\"), index=27>,\n42: <Qubit register=(141, \"ancilla\"), index=28>,\n105: <Qubit register=(141, \"ancilla\"), index=29>,\n120: <Qubit register=(141, \"ancilla\"), index=30>,\n129: <Qubit register=(141, \"ancilla\"), index=31>,\n132: <Qubit register=(141, \"ancilla\"), index=32>,\n66: <Qubit register=(141, \"ancilla\"), index=33>,\n86: <Qubit register=(141, \"ancilla\"), index=34>,\n85: <Qubit register=(141, \"ancilla\"), index=35>,\n147: <Qubit register=(141, \"ancilla\"), index=36>,\n44: <Qubit register=(141, \"ancilla\"), index=37>,\n126: <Qubit register=(141, \"ancilla\"), index=38>,\n1: <Qubit register=(141, \"ancilla\"), index=39>,\n110: <Qubit register=(141, \"ancilla\"), index=40>,\n138: <Qubit register=(141, \"ancilla\"), index=41>,\n99: <Qubit register=(141, \"ancilla\"), index=42>,\n0: <Qubit register=(141, \"ancilla\"), index=43>,\n3: <Qubit register=(141, \"ancilla\"), index=44>,\n54: <Qubit register=(141, \"ancilla\"), index=45>,\n80: <Qubit register=(141, \"ancilla\"), index=46>,\n103: <Qubit register=(141, \"ancilla\"), index=47>,\n89: <Qubit register=(141, \"ancilla\"), index=48>,\n16: <Qubit register=(141, \"ancilla\"), index=49>,\n134: <Qubit register=(141, \"ancilla\"), index=50>,\n78: <Qubit register=(141, \"ancilla\"), index=51>,\n37: <Qubit register=(141, \"ancilla\"), index=52>,\n125: <Qubit register=(141, \"ancilla\"), index=53>,\n117: <Qubit register=(141, \"ancilla\"), index=54>,\n52: <Qubit register=(141, \"ancilla\"), index=55>,\n43: <Qubit register=(141, \"ancilla\"), index=56>,\n56: <Qubit register=(141, \"ancilla\"), index=57>,\n59: <Qubit register=(141, \"ancilla\"), index=58>,\n100: <Qubit register=(141, \"ancilla\"), index=59>,\n68: <Qubit register=(141, \"ancilla\"), index=60>,\n95: <Qubit register=(141, \"ancilla\"), index=61>,\n32: <Qubit register=(141, \"ancilla\"), index=62>,\n97: <Qubit register=(141, \"ancilla\"), index=63>,\n118: <Qubit register=(141, \"ancilla\"), index=64>,\n128: <Qubit register=(141, \"ancilla\"), index=65>,\n24: <Qubit register=(141, \"ancilla\"), index=66>,\n107: <Qubit register=(141, \"ancilla\"), index=67>,\n31: <Qubit register=(141, \"ancilla\"), index=68>,\n149: <Qubit register=(141, \"ancilla\"), index=69>,\n94: <Qubit register=(141, \"ancilla\"), index=70>,\n71: <Qubit register=(141, \"ancilla\"), index=71>,\n64: <Qubit register=(141, \"ancilla\"), index=72>,\n111: <Qubit register=(141, \"ancilla\"), index=73>,\n106: <Qubit register=(141, \"ancilla\"), index=74>,\n154: <Qubit register=(141, \"ancilla\"), index=75>,\n49: <Qubit register=(141, \"ancilla\"), index=76>,\n92: <Qubit register=(141, \"ancilla\"), index=77>,\n101: <Qubit register=(141, \"ancilla\"), index=78>,\n61: <Qubit register=(141, \"ancilla\"), index=79>,\n76: <Qubit register=(141, \"ancilla\"), index=80>,\n72: <Qubit register=(141, \"ancilla\"), index=81>,\n28: <Qubit register=(141, \"ancilla\"), index=82>,\n144: <Qubit register=(141, \"ancilla\"), index=83>,\n133: <Qubit register=(141, \"ancilla\"), index=84>,\n142: <Qubit register=(141, \"ancilla\"), index=85>,\n25: <Qubit register=(141, \"ancilla\"), index=86>,\n60: <Qubit register=(141, \"ancilla\"), index=87>,\n73: <Qubit register=(141, \"ancilla\"), index=88>,\n84: <Qubit register=(141, \"ancilla\"), index=89>,\n18: <Qubit register=(141, \"ancilla\"), index=90>,\n38: <Qubit register=(141, \"ancilla\"), index=91>,\n36: <Qubit register=(141, \"ancilla\"), index=92>,\n50: <Qubit register=(141, \"ancilla\"), index=93>,\n70: <Qubit register=(141, \"ancilla\"), index=94>,\n108: <Qubit register=(141, \"ancilla\"), index=95>,\n41: <Qubit register=(141, \"ancilla\"), index=96>,\n115: <Qubit register=(141, \"ancilla\"), index=97>,\n102: <Qubit register=(141, \"ancilla\"), index=98>,\n74: <Qubit register=(141, \"ancilla\"), index=99>,\n137: <Qubit register=(141, \"ancilla\"), index=100>,\n55: <Qubit register=(141, \"ancilla\"), index=101>,\n116: <Qubit register=(141, \"ancilla\"), index=102>,\n91: <Qubit register=(141, \"ancilla\"), index=103>,\n30: <Qubit register=(141, \"ancilla\"), index=104>,\n67: <Qubit register=(141, \"ancilla\"), index=105>,\n127: <Qubit register=(141, \"ancilla\"), index=106>,\n93: <Qubit register=(141, \"ancilla\"), index=107>,\n150: <Qubit register=(141, \"ancilla\"), index=108>,\n88: <Qubit register=(141, \"ancilla\"), index=109>,\n39: <Qubit register=(141, \"ancilla\"), index=110>,\n90: <Qubit register=(141, \"ancilla\"), index=111>,\n58: <Qubit register=(141, \"ancilla\"), index=112>,\n145: <Qubit register=(141, \"ancilla\"), index=113>,\n69: <Qubit register=(141, \"ancilla\"), index=114>,\n65: <Qubit register=(141, \"ancilla\"), index=115>,\n27: <Qubit register=(141, \"ancilla\"), index=116>,\n63: <Qubit register=(141, \"ancilla\"), index=117>,\n131: <Qubit register=(141, \"ancilla\"), index=118>,\n152: <Qubit register=(141, \"ancilla\"), index=119>,\n135: <Qubit register=(141, \"ancilla\"), index=120>,\n81: <Qubit register=(141, \"ancilla\"), index=121>,\n46: <Qubit register=(141, \"ancilla\"), index=122>,\n48: <Qubit register=(141, \"ancilla\"), index=123>,\n26: <Qubit register=(141, \"ancilla\"), index=124>,\n143: <Qubit register=(141, \"ancilla\"), index=125>,\n141: <Qubit register=(141, \"ancilla\"), index=126>,\n79: <Qubit register=(141, \"ancilla\"), index=127>,\n40: <Qubit register=(141, \"ancilla\"), index=128>,\n96: <Qubit register=(141, \"ancilla\"), index=129>,\n121: <Qubit register=(141, \"ancilla\"), index=130>,\n23: <Qubit register=(141, \"ancilla\"), index=131>,\n29: <Qubit register=(141, \"ancilla\"), index=132>,\n83: <Qubit register=(141, \"ancilla\"), index=133>,\n4: <Qubit register=(141, \"ancilla\"), index=134>,\n51: <Qubit register=(141, \"ancilla\"), index=135>,\n62: <Qubit register=(141, \"ancilla\"), index=136>,\n130: <Qubit register=(141, \"ancilla\"), index=137>,\n119: <Qubit register=(141, \"ancilla\"), index=138>,\n113: <Qubit register=(141, \"ancilla\"), index=139>,\n82: <Qubit register=(141, \"ancilla\"), index=140>\n}), input_qubit_mapping={<Qubit register=(15, \"q\"), index=0>: 0, <Qubit register=(15, \"q\"), index=1>: 1, <Qubit register=(15, \"q\"), index=2>: 2, <Qubit register=(15, \"q\"), index=3>: 3, <Qubit register=(15, \"q\"), index=4>: 4, <Qubit register=(15, \"q\"), index=5>: 5, <Qubit register=(15, \"q\"), index=6>: 6, <Qubit register=(15, \"q\"), index=7>: 7, <Qubit register=(15, \"q\"), index=8>: 8, <Qubit register=(15, \"q\"), index=9>: 9, <Qubit register=(15, \"q\"), index=10>: 10, <Qubit register=(15, \"q\"), index=11>: 11, <Qubit register=(15, \"q\"), index=12>: 12, <Qubit register=(15, \"q\"), index=13>: 13, <Qubit register=(15, \"q\"), index=14>: 14, <Qubit register=(141, \"ancilla\"), index=0>: 15, <Qubit register=(141, \"ancilla\"), index=1>: 16, <Qubit register=(141, \"ancilla\"), index=2>: 17, <Qubit register=(141, \"ancilla\"), index=3>: 18, <Qubit register=(141, \"ancilla\"), index=4>: 19, <Qubit register=(141, \"ancilla\"), index=5>: 20, <Qubit register=(141, \"ancilla\"), index=6>: 21, <Qubit register=(141, \"ancilla\"), index=7>: 22, <Qubit register=(141, \"ancilla\"), index=8>: 23, <Qubit register=(141, \"ancilla\"), index=9>: 24, <Qubit register=(141, \"ancilla\"), index=10>: 25, <Qubit register=(141, \"ancilla\"), index=11>: 26, <Qubit register=(141, \"ancilla\"), index=12>: 27, <Qubit register=(141, \"ancilla\"), index=13>: 28, <Qubit register=(141, \"ancilla\"), index=14>: 29, <Qubit register=(141, \"ancilla\"), index=15>: 30, <Qubit register=(141, \"ancilla\"), index=16>: 31, <Qubit register=(141, \"ancilla\"), index=17>: 32, <Qubit register=(141, \"ancilla\"), index=18>: 33, <Qubit register=(141, \"ancilla\"), index=19>: 34, <Qubit register=(141, \"ancilla\"), index=20>: 35, <Qubit register=(141, \"ancilla\"), index=21>: 36, <Qubit register=(141, \"ancilla\"), index=22>: 37, <Qubit register=(141, \"ancilla\"), index=23>: 38, <Qubit register=(141, \"ancilla\"), index=24>: 39, <Qubit register=(141, \"ancilla\"), index=25>: 40, <Qubit register=(141, \"ancilla\"), index=26>: 41, <Qubit register=(141, \"ancilla\"), index=27>: 42, <Qubit register=(141, \"ancilla\"), index=28>: 43, <Qubit register=(141, \"ancilla\"), index=29>: 44, <Qubit register=(141, \"ancilla\"), index=30>: 45, <Qubit register=(141, \"ancilla\"), index=31>: 46, <Qubit register=(141, \"ancilla\"), index=32>: 47, <Qubit register=(141, \"ancilla\"), index=33>: 48, <Qubit register=(141, \"ancilla\"), index=34>: 49, <Qubit register=(141, \"ancilla\"), index=35>: 50, <Qubit register=(141, \"ancilla\"), index=36>: 51, <Qubit register=(141, \"ancilla\"), index=37>: 52, <Qubit register=(141, \"ancilla\"), index=38>: 53, <Qubit register=(141, \"ancilla\"), index=39>: 54, <Qubit register=(141, \"ancilla\"), index=40>: 55, <Qubit register=(141, \"ancilla\"), index=41>: 56, <Qubit register=(141, \"ancilla\"), index=42>: 57, <Qubit register=(141, \"ancilla\"), index=43>: 58, <Qubit register=(141, \"ancilla\"), index=44>: 59, <Qubit register=(141, \"ancilla\"), index=45>: 60, <Qubit register=(141, \"ancilla\"), index=46>: 61, <Qubit register=(141, \"ancilla\"), index=47>: 62, <Qubit register=(141, \"ancilla\"), index=48>: 63, <Qubit register=(141, \"ancilla\"), index=49>: 64, <Qubit register=(141, \"ancilla\"), index=50>: 65, <Qubit register=(141, \"ancilla\"), index=51>: 66, <Qubit register=(141, \"ancilla\"), index=52>: 67, <Qubit register=(141, \"ancilla\"), index=53>: 68, <Qubit register=(141, \"ancilla\"), index=54>: 69, <Qubit register=(141, \"ancilla\"), index=55>: 70, <Qubit register=(141, \"ancilla\"), index=56>: 71, <Qubit register=(141, \"ancilla\"), index=57>: 72, <Qubit register=(141, \"ancilla\"), index=58>: 73, <Qubit register=(141, \"ancilla\"), index=59>: 74, <Qubit register=(141, \"ancilla\"), index=60>: 75, <Qubit register=(141, \"ancilla\"), index=61>: 76, <Qubit register=(141, \"ancilla\"), index=62>: 77, <Qubit register=(141, \"ancilla\"), index=63>: 78, <Qubit register=(141, \"ancilla\"), index=64>: 79, <Qubit register=(141, \"ancilla\"), index=65>: 80, <Qubit register=(141, \"ancilla\"), index=66>: 81, <Qubit register=(141, \"ancilla\"), index=67>: 82, <Qubit register=(141, \"ancilla\"), index=68>: 83, <Qubit register=(141, \"ancilla\"), index=69>: 84, <Qubit register=(141, \"ancilla\"), index=70>: 85, <Qubit register=(141, \"ancilla\"), index=71>: 86, <Qubit register=(141, \"ancilla\"), index=72>: 87, <Qubit register=(141, \"ancilla\"), index=73>: 88, <Qubit register=(141, \"ancilla\"), index=74>: 89, <Qubit register=(141, \"ancilla\"), index=75>: 90, <Qubit register=(141, \"ancilla\"), index=76>: 91, <Qubit register=(141, \"ancilla\"), index=77>: 92, <Qubit register=(141, \"ancilla\"), index=78>: 93, <Qubit register=(141, \"ancilla\"), index=79>: 94, <Qubit register=(141, \"ancilla\"), index=80>: 95, <Qubit register=(141, \"ancilla\"), index=81>: 96, <Qubit register=(141, \"ancilla\"), index=82>: 97, <Qubit register=(141, \"ancilla\"), index=83>: 98, <Qubit register=(141, \"ancilla\"), index=84>: 99, <Qubit register=(141, \"ancilla\"), index=85>: 100, <Qubit register=(141, \"ancilla\"), index=86>: 101, <Qubit register=(141, \"ancilla\"), index=87>: 102, <Qubit register=(141, \"ancilla\"), index=88>: 103, <Qubit register=(141, \"ancilla\"), index=89>: 104, <Qubit register=(141, \"ancilla\"), index=90>: 105, <Qubit register=(141, \"ancilla\"), index=91>: 106, <Qubit register=(141, \"ancilla\"), index=92>: 107, <Qubit register=(141, \"ancilla\"), index=93>: 108, <Qubit register=(141, \"ancilla\"), index=94>: 109, <Qubit register=(141, \"ancilla\"), index=95>: 110, <Qubit register=(141, \"ancilla\"), index=96>: 111, <Qubit register=(141, \"ancilla\"), index=97>: 112, <Qubit register=(141, \"ancilla\"), index=98>: 113, <Qubit register=(141, \"ancilla\"), index=99>: 114, <Qubit register=(141, \"ancilla\"), index=100>: 115, <Qubit register=(141, \"ancilla\"), index=101>: 116, <Qubit register=(141, \"ancilla\"), index=102>: 117, <Qubit register=(141, \"ancilla\"), index=103>: 118, <Qubit register=(141, \"ancilla\"), index=104>: 119, <Qubit register=(141, \"ancilla\"), index=105>: 120, <Qubit register=(141, \"ancilla\"), index=106>: 121, <Qubit register=(141, \"ancilla\"), index=107>: 122, <Qubit register=(141, \"ancilla\"), index=108>: 123, <Qubit register=(141, \"ancilla\"), index=109>: 124, <Qubit register=(141, \"ancilla\"), index=110>: 125, <Qubit register=(141, \"ancilla\"), index=111>: 126, <Qubit register=(141, \"ancilla\"), index=112>: 127, <Qubit register=(141, \"ancilla\"), index=113>: 128, <Qubit register=(141, \"ancilla\"), index=114>: 129, <Qubit register=(141, \"ancilla\"), index=115>: 130, <Qubit register=(141, \"ancilla\"), index=116>: 131, <Qubit register=(141, \"ancilla\"), index=117>: 132, <Qubit register=(141, \"ancilla\"), index=118>: 133, <Qubit register=(141, \"ancilla\"), index=119>: 134, <Qubit register=(141, \"ancilla\"), index=120>: 135, <Qubit register=(141, \"ancilla\"), index=121>: 136, <Qubit register=(141, \"ancilla\"), index=122>: 137, <Qubit register=(141, \"ancilla\"), index=123>: 138, <Qubit register=(141, \"ancilla\"), index=124>: 139, <Qubit register=(141, \"ancilla\"), index=125>: 140, <Qubit register=(141, \"ancilla\"), index=126>: 141, <Qubit register=(141, \"ancilla\"), index=127>: 142, <Qubit register=(141, \"ancilla\"), index=128>: 143, <Qubit register=(141, \"ancilla\"), index=129>: 144, <Qubit register=(141, \"ancilla\"), index=130>: 145, <Qubit register=(141, \"ancilla\"), index=131>: 146, <Qubit register=(141, \"ancilla\"), index=132>: 147, <Qubit register=(141, \"ancilla\"), index=133>: 148, <Qubit register=(141, \"ancilla\"), index=134>: 149, <Qubit register=(141, \"ancilla\"), index=135>: 150, <Qubit register=(141, \"ancilla\"), index=136>: 151, <Qubit register=(141, \"ancilla\"), index=137>: 152, <Qubit register=(141, \"ancilla\"), index=138>: 153, <Qubit register=(141, \"ancilla\"), index=139>: 154, <Qubit register=(141, \"ancilla\"), index=140>: 155}, final_layout=Layout({\n0: <Qubit register=(156, \"q\"), index=0>,\n1: <Qubit register=(156, \"q\"), index=1>,\n2: <Qubit register=(156, \"q\"), index=2>,\n3: <Qubit register=(156, \"q\"), index=3>,\n4: <Qubit register=(156, \"q\"), index=4>,\n15: <Qubit register=(156, \"q\"), index=5>,\n33: <Qubit register=(156, \"q\"), index=6>,\n35: <Qubit register=(156, \"q\"), index=7>,\n34: <Qubit register=(156, \"q\"), index=8>,\n12: <Qubit register=(156, \"q\"), index=9>,\n19: <Qubit register=(156, \"q\"), index=10>,\n13: <Qubit register=(156, \"q\"), index=11>,\n14: <Qubit register=(156, \"q\"), index=12>,\n11: <Qubit register=(156, \"q\"), index=13>,\n10: <Qubit register=(156, \"q\"), index=14>,\n7: <Qubit register=(156, \"q\"), index=15>,\n16: <Qubit register=(156, \"q\"), index=16>,\n17: <Qubit register=(156, \"q\"), index=17>,\n18: <Qubit register=(156, \"q\"), index=18>,\n9: <Qubit register=(156, \"q\"), index=19>,\n20: <Qubit register=(156, \"q\"), index=20>,\n21: <Qubit register=(156, \"q\"), index=21>,\n22: <Qubit register=(156, \"q\"), index=22>,\n23: <Qubit register=(156, \"q\"), index=23>,\n24: <Qubit register=(156, \"q\"), index=24>,\n25: <Qubit register=(156, \"q\"), index=25>,\n26: <Qubit register=(156, \"q\"), index=26>,\n27: <Qubit register=(156, \"q\"), index=27>,\n28: <Qubit register=(156, \"q\"), index=28>,\n29: <Qubit register=(156, \"q\"), index=29>,\n30: <Qubit register=(156, \"q\"), index=30>,\n31: <Qubit register=(156, \"q\"), index=31>,\n32: <Qubit register=(156, \"q\"), index=32>,\n8: <Qubit register=(156, \"q\"), index=33>,\n5: <Qubit register=(156, \"q\"), index=34>,\n6: <Qubit register=(156, \"q\"), index=35>,\n36: <Qubit register=(156, \"q\"), index=36>,\n37: <Qubit register=(156, \"q\"), index=37>,\n38: <Qubit register=(156, \"q\"), index=38>,\n39: <Qubit register=(156, \"q\"), index=39>,\n40: <Qubit register=(156, \"q\"), index=40>,\n41: <Qubit register=(156, \"q\"), index=41>,\n42: <Qubit register=(156, \"q\"), index=42>,\n43: <Qubit register=(156, \"q\"), index=43>,\n44: <Qubit register=(156, \"q\"), index=44>,\n45: <Qubit register=(156, \"q\"), index=45>,\n46: <Qubit register=(156, \"q\"), index=46>,\n47: <Qubit register=(156, \"q\"), index=47>,\n48: <Qubit register=(156, \"q\"), index=48>,\n49: <Qubit register=(156, \"q\"), index=49>,\n50: <Qubit register=(156, \"q\"), index=50>,\n51: <Qubit register=(156, \"q\"), index=51>,\n52: <Qubit register=(156, \"q\"), index=52>,\n53: <Qubit register=(156, \"q\"), index=53>,\n54: <Qubit register=(156, \"q\"), index=54>,\n55: <Qubit register=(156, \"q\"), index=55>,\n56: <Qubit register=(156, \"q\"), index=56>,\n57: <Qubit register=(156, \"q\"), index=57>,\n58: <Qubit register=(156, \"q\"), index=58>,\n59: <Qubit register=(156, \"q\"), index=59>,\n60: <Qubit register=(156, \"q\"), index=60>,\n61: <Qubit register=(156, \"q\"), index=61>,\n62: <Qubit register=(156, \"q\"), index=62>,\n63: <Qubit register=(156, \"q\"), index=63>,\n64: <Qubit register=(156, \"q\"), index=64>,\n65: <Qubit register=(156, \"q\"), index=65>,\n66: <Qubit register=(156, \"q\"), index=66>,\n67: <Qubit register=(156, \"q\"), index=67>,\n68: <Qubit register=(156, \"q\"), index=68>,\n69: <Qubit register=(156, \"q\"), index=69>,\n70: <Qubit register=(156, \"q\"), index=70>,\n71: <Qubit register=(156, \"q\"), index=71>,\n72: <Qubit register=(156, \"q\"), index=72>,\n73: <Qubit register=(156, \"q\"), index=73>,\n74: <Qubit register=(156, \"q\"), index=74>,\n75: <Qubit register=(156, \"q\"), index=75>,\n76: <Qubit register=(156, \"q\"), index=76>,\n77: <Qubit register=(156, \"q\"), index=77>,\n78: <Qubit register=(156, \"q\"), index=78>,\n79: <Qubit register=(156, \"q\"), index=79>,\n80: <Qubit register=(156, \"q\"), index=80>,\n81: <Qubit register=(156, \"q\"), index=81>,\n82: <Qubit register=(156, \"q\"), index=82>,\n83: <Qubit register=(156, \"q\"), index=83>,\n84: <Qubit register=(156, \"q\"), index=84>,\n85: <Qubit register=(156, \"q\"), index=85>,\n86: <Qubit register=(156, \"q\"), index=86>,\n87: <Qubit register=(156, \"q\"), index=87>,\n88: <Qubit register=(156, \"q\"), index=88>,\n89: <Qubit register=(156, \"q\"), index=89>,\n90: <Qubit register=(156, \"q\"), index=90>,\n91: <Qubit register=(156, \"q\"), index=91>,\n92: <Qubit register=(156, \"q\"), index=92>,\n93: <Qubit register=(156, \"q\"), index=93>,\n94: <Qubit register=(156, \"q\"), index=94>,\n95: <Qubit register=(156, \"q\"), index=95>,\n96: <Qubit register=(156, \"q\"), index=96>,\n97: <Qubit register=(156, \"q\"), index=97>,\n98: <Qubit register=(156, \"q\"), index=98>,\n99: <Qubit register=(156, \"q\"), index=99>,\n100: <Qubit register=(156, \"q\"), index=100>,\n101: <Qubit register=(156, \"q\"), index=101>,\n102: <Qubit register=(156, \"q\"), index=102>,\n103: <Qubit register=(156, \"q\"), index=103>,\n104: <Qubit register=(156, \"q\"), index=104>,\n105: <Qubit register=(156, \"q\"), index=105>,\n106: <Qubit register=(156, \"q\"), index=106>,\n107: <Qubit register=(156, \"q\"), index=107>,\n108: <Qubit register=(156, \"q\"), index=108>,\n109: <Qubit register=(156, \"q\"), index=109>,\n110: <Qubit register=(156, \"q\"), index=110>,\n111: <Qubit register=(156, \"q\"), index=111>,\n112: <Qubit register=(156, \"q\"), index=112>,\n113: <Qubit register=(156, \"q\"), index=113>,\n114: <Qubit register=(156, \"q\"), index=114>,\n115: <Qubit register=(156, \"q\"), index=115>,\n116: <Qubit register=(156, \"q\"), index=116>,\n117: <Qubit register=(156, \"q\"), index=117>,\n118: <Qubit register=(156, \"q\"), index=118>,\n119: <Qubit register=(156, \"q\"), index=119>,\n120: <Qubit register=(156, \"q\"), index=120>,\n121: <Qubit register=(156, \"q\"), index=121>,\n122: <Qubit register=(156, \"q\"), index=122>,\n123: <Qubit register=(156, \"q\"), index=123>,\n124: <Qubit register=(156, \"q\"), index=124>,\n125: <Qubit register=(156, \"q\"), index=125>,\n126: <Qubit register=(156, \"q\"), index=126>,\n127: <Qubit register=(156, \"q\"), index=127>,\n128: <Qubit register=(156, \"q\"), index=128>,\n129: <Qubit register=(156, \"q\"), index=129>,\n130: <Qubit register=(156, \"q\"), index=130>,\n131: <Qubit register=(156, \"q\"), index=131>,\n132: <Qubit register=(156, \"q\"), index=132>,\n133: <Qubit register=(156, \"q\"), index=133>,\n134: <Qubit register=(156, \"q\"), index=134>,\n135: <Qubit register=(156, \"q\"), index=135>,\n136: <Qubit register=(156, \"q\"), index=136>,\n137: <Qubit register=(156, \"q\"), index=137>,\n138: <Qubit register=(156, \"q\"), index=138>,\n139: <Qubit register=(156, \"q\"), index=139>,\n140: <Qubit register=(156, \"q\"), index=140>,\n141: <Qubit register=(156, \"q\"), index=141>,\n142: <Qubit register=(156, \"q\"), index=142>,\n143: <Qubit register=(156, \"q\"), index=143>,\n144: <Qubit register=(156, \"q\"), index=144>,\n145: <Qubit register=(156, \"q\"), index=145>,\n146: <Qubit register=(156, \"q\"), index=146>,\n147: <Qubit register=(156, \"q\"), index=147>,\n148: <Qubit register=(156, \"q\"), index=148>,\n149: <Qubit register=(156, \"q\"), index=149>,\n150: <Qubit register=(156, \"q\"), index=150>,\n151: <Qubit register=(156, \"q\"), index=151>,\n152: <Qubit register=(156, \"q\"), index=152>,\n153: <Qubit register=(156, \"q\"), index=153>,\n154: <Qubit register=(156, \"q\"), index=154>,\n155: <Qubit register=(156, \"q\"), index=155>\n}), _input_qubit_count=15, _output_qubit_list=[<Qubit register=(156, \"q\"), index=0>, <Qubit register=(156, \"q\"), index=1>, <Qubit register=(156, \"q\"), index=2>, <Qubit register=(156, \"q\"), index=3>, <Qubit register=(156, \"q\"), index=4>, <Qubit register=(156, \"q\"), index=5>, <Qubit register=(156, \"q\"), index=6>, <Qubit register=(156, \"q\"), index=7>, <Qubit register=(156, \"q\"), index=8>, <Qubit register=(156, \"q\"), index=9>, <Qubit register=(156, \"q\"), index=10>, <Qubit register=(156, \"q\"), index=11>, <Qubit register=(156, \"q\"), index=12>, <Qubit register=(156, \"q\"), index=13>, <Qubit register=(156, \"q\"), index=14>, <Qubit register=(156, \"q\"), index=15>, <Qubit register=(156, \"q\"), index=16>, <Qubit register=(156, \"q\"), index=17>, <Qubit register=(156, \"q\"), index=18>, <Qubit register=(156, \"q\"), index=19>, <Qubit register=(156, \"q\"), index=20>, <Qubit register=(156, \"q\"), index=21>, <Qubit register=(156, \"q\"), index=22>, <Qubit register=(156, \"q\"), index=23>, <Qubit register=(156, \"q\"), index=24>, <Qubit register=(156, \"q\"), index=25>, <Qubit register=(156, \"q\"), index=26>, <Qubit register=(156, \"q\"), index=27>, <Qubit register=(156, \"q\"), index=28>, <Qubit register=(156, \"q\"), index=29>, <Qubit register=(156, \"q\"), index=30>, <Qubit register=(156, \"q\"), index=31>, <Qubit register=(156, \"q\"), index=32>, <Qubit register=(156, \"q\"), index=33>, <Qubit register=(156, \"q\"), index=34>, <Qubit register=(156, \"q\"), index=35>, <Qubit register=(156, \"q\"), index=36>, <Qubit register=(156, \"q\"), index=37>, <Qubit register=(156, \"q\"), index=38>, <Qubit register=(156, \"q\"), index=39>, <Qubit register=(156, \"q\"), index=40>, <Qubit register=(156, \"q\"), index=41>, <Qubit register=(156, \"q\"), index=42>, <Qubit register=(156, \"q\"), index=43>, <Qubit register=(156, \"q\"), index=44>, <Qubit register=(156, \"q\"), index=45>, <Qubit register=(156, \"q\"), index=46>, <Qubit register=(156, \"q\"), index=47>, <Qubit register=(156, \"q\"), index=48>, <Qubit register=(156, \"q\"), index=49>, <Qubit register=(156, \"q\"), index=50>, <Qubit register=(156, \"q\"), index=51>, <Qubit register=(156, \"q\"), index=52>, <Qubit register=(156, \"q\"), index=53>, <Qubit register=(156, \"q\"), index=54>, <Qubit register=(156, \"q\"), index=55>, <Qubit register=(156, \"q\"), index=56>, <Qubit register=(156, \"q\"), index=57>, <Qubit register=(156, \"q\"), index=58>, <Qubit register=(156, \"q\"), index=59>, <Qubit register=(156, \"q\"), index=60>, <Qubit register=(156, \"q\"), index=61>, <Qubit register=(156, \"q\"), index=62>, <Qubit register=(156, \"q\"), index=63>, <Qubit register=(156, \"q\"), index=64>, <Qubit register=(156, \"q\"), index=65>, <Qubit register=(156, \"q\"), index=66>, <Qubit register=(156, \"q\"), index=67>, <Qubit register=(156, \"q\"), index=68>, <Qubit register=(156, \"q\"), index=69>, <Qubit register=(156, \"q\"), index=70>, <Qubit register=(156, \"q\"), index=71>, <Qubit register=(156, \"q\"), index=72>, <Qubit register=(156, \"q\"), index=73>, <Qubit register=(156, \"q\"), index=74>, <Qubit register=(156, \"q\"), index=75>, <Qubit register=(156, \"q\"), index=76>, <Qubit register=(156, \"q\"), index=77>, <Qubit register=(156, \"q\"), index=78>, <Qubit register=(156, \"q\"), index=79>, <Qubit register=(156, \"q\"), index=80>, <Qubit register=(156, \"q\"), index=81>, <Qubit register=(156, \"q\"), index=82>, <Qubit register=(156, \"q\"), index=83>, <Qubit register=(156, \"q\"), index=84>, <Qubit register=(156, \"q\"), index=85>, <Qubit register=(156, \"q\"), index=86>, <Qubit register=(156, \"q\"), index=87>, <Qubit register=(156, \"q\"), index=88>, <Qubit register=(156, \"q\"), index=89>, <Qubit register=(156, \"q\"), index=90>, <Qubit register=(156, \"q\"), index=91>, <Qubit register=(156, \"q\"), index=92>, <Qubit register=(156, \"q\"), index=93>, <Qubit register=(156, \"q\"), index=94>, <Qubit register=(156, \"q\"), index=95>, <Qubit register=(156, \"q\"), index=96>, <Qubit register=(156, \"q\"), index=97>, <Qubit register=(156, \"q\"), index=98>, <Qubit register=(156, \"q\"), index=99>, <Qubit register=(156, \"q\"), index=100>, <Qubit register=(156, \"q\"), index=101>, <Qubit register=(156, \"q\"), index=102>, <Qubit register=(156, \"q\"), index=103>, <Qubit register=(156, \"q\"), index=104>, <Qubit register=(156, \"q\"), index=105>, <Qubit register=(156, \"q\"), index=106>, <Qubit register=(156, \"q\"), index=107>, <Qubit register=(156, \"q\"), index=108>, <Qubit register=(156, \"q\"), index=109>, <Qubit register=(156, \"q\"), index=110>, <Qubit register=(156, \"q\"), index=111>, <Qubit register=(156, \"q\"), index=112>, <Qubit register=(156, \"q\"), index=113>, <Qubit register=(156, \"q\"), index=114>, <Qubit register=(156, \"q\"), index=115>, <Qubit register=(156, \"q\"), index=116>, <Qubit register=(156, \"q\"), index=117>, <Qubit register=(156, \"q\"), index=118>, <Qubit register=(156, \"q\"), index=119>, <Qubit register=(156, \"q\"), index=120>, <Qubit register=(156, \"q\"), index=121>, <Qubit register=(156, \"q\"), index=122>, <Qubit register=(156, \"q\"), index=123>, <Qubit register=(156, \"q\"), index=124>, <Qubit register=(156, \"q\"), index=125>, <Qubit register=(156, \"q\"), index=126>, <Qubit register=(156, \"q\"), index=127>, <Qubit register=(156, \"q\"), index=128>, <Qubit register=(156, \"q\"), index=129>, <Qubit register=(156, \"q\"), index=130>, <Qubit register=(156, \"q\"), index=131>, <Qubit register=(156, \"q\"), index=132>, <Qubit register=(156, \"q\"), index=133>, <Qubit register=(156, \"q\"), index=134>, <Qubit register=(156, \"q\"), index=135>, <Qubit register=(156, \"q\"), index=136>, <Qubit register=(156, \"q\"), index=137>, <Qubit register=(156, \"q\"), index=138>, <Qubit register=(156, \"q\"), index=139>, <Qubit register=(156, \"q\"), index=140>, <Qubit register=(156, \"q\"), index=141>, <Qubit register=(156, \"q\"), index=142>, <Qubit register=(156, \"q\"), index=143>, <Qubit register=(156, \"q\"), index=144>, <Qubit register=(156, \"q\"), index=145>, <Qubit register=(156, \"q\"), index=146>, <Qubit register=(156, \"q\"), index=147>, <Qubit register=(156, \"q\"), index=148>, <Qubit register=(156, \"q\"), index=149>, <Qubit register=(156, \"q\"), index=150>, <Qubit register=(156, \"q\"), index=151>, <Qubit register=(156, \"q\"), index=152>, <Qubit register=(156, \"q\"), index=153>, <Qubit register=(156, \"q\"), index=154>, <Qubit register=(156, \"q\"), index=155>])"
+        ]
+      ]
+    },
+    "backend_name": "ibm_marrakesh",
+    "transpiled_metrics_sampling": {
+      "num_qubits": 156,
+      "depth": 669,
+      "size": 2824,
+      "op_counts": {
+        "rz": 1136,
+        "sx": 1059,
+        "cz": 600,
+        "measure": 15,
+        "x": 14,
+        "barrier": 1
+      },
+      "two_qubit_gate_count": 600,
+      "swap_count": 0,
+      "layout": [
+        [
+          "layout_str",
+          "TranspileLayout(initial_layout=Layout({\n7: <Qubit register=(15, \"q\"), index=0>,\n6: <Qubit register=(15, \"q\"), index=1>,\n8: <Qubit register=(15, \"q\"), index=2>,\n5: <Qubit register=(15, \"q\"), index=3>,\n10: <Qubit register=(15, \"q\"), index=4>,\n9: <Qubit register=(15, \"q\"), index=5>,\n12: <Qubit register=(15, \"q\"), index=6>,\n11: <Qubit register=(15, \"q\"), index=7>,\n14: <Qubit register=(15, \"q\"), index=8>,\n13: <Qubit register=(15, \"q\"), index=9>,\n19: <Qubit register=(15, \"q\"), index=10>,\n15: <Qubit register=(15, \"q\"), index=11>,\n34: <Qubit register=(15, \"q\"), index=12>,\n35: <Qubit register=(15, \"q\"), index=13>,\n33: <Qubit register=(15, \"q\"), index=14>,\n114: <Qubit register=(141, \"ancilla\"), index=0>,\n47: <Qubit register=(141, \"ancilla\"), index=1>,\n98: <Qubit register=(141, \"ancilla\"), index=2>,\n146: <Qubit register=(141, \"ancilla\"), index=3>,\n124: <Qubit register=(141, \"ancilla\"), index=4>,\n153: <Qubit register=(141, \"ancilla\"), index=5>,\n77: <Qubit register=(141, \"ancilla\"), index=6>,\n151: <Qubit register=(141, \"ancilla\"), index=7>,\n75: <Qubit register=(141, \"ancilla\"), index=8>,\n17: <Qubit register=(141, \"ancilla\"), index=9>,\n148: <Qubit register=(141, \"ancilla\"), index=10>,\n122: <Qubit register=(141, \"ancilla\"), index=11>,\n139: <Qubit register=(141, \"ancilla\"), index=12>,\n22: <Qubit register=(141, \"ancilla\"), index=13>,\n112: <Qubit register=(141, \"ancilla\"), index=14>,\n45: <Qubit register=(141, \"ancilla\"), index=15>,\n87: <Qubit register=(141, \"ancilla\"), index=16>,\n109: <Qubit register=(141, \"ancilla\"), index=17>,\n136: <Qubit register=(141, \"ancilla\"), index=18>,\n155: <Qubit register=(141, \"ancilla\"), index=19>,\n104: <Qubit register=(141, \"ancilla\"), index=20>,\n20: <Qubit register=(141, \"ancilla\"), index=21>,\n123: <Qubit register=(141, \"ancilla\"), index=22>,\n53: <Qubit register=(141, \"ancilla\"), index=23>,\n140: <Qubit register=(141, \"ancilla\"), index=24>,\n2: <Qubit register=(141, \"ancilla\"), index=25>,\n57: <Qubit register=(141, \"ancilla\"), index=26>,\n21: <Qubit register=(141, \"ancilla\"), index=27>,\n42: <Qubit register=(141, \"ancilla\"), index=28>,\n105: <Qubit register=(141, \"ancilla\"), index=29>,\n120: <Qubit register=(141, \"ancilla\"), index=30>,\n129: <Qubit register=(141, \"ancilla\"), index=31>,\n132: <Qubit register=(141, \"ancilla\"), index=32>,\n66: <Qubit register=(141, \"ancilla\"), index=33>,\n86: <Qubit register=(141, \"ancilla\"), index=34>,\n85: <Qubit register=(141, \"ancilla\"), index=35>,\n147: <Qubit register=(141, \"ancilla\"), index=36>,\n44: <Qubit register=(141, \"ancilla\"), index=37>,\n126: <Qubit register=(141, \"ancilla\"), index=38>,\n1: <Qubit register=(141, \"ancilla\"), index=39>,\n110: <Qubit register=(141, \"ancilla\"), index=40>,\n138: <Qubit register=(141, \"ancilla\"), index=41>,\n99: <Qubit register=(141, \"ancilla\"), index=42>,\n0: <Qubit register=(141, \"ancilla\"), index=43>,\n3: <Qubit register=(141, \"ancilla\"), index=44>,\n54: <Qubit register=(141, \"ancilla\"), index=45>,\n80: <Qubit register=(141, \"ancilla\"), index=46>,\n103: <Qubit register=(141, \"ancilla\"), index=47>,\n89: <Qubit register=(141, \"ancilla\"), index=48>,\n16: <Qubit register=(141, \"ancilla\"), index=49>,\n134: <Qubit register=(141, \"ancilla\"), index=50>,\n78: <Qubit register=(141, \"ancilla\"), index=51>,\n37: <Qubit register=(141, \"ancilla\"), index=52>,\n125: <Qubit register=(141, \"ancilla\"), index=53>,\n117: <Qubit register=(141, \"ancilla\"), index=54>,\n52: <Qubit register=(141, \"ancilla\"), index=55>,\n43: <Qubit register=(141, \"ancilla\"), index=56>,\n56: <Qubit register=(141, \"ancilla\"), index=57>,\n59: <Qubit register=(141, \"ancilla\"), index=58>,\n100: <Qubit register=(141, \"ancilla\"), index=59>,\n68: <Qubit register=(141, \"ancilla\"), index=60>,\n95: <Qubit register=(141, \"ancilla\"), index=61>,\n32: <Qubit register=(141, \"ancilla\"), index=62>,\n97: <Qubit register=(141, \"ancilla\"), index=63>,\n118: <Qubit register=(141, \"ancilla\"), index=64>,\n128: <Qubit register=(141, \"ancilla\"), index=65>,\n24: <Qubit register=(141, \"ancilla\"), index=66>,\n107: <Qubit register=(141, \"ancilla\"), index=67>,\n31: <Qubit register=(141, \"ancilla\"), index=68>,\n149: <Qubit register=(141, \"ancilla\"), index=69>,\n94: <Qubit register=(141, \"ancilla\"), index=70>,\n71: <Qubit register=(141, \"ancilla\"), index=71>,\n64: <Qubit register=(141, \"ancilla\"), index=72>,\n111: <Qubit register=(141, \"ancilla\"), index=73>,\n106: <Qubit register=(141, \"ancilla\"), index=74>,\n154: <Qubit register=(141, \"ancilla\"), index=75>,\n49: <Qubit register=(141, \"ancilla\"), index=76>,\n92: <Qubit register=(141, \"ancilla\"), index=77>,\n101: <Qubit register=(141, \"ancilla\"), index=78>,\n61: <Qubit register=(141, \"ancilla\"), index=79>,\n76: <Qubit register=(141, \"ancilla\"), index=80>,\n72: <Qubit register=(141, \"ancilla\"), index=81>,\n28: <Qubit register=(141, \"ancilla\"), index=82>,\n144: <Qubit register=(141, \"ancilla\"), index=83>,\n133: <Qubit register=(141, \"ancilla\"), index=84>,\n142: <Qubit register=(141, \"ancilla\"), index=85>,\n25: <Qubit register=(141, \"ancilla\"), index=86>,\n60: <Qubit register=(141, \"ancilla\"), index=87>,\n73: <Qubit register=(141, \"ancilla\"), index=88>,\n84: <Qubit register=(141, \"ancilla\"), index=89>,\n18: <Qubit register=(141, \"ancilla\"), index=90>,\n38: <Qubit register=(141, \"ancilla\"), index=91>,\n36: <Qubit register=(141, \"ancilla\"), index=92>,\n50: <Qubit register=(141, \"ancilla\"), index=93>,\n70: <Qubit register=(141, \"ancilla\"), index=94>,\n108: <Qubit register=(141, \"ancilla\"), index=95>,\n41: <Qubit register=(141, \"ancilla\"), index=96>,\n115: <Qubit register=(141, \"ancilla\"), index=97>,\n102: <Qubit register=(141, \"ancilla\"), index=98>,\n74: <Qubit register=(141, \"ancilla\"), index=99>,\n137: <Qubit register=(141, \"ancilla\"), index=100>,\n55: <Qubit register=(141, \"ancilla\"), index=101>,\n116: <Qubit register=(141, \"ancilla\"), index=102>,\n91: <Qubit register=(141, \"ancilla\"), index=103>,\n30: <Qubit register=(141, \"ancilla\"), index=104>,\n67: <Qubit register=(141, \"ancilla\"), index=105>,\n127: <Qubit register=(141, \"ancilla\"), index=106>,\n93: <Qubit register=(141, \"ancilla\"), index=107>,\n150: <Qubit register=(141, \"ancilla\"), index=108>,\n88: <Qubit register=(141, \"ancilla\"), index=109>,\n39: <Qubit register=(141, \"ancilla\"), index=110>,\n90: <Qubit register=(141, \"ancilla\"), index=111>,\n58: <Qubit register=(141, \"ancilla\"), index=112>,\n145: <Qubit register=(141, \"ancilla\"), index=113>,\n69: <Qubit register=(141, \"ancilla\"), index=114>,\n65: <Qubit register=(141, \"ancilla\"), index=115>,\n27: <Qubit register=(141, \"ancilla\"), index=116>,\n63: <Qubit register=(141, \"ancilla\"), index=117>,\n131: <Qubit register=(141, \"ancilla\"), index=118>,\n152: <Qubit register=(141, \"ancilla\"), index=119>,\n135: <Qubit register=(141, \"ancilla\"), index=120>,\n81: <Qubit register=(141, \"ancilla\"), index=121>,\n46: <Qubit register=(141, \"ancilla\"), index=122>,\n48: <Qubit register=(141, \"ancilla\"), index=123>,\n26: <Qubit register=(141, \"ancilla\"), index=124>,\n143: <Qubit register=(141, \"ancilla\"), index=125>,\n141: <Qubit register=(141, \"ancilla\"), index=126>,\n79: <Qubit register=(141, \"ancilla\"), index=127>,\n40: <Qubit register=(141, \"ancilla\"), index=128>,\n96: <Qubit register=(141, \"ancilla\"), index=129>,\n121: <Qubit register=(141, \"ancilla\"), index=130>,\n23: <Qubit register=(141, \"ancilla\"), index=131>,\n29: <Qubit register=(141, \"ancilla\"), index=132>,\n83: <Qubit register=(141, \"ancilla\"), index=133>,\n4: <Qubit register=(141, \"ancilla\"), index=134>,\n51: <Qubit register=(141, \"ancilla\"), index=135>,\n62: <Qubit register=(141, \"ancilla\"), index=136>,\n130: <Qubit register=(141, \"ancilla\"), index=137>,\n119: <Qubit register=(141, \"ancilla\"), index=138>,\n113: <Qubit register=(141, \"ancilla\"), index=139>,\n82: <Qubit register=(141, \"ancilla\"), index=140>\n}), input_qubit_mapping={<Qubit register=(15, \"q\"), index=0>: 0, <Qubit register=(15, \"q\"), index=1>: 1, <Qubit register=(15, \"q\"), index=2>: 2, <Qubit register=(15, \"q\"), index=3>: 3, <Qubit register=(15, \"q\"), index=4>: 4, <Qubit register=(15, \"q\"), index=5>: 5, <Qubit register=(15, \"q\"), index=6>: 6, <Qubit register=(15, \"q\"), index=7>: 7, <Qubit register=(15, \"q\"), index=8>: 8, <Qubit register=(15, \"q\"), index=9>: 9, <Qubit register=(15, \"q\"), index=10>: 10, <Qubit register=(15, \"q\"), index=11>: 11, <Qubit register=(15, \"q\"), index=12>: 12, <Qubit register=(15, \"q\"), index=13>: 13, <Qubit register=(15, \"q\"), index=14>: 14, <Qubit register=(141, \"ancilla\"), index=0>: 15, <Qubit register=(141, \"ancilla\"), index=1>: 16, <Qubit register=(141, \"ancilla\"), index=2>: 17, <Qubit register=(141, \"ancilla\"), index=3>: 18, <Qubit register=(141, \"ancilla\"), index=4>: 19, <Qubit register=(141, \"ancilla\"), index=5>: 20, <Qubit register=(141, \"ancilla\"), index=6>: 21, <Qubit register=(141, \"ancilla\"), index=7>: 22, <Qubit register=(141, \"ancilla\"), index=8>: 23, <Qubit register=(141, \"ancilla\"), index=9>: 24, <Qubit register=(141, \"ancilla\"), index=10>: 25, <Qubit register=(141, \"ancilla\"), index=11>: 26, <Qubit register=(141, \"ancilla\"), index=12>: 27, <Qubit register=(141, \"ancilla\"), index=13>: 28, <Qubit register=(141, \"ancilla\"), index=14>: 29, <Qubit register=(141, \"ancilla\"), index=15>: 30, <Qubit register=(141, \"ancilla\"), index=16>: 31, <Qubit register=(141, \"ancilla\"), index=17>: 32, <Qubit register=(141, \"ancilla\"), index=18>: 33, <Qubit register=(141, \"ancilla\"), index=19>: 34, <Qubit register=(141, \"ancilla\"), index=20>: 35, <Qubit register=(141, \"ancilla\"), index=21>: 36, <Qubit register=(141, \"ancilla\"), index=22>: 37, <Qubit register=(141, \"ancilla\"), index=23>: 38, <Qubit register=(141, \"ancilla\"), index=24>: 39, <Qubit register=(141, \"ancilla\"), index=25>: 40, <Qubit register=(141, \"ancilla\"), index=26>: 41, <Qubit register=(141, \"ancilla\"), index=27>: 42, <Qubit register=(141, \"ancilla\"), index=28>: 43, <Qubit register=(141, \"ancilla\"), index=29>: 44, <Qubit register=(141, \"ancilla\"), index=30>: 45, <Qubit register=(141, \"ancilla\"), index=31>: 46, <Qubit register=(141, \"ancilla\"), index=32>: 47, <Qubit register=(141, \"ancilla\"), index=33>: 48, <Qubit register=(141, \"ancilla\"), index=34>: 49, <Qubit register=(141, \"ancilla\"), index=35>: 50, <Qubit register=(141, \"ancilla\"), index=36>: 51, <Qubit register=(141, \"ancilla\"), index=37>: 52, <Qubit register=(141, \"ancilla\"), index=38>: 53, <Qubit register=(141, \"ancilla\"), index=39>: 54, <Qubit register=(141, \"ancilla\"), index=40>: 55, <Qubit register=(141, \"ancilla\"), index=41>: 56, <Qubit register=(141, \"ancilla\"), index=42>: 57, <Qubit register=(141, \"ancilla\"), index=43>: 58, <Qubit register=(141, \"ancilla\"), index=44>: 59, <Qubit register=(141, \"ancilla\"), index=45>: 60, <Qubit register=(141, \"ancilla\"), index=46>: 61, <Qubit register=(141, \"ancilla\"), index=47>: 62, <Qubit register=(141, \"ancilla\"), index=48>: 63, <Qubit register=(141, \"ancilla\"), index=49>: 64, <Qubit register=(141, \"ancilla\"), index=50>: 65, <Qubit register=(141, \"ancilla\"), index=51>: 66, <Qubit register=(141, \"ancilla\"), index=52>: 67, <Qubit register=(141, \"ancilla\"), index=53>: 68, <Qubit register=(141, \"ancilla\"), index=54>: 69, <Qubit register=(141, \"ancilla\"), index=55>: 70, <Qubit register=(141, \"ancilla\"), index=56>: 71, <Qubit register=(141, \"ancilla\"), index=57>: 72, <Qubit register=(141, \"ancilla\"), index=58>: 73, <Qubit register=(141, \"ancilla\"), index=59>: 74, <Qubit register=(141, \"ancilla\"), index=60>: 75, <Qubit register=(141, \"ancilla\"), index=61>: 76, <Qubit register=(141, \"ancilla\"), index=62>: 77, <Qubit register=(141, \"ancilla\"), index=63>: 78, <Qubit register=(141, \"ancilla\"), index=64>: 79, <Qubit register=(141, \"ancilla\"), index=65>: 80, <Qubit register=(141, \"ancilla\"), index=66>: 81, <Qubit register=(141, \"ancilla\"), index=67>: 82, <Qubit register=(141, \"ancilla\"), index=68>: 83, <Qubit register=(141, \"ancilla\"), index=69>: 84, <Qubit register=(141, \"ancilla\"), index=70>: 85, <Qubit register=(141, \"ancilla\"), index=71>: 86, <Qubit register=(141, \"ancilla\"), index=72>: 87, <Qubit register=(141, \"ancilla\"), index=73>: 88, <Qubit register=(141, \"ancilla\"), index=74>: 89, <Qubit register=(141, \"ancilla\"), index=75>: 90, <Qubit register=(141, \"ancilla\"), index=76>: 91, <Qubit register=(141, \"ancilla\"), index=77>: 92, <Qubit register=(141, \"ancilla\"), index=78>: 93, <Qubit register=(141, \"ancilla\"), index=79>: 94, <Qubit register=(141, \"ancilla\"), index=80>: 95, <Qubit register=(141, \"ancilla\"), index=81>: 96, <Qubit register=(141, \"ancilla\"), index=82>: 97, <Qubit register=(141, \"ancilla\"), index=83>: 98, <Qubit register=(141, \"ancilla\"), index=84>: 99, <Qubit register=(141, \"ancilla\"), index=85>: 100, <Qubit register=(141, \"ancilla\"), index=86>: 101, <Qubit register=(141, \"ancilla\"), index=87>: 102, <Qubit register=(141, \"ancilla\"), index=88>: 103, <Qubit register=(141, \"ancilla\"), index=89>: 104, <Qubit register=(141, \"ancilla\"), index=90>: 105, <Qubit register=(141, \"ancilla\"), index=91>: 106, <Qubit register=(141, \"ancilla\"), index=92>: 107, <Qubit register=(141, \"ancilla\"), index=93>: 108, <Qubit register=(141, \"ancilla\"), index=94>: 109, <Qubit register=(141, \"ancilla\"), index=95>: 110, <Qubit register=(141, \"ancilla\"), index=96>: 111, <Qubit register=(141, \"ancilla\"), index=97>: 112, <Qubit register=(141, \"ancilla\"), index=98>: 113, <Qubit register=(141, \"ancilla\"), index=99>: 114, <Qubit register=(141, \"ancilla\"), index=100>: 115, <Qubit register=(141, \"ancilla\"), index=101>: 116, <Qubit register=(141, \"ancilla\"), index=102>: 117, <Qubit register=(141, \"ancilla\"), index=103>: 118, <Qubit register=(141, \"ancilla\"), index=104>: 119, <Qubit register=(141, \"ancilla\"), index=105>: 120, <Qubit register=(141, \"ancilla\"), index=106>: 121, <Qubit register=(141, \"ancilla\"), index=107>: 122, <Qubit register=(141, \"ancilla\"), index=108>: 123, <Qubit register=(141, \"ancilla\"), index=109>: 124, <Qubit register=(141, \"ancilla\"), index=110>: 125, <Qubit register=(141, \"ancilla\"), index=111>: 126, <Qubit register=(141, \"ancilla\"), index=112>: 127, <Qubit register=(141, \"ancilla\"), index=113>: 128, <Qubit register=(141, \"ancilla\"), index=114>: 129, <Qubit register=(141, \"ancilla\"), index=115>: 130, <Qubit register=(141, \"ancilla\"), index=116>: 131, <Qubit register=(141, \"ancilla\"), index=117>: 132, <Qubit register=(141, \"ancilla\"), index=118>: 133, <Qubit register=(141, \"ancilla\"), index=119>: 134, <Qubit register=(141, \"ancilla\"), index=120>: 135, <Qubit register=(141, \"ancilla\"), index=121>: 136, <Qubit register=(141, \"ancilla\"), index=122>: 137, <Qubit register=(141, \"ancilla\"), index=123>: 138, <Qubit register=(141, \"ancilla\"), index=124>: 139, <Qubit register=(141, \"ancilla\"), index=125>: 140, <Qubit register=(141, \"ancilla\"), index=126>: 141, <Qubit register=(141, \"ancilla\"), index=127>: 142, <Qubit register=(141, \"ancilla\"), index=128>: 143, <Qubit register=(141, \"ancilla\"), index=129>: 144, <Qubit register=(141, \"ancilla\"), index=130>: 145, <Qubit register=(141, \"ancilla\"), index=131>: 146, <Qubit register=(141, \"ancilla\"), index=132>: 147, <Qubit register=(141, \"ancilla\"), index=133>: 148, <Qubit register=(141, \"ancilla\"), index=134>: 149, <Qubit register=(141, \"ancilla\"), index=135>: 150, <Qubit register=(141, \"ancilla\"), index=136>: 151, <Qubit register=(141, \"ancilla\"), index=137>: 152, <Qubit register=(141, \"ancilla\"), index=138>: 153, <Qubit register=(141, \"ancilla\"), index=139>: 154, <Qubit register=(141, \"ancilla\"), index=140>: 155}, final_layout=Layout({\n0: <Qubit register=(156, \"q\"), index=0>,\n1: <Qubit register=(156, \"q\"), index=1>,\n2: <Qubit register=(156, \"q\"), index=2>,\n3: <Qubit register=(156, \"q\"), index=3>,\n4: <Qubit register=(156, \"q\"), index=4>,\n15: <Qubit register=(156, \"q\"), index=5>,\n33: <Qubit register=(156, \"q\"), index=6>,\n34: <Qubit register=(156, \"q\"), index=7>,\n19: <Qubit register=(156, \"q\"), index=8>,\n13: <Qubit register=(156, \"q\"), index=9>,\n35: <Qubit register=(156, \"q\"), index=10>,\n11: <Qubit register=(156, \"q\"), index=11>,\n14: <Qubit register=(156, \"q\"), index=12>,\n12: <Qubit register=(156, \"q\"), index=13>,\n10: <Qubit register=(156, \"q\"), index=14>,\n9: <Qubit register=(156, \"q\"), index=15>,\n16: <Qubit register=(156, \"q\"), index=16>,\n17: <Qubit register=(156, \"q\"), index=17>,\n18: <Qubit register=(156, \"q\"), index=18>,\n8: <Qubit register=(156, \"q\"), index=19>,\n20: <Qubit register=(156, \"q\"), index=20>,\n21: <Qubit register=(156, \"q\"), index=21>,\n22: <Qubit register=(156, \"q\"), index=22>,\n23: <Qubit register=(156, \"q\"), index=23>,\n24: <Qubit register=(156, \"q\"), index=24>,\n25: <Qubit register=(156, \"q\"), index=25>,\n26: <Qubit register=(156, \"q\"), index=26>,\n27: <Qubit register=(156, \"q\"), index=27>,\n28: <Qubit register=(156, \"q\"), index=28>,\n29: <Qubit register=(156, \"q\"), index=29>,\n30: <Qubit register=(156, \"q\"), index=30>,\n31: <Qubit register=(156, \"q\"), index=31>,\n32: <Qubit register=(156, \"q\"), index=32>,\n7: <Qubit register=(156, \"q\"), index=33>,\n5: <Qubit register=(156, \"q\"), index=34>,\n6: <Qubit register=(156, \"q\"), index=35>,\n36: <Qubit register=(156, \"q\"), index=36>,\n37: <Qubit register=(156, \"q\"), index=37>,\n38: <Qubit register=(156, \"q\"), index=38>,\n39: <Qubit register=(156, \"q\"), index=39>,\n40: <Qubit register=(156, \"q\"), index=40>,\n41: <Qubit register=(156, \"q\"), index=41>,\n42: <Qubit register=(156, \"q\"), index=42>,\n43: <Qubit register=(156, \"q\"), index=43>,\n44: <Qubit register=(156, \"q\"), index=44>,\n45: <Qubit register=(156, \"q\"), index=45>,\n46: <Qubit register=(156, \"q\"), index=46>,\n47: <Qubit register=(156, \"q\"), index=47>,\n48: <Qubit register=(156, \"q\"), index=48>,\n49: <Qubit register=(156, \"q\"), index=49>,\n50: <Qubit register=(156, \"q\"), index=50>,\n51: <Qubit register=(156, \"q\"), index=51>,\n52: <Qubit register=(156, \"q\"), index=52>,\n53: <Qubit register=(156, \"q\"), index=53>,\n54: <Qubit register=(156, \"q\"), index=54>,\n55: <Qubit register=(156, \"q\"), index=55>,\n56: <Qubit register=(156, \"q\"), index=56>,\n57: <Qubit register=(156, \"q\"), index=57>,\n58: <Qubit register=(156, \"q\"), index=58>,\n59: <Qubit register=(156, \"q\"), index=59>,\n60: <Qubit register=(156, \"q\"), index=60>,\n61: <Qubit register=(156, \"q\"), index=61>,\n62: <Qubit register=(156, \"q\"), index=62>,\n63: <Qubit register=(156, \"q\"), index=63>,\n64: <Qubit register=(156, \"q\"), index=64>,\n65: <Qubit register=(156, \"q\"), index=65>,\n66: <Qubit register=(156, \"q\"), index=66>,\n67: <Qubit register=(156, \"q\"), index=67>,\n68: <Qubit register=(156, \"q\"), index=68>,\n69: <Qubit register=(156, \"q\"), index=69>,\n70: <Qubit register=(156, \"q\"), index=70>,\n71: <Qubit register=(156, \"q\"), index=71>,\n72: <Qubit register=(156, \"q\"), index=72>,\n73: <Qubit register=(156, \"q\"), index=73>,\n74: <Qubit register=(156, \"q\"), index=74>,\n75: <Qubit register=(156, \"q\"), index=75>,\n76: <Qubit register=(156, \"q\"), index=76>,\n77: <Qubit register=(156, \"q\"), index=77>,\n78: <Qubit register=(156, \"q\"), index=78>,\n79: <Qubit register=(156, \"q\"), index=79>,\n80: <Qubit register=(156, \"q\"), index=80>,\n81: <Qubit register=(156, \"q\"), index=81>,\n82: <Qubit register=(156, \"q\"), index=82>,\n83: <Qubit register=(156, \"q\"), index=83>,\n84: <Qubit register=(156, \"q\"), index=84>,\n85: <Qubit register=(156, \"q\"), index=85>,\n86: <Qubit register=(156, \"q\"), index=86>,\n87: <Qubit register=(156, \"q\"), index=87>,\n88: <Qubit register=(156, \"q\"), index=88>,\n89: <Qubit register=(156, \"q\"), index=89>,\n90: <Qubit register=(156, \"q\"), index=90>,\n91: <Qubit register=(156, \"q\"), index=91>,\n92: <Qubit register=(156, \"q\"), index=92>,\n93: <Qubit register=(156, \"q\"), index=93>,\n94: <Qubit register=(156, \"q\"), index=94>,\n95: <Qubit register=(156, \"q\"), index=95>,\n96: <Qubit register=(156, \"q\"), index=96>,\n97: <Qubit register=(156, \"q\"), index=97>,\n98: <Qubit register=(156, \"q\"), index=98>,\n99: <Qubit register=(156, \"q\"), index=99>,\n100: <Qubit register=(156, \"q\"), index=100>,\n101: <Qubit register=(156, \"q\"), index=101>,\n102: <Qubit register=(156, \"q\"), index=102>,\n103: <Qubit register=(156, \"q\"), index=103>,\n104: <Qubit register=(156, \"q\"), index=104>,\n105: <Qubit register=(156, \"q\"), index=105>,\n106: <Qubit register=(156, \"q\"), index=106>,\n107: <Qubit register=(156, \"q\"), index=107>,\n108: <Qubit register=(156, \"q\"), index=108>,\n109: <Qubit register=(156, \"q\"), index=109>,\n110: <Qubit register=(156, \"q\"), index=110>,\n111: <Qubit register=(156, \"q\"), index=111>,\n112: <Qubit register=(156, \"q\"), index=112>,\n113: <Qubit register=(156, \"q\"), index=113>,\n114: <Qubit register=(156, \"q\"), index=114>,\n115: <Qubit register=(156, \"q\"), index=115>,\n116: <Qubit register=(156, \"q\"), index=116>,\n117: <Qubit register=(156, \"q\"), index=117>,\n118: <Qubit register=(156, \"q\"), index=118>,\n119: <Qubit register=(156, \"q\"), index=119>,\n120: <Qubit register=(156, \"q\"), index=120>,\n121: <Qubit register=(156, \"q\"), index=121>,\n122: <Qubit register=(156, \"q\"), index=122>,\n123: <Qubit register=(156, \"q\"), index=123>,\n124: <Qubit register=(156, \"q\"), index=124>,\n125: <Qubit register=(156, \"q\"), index=125>,\n126: <Qubit register=(156, \"q\"), index=126>,\n127: <Qubit register=(156, \"q\"), index=127>,\n128: <Qubit register=(156, \"q\"), index=128>,\n129: <Qubit register=(156, \"q\"), index=129>,\n130: <Qubit register=(156, \"q\"), index=130>,\n131: <Qubit register=(156, \"q\"), index=131>,\n132: <Qubit register=(156, \"q\"), index=132>,\n133: <Qubit register=(156, \"q\"), index=133>,\n134: <Qubit register=(156, \"q\"), index=134>,\n135: <Qubit register=(156, \"q\"), index=135>,\n136: <Qubit register=(156, \"q\"), index=136>,\n137: <Qubit register=(156, \"q\"), index=137>,\n138: <Qubit register=(156, \"q\"), index=138>,\n139: <Qubit register=(156, \"q\"), index=139>,\n140: <Qubit register=(156, \"q\"), index=140>,\n141: <Qubit register=(156, \"q\"), index=141>,\n142: <Qubit register=(156, \"q\"), index=142>,\n143: <Qubit register=(156, \"q\"), index=143>,\n144: <Qubit register=(156, \"q\"), index=144>,\n145: <Qubit register=(156, \"q\"), index=145>,\n146: <Qubit register=(156, \"q\"), index=146>,\n147: <Qubit register=(156, \"q\"), index=147>,\n148: <Qubit register=(156, \"q\"), index=148>,\n149: <Qubit register=(156, \"q\"), index=149>,\n150: <Qubit register=(156, \"q\"), index=150>,\n151: <Qubit register=(156, \"q\"), index=151>,\n152: <Qubit register=(156, \"q\"), index=152>,\n153: <Qubit register=(156, \"q\"), index=153>,\n154: <Qubit register=(156, \"q\"), index=154>,\n155: <Qubit register=(156, \"q\"), index=155>\n}), _input_qubit_count=15, _output_qubit_list=[<Qubit register=(156, \"q\"), index=0>, <Qubit register=(156, \"q\"), index=1>, <Qubit register=(156, \"q\"), index=2>, <Qubit register=(156, \"q\"), index=3>, <Qubit register=(156, \"q\"), index=4>, <Qubit register=(156, \"q\"), index=5>, <Qubit register=(156, \"q\"), index=6>, <Qubit register=(156, \"q\"), index=7>, <Qubit register=(156, \"q\"), index=8>, <Qubit register=(156, \"q\"), index=9>, <Qubit register=(156, \"q\"), index=10>, <Qubit register=(156, \"q\"), index=11>, <Qubit register=(156, \"q\"), index=12>, <Qubit register=(156, \"q\"), index=13>, <Qubit register=(156, \"q\"), index=14>, <Qubit register=(156, \"q\"), index=15>, <Qubit register=(156, \"q\"), index=16>, <Qubit register=(156, \"q\"), index=17>, <Qubit register=(156, \"q\"), index=18>, <Qubit register=(156, \"q\"), index=19>, <Qubit register=(156, \"q\"), index=20>, <Qubit register=(156, \"q\"), index=21>, <Qubit register=(156, \"q\"), index=22>, <Qubit register=(156, \"q\"), index=23>, <Qubit register=(156, \"q\"), index=24>, <Qubit register=(156, \"q\"), index=25>, <Qubit register=(156, \"q\"), index=26>, <Qubit register=(156, \"q\"), index=27>, <Qubit register=(156, \"q\"), index=28>, <Qubit register=(156, \"q\"), index=29>, <Qubit register=(156, \"q\"), index=30>, <Qubit register=(156, \"q\"), index=31>, <Qubit register=(156, \"q\"), index=32>, <Qubit register=(156, \"q\"), index=33>, <Qubit register=(156, \"q\"), index=34>, <Qubit register=(156, \"q\"), index=35>, <Qubit register=(156, \"q\"), index=36>, <Qubit register=(156, \"q\"), index=37>, <Qubit register=(156, \"q\"), index=38>, <Qubit register=(156, \"q\"), index=39>, <Qubit register=(156, \"q\"), index=40>, <Qubit register=(156, \"q\"), index=41>, <Qubit register=(156, \"q\"), index=42>, <Qubit register=(156, \"q\"), index=43>, <Qubit register=(156, \"q\"), index=44>, <Qubit register=(156, \"q\"), index=45>, <Qubit register=(156, \"q\"), index=46>, <Qubit register=(156, \"q\"), index=47>, <Qubit register=(156, \"q\"), index=48>, <Qubit register=(156, \"q\"), index=49>, <Qubit register=(156, \"q\"), index=50>, <Qubit register=(156, \"q\"), index=51>, <Qubit register=(156, \"q\"), index=52>, <Qubit register=(156, \"q\"), index=53>, <Qubit register=(156, \"q\"), index=54>, <Qubit register=(156, \"q\"), index=55>, <Qubit register=(156, \"q\"), index=56>, <Qubit register=(156, \"q\"), index=57>, <Qubit register=(156, \"q\"), index=58>, <Qubit register=(156, \"q\"), index=59>, <Qubit register=(156, \"q\"), index=60>, <Qubit register=(156, \"q\"), index=61>, <Qubit register=(156, \"q\"), index=62>, <Qubit register=(156, \"q\"), index=63>, <Qubit register=(156, \"q\"), index=64>, <Qubit register=(156, \"q\"), index=65>, <Qubit register=(156, \"q\"), index=66>, <Qubit register=(156, \"q\"), index=67>, <Qubit register=(156, \"q\"), index=68>, <Qubit register=(156, \"q\"), index=69>, <Qubit register=(156, \"q\"), index=70>, <Qubit register=(156, \"q\"), index=71>, <Qubit register=(156, \"q\"), index=72>, <Qubit register=(156, \"q\"), index=73>, <Qubit register=(156, \"q\"), index=74>, <Qubit register=(156, \"q\"), index=75>, <Qubit register=(156, \"q\"), index=76>, <Qubit register=(156, \"q\"), index=77>, <Qubit register=(156, \"q\"), index=78>, <Qubit register=(156, \"q\"), index=79>, <Qubit register=(156, \"q\"), index=80>, <Qubit register=(156, \"q\"), index=81>, <Qubit register=(156, \"q\"), index=82>, <Qubit register=(156, \"q\"), index=83>, <Qubit register=(156, \"q\"), index=84>, <Qubit register=(156, \"q\"), index=85>, <Qubit register=(156, \"q\"), index=86>, <Qubit register=(156, \"q\"), index=87>, <Qubit register=(156, \"q\"), index=88>, <Qubit register=(156, \"q\"), index=89>, <Qubit register=(156, \"q\"), index=90>, <Qubit register=(156, \"q\"), index=91>, <Qubit register=(156, \"q\"), index=92>, <Qubit register=(156, \"q\"), index=93>, <Qubit register=(156, \"q\"), index=94>, <Qubit register=(156, \"q\"), index=95>, <Qubit register=(156, \"q\"), index=96>, <Qubit register=(156, \"q\"), index=97>, <Qubit register=(156, \"q\"), index=98>, <Qubit register=(156, \"q\"), index=99>, <Qubit register=(156, \"q\"), index=100>, <Qubit register=(156, \"q\"), index=101>, <Qubit register=(156, \"q\"), index=102>, <Qubit register=(156, \"q\"), index=103>, <Qubit register=(156, \"q\"), index=104>, <Qubit register=(156, \"q\"), index=105>, <Qubit register=(156, \"q\"), index=106>, <Qubit register=(156, \"q\"), index=107>, <Qubit register=(156, \"q\"), index=108>, <Qubit register=(156, \"q\"), index=109>, <Qubit register=(156, \"q\"), index=110>, <Qubit register=(156, \"q\"), index=111>, <Qubit register=(156, \"q\"), index=112>, <Qubit register=(156, \"q\"), index=113>, <Qubit register=(156, \"q\"), index=114>, <Qubit register=(156, \"q\"), index=115>, <Qubit register=(156, \"q\"), index=116>, <Qubit register=(156, \"q\"), index=117>, <Qubit register=(156, \"q\"), index=118>, <Qubit register=(156, \"q\"), index=119>, <Qubit register=(156, \"q\"), index=120>, <Qubit register=(156, \"q\"), index=121>, <Qubit register=(156, \"q\"), index=122>, <Qubit register=(156, \"q\"), index=123>, <Qubit register=(156, \"q\"), index=124>, <Qubit register=(156, \"q\"), index=125>, <Qubit register=(156, \"q\"), index=126>, <Qubit register=(156, \"q\"), index=127>, <Qubit register=(156, \"q\"), index=128>, <Qubit register=(156, \"q\"), index=129>, <Qubit register=(156, \"q\"), index=130>, <Qubit register=(156, \"q\"), index=131>, <Qubit register=(156, \"q\"), index=132>, <Qubit register=(156, \"q\"), index=133>, <Qubit register=(156, \"q\"), index=134>, <Qubit register=(156, \"q\"), index=135>, <Qubit register=(156, \"q\"), index=136>, <Qubit register=(156, \"q\"), index=137>, <Qubit register=(156, \"q\"), index=138>, <Qubit register=(156, \"q\"), index=139>, <Qubit register=(156, \"q\"), index=140>, <Qubit register=(156, \"q\"), index=141>, <Qubit register=(156, \"q\"), index=142>, <Qubit register=(156, \"q\"), index=143>, <Qubit register=(156, \"q\"), index=144>, <Qubit register=(156, \"q\"), index=145>, <Qubit register=(156, \"q\"), index=146>, <Qubit register=(156, \"q\"), index=147>, <Qubit register=(156, \"q\"), index=148>, <Qubit register=(156, \"q\"), index=149>, <Qubit register=(156, \"q\"), index=150>, <Qubit register=(156, \"q\"), index=151>, <Qubit register=(156, \"q\"), index=152>, <Qubit register=(156, \"q\"), index=153>, <Qubit register=(156, \"q\"), index=154>, <Qubit register=(156, \"q\"), index=155>])"
+        ]
+      ]
+    }
+  },
+  "ising": {
+    "n": 15,
+    "h": [
+      [
+        0,
+        -0.7423776712747826
+      ],
+      [
+        1,
+        -0.7410374816088103
+      ],
+      [
+        2,
+        -0.5221786822439437
+      ],
+      [
+        3,
+        -1.0
+      ],
+      [
+        4,
+        -1.0
+      ],
+      [
+        5,
+        -0.7423776712747826
+      ],
+      [
+        6,
+        -0.7410374816088103
+      ],
+      [
+        7,
+        -0.5221786822439437
+      ],
+      [
+        8,
+        -1.0
+      ],
+      [
+        9,
+        -1.0
+      ],
+      [
+        10,
+        -0.7423776712747826
+      ],
+      [
+        11,
+        -0.7410374816088103
+      ],
+      [
+        12,
+        -0.5221786822439437
+      ],
+      [
+        13,
+        -1.0
+      ],
+      [
+        14,
+        -1.0
+      ]
+    ],
+    "J": [
+      [
+        0,
+        1,
+        0.11023788366571009
+      ],
+      [
+        0,
+        2,
+        0.11023788366571009
+      ],
+      [
+        0,
+        3,
+        0.11023788366571009
+      ],
+      [
+        0,
+        4,
+        0.11023788366571009
+      ],
+      [
+        0,
+        5,
+        0.11023788366571009
+      ],
+      [
+        0,
+        6,
+        0.11031072006059989
+      ],
+      [
+        0,
+        7,
+        0.0008740367386775824
+      ],
+      [
+        0,
+        8,
+        0.0027095138899005055
+      ],
+      [
+        0,
+        9,
+        0.0027095138899005055
+      ],
+      [
+        0,
+        10,
+        0.11023788366571009
+      ],
+      [
+        0,
+        11,
+        0.11031072006059989
+      ],
+      [
+        0,
+        12,
+        0.0009760076915233004
+      ],
+      [
+        0,
+        13,
+        0.0367678121403703
+      ],
+      [
+        0,
+        14,
+        0.0367678121403703
+      ],
+      [
+        1,
+        2,
+        0.11023788366571009
+      ],
+      [
+        1,
+        3,
+        0.11023788366571009
+      ],
+      [
+        1,
+        4,
+        0.11023788366571009
+      ],
+      [
+        1,
+        5,
+        0.11031072006059989
+      ],
+      [
+        1,
+        6,
+        0.11023788366571009
+      ],
+      [
+        1,
+        7,
+        0.0003641819744489927
+      ],
+      [
+        1,
+        8,
+        0.002636677495010707
+      ],
+      [
+        1,
+        9,
+        0.002636677495010707
+      ],
+      [
+        1,
+        10,
+        0.11031072006059989
+      ],
+      [
+        1,
+        11,
+        0.11023788366571009
+      ],
+      [
+        1,
+        12,
+        0.0004370183693387912
+      ],
+      [
+        1,
+        13,
+        0.0366949757454805
+      ],
+      [
+        1,
+        14,
+        0.0366949757454805
+      ],
+      [
+        2,
+        3,
+        0.11023788366571009
+      ],
+      [
+        2,
+        4,
+        0.11023788366571009
+      ],
+      [
+        2,
+        5,
+        0.0009760076915233004
+      ],
+      [
+        2,
+        6,
+        0.0004370183693387912
+      ],
+      [
+        2,
+        7,
+        0.11023788366571009
+      ],
+      [
+        2,
+        8,
+        0.0026512447739886666
+      ],
+      [
+        2,
+        9,
+        0.0026512447739886666
+      ],
+      [
+        2,
+        10,
+        0.0008740367386775824
+      ],
+      [
+        2,
+        11,
+        0.0003641819744489927
+      ],
+      [
+        2,
+        12,
+        0.11023788366571009
+      ],
+      [
+        2,
+        13,
+        0.036636706629568666
+      ],
+      [
+        2,
+        14,
+        0.036636706629568666
+      ],
+      [
+        3,
+        4,
+        0.11023788366571009
+      ],
+      [
+        3,
+        5,
+        0.0367678121403703
+      ],
+      [
+        3,
+        6,
+        0.0366949757454805
+      ],
+      [
+        3,
+        7,
+        0.036636706629568666
+      ],
+      [
+        3,
+        8,
+        0.11023788366571009
+      ],
+      [
+        3,
+        9,
+        0.22047576733142019
+      ],
+      [
+        3,
+        10,
+        0.0027095138899005055
+      ],
+      [
+        3,
+        11,
+        0.002636677495010707
+      ],
+      [
+        3,
+        12,
+        0.0026512447739886666
+      ],
+      [
+        3,
+        13,
+        0.11023788366571009
+      ],
+      [
+        3,
+        14,
+        0.22047576733142019
+      ],
+      [
+        4,
+        5,
+        0.0367678121403703
+      ],
+      [
+        4,
+        6,
+        0.0366949757454805
+      ],
+      [
+        4,
+        7,
+        0.036636706629568666
+      ],
+      [
+        4,
+        8,
+        0.22047576733142019
+      ],
+      [
+        4,
+        9,
+        0.11023788366571009
+      ],
+      [
+        4,
+        10,
+        0.0027095138899005055
+      ],
+      [
+        4,
+        11,
+        0.002636677495010707
+      ],
+      [
+        4,
+        12,
+        0.0026512447739886666
+      ],
+      [
+        4,
+        13,
+        0.22047576733142019
+      ],
+      [
+        4,
+        14,
+        0.11023788366571009
+      ],
+      [
+        5,
+        6,
+        0.11023788366571009
+      ],
+      [
+        5,
+        7,
+        0.11023788366571009
+      ],
+      [
+        5,
+        8,
+        0.11023788366571009
+      ],
+      [
+        5,
+        9,
+        0.11023788366571009
+      ],
+      [
+        5,
+        10,
+        0.11023788366571009
+      ],
+      [
+        5,
+        11,
+        0.11031072006059989
+      ],
+      [
+        5,
+        12,
+        0.0008740367386775824
+      ],
+      [
+        5,
+        13,
+        0.0027095138899005055
+      ],
+      [
+        5,
+        14,
+        0.0027095138899005055
+      ],
+      [
+        6,
+        7,
+        0.11023788366571009
+      ],
+      [
+        6,
+        8,
+        0.11023788366571009
+      ],
+      [
+        6,
+        9,
+        0.11023788366571009
+      ],
+      [
+        6,
+        10,
+        0.11031072006059989
+      ],
+      [
+        6,
+        11,
+        0.11023788366571009
+      ],
+      [
+        6,
+        12,
+        0.0003641819744489927
+      ],
+      [
+        6,
+        13,
+        0.002636677495010707
+      ],
+      [
+        6,
+        14,
+        0.002636677495010707
+      ],
+      [
+        7,
+        8,
+        0.11023788366571009
+      ],
+      [
+        7,
+        9,
+        0.11023788366571009
+      ],
+      [
+        7,
+        10,
+        0.0009760076915233004
+      ],
+      [
+        7,
+        11,
+        0.0004370183693387912
+      ],
+      [
+        7,
+        12,
+        0.11023788366571009
+      ],
+      [
+        7,
+        13,
+        0.0026512447739886666
+      ],
+      [
+        7,
+        14,
+        0.0026512447739886666
+      ],
+      [
+        8,
+        9,
+        0.11023788366571009
+      ],
+      [
+        8,
+        10,
+        0.0367678121403703
+      ],
+      [
+        8,
+        11,
+        0.0366949757454805
+      ],
+      [
+        8,
+        12,
+        0.036636706629568666
+      ],
+      [
+        8,
+        13,
+        0.11023788366571009
+      ],
+      [
+        8,
+        14,
+        0.22047576733142019
+      ],
+      [
+        9,
+        10,
+        0.0367678121403703
+      ],
+      [
+        9,
+        11,
+        0.0366949757454805
+      ],
+      [
+        9,
+        12,
+        0.036636706629568666
+      ],
+      [
+        9,
+        13,
+        0.22047576733142019
+      ],
+      [
+        9,
+        14,
+        0.11023788366571009
+      ],
+      [
+        10,
+        11,
+        0.11023788366571009
+      ],
+      [
+        10,
+        12,
+        0.11023788366571009
+      ],
+      [
+        10,
+        13,
+        0.11023788366571009
+      ],
+      [
+        10,
+        14,
+        0.11023788366571009
+      ],
+      [
+        11,
+        12,
+        0.11023788366571009
+      ],
+      [
+        11,
+        13,
+        0.11023788366571009
+      ],
+      [
+        11,
+        14,
+        0.11023788366571009
+      ],
+      [
+        12,
+        13,
+        0.11023788366571009
+      ],
+      [
+        12,
+        14,
+        0.11023788366571009
+      ],
+      [
+        13,
+        14,
+        0.11023788366571009
+      ]
+    ],
+    "offset": 4.354822497705654
+  },
+  "circuit_metrics": {
+    "num_qubits": 15,
+    "depth": 38,
+    "size": 168,
+    "op_counts": {
+      "rzz": 105,
+      "rz": 15,
+      "rxx": 15,
+      "ryy": 15,
+      "measure": 15,
+      "x": 3,
+      "barrier": 1
+    },
+    "two_qubit_gate_count_est": 105
+  },
+  "best": {
+    "gamma": 0.5,
+    "beta": 0.1,
+    "objective_expected_energy": 0.6530845911557699,
+    "final_expected_energy": 0.8133297012251092,
+    "final_energy_std": 2.0056548503077765,
+    "final_best_bitstring": "000010010010000",
+    "final_best_energy": -1.1615656911445493,
+    "feasible_rate": 0.002,
+    "best_feasible_bitstring": "000010010010000",
+    "best_feasible_energy": -1.1615656911445493,
+    "best_feasible_chosen_nodes": [
+      4,
+      2,
+      0
+    ],
+    "best_feasible_tour_cost": 5536.0
+  },
+  "rows": [
+    {
+      "gamma": 0.5,
+      "beta": 0.1,
+      "expected_energy": 0.6530845911557699
+    }
+  ]
+}

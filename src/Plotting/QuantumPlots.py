@@ -26,9 +26,14 @@ COLOR_MAP = {
     "ClassicalLocalSearch": "#33C1F2",
     "DirectGTSPQAOASolver": "#DC4BDC",
     "ClusterDynProgSolver": "#FFB83D",
+<<<<<<< HEAD
+    "DirectGTSPQuboSolver": "#23A849",
+    "QAOAGTSPSolver": "#87CEBF",
+=======
     "ClassicalGLNS": "#23A849",
     "Tommy_QAOA": "#87CEBF",
     "DirectGTSPQuboSolver": "#5D3FD3",
+>>>>>>> origin/dev
 }
 
 # ============================================================

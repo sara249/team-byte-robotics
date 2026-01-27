@@ -1,0 +1,17 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 3,
+  "n_steps": 3,
+  "clusters": [
+    [
+      0
+    ],
+    [
+      2
+    ],
+    [
+      1
+    ]
+  ],
+  "source_file": "Dataset/PreprocessInstances/3_20_Nodes/Reduced_3burma14.tmp"
+}

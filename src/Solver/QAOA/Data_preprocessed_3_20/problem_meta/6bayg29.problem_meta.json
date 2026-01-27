@@ -1,0 +1,26 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 6,
+  "n_steps": 6,
+  "clusters": [
+    [
+      1
+    ],
+    [
+      4
+    ],
+    [
+      2
+    ],
+    [
+      5
+    ],
+    [
+      0
+    ],
+    [
+      3
+    ]
+  ],
+  "source_file": "Dataset/PreprocessInstances/3_20_Nodes/Reduced_6bayg29.tmp"
+}

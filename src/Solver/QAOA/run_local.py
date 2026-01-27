@@ -22,7 +22,11 @@ from qiskit import transpile
 from qiskit import QuantumCircuit
 from qiskit.circuit import Parameter
 
+
 from .qaoa_circuit import IsingModel, build_qaoa_p1_circuit
+
+from qiskit_aer import AerSimulator
+backend = AerSimulator(method="matrix_product_state")  # oder "mps"
 
 
 def run_counts_local(
@@ -39,13 +43,40 @@ def run_counts_local(
         inplace=False,
     )
 
+    n = bound.num_qubits
+
     try:
         from qiskit_aer import AerSimulator  # type: ignore
-        backend = AerSimulator()
+
+        # Für größere n: MPS statt Statevector
+        method = "matrix_product_state" if n > 30 else "automatic"
+        backend = AerSimulator(method=method)
+
         tqc = transpile(bound, backend=backend, optimization_level=1)
         result = backend.run(tqc, shots=int(shots)).result()
         return result.get_counts()
-    except Exception:
+    
+        """from qiskit_aer import AerSimulator  # type: ignore
+
+        n = bound.num_qubits
+        method = "matrix_product_state" if n > 30 else "automatic"
+        backend = AerSimulator(method=method)
+
+        # WICHTIG: nicht gegen backend-target transpilen (sonst coupling_map-limit)
+        tqc = transpile(bound, basis_gates=backend.configuration().basis_gates, optimization_level=1)
+
+        result = backend.run(tqc, shots=int(shots)).result()
+        return result.get_counts()"""
+        
+
+    except ImportError:
+        # Aer nicht installiert: Statevector nur für kleine n praktikabel
+        if n > 30:
+            raise RuntimeError(
+                f"qiskit-aer not installed and n={n} too large for StatevectorSampler. "
+                f"Install qiskit-aer or run a smaller instance."
+            )
+
         from qiskit.primitives import StatevectorSampler
         sampler = StatevectorSampler()
         job = sampler.run([(bound, None)], shots=int(shots))
