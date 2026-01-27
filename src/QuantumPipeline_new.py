@@ -1,85 +1,70 @@
-# quantumPipeline_new.py
-#
-# Drop-in replacement for src/QuantumPipeline.py with the following improvements:
-# - Robust handling of instance IDs that contain dots (no split(".")[0] assumptions here)
-# - Config defaults (avoids KeyError if justPlot is missing)
-# - Artifact preflight supports both "ising_scaled" and "isings_scaled" directory naming
-# - Separation of solve vs. validation errors (keeps cost/tour even if validation fails)
-# - Lazy plotting imports + plotting wrapped in try/except (pipeline doesn't crash due to plotting)
+import copy
+from fileinput import filename
+import os
 
-from pathlib import Path
-import json
-import traceback
+import pandas as pd
 from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
-from InputParsing.PipelineIO import saveResults
-from Util.ConfigLoader import load_config
-from Util.Dataclasses import validateSolution
-from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
-from Util.Randomizer import Randomizer
-
+from InputParsing.PipelineIO import readResults, saveResults
+from Plotting.LogWandb import initialize_run_wandb
+from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot
+#from Solver.ClassicalLocalSearch import ClassicalLocalSearch
+#from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
+#from Solver.ClusterDynProgSolver import ClusterDynProgSolver
+#from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
+#from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Solver.QAOAGTSPSolver import QAOAGTSPSolver
 
+from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot, plot_normalized_cost_bar_chart, plot_classical_vs_quantum_time, plot_scaling_behavior, plot_normalized_cost_boxplot
+from Solver.ClassicalGLNS import ClassicalGLNS
+from Solver.ClassicalLocalSearch import ClassicalLocalSearch
+from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
+from Solver.ClusterDynProgSolver import ClusterDynProgSolver
+from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
+from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
+from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
+from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
+from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
+from Util.ConfigLoader import load_config
 
-def _as_repo_path(repo_root: Path, maybe_path: str) -> Path:
-    """Interpret config path as absolute if absolute, else relative to repo_root."""
-    p = Path(maybe_path)
-    return p if p.is_absolute() else (repo_root / p)
+import traceback
+from Util.Dataclasses import validateSolution
+from Util.PlottingUtil import gather_results_by_tokens
+from Util.Randomizer import Randomizer
+from pathlib import Path
+import json 
 
-
-def _resolve_ising_dir(qaoa_root: Path, preferred_subdir: str) -> Path:
-    """
-    Support both historical folder names:
-      - ising_scaled
-      - isings_scaled
-    Prefers 'preferred_subdir' if it exists, otherwise falls back.
-    """
-    preferred = qaoa_root / preferred_subdir
-    if preferred.is_dir():
-        return preferred
-
-    # common fallback
-    fallback = qaoa_root / ("isings_scaled" if preferred_subdir == "ising_scaled" else "ising_scaled")
-    if fallback.is_dir():
-        return fallback
-
-    # last resort: return preferred (caller will error with useful message)
-    return preferred
+from Util.NN2_extended import nn2c_get_reducedInstance
 
 
-def _infer_inst_id(instance) -> str:
-    """
-    InstanceParser.readInstance() typically sets instance.name already as a stem-like identifier
-    (without .tmp). We keep it as-is and *never* split on '.'.
-    """
-    return str(instance.name)
+
+def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=False):
+    config = load_config()
+    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_20_Nodes"
+
+    tmp_paths = list(dataset_path.rglob("*.tmp"))
+    gtsp_problems = []
+    for path in tmp_paths:
+        inst = readInstance(path)
+        if inst is not None:
+            gtsp_problems.append(inst)
+
+    print(f"[Pipeline] dataset_path={dataset_path} tmp_files={len(tmp_paths)} parsed_instances={len(gtsp_problems)}")
 
 
-def _preflight_qaoa_artifacts(
-    repo_root: Path,
-    dataset_dir: Path,
-    ising_dir: Path,
-    meta_dir: Path,
-    limit: int = 10,
-) -> list:
-    """Load instances, verify ising/meta existence and dimensional consistency."""
-    gtsp_problems = [
-        inst
-        for path in dataset_dir.rglob("*.tmp")
-        if (inst := readInstance(path)) is not None
-    ]
-
-    gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
-    gtsp_problems = gtsp_problems[:limit]
+        # --- QAOA: existieren ising/meta und passen Dimensionen? ---
+    repo_root = Path(__file__).parent.parent
+    ising_dir = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_20" / "ising_scaled"
+    meta_dir  = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_20" / "problem_meta"
 
     missing = []
     mismatch = []
 
     for ins in gtsp_problems:
-        inst_id = _infer_inst_id(ins)
+        inst_id = Path(str(ins.name)).stem
         ising_path = ising_dir / f"{inst_id}.ising.json"
-        meta_path = meta_dir / f"{inst_id}.problem_meta.json"
+        meta_path  = meta_dir  / f"{inst_id}.problem_meta.json"
 
         if not ising_path.is_file():
             missing.append(f"missing ising: {ising_path}")
@@ -89,202 +74,180 @@ def _preflight_qaoa_artifacts(
             continue
 
         try:
-            ising = json.loads(ising_path.read_text(encoding="utf-8"))
+            ising_n = int(json.loads(ising_path.read_text(encoding="utf-8"))["n"])
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            expected = int(meta["n_nodes"]) * int(meta["n_steps"])
 
-            ising_n = int(ising["n"])
-            n_nodes = int(meta["n_nodes"])
-            n_steps = int(meta["n_steps"])
-
-            expected = n_nodes * n_steps
-
-            # Primary consistency check
             if ising_n != expected:
                 mismatch.append(
-                    f"{inst_id}: ising.n={ising_n} != meta.n_nodes*n_steps={n_nodes}*{n_steps}={expected}"
+                    f"{inst_id}: ising.n={ising_n} != dimension*clusters={ins.dimension}*{len(ins.gtsp_sets)}={expected}"
                 )
-
-            # Secondary check: meta vs parsed instance (only if types make sense)
-            dim = getattr(ins, "dimension", None)
-            if isinstance(dim, int) and dim != n_nodes:
-                mismatch.append(f"{inst_id}: meta.n_nodes={n_nodes} != instance.dimension={dim}")
-
-            sets = getattr(ins, "gtsp_sets", None)
-            if isinstance(sets, (list, tuple)) and len(sets) != n_steps:
-                mismatch.append(f"{inst_id}: meta.n_steps={n_steps} != len(instance.gtsp_sets)={len(sets)}")
-
-
         except Exception as e:
             mismatch.append(f"{inst_id}: could not validate ising/meta dimensions ({e})")
+
 
     if missing or mismatch:
         parts = []
         if missing:
-            parts.append("QAOA artifacts missing:\n  - " + "\n  - ".join(missing[:80]))
+            parts.append("QAOA artifacts missing:\n  - " + "\n  - ".join(missing[:50]))
         if mismatch:
-            parts.append("QAOA dimension mismatch:\n  - " + "\n  - ".join(mismatch[:80]))
+            parts.append("QAOA dimension mismatch:\n  - " + "\n  - ".join(mismatch[:50]))
         raise RuntimeError("\n\n".join(parts))
 
-    return gtsp_problems
 
+    gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
-def runPipeline(config: dict, results_folder: Path, filename: str) -> list:
-    repo_root = Path(__file__).resolve().parent.parent
-
-    # -------- Dataset & QAOA artifact locations (configurable, with safe defaults) --------
-    dataset_dir = _as_repo_path(
-        repo_root,
-        config.get("dataset_path", "Dataset/Cluster_subsample_Instances/3_5_Nodes"),
-    )
-
-    qaoa_root = _as_repo_path(
-        repo_root,
-        config.get("qaoa_artifacts_path", "src/Solver/QAOA/Data_subsample_3_5"),
-    )
-
-    preferred_ising_subdir = config.get("qaoa_ising_subdir", "ising_scaled")
-    meta_subdir = config.get("qaoa_meta_subdir", "problem_meta")
-
-    ising_dir = _resolve_ising_dir(qaoa_root, preferred_ising_subdir)
-    meta_dir = qaoa_root / meta_subdir
-
-    # -------- Preflight: ensure artifacts exist and are consistent (first N instances) --------
-    gtsp_problems = _preflight_qaoa_artifacts(
-        repo_root=repo_root,
-        dataset_dir=dataset_dir,
-        ising_dir=ising_dir,
-        meta_dir=meta_dir,
-        limit=int(config.get("pipeline_limit", 10)),
-    )
-
+    gtsp_problems = gtsp_problems[0:10]
+    #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
+        #DirectGTSPQuboSolver(),
+        #ClusterDynProgSolver(),
+        #NoonBeanTSPSolver(),
         QAOAGTSPSolver(),
+
+        #ClassicalLocalSearch(),
     ]
 
     results = []
 
     for solver in solvers:
-        for instance in tqdm(
+        for original_instance in tqdm(
             gtsp_problems,
             desc=f"Solving GTSP instances with {solver.__class__.__name__}",
             unit="instance",
             dynamic_ncols=True,
         ):
+            instance = copy.deepcopy(original_instance)
             lb = calculateLowerBoundSolutionCost(instance)
+
+            # TODO: Prove that this is an upper bound for solution cost
             penalty = 10 * calculateUpperBoundWorstInterClusterSum(instance)
 
-            # 1) Solve: capture solver errors separately
+            # Proof: most expensive valid tour costs at most the edge weight of the k+1 most expensive edges
+            # => Therefore the cheapest invalid solution (violating any cosntraint must at least cost more than the most expensive valid tour)
+            # The cheapest invalid tour is (K + 1) * 0 since a zero edge weight is a lower bound for all edges.
+            # Therefore 0 + penalty must be greater than most expensive valid tour.
+            # sum over #gtspsets
+
             try:
-                tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
+                ### Command in, if you want to use preprocessed instances
+                if (isinstance(solver, ( ClusterDynProgSolver, DirectGTSPQAOASolver, DirectGTSPQuboSolver ))) and (use_instance_preprocessing == True): # if it is a quantum solver
+                    reduced_instance = nn2c_get_reducedInstance(instance)
+                    tour, cost, classical_time, quantum_time = solver.solve(reduced_instance, penalty, config)
+                    valid = validateSolution(tour, reduced_instance)
+
+                else:
+                    tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
+                    valid = validateSolution(tour, instance)
+                     
+                # tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
+                # valid = validateSolution(tour, instance)
+
+                row = {
+                    "instance": instance.name,
+                    "dimension": instance.dimension,
+                    "clusters": instance.gtsp_sets,
+                    "solver": solver.__class__.__name__,
+                    "cost": cost,
+                    "lower_bound": lb,
+                    "normalized_cost": cost / lb,
+                    "valid": valid,
+                    "error": None,
+                    "classical_time": classical_time,
+                    "quantum_time": quantum_time,
+                    "tour": tour,
+                }
+
             except Exception as e:
                 traceback.print_exc()
                 row = {
                     "instance": instance.name,
-                    "dimension": getattr(instance, "dimension", None),
-                    "clusters": getattr(instance, "gtsp_sets", None),
+                    "dimension": instance.dimension,
+                    "clusters": instance.gtsp_sets,
                     "solver": solver.__class__.__name__,
                     "cost": None,
                     "lower_bound": lb,
                     "normalized_cost": None,
                     "valid": False,
-                    "error": f"SOLVE_ERROR: {e}",
+                    "error": str(e),
                     "classical_time": 0,
                     "quantum_time": 0,
                     "tour": [],
                 }
+            finally:
                 results.append(row)
                 saveResults(row, results_folder, filename)
-                continue
-
-            # 2) Validate: keep cost/tour even if invalid
-            try:
-                valid = validateSolution(tour, instance)
-                validation_error = None
-            except Exception as e:
-                valid = False
-                validation_error = f"VALIDATION_ERROR: {e}"
-
-            # Avoid ZeroDivision and keep normalization only if feasible
-            normalized_cost = None
-            if cost is not None and lb not in (None, 0) and lb != 0:
-                try:
-                    normalized_cost = cost / lb
-                except Exception:
-                    normalized_cost = None
-
-            row = {
-                "instance": instance.name,
-                "dimension": getattr(instance, "dimension", None),
-                "clusters": getattr(instance, "gtsp_sets", None),
-                "solver": solver.__class__.__name__,
-                "cost": cost,
-                "lower_bound": lb,
-                "normalized_cost": normalized_cost,
-                "valid": bool(valid),
-                "error": validation_error,
-                "classical_time": classical_time,
-                "quantum_time": quantum_time,
-                "tour": tour,
-            }
-
-            results.append(row)
-            saveResults(row, results_folder, filename)
-
     return results
-
-
-def _safe_plot(results_folder: Path, filename: str):
-    """
-    Plotting is non-critical; if seaborn/palette issues occur, do not crash the pipeline.
-    """
-    try:
-        from Plotting.QuantumPlots import (
-            plot_normalized_costs,
-            plot_runtime,
-            plot_normalized_costs_by_dimension_boxplot,
-        )
-    except Exception as e:
-        print(f"[WARN] Plotting imports failed; skipping plots. Reason: {e}")
-        return
-
-    try:
-        plot_normalized_costs(filename, results_folder)
-    except Exception as e:
-        print(f"[WARN] plot_normalized_costs failed: {e}")
-
-    try:
-        plot_runtime(filename, results_folder)
-    except Exception as e:
-        print(f"[WARN] plot_runtime failed: {e}")
-
-    # This one previously failed due to palette dict missing keys; keep it non-fatal.
-    try:
-        plot_normalized_costs_by_dimension_boxplot(filename, results_folder)
-    except Exception as e:
-        print(f"[WARN] plot_normalized_costs_by_dimension_boxplot failed: {e}")
-
 
 if __name__ == "__main__":
     Randomizer.setSeed(5)
     config = load_config()
+    group = config["group"]
+    justPlot = config["justPlot"]
+    mergeExperimentResults = config["mergeExperimentResults"]
 
-    group = config.get("group", "qaoa_pipeline_test")
-    justPlot = bool(config.get("justPlot", False))
-
-    results_folder = Path(__file__).resolve().parent.parent / "results" / group
-    results_folder.mkdir(parents=True, exist_ok=True)
-
+    # Base results folder for this group (relative to current working directory)
+    results_folder = Path(__file__).parent.parent/ "results" / group
+    results_folder.mkdir(parents=True, exist_ok=True)  # ensure folder exists
     filename = "QuantumPipelineResults.csv"
     results_file = results_folder / filename
 
     if justPlot:
-        if not results_file.is_file():
-            raise FileNotFoundError(f"Results file not found: {results_file}")
-        _safe_plot(results_folder, filename)
+        plot_normalized_costs(results_file.name, results_folder)
+        plot_runtime(results_file.name, results_folder)
+        plot_normalized_costs_by_dimension_boxplot(results_file.name, results_folder)
+        plot_normalized_cost_bar_chart(results_file.name, results_folder)
+        plot_classical_vs_quantum_time(results_file.name, results_folder)
+        plot_scaling_behavior(results_file.name, results_folder)
+        plot_normalized_cost_boxplot(results_file.name, results_folder)
+
+    elif mergeExperimentResults:
+        configs = [
+            (["preprocess"], "3_5"),
+            (["preprocess"], "3_20"),
+            (["preprocess"], "3_105"),
+            (["cluster", "subsampling"], "3_5"),
+            (["cluster", "subsampling"], "3_20"),
+            (["cluster", "subsampling"], "3_105"),
+        ]
+
+        MERGED_PLOTS_DIR = "MERGED_PLOTS"
+        os.makedirs(MERGED_PLOTS_DIR, exist_ok=True)
+
+        for method_tokens, param in configs:
+            csv_path = gather_results_by_tokens(
+                base_folder="results",
+                method_tokens=method_tokens,
+                param_token=param,
+                merged_plots_dir = MERGED_PLOTS_DIR
+            )
+
+            if csv_path:
+                output_name = f"{'_'.join(method_tokens)}_{param}"
+                plot_scaling_behavior(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_runtime(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_normalized_costs_by_dimension_boxplot(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_normalized_cost_bar_chart(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_classical_vs_quantum_time(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_scaling_behavior(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_normalized_cost_boxplot(csv_path, MERGED_PLOTS_DIR, output_name)
+                plot_normalized_costs(csv_path, MERGED_PLOTS_DIR, output_name)
+
     else:
         # Remove old results file if it exists
         if results_file.is_file():
             results_file.unlink(missing_ok=True)
 
-        _ = runPipeline(config, results_folder, filename)
-        _safe_plot(results_folder, filename)
+        results = runPipeline(results_folder, filename, use_instance_preprocessing=config["preprocessing"])
+
+        if not results_file.is_file():
+            raise RuntimeError(f"No results written: {results_file}. Solved 0 instances?")
+
+        # Plot results
+        plot_normalized_costs(results_file.name, results_folder)
+        plot_runtime(results_file.name, results_folder)
+        plot_normalized_costs_by_dimension_boxplot(results_file.name, results_folder)
+        plot_normalized_cost_bar_chart(results_file.name, results_folder)
+        plot_classical_vs_quantum_time(results_file.name, results_folder)
+        plot_scaling_behavior(results_file.name, results_folder)
+        plot_normalized_cost_boxplot(results_file.name, results_folder)

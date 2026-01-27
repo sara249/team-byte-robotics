@@ -2,25 +2,28 @@ import os
 from pathlib import Path
 import pandas as pd
 
-def saveResults(results, location=None, filename="results.csv"):
+def saveResults(result_row, location=None, filename="results.csv"):
     if location is None:
         location = Path(__file__).parent.parent.parent / "results"
     else:
         location = Path(location)
 
-    # Full file path
     out_path = location / filename
-
-    # Make sure all parent directories exist
     os.makedirs(out_path.parent, exist_ok=True)
 
-    # Convert results to DataFrame
-    df = pd.DataFrame([results])
+    df = pd.DataFrame([result_row])
 
-    # Save CSV
-    df.to_csv(out_path, index=False, header=not out_path.exists(), mode="a")
+    if out_path.exists():
+        # Read existing CSV header
+        existing_cols = pd.read_csv(out_path, nrows=0).columns.tolist()
 
-    #print(f"Results saved to: {out_path}")
+        # Auto-align to existing structure
+        df = df.reindex(columns=existing_cols)
+
+        df.to_csv(out_path, mode="a", header=False, index=False)
+    else:
+        # First write defines structure
+        df.to_csv(out_path, mode="w", header=True, index=False)
 
 
 
