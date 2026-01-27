@@ -44,8 +44,8 @@ class QAOAGTSPSolver:
         inst_id = Path(str(getattr(instance, "name", "unknown"))).stem
 
         # --- Default-Pfade für ising/meta (wie bei eurem CLI-Call) ---
-        ising_path = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_5" / "ising_scaled" / f"{inst_id}.ising.json"
-        meta_path  = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_5" / "problem_meta" / f"{inst_id}.problem_meta.json"
+        ising_path = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_20" / "ising_scaled" / f"{inst_id}.ising.json"
+        meta_path  = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_20" / "problem_meta" / f"{inst_id}.problem_meta.json"
 
         if not ising_path.is_file():
             raise FileNotFoundError(f"Missing ising file for instance '{inst_id}': {ising_path}")

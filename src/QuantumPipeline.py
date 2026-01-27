@@ -28,18 +28,22 @@ import json
 
 def runPipeline(results_folder: Path, filename: str):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_20_Nodes"
 
-    gtsp_problems = [
-        inst
-        for path in dataset_path.rglob("*.tmp")
-        if (inst := readInstance(path)) is not None
-    ]
+    tmp_paths = list(dataset_path.rglob("*.tmp"))
+    gtsp_problems = []
+    for path in tmp_paths:
+        inst = readInstance(path)
+        if inst is not None:
+            gtsp_problems.append(inst)
+
+    print(f"[Pipeline] dataset_path={dataset_path} tmp_files={len(tmp_paths)} parsed_instances={len(gtsp_problems)}")
+
 
         # --- QAOA: existieren ising/meta und passen Dimensionen? ---
     repo_root = Path(__file__).parent.parent
-    ising_dir = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_5" / "ising_scaled"
-    meta_dir  = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_5" / "problem_meta"
+    ising_dir = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_20" / "ising_scaled"
+    meta_dir  = repo_root / "src" / "Solver" / "QAOA" / "Data_subsample_3_20" / "problem_meta"
 
     missing = []
     mismatch = []
@@ -175,6 +179,8 @@ if __name__ == "__main__":
 
         results = runPipeline(results_folder, filename)
 
+        if not results_file.is_file():
+            raise RuntimeError(f"No results written: {results_file}. Solved 0 instances?")
 
         # Plot results
         plot_normalized_costs("QuantumPipelineResults.csv", results_folder)
