@@ -7,7 +7,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import matplotlib.pyplot as plt
-import matplotlib.ticker as mticker
+from matplotlib.ticker import MaxNLocator
+
 
 sns.set_theme(style="whitegrid", context="paper", font_scale=1.2)
 
@@ -314,7 +315,7 @@ def plot_scaling_behavior(csv_name, data_dir):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
 
-    plt.figure(figsize=(6, 4))
+    plt.figure(figsize=(10, 4))
     ax = sns.lineplot(
         data=df,
         x="dimension",
@@ -326,10 +327,11 @@ def plot_scaling_behavior(csv_name, data_dir):
         marker="o"
     )
 
-    ax.xaxis.set_major_locator(mticker.MultipleLocator(2))
+    ax.xaxis.set_major_locator(MaxNLocator(nbins=10))
     plt.xlabel("Problem Dimension")
     plt.ylabel("Mean Normalized Cost")
     plt.tight_layout()
+    plt.xticks(rotation=45)
     plt.savefig(os.path.join(data_dir, "fig2_dimension_vs_normalized_cost.svg"), format="svg")
     plt.savefig(os.path.join(data_dir, "fig2_dimension_vs_normalized_cost.png"), dpi=300)
     plt.close()
