@@ -1,9 +1,9 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "DEFAULT"
+group: "Experiments_scaling_preprocessing_trial0"
 useRealIBMQ: False
-justPlot : False
+justPlot : True
 preprocessing: True
 mergeExperimentResults : False
 
@@ -18,7 +18,6 @@ simulated_annealing:
 #  - GLNS
 #  - Gurobi
 
-group: "Tommy_QAOA_sub_3_20_aer"
 qaoa:
   mode: local               # local | ibm
   backend_name: #ibm_marrakesh    # nur relevant wenn mode: ibm

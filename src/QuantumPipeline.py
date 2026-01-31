@@ -7,7 +7,6 @@ from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import readResults, saveResults
-<<<<<<< HEAD
 from Plotting.LogWandb import initialize_run_wandb
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot
 #from Solver.ClassicalLocalSearch import ClassicalLocalSearch
@@ -16,8 +15,6 @@ from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_norm
 #from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 #from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Solver.QAOAGTSPSolver import QAOAGTSPSolver
-
-=======
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot, plot_normalized_cost_bar_chart, plot_classical_vs_quantum_time, plot_scaling_behavior, plot_normalized_cost_boxplot
 from Solver.ClassicalGLNS import ClassicalGLNS
 from Solver.ClassicalLocalSearch import ClassicalLocalSearch
@@ -27,7 +24,6 @@ from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
->>>>>>> origin/dev
 from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
 from Util.ConfigLoader import load_config
 
@@ -36,18 +32,12 @@ from Util.Dataclasses import validateSolution
 from Util.PlottingUtil import gather_results_by_tokens
 from Util.Randomizer import Randomizer
 from pathlib import Path
-<<<<<<< HEAD
-import json 
-
-=======
+import json
 from Util.NN2_extended import nn2c_get_reducedInstance
->>>>>>> origin/dev
-
 
 
 def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=False):
     config = load_config()
-<<<<<<< HEAD
     dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_20_Nodes"
 
     tmp_paths = list(dataset_path.rglob("*.tmp"))
@@ -100,37 +90,28 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
         if mismatch:
             parts.append("QAOA dimension mismatch:\n  - " + "\n  - ".join(mismatch[:50]))
         raise RuntimeError("\n\n".join(parts))
-=======
-    dataset_path = Path(__file__).parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
+    dataset_path = Path(__file__).parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals/GTSPLIB Instances_14_100_Nodes"
     
     gtsp_problems = [
         inst
         for path in dataset_path.rglob("*.tmp")
         if (inst := readInstance(path)) is not None
     ]
->>>>>>> origin/dev
-
 
     gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
 
-    gtsp_problems = gtsp_problems[0:10]
+    #gtsp_problems = gtsp_problems[0:10]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
-<<<<<<< HEAD
+        ClassicalSimulatedAnnealing(),
+        ClassicalLocalSearch(),
+        ClassicalGLNS(),
+
         #DirectGTSPQuboSolver(),
         #ClusterDynProgSolver(),
-        #NoonBeanTSPSolver(),
-        QAOAGTSPSolver(),
-=======
-        ClusterDynProgSolver(),
-        DirectGTSPQuboSolver(),
-        #ClassicalSimulatedAnnealing(),
-        ClassicalLocalSearch(),
-        #ClassicalGLNS(),
-        # DirectGTSPQAOASolver()
->>>>>>> origin/dev
 
-        #ClassicalLocalSearch(),
+        #QAOAGTSPSolver(),
+        #DirectGTSPQAOASolver()
     ]
 
     results = []
@@ -261,7 +242,8 @@ if __name__ == "__main__":
     else:
         # Remove old results file if it exists
         if results_file.is_file():
-            results_file.unlink(missing_ok=True)
+            #results_file.unlink(missing_ok=True)
+            pass
 
         results = runPipeline(results_folder, filename, use_instance_preprocessing=config["preprocessing"])
 
