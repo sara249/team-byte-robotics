@@ -1,0 +1,213 @@
+instance,valid,clusters,dimension,solver,cost,lower_bound,normalized_cost,error,classical_time,quantum_time,tour,ExperimentFolder,Method,Param
+4br17,True,4,17,ClassicalSimulatedAnnealing,31.0,19,1.631578947368421,,0.0025050640106201,0.0,"[11, 16, 4, 5]",Experiments_3_105_preprocessing,preprocess,3_105
+11eil51,True,11,51,ClassicalSimulatedAnnealing,250.0,76,3.289473684210526,,0.002720832824707,0.0,"[27, 38, 48, 46, 16, 40, 17, 23, 0, 49, 19]",Experiments_3_105_preprocessing,preprocess,3_105
+16eil76,True,16,76,ClassicalSimulatedAnnealing,365.0,85,4.294117647058823,,0.0031564235687255,0.0,"[23, 24, 57, 13, 53, 36, 46, 58, 65, 11, 50, 26, 2, 72, 41, 55]",Experiments_3_105_preprocessing,preprocess,3_105
+14st70,True,14,70,ClassicalSimulatedAnnealing,476.0,118,4.033898305084746,,0.0030875205993652,0.0,"[32, 63, 55, 38, 40, 2, 43, 33, 25, 56, 21, 28, 30, 9]",Experiments_3_105_preprocessing,preprocess,3_105
+9dantzig42,True,9,42,ClassicalSimulatedAnnealing,452.0,166,2.7228915662650603,,0.0027532577514648,0.0,"[9, 10, 13, 17, 20, 29, 34, 40, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr24,True,5,24,ClassicalSimulatedAnnealing,348.0,173,2.0115606936416186,,0.0024638175964355,0.0,"[1, 9, 4, 23, 13]",Experiments_3_105_preprocessing,preprocess,3_105
+20rat99,True,20,99,ClassicalSimulatedAnnealing,931.0,187,4.978609625668449,,0.003749132156372,0.0,"[92, 28, 19, 1, 13, 8, 17, 49, 25, 43, 41, 72, 57, 55, 76, 60, 52, 79, 95, 82]",Experiments_3_105_preprocessing,preprocess,3_105
+9ftv44,True,9,45,ClassicalSimulatedAnnealing,618.0,203,3.044334975369458,,0.0028038024902343,0.0,"[39, 32, 34, 24, 23, 14, 21, 0, 6]",Experiments_3_105_preprocessing,preprocess,3_105
+7ftv33,True,7,34,ClassicalSimulatedAnnealing,613.0,204,3.0049019607843137,,0.0025970935821533,0.0,"[27, 33, 4, 7, 10, 25, 23]",Experiments_3_105_preprocessing,preprocess,3_105
+8ftv38,True,8,39,ClassicalSimulatedAnnealing,611.0,227,2.6916299559471364,,0.0026965141296386,0.0,"[34, 33, 28, 20, 5, 11, 16, 38]",Experiments_3_105_preprocessing,preprocess,3_105
+6bayg29,True,6,29,ClassicalSimulatedAnnealing,715.0,231,3.0952380952380953,,0.0025305747985839,0.0,"[26, 24, 17, 19, 28, 4]",Experiments_3_105_preprocessing,preprocess,3_105
+13ftv64,True,13,65,ClassicalSimulatedAnnealing,1035.0,237,4.367088607594937,,0.0030977725982666,0.0,"[36, 9, 6, 57, 31, 61, 59, 55, 32, 29, 25, 19, 44]",Experiments_3_105_preprocessing,preprocess,3_105
+12ftv55,True,12,56,ClassicalSimulatedAnnealing,860.0,245,3.510204081632653,,0.0030446052551269,0.0,"[28, 29, 8, 36, 35, 5, 47, 48, 2, 24, 50, 45]",Experiments_3_105_preprocessing,preprocess,3_105
+8ftv35,True,8,36,ClassicalSimulatedAnnealing,595.0,247,2.408906882591093,,0.0027055740356445,0.0,"[29, 27, 23, 17, 8, 5, 0, 32]",Experiments_3_105_preprocessing,preprocess,3_105
+6fri26,True,6,26,ClassicalSimulatedAnnealing,526.0,252,2.087301587301587,,0.0025691986083984,0.0,"[17, 9, 2, 0, 24, 22]",Experiments_3_105_preprocessing,preprocess,3_105
+9swiss42,True,9,42,ClassicalSimulatedAnnealing,669.0,272,2.4595588235294117,,0.002803087234497,0.0,"[21, 30, 32, 20, 35, 17, 16, 26, 23]",Experiments_3_105_preprocessing,preprocess,3_105
+15ftv70,True,15,71,ClassicalSimulatedAnnealing,963.0,289,3.332179930795848,,0.0032300949096679,0.0,"[30, 65, 2, 26, 19, 35, 36, 39, 50, 55, 57, 59, 7, 9, 13]",Experiments_3_105_preprocessing,preprocess,3_105
+10ftv47,True,10,48,ClassicalSimulatedAnnealing,670.0,302,2.218543046357616,,0.0028774738311767,0.0,"[18, 13, 12, 3, 27, 0, 22, 39, 19, 20]",Experiments_3_105_preprocessing,preprocess,3_105
+6bays29,True,6,29,ClassicalSimulatedAnnealing,970.0,313,3.099041533546326,,0.0026428699493408,0.0,"[2, 0, 15, 24, 10, 19]",Experiments_3_105_preprocessing,preprocess,3_105
+4gr17,True,4,17,ClassicalSimulatedAnnealing,1360.0,512,2.65625,,0.0023462772369384,0.0,"[14, 8, 1, 10]",Experiments_3_105_preprocessing,preprocess,3_105
+3burma14,True,3,14,ClassicalSimulatedAnnealing,2529.0,553,4.573236889692586,,0.0023257732391357,0.0,"[9, 4, 12]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr21,True,5,21,ClassicalSimulatedAnnealing,1780.0,690,2.579710144927536,,0.0024957656860351,0.0,"[9, 5, 15, 2, 13]",Experiments_3_105_preprocessing,preprocess,3_105
+11ft53,True,11,53,ClassicalSimulatedAnnealing,2684.0,803,3.3424657534246576,,0.0030853748321533,0.0,"[27, 47, 7, 6, 9, 33, 30, 13, 12, 38, 40]",Experiments_3_105_preprocessing,preprocess,3_105
+10gr48,True,10,48,ClassicalSimulatedAnnealing,1867.0,814,2.2936117936117935,,0.0029797554016113,0.0,"[25, 22, 24, 44, 1, 34, 30, 20, 8, 5]",Experiments_3_105_preprocessing,preprocess,3_105
+20rd100,True,20,100,ClassicalSimulatedAnnealing,5053.0,1763,2.866137266023823,,0.0039813518524169,0.0,"[80, 89, 20, 77, 32, 91, 37, 36, 83, 22, 44, 35, 68, 7, 62, 46, 10, 99, 54, 41]",Experiments_3_105_preprocessing,preprocess,3_105
+4ulysses16.tsp,True,4,16,ClassicalSimulatedAnnealing,4545.0,1845,2.4634146341463414,,0.0022766590118408,0.0,"[11, 10, 13, 15]",Experiments_3_105_preprocessing,preprocess,3_105
+11berlin52,True,11,52,ClassicalSimulatedAnnealing,4044.0,1919,2.1073475768629493,,0.0030193328857421,0.0,"[26, 50, 32, 18, 44, 31, 30, 41, 28, 46, 12]",Experiments_3_105_preprocessing,preprocess,3_105
+5ulysses22.tsp,True,5,22,ClassicalSimulatedAnnealing,5341.0,2078,2.570259865255053,,0.0025155544281005,0.0,"[11, 21, 4, 10, 8]",Experiments_3_105_preprocessing,preprocess,3_105
+10hk48,True,10,48,ClassicalSimulatedAnnealing,6411.0,2164,2.9625693160813307,,0.0029706954956054,0.0,"[29, 32, 36, 26, 45, 3, 30, 17, 6, 39]",Experiments_3_105_preprocessing,preprocess,3_105
+10att48,True,10,48,ClassicalSimulatedAnnealing,5428.0,2243,2.419973250111458,,0.0029346942901611,0.0,"[25, 1, 28, 33, 39, 45, 35, 20, 23, 34]",Experiments_3_105_preprocessing,preprocess,3_105
+10ry48p,True,10,48,ClassicalSimulatedAnnealing,6459.0,2934,2.2014314928425356,,0.0029385089874267,0.0,"[6, 27, 10, 1, 25, 34, 41, 4, 33, 37]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroD100,True,20,100,ClassicalSimulatedAnnealing,13380.0,4154,3.220991815117958,,0.003979206085205,0.0,"[57, 22, 65, 33, 89, 16, 79, 46, 9, 54, 36, 76, 42, 5, 17, 85, 64, 14, 83, 73]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroA100,True,20,100,ClassicalSimulatedAnnealing,15334.0,4381,3.5001141291942477,,0.003946304321289,0.0,"[64, 41, 72, 95, 77, 47, 33, 54, 61, 20, 35, 92, 43, 81, 60, 90, 46, 89, 52, 3]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroC100,True,20,100,ClassicalSimulatedAnnealing,12175.0,4476,2.7200625558534406,,0.0039424896240234,0.0,"[25, 47, 95, 99, 68, 59, 76, 29, 88, 21, 16, 55, 37, 70, 94, 66, 14, 84, 45, 60]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroE100,True,20,100,ClassicalSimulatedAnnealing,12517.0,4722,2.6507835662854724,,0.0039665699005126,0.0,"[60, 13, 7, 47, 32, 21, 18, 23, 56, 65, 54, 33, 69, 74, 8, 61, 63, 6, 73, 46]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroB100,True,20,100,ClassicalSimulatedAnnealing,15464.0,4860,3.1818930041152265,,0.0038964748382568,0.0,"[25, 52, 69, 20, 2, 31, 65, 3, 50, 47, 41, 42, 33, 79, 36, 87, 95, 18, 23, 64]",Experiments_3_105_preprocessing,preprocess,3_105
+9p43,True,9,43,ClassicalSimulatedAnnealing,5570.0,5144,1.082814930015552,,0.0028789043426513,0.0,"[39, 42, 15, 5, 37, 4, 26, 24, 21]",Experiments_3_105_preprocessing,preprocess,3_105
+14ft70,True,14,70,ClassicalSimulatedAnnealing,8757.0,5736,1.526673640167364,,0.0032265186309814,0.0,"[28, 27, 6, 19, 40, 34, 32, 29, 23, 56, 33, 59, 4, 15]",Experiments_3_105_preprocessing,preprocess,3_105
+12brazil58,True,12,58,ClassicalSimulatedAnnealing,16362.0,6347,2.5779108240113437,,0.0031087398529052,0.0,"[3, 40, 44, 32, 28, 15, 37, 30, 22, 0, 12, 52]",Experiments_3_105_preprocessing,preprocess,3_105
+20gr96,True,20,96,ClassicalSimulatedAnnealing,35893.0,15972,2.247245179063361,,0.0038623809814453,0.0,"[95, 19, 45, 44, 10, 8, 3, 28, 35, 78, 79, 82, 83, 73, 69, 62, 26, 66, 92, 94]",Experiments_3_105_preprocessing,preprocess,3_105
+16pr76,True,16,76,ClassicalSimulatedAnnealing,71008.0,29522,2.405257096402683,,0.0034477710723876,0.0,"[49, 48, 68, 44, 24, 3, 1, 74, 73, 13, 10, 31, 58, 62, 70, 69]",Experiments_3_105_preprocessing,preprocess,3_105
+4br17,True,4,17,ClassicalLocalSearch,31.0,19,1.631578947368421,,0.0304410457611084,0.0,"[16, 3, 14, 9]",Experiments_3_105_preprocessing,preprocess,3_105
+11eil51,True,11,51,ClassicalLocalSearch,182.0,76,2.3947368421052633,,0.01375412940979,0.0,"[18, 32, 48, 15, 19, 21, 47, 23, 13, 46, 3]",Experiments_3_105_preprocessing,preprocess,3_105
+16eil76,True,16,76,ClassicalLocalSearch,222.0,85,2.611764705882353,,0.0235576629638671,0.0,"[10, 58, 13, 18, 14, 36, 20, 21, 41, 40, 15, 50, 16, 2, 24, 9]",Experiments_3_105_preprocessing,preprocess,3_105
+14st70,True,14,70,ClassicalLocalSearch,352.0,118,2.983050847457627,,0.0195808410644531,0.0,"[30, 37, 63, 10, 61, 38, 60, 42, 43, 7, 25, 18, 46, 22]",Experiments_3_105_preprocessing,preprocess,3_105
+9dantzig42,True,9,42,ClassicalLocalSearch,429.0,166,2.5843373493975905,,0.0124151706695556,0.0,"[25, 27, 20, 13, 12, 11, 2, 40, 37]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr24,True,5,24,ClassicalLocalSearch,334.0,173,1.930635838150289,,0.0078575611114501,0.0,"[9, 13, 19, 4, 23]",Experiments_3_105_preprocessing,preprocess,3_105
+20rat99,True,20,99,ClassicalLocalSearch,764.0,187,4.0855614973262036,,0.0350165367126464,0.0,"[37, 46, 56, 67, 96, 94, 82, 73, 18, 9, 11, 22, 41, 52, 61, 71, 34, 16, 8, 38]",Experiments_3_105_preprocessing,preprocess,3_105
+9ftv44,True,9,45,ClassicalLocalSearch,510.0,203,2.5123152709359604,,0.0128660202026367,0.0,"[36, 44, 4, 6, 14, 15, 25, 28, 32]",Experiments_3_105_preprocessing,preprocess,3_105
+7ftv33,True,7,34,ClassicalLocalSearch,476.0,204,2.3333333333333335,,0.0105676651000976,0.0,"[22, 17, 9, 7, 5, 30, 26]",Experiments_3_105_preprocessing,preprocess,3_105
+8ftv38,True,8,39,ClassicalLocalSearch,516.0,227,2.2731277533039647,,0.0113370418548583,0.0,"[38, 5, 8, 12, 0, 28, 30, 34]",Experiments_3_105_preprocessing,preprocess,3_105
+6bayg29,True,6,29,ClassicalLocalSearch,736.0,231,3.186147186147186,,0.0087792873382568,0.0,"[24, 17, 19, 28, 27, 26]",Experiments_3_105_preprocessing,preprocess,3_105
+13ftv64,True,13,65,ClassicalLocalSearch,998.0,237,4.210970464135021,,0.0197389125823974,0.0,"[26, 19, 7, 5, 58, 34, 15, 44, 45, 59, 29, 55, 53]",Experiments_3_105_preprocessing,preprocess,3_105
+12ftv55,True,12,56,ClassicalLocalSearch,689.0,245,2.8122448979591836,,0.0244231224060058,0.0,"[36, 26, 24, 23, 27, 28, 45, 55, 1, 35, 4, 8]",Experiments_3_105_preprocessing,preprocess,3_105
+8ftv35,True,8,36,ClassicalLocalSearch,643.0,247,2.603238866396761,,0.0109157562255859,0.0,"[31, 35, 3, 5, 8, 18, 19, 27]",Experiments_3_105_preprocessing,preprocess,3_105
+6fri26,True,6,26,ClassicalLocalSearch,481.0,252,1.9087301587301588,,0.0119295120239257,0.0,"[2, 0, 24, 22, 21, 12]",Experiments_3_105_preprocessing,preprocess,3_105
+9swiss42,True,9,42,ClassicalLocalSearch,682.0,272,2.5073529411764706,,0.0121190547943115,0.0,"[9, 21, 29, 7, 37, 17, 35, 20, 10]",Experiments_3_105_preprocessing,preprocess,3_105
+15ftv70,True,15,71,ClassicalLocalSearch,850.0,289,2.9411764705882355,,0.0331392288208007,0.0,"[4, 0, 44, 54, 50, 52, 38, 34, 26, 66, 27, 7, 10, 57, 70]",Experiments_3_105_preprocessing,preprocess,3_105
+10ftv47,True,10,48,ClassicalLocalSearch,656.0,302,2.172185430463576,,0.013904333114624,0.0,"[25, 13, 12, 4, 2, 41, 39, 19, 20, 38]",Experiments_3_105_preprocessing,preprocess,3_105
+6bays29,True,6,29,ClassicalLocalSearch,848.0,313,2.70926517571885,,0.0087299346923828,0.0,"[15, 20, 4, 25, 17, 24]",Experiments_3_105_preprocessing,preprocess,3_105
+4gr17,True,4,17,ClassicalLocalSearch,1309.0,512,2.556640625,,0.0075626373291015,0.0,"[8, 5, 10, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+3burma14,True,3,14,ClassicalLocalSearch,1805.0,553,3.264014466546112,,0.0501341819763183,0.0,"[7, 4, 6]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr21,True,5,21,ClassicalLocalSearch,1740.0,690,2.5217391304347827,,0.0087857246398925,0.0,"[5, 14, 13, 2, 15]",Experiments_3_105_preprocessing,preprocess,3_105
+11ft53,True,11,53,ClassicalLocalSearch,2860.0,803,3.5616438356164384,,0.0171136856079101,0.0,"[13, 12, 45, 7, 8, 2, 36, 35, 40, 29, 30]",Experiments_3_105_preprocessing,preprocess,3_105
+10gr48,True,10,48,ClassicalLocalSearch,2007.0,814,2.4656019656019654,,0.0130293369293212,0.0,"[20, 4, 32, 34, 44, 42, 24, 22, 35, 8]",Experiments_3_105_preprocessing,preprocess,3_105
+20rd100,True,20,100,ClassicalLocalSearch,5390.0,1763,3.057288712422008,,0.0305895805358886,0.0,"[56, 35, 47, 41, 38, 99, 51, 20, 85, 14, 7, 4, 60, 9, 91, 16, 19, 94, 22, 15]",Experiments_3_105_preprocessing,preprocess,3_105
+4ulysses16.tsp,True,4,16,ClassicalLocalSearch,4547.0,1845,2.46449864498645,,0.0075292587280273,0.0,"[13, 12, 15, 10]",Experiments_3_105_preprocessing,preprocess,3_105
+11berlin52,True,11,52,ClassicalLocalSearch,4054.0,1919,2.112558624283481,,0.016552448272705,0.0,"[41, 46, 12, 26, 50, 32, 42, 18, 21, 30, 20]",Experiments_3_105_preprocessing,preprocess,3_105
+5ulysses22.tsp,True,5,22,ClassicalLocalSearch,5307.0,2078,2.553897978825794,,0.0105509757995605,0.0,"[4, 10, 9, 20, 21]",Experiments_3_105_preprocessing,preprocess,3_105
+10hk48,True,10,48,ClassicalLocalSearch,6530.0,2164,3.0175600739371533,,0.0134758949279785,0.0,"[8, 29, 47, 15, 41, 43, 45, 30, 17, 6]",Experiments_3_105_preprocessing,preprocess,3_105
+10att48,True,10,48,ClassicalLocalSearch,5428.0,2243,2.419973250111458,,0.0141620635986328,0.0,"[23, 20, 35, 45, 39, 33, 28, 1, 25, 34]",Experiments_3_105_preprocessing,preprocess,3_105
+10ry48p,True,10,48,ClassicalLocalSearch,6366.0,2934,2.1697341513292434,,0.0137646198272705,0.0,"[34, 41, 4, 2, 21, 17, 35, 22, 1, 25]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroD100,True,20,100,ClassicalLocalSearch,12383.0,4154,2.9809821858449688,,0.0331850051879882,0.0,"[16, 88, 57, 41, 60, 75, 45, 68, 64, 85, 8, 9, 46, 54, 36, 17, 84, 53, 83, 33]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroA100,True,20,100,ClassicalLocalSearch,15232.0,4381,3.4768317735676786,,0.0315809249877929,0.0,"[23, 17, 46, 86, 95, 77, 47, 33, 92, 62, 10, 31, 76, 49, 81, 43, 68, 7, 96, 65]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroC100,True,20,100,ClassicalLocalSearch,10479.0,4476,2.341152815013405,,0.0320768356323242,0.0,"[55, 70, 94, 22, 88, 40, 59, 18, 10, 83, 8, 60, 45, 84, 66, 12, 46, 7, 16, 27]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroE100,True,20,100,ClassicalLocalSearch,13312.0,4722,2.819144430326133,,0.0351343154907226,0.0,"[13, 32, 21, 42, 65, 8, 74, 36, 52, 99, 90, 4, 20, 63, 61, 53, 24, 39, 46, 72]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroB100,True,20,100,ClassicalLocalSearch,14057.0,4860,2.8923868312757204,,0.0615618228912353,0.0,"[44, 41, 47, 50, 82, 73, 33, 9, 52, 39, 68, 64, 36, 6, 96, 98, 11, 49, 17, 91]",Experiments_3_105_preprocessing,preprocess,3_105
+9p43,True,9,43,ClassicalLocalSearch,5569.0,5144,1.082620528771384,,0.0307435989379882,0.0,"[42, 26, 17, 4, 1, 27, 21, 25, 39]",Experiments_3_105_preprocessing,preprocess,3_105
+14ft70,True,14,70,ClassicalLocalSearch,8847.0,5736,1.5423640167364017,,0.0200388431549072,0.0,"[40, 34, 31, 62, 4, 56, 54, 5, 6, 16, 15, 11, 7, 20]",Experiments_3_105_preprocessing,preprocess,3_105
+12brazil58,True,12,58,ClassicalLocalSearch,15517.0,6347,2.44477706002836,,0.0171594619750976,0.0,"[3, 52, 12, 0, 22, 4, 32, 44, 28, 30, 37, 15]",Experiments_3_105_preprocessing,preprocess,3_105
+20gr96,True,20,96,ClassicalLocalSearch,42424.0,15972,2.6561482594540444,,0.0337412357330322,0.0,"[70, 59, 23, 10, 8, 6, 16, 51, 52, 92, 94, 93, 67, 55, 30, 31, 78, 79, 83, 81]",Experiments_3_105_preprocessing,preprocess,3_105
+16pr76,True,16,76,ClassicalLocalSearch,67869.0,29522,2.2989296118149176,,0.0283877849578857,0.0,"[36, 39, 56, 55, 70, 64, 69, 67, 47, 26, 20, 0, 74, 7, 73, 14]",Experiments_3_105_preprocessing,preprocess,3_105
+4br17,True,4,17,ClassicalGLNS,31.0,19,1.631578947368421,,5.21953272819519,0.0,"[7, 3, 6, 10]",Experiments_3_105_preprocessing,preprocess,3_105
+11eil51,True,11,51,ClassicalGLNS,174.0,76,2.289473684210526,,5.977829217910767,0.0,"[24, 40, 43, 32, 8, 15, 19, 21, 0, 26, 23]",Experiments_3_105_preprocessing,preprocess,3_105
+16eil76,True,16,76,ClassicalGLNS,209.0,85,2.458823529411765,,10.230694055557253,0.0,"[10, 37, 38, 8, 24, 48, 22, 42, 41, 46, 36, 26, 51, 45, 7, 58]",Experiments_3_105_preprocessing,preprocess,3_105
+14st70,True,14,70,ClassicalGLNS,316.0,118,2.6779661016949152,,8.54992151260376,0.0,"[15, 22, 68, 58, 56, 3, 25, 7, 67, 8, 38, 47, 10, 63]",Experiments_3_105_preprocessing,preprocess,3_105
+9dantzig42,True,9,42,ClassicalGLNS,417.0,166,2.5120481927710845,,4.8717896938323975,0.0,"[11, 9, 2, 40, 33, 30, 20, 16, 14]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr24,True,5,24,ClassicalGLNS,334.0,173,1.930635838150289,,2.445922374725342,0.0,"[9, 13, 19, 4, 23]",Experiments_3_105_preprocessing,preprocess,3_105
+20rat99,True,20,99,ClassicalGLNS,497.0,187,2.657754010695187,,17.272327184677124,0.0,"[6, 3, 1, 10, 29, 47, 56, 55, 73, 82, 94, 86, 88, 79, 70, 52, 33, 34, 25, 16]",Experiments_3_105_preprocessing,preprocess,3_105
+9ftv44,True,9,45,ClassicalGLNS,510.0,203,2.5123152709359604,,4.89163064956665,0.0,"[36, 44, 4, 6, 14, 15, 25, 28, 32]",Experiments_3_105_preprocessing,preprocess,3_105
+7ftv33,True,7,34,ClassicalGLNS,476.0,204,2.3333333333333335,,2.983175039291382,0.0,"[29, 26, 22, 17, 32, 4, 30]",Experiments_3_105_preprocessing,preprocess,3_105
+8ftv38,True,8,39,ClassicalGLNS,511.0,227,2.251101321585903,,3.8630948066711426,0.0,"[33, 29, 27, 20, 11, 6, 35, 32]",Experiments_3_105_preprocessing,preprocess,3_105
+6bayg29,True,6,29,ClassicalGLNS,707.0,231,3.060606060606061,,2.605009078979492,0.0,"[26, 0, 4, 28, 17, 24]",Experiments_3_105_preprocessing,preprocess,3_105
+13ftv64,True,13,65,ClassicalGLNS,708.0,237,2.9873417721518987,,7.94947338104248,0.0,"[4, 5, 7, 60, 44, 11, 48, 49, 25, 29, 55, 53, 58]",Experiments_3_105_preprocessing,preprocess,3_105
+12ftv55,True,12,56,ClassicalGLNS,689.0,245,2.8122448979591836,,6.490655899047852,0.0,"[4, 7, 9, 25, 21, 27, 28, 45, 55, 1, 2, 35]",Experiments_3_105_preprocessing,preprocess,3_105
+8ftv35,True,8,36,ClassicalGLNS,525.0,247,2.125506072874494,,3.849209070205689,0.0,"[30, 26, 25, 17, 8, 5, 32, 29]",Experiments_3_105_preprocessing,preprocess,3_105
+6fri26,True,6,26,ClassicalGLNS,481.0,252,1.9087301587301588,,2.44507098197937,0.0,"[24, 22, 21, 11, 2, 0]",Experiments_3_105_preprocessing,preprocess,3_105
+9swiss42,True,9,42,ClassicalGLNS,630.0,272,2.3161764705882355,,4.7662084102630615,0.0,"[20, 39, 21, 9, 10, 6, 37, 17, 35]",Experiments_3_105_preprocessing,preprocess,3_105
+15ftv70,True,15,71,ClassicalGLNS,594.0,289,2.055363321799308,,8.495721101760864,0.0,"[9, 13, 17, 18, 21, 34, 36, 40, 46, 50, 54, 70, 57, 59, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+10ftv47,True,10,48,ClassicalGLNS,569.0,302,1.8841059602649008,,4.939291477203369,0.0,"[41, 39, 19, 20, 38, 13, 32, 6, 3, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+6bays29,True,6,29,ClassicalGLNS,822.0,313,2.626198083067093,,2.560570001602173,0.0,"[24, 14, 17, 28, 0, 15]",Experiments_3_105_preprocessing,preprocess,3_105
+4gr17,True,4,17,ClassicalGLNS,1309.0,512,2.556640625,,1.3043067455291748,0.0,"[8, 5, 10, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+3burma14,True,3,14,ClassicalGLNS,1805.0,553,3.264014466546112,,1.0202374458312988,0.0,"[6, 7, 4]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr21,True,5,21,ClassicalGLNS,1740.0,690,2.5217391304347827,,1.937406539916992,0.0,"[15, 5, 14, 13, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+11ft53,True,11,53,ClassicalGLNS,2648.0,803,3.2976338729763386,,6.039862394332886,0.0,"[0, 13, 12, 38, 40, 42, 7, 9, 28, 31, 30]",Experiments_3_105_preprocessing,preprocess,3_105
+10gr48,True,10,48,ClassicalGLNS,1834.0,814,2.253071253071253,,5.063485383987427,0.0,"[5, 17, 24, 44, 1, 34, 30, 7, 20, 8]",Experiments_3_105_preprocessing,preprocess,3_105
+20rd100,True,20,100,ClassicalGLNS,3650.0,1763,2.070334656834941,,17.639530181884766,0.0,"[89, 63, 4, 41, 39, 38, 99, 44, 22, 87, 94, 5, 9, 91, 16, 73, 74, 85, 14, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+4ulysses16.tsp,True,4,16,ClassicalGLNS,4539.0,1845,2.460162601626016,,1.4036202430725098,0.0,"[5, 10, 15, 13]",Experiments_3_105_preprocessing,preprocess,3_105
+11berlin52,True,11,52,ClassicalGLNS,4040.0,1919,2.1052631578947367,,5.859484434127808,0.0,"[50, 26, 12, 46, 28, 41, 30, 21, 44, 18, 32]",Experiments_3_105_preprocessing,preprocess,3_105
+5ulysses22.tsp,True,5,22,ClassicalGLNS,5307.0,2078,2.553897978825794,,2.135570526123047,0.0,"[9, 20, 21, 4, 10]",Experiments_3_105_preprocessing,preprocess,3_105
+10hk48,True,10,48,ClassicalGLNS,6386.0,2164,2.9510166358595193,,4.596900939941406,0.0,"[8, 37, 6, 30, 3, 45, 26, 36, 20, 29]",Experiments_3_105_preprocessing,preprocess,3_105
+10att48,True,10,48,ClassicalGLNS,5391.0,2243,2.4034774855104772,,5.125772953033447,0.0,"[28, 33, 32, 35, 19, 20, 23, 34, 25, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+10ry48p,True,10,48,ClassicalGLNS,6284.0,2934,2.141785957736878,,5.3751654624938965,0.0,"[1, 25, 34, 41, 47, 24, 14, 35, 37, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroD100,True,20,100,ClassicalGLNS,9450.0,4154,2.2749157438613383,,16.40975832939148,0.0,"[83, 80, 33, 16, 89, 41, 35, 6, 79, 64, 85, 81, 46, 9, 54, 36, 61, 76, 53, 14]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroA100,True,20,100,ClassicalGLNS,9711.0,4381,2.2166172106824926,,15.504717826843262,0.0,"[97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66, 7, 91, 74, 65, 17, 23, 83, 46]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroC100,True,20,100,ClassicalGLNS,9554.0,4476,2.1344950848972295,,16.15543556213379,0.0,"[91, 10, 50, 8, 60, 45, 84, 14, 66, 46, 7, 16, 38, 70, 85, 94, 22, 88, 40, 59]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroE100,True,20,100,ClassicalGLNS,9523.0,4722,2.0167301990681916,,15.882123470306396,0.0,"[74, 12, 5, 36, 52, 99, 42, 21, 32, 47, 7, 51, 72, 46, 73, 75, 63, 48, 9, 8]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroB100,True,20,100,ClassicalGLNS,10328.0,4860,2.125102880658436,,16.01052451133728,0.0,"[30, 91, 95, 23, 54, 53, 36, 64, 74, 68, 39, 84, 2, 28, 97, 93, 86, 82, 32, 50]",Experiments_3_105_preprocessing,preprocess,3_105
+9p43,True,9,43,ClassicalGLNS,5563.0,5144,1.0814541213063764,,4.38582181930542,0.0,"[25, 26, 41, 38, 4, 15, 1, 27, 21]",Experiments_3_105_preprocessing,preprocess,3_105
+14ft70,True,14,70,ClassicalGLNS,7707.0,5736,1.3436192468619246,,9.93630313873291,0.0,"[32, 27, 24, 6, 20, 17, 16, 15, 4, 23, 62, 42, 41, 40]",Experiments_3_105_preprocessing,preprocess,3_105
+12brazil58,True,12,58,ClassicalGLNS,15332.0,6347,2.4156294312273516,,6.928176403045654,0.0,"[15, 37, 30, 28, 32, 44, 51, 22, 0, 12, 52, 3]",Experiments_3_105_preprocessing,preprocess,3_105
+20gr96,True,20,96,ClassicalGLNS,29440.0,15972,1.8432256448785376,,15.395159482955933,0.0,"[93, 65, 62, 24, 20, 19, 15, 10, 1, 28, 34, 38, 78, 79, 80, 69, 73, 77, 91, 94]",Experiments_3_105_preprocessing,preprocess,3_105
+16pr76,True,16,76,ClassicalGLNS,64925.0,29522,2.199207370774338,,10.098968744277954,0.0,"[7, 74, 0, 21, 44, 68, 69, 64, 70, 56, 57, 33, 31, 10, 12, 73]",Experiments_3_105_preprocessing,preprocess,3_105
+4br17,True,4,17,ClusterDynProgSolver,31.0,19,1.631578947368421,,0.0018813610076904,0.16586113,"[0, 3, 1, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+11eil51,True,11,51,ClusterDynProgSolver,282.0,76,3.710526315789474,,0.0217101573944091,61.422019005,"[3, 8, 7, 0, 2, 6, 10, 1, 4, 5, 9]",Experiments_3_105_preprocessing,preprocess,3_105
+16eil76,False,16,76,ClusterDynProgSolver,,85,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+14st70,False,14,70,ClusterDynProgSolver,,118,,No valid solution found by quantum solver!,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+9dantzig42,True,9,42,ClusterDynProgSolver,610.0,166,3.674698795180723,,0.0152630805969238,21.338207722,"[1, 2, 6, 4, 0, 7, 8, 5, 3]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr24,True,5,24,ClusterDynProgSolver,334.0,173,1.930635838150289,,0.005232810974121,1.528870344,"[2, 3, 0, 4, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+20rat99,False,20,99,ClusterDynProgSolver,,187,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+9ftv44,True,9,45,ClusterDynProgSolver,860.0,203,4.236453201970443,,0.0158123970031738,25.373373508,"[6, 10, 1, 0, 12, 13, 7, 3, 4]",Experiments_3_105_preprocessing,preprocess,3_105
+7ftv33,True,7,34,ClusterDynProgSolver,639.0,204,3.1323529411764706,,0.0111687183380126,6.081287861,"[2, 3, 10, 0, 9, 4, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+8ftv38,True,8,39,ClusterDynProgSolver,605.0,227,2.6651982378854626,,0.0130817890167236,14.267716646,"[8, 6, 9, 10, 1, 3, 2, 0]",Experiments_3_105_preprocessing,preprocess,3_105
+6bayg29,True,6,29,ClusterDynProgSolver,803.0,231,3.4761904761904763,,0.0096709728240966,1.782713413,"[0, 3, 4, 5, 1, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+13ftv64,False,13,65,ClusterDynProgSolver,,237,,No valid solution found by quantum solver!,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+12ftv55,False,12,56,ClusterDynProgSolver,,245,,No valid solution found by quantum solver!,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+8ftv35,True,8,36,ClusterDynProgSolver,753.0,247,3.048582995951417,,0.0134189128875732,12.202688456,"[12, 1, 13, 6, 4, 10, 11, 8]",Experiments_3_105_preprocessing,preprocess,3_105
+6fri26,True,6,26,ClusterDynProgSolver,487.0,252,1.9325396825396823,,0.0090289115905761,2.434145689,"[3, 4, 5, 0, 1, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+9swiss42,True,9,42,ClusterDynProgSolver,860.0,272,3.161764705882353,,0.0145978927612304,14.475178718,"[3, 5, 6, 8, 0, 2, 7, 4, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+15ftv70,False,15,71,ClusterDynProgSolver,,289,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+10ftv47,True,10,48,ClusterDynProgSolver,976.0,302,3.2317880794701987,,0.0187404155731201,37.821149349,"[8, 0, 11, 3, 6, 2, 10, 12, 4, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+6bays29,True,6,29,ClusterDynProgSolver,822.0,313,2.626198083067093,,0.0096783638000488,1.883279085,"[4, 3, 2, 5, 0, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+4gr17,True,4,17,ClusterDynProgSolver,1323.0,512,2.583984375,,0.0011436939239501,0.166698694,"[3, 0, 2, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+3burma14,True,3,14,ClusterDynProgSolver,1805.0,553,3.264014466546112,,0.0003044605255126,0.051442623,"[1, 2, 0]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr21,True,5,21,ClusterDynProgSolver,1750.0,690,2.536231884057971,,0.0053169727325439,0.476265907,"[4, 1, 3, 0, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+11ft53,False,11,53,ClusterDynProgSolver,,803,,No valid solution found by quantum solver!,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+10gr48,True,10,48,ClusterDynProgSolver,3926.0,814,4.823095823095823,,0.0173583030700683,67.152108192,"[3, 8, 6, 4, 0, 9, 5, 2, 7, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+20rd100,False,20,100,ClusterDynProgSolver,,1763,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+4ulysses16.tsp,True,4,16,ClusterDynProgSolver,4547.0,1845,2.46449864498645,,0.0024859905242919,0.23222971,"[3, 1, 2, 0]",Experiments_3_105_preprocessing,preprocess,3_105
+11berlin52,True,11,52,ClusterDynProgSolver,8274.0,1919,4.3116206357477855,,0.0230677127838134,72.267849445,"[3, 10, 9, 8, 6, 2, 4, 1, 5, 0, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+5ulysses22.tsp,True,5,22,ClusterDynProgSolver,5533.0,2078,2.6626564003849857,,0.0048913955688476,0.72256279,"[2, 4, 1, 0, 3]",Experiments_3_105_preprocessing,preprocess,3_105
+10hk48,True,10,48,ClusterDynProgSolver,9536.0,2164,4.406654343807763,,0.0184590816497802,36.627773762,"[4, 6, 1, 3, 2, 9, 0, 8, 5, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+10att48,True,10,48,ClusterDynProgSolver,8598.0,2243,3.833259028087383,,0.0185596942901611,35.406475544,"[5, 9, 3, 1, 4, 0, 6, 2, 8, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+10ry48p,True,10,48,ClusterDynProgSolver,9908.0,2934,3.3769597818677575,,0.0187022686004638,38.592025519,"[8, 0, 12, 2, 9, 4, 5, 3, 7, 11]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroD100,False,20,100,ClusterDynProgSolver,,4154,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+20kroA100,False,20,100,ClusterDynProgSolver,,4381,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+20kroC100,False,20,100,ClusterDynProgSolver,,4476,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+4br17,True,4,17,DirectGTSPQuboSolver,31.0,19,1.631578947368421,,0.002265453338623,0.172494412,"[0, 3, 1, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+11eil51,True,11,51,DirectGTSPQuboSolver,280.0,76,3.6842105263157894,,0.01961350440979,84.091616869,"[8, 3, 5, 0, 10, 4, 1, 6, 2, 7, 9]",Experiments_3_105_preprocessing,preprocess,3_105
+16eil76,False,16,76,DirectGTSPQuboSolver,,85,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+14st70,False,14,70,DirectGTSPQuboSolver,,118,,No valid solution found by quantum solver!,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+9dantzig42,True,9,42,DirectGTSPQuboSolver,537.0,166,3.2349397590361444,,0.0141236782073974,38.945068836,"[5, 8, 0, 7, 4, 6, 3, 2, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr24,True,5,24,DirectGTSPQuboSolver,334.0,173,1.930635838150289,,0.0071747303009033,0.780679941,"[1, 4, 0, 3, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+20rat99,False,20,99,DirectGTSPQuboSolver,,187,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+9ftv44,True,9,45,DirectGTSPQuboSolver,944.0,203,4.650246305418719,,0.0216772556304931,94.891649246,"[7, 5, 3, 10, 1, 14, 6, 12, 0]",Experiments_3_105_preprocessing,preprocess,3_105
+7ftv33,True,7,34,DirectGTSPQuboSolver,625.0,204,3.063725490196078,,0.0146336555480957,26.906804561,"[8, 9, 0, 10, 3, 6, 5]",Experiments_3_105_preprocessing,preprocess,3_105
+8ftv38,True,8,39,DirectGTSPQuboSolver,847.0,227,3.731277533039647,,0.0171065330505371,42.424336671,"[9, 0, 10, 1, 3, 2, 7, 8]",Experiments_3_105_preprocessing,preprocess,3_105
+6bayg29,True,6,29,DirectGTSPQuboSolver,803.0,231,3.4761904761904763,,0.0078341960906982,2.384377003,"[2, 1, 5, 4, 3, 0]",Experiments_3_105_preprocessing,preprocess,3_105
+13ftv64,False,13,65,DirectGTSPQuboSolver,,237,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+12ftv55,False,12,56,DirectGTSPQuboSolver,,245,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+8ftv35,True,8,36,DirectGTSPQuboSolver,862.0,247,3.4898785425101213,,0.0180037021636962,67.326431513,"[12, 10, 1, 2, 3, 5, 6, 9]",Experiments_3_105_preprocessing,preprocess,3_105
+6fri26,True,6,26,DirectGTSPQuboSolver,487.0,252,1.9325396825396823,,0.0077035427093505,1.231953144,"[5, 4, 3, 2, 1, 0]",Experiments_3_105_preprocessing,preprocess,3_105
+9swiss42,True,9,42,DirectGTSPQuboSolver,926.0,272,3.4044117647058822,,0.0143415927886962,35.149832487,"[1, 0, 7, 8, 6, 4, 5, 2, 3]",Experiments_3_105_preprocessing,preprocess,3_105
+15ftv70,False,15,71,DirectGTSPQuboSolver,,289,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+10ftv47,False,10,48,DirectGTSPQuboSolver,,302,,No valid solution found by quantum solver!,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+6bays29,True,6,29,DirectGTSPQuboSolver,822.0,313,2.626198083067093,,0.0074446201324462,1.818547964,"[4, 3, 2, 5, 0, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+4gr17,True,4,17,DirectGTSPQuboSolver,1323.0,512,2.583984375,,0.0017478466033935,0.232918739,"[0, 3, 1, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+3burma14,True,3,14,DirectGTSPQuboSolver,1805.0,553,3.264014466546112,,0.0002007484436035,0.054328918,"[0, 2, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+5gr21,True,5,21,DirectGTSPQuboSolver,1750.0,690,2.536231884057971,,0.0042061805725097,1.09519577,"[0, 2, 4, 1, 3]",Experiments_3_105_preprocessing,preprocess,3_105
+11ft53,False,11,53,DirectGTSPQuboSolver,,803,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+10gr48,True,10,48,DirectGTSPQuboSolver,3188.0,814,3.916461916461917,,0.0173726081848144,44.449635029,"[8, 2, 5, 3, 7, 1, 4, 6, 0, 9]",Experiments_3_105_preprocessing,preprocess,3_105
+20rd100,False,20,100,DirectGTSPQuboSolver,,1763,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+4ulysses16.tsp,True,4,16,DirectGTSPQuboSolver,4547.0,1845,2.46449864498645,,0.0008351802825927,0.163304805,"[0, 3, 1, 2]",Experiments_3_105_preprocessing,preprocess,3_105
+11berlin52,True,11,52,DirectGTSPQuboSolver,8266.0,1919,4.30745179781136,,0.0192651748657226,71.092431545,"[4, 0, 8, 5, 3, 6, 1, 9, 10, 2, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+5ulysses22.tsp,True,5,22,DirectGTSPQuboSolver,5533.0,2078,2.6626564003849857,,0.0091824531555175,0.790022135,"[4, 2, 3, 0, 1]",Experiments_3_105_preprocessing,preprocess,3_105
+10hk48,True,10,48,DirectGTSPQuboSolver,9935.0,2164,4.5910351201478745,,0.0171461105346679,54.40741992,"[0, 3, 5, 1, 9, 7, 8, 2, 4, 6]",Experiments_3_105_preprocessing,preprocess,3_105
+10att48,True,10,48,DirectGTSPQuboSolver,8231.0,2243,3.6696388765046817,,0.0170049667358398,79.256513357,"[5, 8, 0, 3, 6, 4, 2, 9, 1, 7]",Experiments_3_105_preprocessing,preprocess,3_105
+20kroD100,False,20,100,DirectGTSPQuboSolver,,4154,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+20kroA100,False,20,100,DirectGTSPQuboSolver,,4381,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+20kroC100,False,20,100,DirectGTSPQuboSolver,,4476,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+20kroE100,False,20,100,DirectGTSPQuboSolver,,4722,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+20kroB100,False,20,100,DirectGTSPQuboSolver,,4860,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+9p43,True,9,43,DirectGTSPQuboSolver,5581.0,5144,1.0849533437013996,,0.0145895481109619,27.460171223,"[4, 5, 0, 6, 1, 8, 7, 2, 3]",Experiments_3_105_preprocessing,preprocess,3_105
+14ft70,False,14,70,DirectGTSPQuboSolver,,5736,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+12brazil58,False,12,58,DirectGTSPQuboSolver,,6347,,No valid solution found by quantum solver!,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+20gr96,False,20,96,DirectGTSPQuboSolver,,15972,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+16pr76,False,16,76,DirectGTSPQuboSolver,,29522,,no embedding found,0.0,0.0,[],Experiments_3_105_preprocessing,preprocess,3_105
+3burma14,True,3,14,ClassicalSimulatedAnnealing,1805.0,553,3.264014466546112,,0.0013158321380615,0.0,"[4, 7, 6]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+6bayg29,True,6,29,ClassicalSimulatedAnnealing,718.0,231,3.1082251082251084,,0.0015332698822021,0.0,"[1, 25, 4, 26, 24, 10]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+7ftv33,True,7,34,ClassicalSimulatedAnnealing,528.0,204,2.588235294117647,,0.001713752746582,0.0,"[24, 26, 33, 2, 4, 7, 10]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+8ftv38,True,8,39,ClassicalSimulatedAnnealing,612.0,227,2.696035242290749,,0.0017328262329101,0.0,"[36, 21, 30, 34, 2, 4, 5, 11]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+9ftv44,True,9,45,ClassicalSimulatedAnnealing,661.0,203,3.2561576354679804,,0.002324104309082,0.0,"[29, 22, 14, 5, 39, 6, 34, 32, 25]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+10ftv47,True,10,48,ClassicalSimulatedAnnealing,665.0,302,2.201986754966887,,0.0020489692687988,0.0,"[16, 13, 32, 6, 4, 38, 40, 26, 39, 19]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+12ftv55,True,12,56,ClassicalSimulatedAnnealing,908.0,245,3.706122448979592,,0.0018930435180664,0.0,"[35, 36, 7, 1, 16, 25, 23, 27, 43, 45, 55, 4]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+14st70,True,14,70,ClassicalSimulatedAnnealing,491.0,118,4.161016949152542,,0.0035278797149658,0.0,"[52, 20, 38, 35, 30, 37, 46, 63, 55, 11, 25, 18, 1, 43]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+16pr76,True,16,76,ClassicalSimulatedAnnealing,96671.0,29522,3.27454102025608,,0.0019288063049316,0.0,"[35, 74, 1, 56, 70, 69, 68, 24, 5, 73, 14, 33, 53, 49, 47, 31]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+20kroA100,True,20,100,ClassicalSimulatedAnnealing,14497.0,4381,3.3090618580232825,,0.002267837524414,0.0,"[41, 17, 23, 71, 76, 28, 47, 95, 77, 81, 49, 53, 64, 3, 48, 46, 97, 86, 50, 66]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+6bayg29,True,6,29,DirectGTSPQAOASolver,1160.0,231,5.021645021645021,,0.0,4.0,"[1, 4, 2, 5, 0, 3]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+7ftv33,True,7,34,DirectGTSPQAOASolver,866.0,204,4.245098039215686,,0.0,6.0,"[4, 0, 3, 2, 7, 11, 1]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+8ftv38,True,8,39,DirectGTSPQAOASolver,974.0,227,4.290748898678414,,0.0,6.0,"[7, 4, 3, 1, 10, 0, 9, 2]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+9ftv44,True,9,45,DirectGTSPQAOASolver,1071.0,203,5.275862068965517,,0.0,6.0,"[8, 6, 4, 1, 11, 14, 10, 3, 0]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
+14st70,True,14,70,DirectGTSPQAOASolver,814.0,118,6.898305084745763,,0.0,5.0,"[6, 13, 10, 5, 8, 2, 1, 12, 9, 3, 4, 7, 0, 11]",Experiment_Preprocess_Instances_3_105_Nodes_QAOA_Sara_IBMQC,preprocess,3_105
