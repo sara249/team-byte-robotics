@@ -103,11 +103,11 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
     #gtsp_problems = gtsp_problems[0:10]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
-        ClassicalSimulatedAnnealing(),
-        ClassicalLocalSearch(),
-        ClassicalGLNS(),
+        #ClassicalSimulatedAnnealing(),
+        #ClassicalLocalSearch(),
+        #ClassicalGLNS(),
 
-        #DirectGTSPQuboSolver(),
+        DirectGTSPQuboSolver(),
         #ClusterDynProgSolver(),
 
         #QAOAGTSPSolver(),

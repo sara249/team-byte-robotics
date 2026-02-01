@@ -3,7 +3,7 @@
 iteration_limit: 1000
 group: "Experiments_scaling_preprocessing_trial0"
 useRealIBMQ: False
-justPlot : True
+justPlot : False
 preprocessing: True
 mergeExperimentResults : False
 
