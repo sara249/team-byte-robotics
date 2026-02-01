@@ -1,7 +1,7 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "Experiments_3_5_nodes_clustersubsampling_trial1"
+group: "Experiments_3_20_Nodes_cluster_subsampling"
 useRealIBMQ: False
 justPlot : False
 preprocessing: False
