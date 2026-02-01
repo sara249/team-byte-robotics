@@ -1,0 +1,4 @@
+instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour
+GEN_K8_N4096_seed7,4096,8,ClassicalSimulatedAnnealing,58843,13,4526.384615384615,True,,0.2525804042816162,0,"[3698, 511, 15, 1150, 1781, 2047, 2739, 3545]"
+GEN_K8_N4096_seed7,4096,8,ClassicalLocalSearch,59964,13,4612.615384615385,True,,0.8498148918151855,0,"[679, 1656, 2065, 2585, 3136, 3657, 49, 1023]"
+GEN_K8_N4096_seed7,4096,8,ClusterDynProgSolver,68298,13,5253.692307692308,True,,2.5199997425079346,9.167401314,"[-1, 3723, 3071, 2620, 518, 1023, 2047, 1542]"

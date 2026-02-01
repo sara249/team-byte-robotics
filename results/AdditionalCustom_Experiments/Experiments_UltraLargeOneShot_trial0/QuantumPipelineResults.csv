@@ -1,0 +1,2 @@
+instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour
+GEN_K8_N4096_seed7,4096,8,ClusterDynProgSolver,90623,53152,1.7049781757977123,True,,0.03880763053894043,10.609594822,"[4, 5, 6, 2, 3, 1, 0, 7]"

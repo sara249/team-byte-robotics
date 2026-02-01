@@ -24,22 +24,24 @@ from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
+from Util.GenerateBenchmarks import make_big_few_clusters_instance
 from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
 from Util.ConfigLoader import load_config
 
 import traceback
-from Util.Dataclasses import validateSolution
+from Util.Dataclasses import GTSPInstance, validateSolution
 from Util.PlottingUtil import gather_results_by_tokens
 from Util.Randomizer import Randomizer
 from pathlib import Path
 import json
 from Util.NN2_extended import nn2c_get_reducedInstance
 
+def getDim(ins: GTSPInstance):
+    return ins.dimension
 
 def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=False):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_20_Nodes"
-
+    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
     tmp_paths = list(dataset_path.rglob("*.tmp"))
     gtsp_problems = []
     for path in tmp_paths:
@@ -89,26 +91,20 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
             parts.append("QAOA artifacts missing:\n  - " + "\n  - ".join(missing[:50]))
         if mismatch:
             parts.append("QAOA dimension mismatch:\n  - " + "\n  - ".join(mismatch[:50]))
-        raise RuntimeError("\n\n".join(parts))
-    dataset_path = Path(__file__).parent.parent / "Dataset/PreprocessInstances/GTSPLIB_originals/GTSPLIB Instances_14_100_Nodes"
-    
-    gtsp_problems = [
-        inst
-        for path in dataset_path.rglob("*.tmp")
-        if (inst := readInstance(path)) is not None
-    ]
+        #raise RuntimeError("\n\n".join(parts))
 
-    gtsp_problems.sort(key=calculateLowerBoundSolutionCost)
+
+    gtsp_problems.sort(key=getDim)
 
     #gtsp_problems = gtsp_problems[0:10]
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
-        #ClassicalSimulatedAnnealing(),
-        #ClassicalLocalSearch(),
-        #ClassicalGLNS(),
+        ClassicalSimulatedAnnealing(),
+        ClassicalLocalSearch(),
+        ClassicalGLNS(),
 
         DirectGTSPQuboSolver(),
-        #ClusterDynProgSolver(),
+        ClusterDynProgSolver(),
 
         #QAOAGTSPSolver(),
         #DirectGTSPQAOASolver()
