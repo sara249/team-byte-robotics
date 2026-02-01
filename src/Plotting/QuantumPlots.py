@@ -15,22 +15,21 @@ sns.set_theme(style="whitegrid", context="paper", font_scale=1.2)
 SOLVER_ORDER = [
     "ClassicalSimulatedAnnealing",
     "ClassicalLocalSearch",
+    "ClassicalGLNS",
     "DirectGTSPQAOASolver",
     "ClusterDynProgSolver",
     "DirectGTSPQuboSolver",
-    #"Tommy_QAOA"
+    "QAOAGTSPSolver"
 ]
 
 COLOR_MAP = {
     "ClassicalSimulatedAnnealing": "#F8634A",
     "ClassicalLocalSearch": "#33C1F2",
+    "ClassicalGLNS": "#23A849",
     "DirectGTSPQAOASolver": "#DC4BDC",
     "ClusterDynProgSolver": "#FFB83D",
-    "DirectGTSPQuboSolver": "#23A849",
-    "QAOAGTSPSolver": "#87CEBF",
-    "ClassicalGLNS": "#23A849",
-    "Tommy_QAOA": "#87CEBF",
     "DirectGTSPQuboSolver": "#5D3FD3",
+    "QAOAGTSPSolver": "#87CEBF",
 }
 
 # ============================================================
