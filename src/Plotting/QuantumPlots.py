@@ -16,9 +16,9 @@ SOLVER_ORDER = {
     "ClassicalSimulatedAnnealing": "CSA",
     "ClassicalLocalSearch": "CLS",
     "ClassicalGLNS": "CGLNS",
-    "DirectGTSPQAOASolver": "HF-QAOA",
-    "ClusterDynProgSolver": "CO-TSP-DP",
     "DirectGTSPQuboSolver": "Q-GTSP",
+    "ClusterDynProgSolver": "CO-TSP-DP",
+    "DirectGTSPQAOASolver": "HF-QAOA",
     "QAOAGTSPSolver": "C-QAOA",
 }
 SOLVER_LABEL_ORDER = [SOLVER_ORDER[s] for s in SOLVER_ORDER]
@@ -140,7 +140,7 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
             zorder=5,
         )
 
-    fail_stack_counter = {}
+    '''fail_stack_counter = {}
     for solver in solvers:
         fail_idx = np.where(failed[solver])[0]
         if len(fail_idx) == 0:
@@ -170,7 +170,7 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
                 fontweight="bold",
                 verticalalignment="center",
                 zorder=25,
-            )
+            )'''
 
     ax.set_xlabel("Instance index (sorted by lower bound)")
     ax.set_ylabel("Cost / Lower Bound")
@@ -288,7 +288,7 @@ def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path, ou
         palette={SOLVER_ORDER[k]: v for k, v in COLOR_MAP.items()},
     )
 
-    ax.set_xlabel("Dimension (Integer)")
+    ax.set_xlabel("Dimension")
     ax.set_ylabel("Normalized Cost")
     ax.set_title("Normalized Cost by Dimension for Each Solver")
     plt.legend(title="Solver", bbox_to_anchor=(1.05, 1), loc='upper left')
@@ -365,9 +365,20 @@ def plot_scaling_behavior(csv_name, data_dir, output_name=None):
         marker="o",
     )
 
-    ax.xaxis.set_major_locator(MaxNLocator(nbins=10))
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     plt.xlabel("Problem Dimension")
     plt.ylabel("Mean Normalized Cost")
+    plt.xticks(rotation=45)
+
+    # Move legend outside to the right
+    ax.legend(
+        title="Solver",
+        bbox_to_anchor=(1.02, 1),  # slightly outside axes
+        loc='upper left',
+        borderaxespad=0,
+        frameon=True
+    )
+
     plt.tight_layout()
     plt.xticks(rotation=45)
 
