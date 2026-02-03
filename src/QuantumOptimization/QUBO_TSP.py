@@ -8,20 +8,7 @@ import numpy as np
 
 
 def build_tsp_qubo_alternative(D, lam):
-    """
-    QUBO for TSP with variables x_{i,j}:
-      x_{i,j} = 1 if city i is visited at position j
-
-    Objective:
-      Minimize tour length + penalties
-
-    Constraints:
-      - Each city appears exactly once
-      - Each position is occupied by exactly one city
-    """
     N = len(D)
-
-    # same style as GTSP: dense matrix
     QUBO = np.zeros((N * N, N * N), dtype=float)
 
     def idx(city, position):
@@ -29,9 +16,6 @@ def build_tsp_qubo_alternative(D, lam):
         # consistent with GTSP's idx(step, node) = step*N + node
         return position * N + city
 
-    # --------------------------------------------------
-    # Cost term: tour length
-    # --------------------------------------------------
     for j in range(N):
         jp = (j + 1) % N
         for u in range(N):
@@ -39,10 +23,6 @@ def build_tsp_qubo_alternative(D, lam):
                 if u != w:
                     QUBO[idx(u, j), idx(w, jp)] += D[u][w]
 
-    # --------------------------------------------------
-    # Constraint 1: each city exactly once
-    #   sum_j x_{i,j} = 1
-    # --------------------------------------------------
     for i in range(N):
         # linear terms
         for j in range(N):
@@ -54,10 +34,6 @@ def build_tsp_qubo_alternative(D, lam):
             b = idx(i, k)
             QUBO[min(a, b), max(a, b)] += 2 * lam
 
-    # --------------------------------------------------
-    # Constraint 2: each position exactly once
-    #   sum_i x_{i,j} = 1
-    # --------------------------------------------------
     for j in range(N):
         # linear terms
         for i in range(N):
@@ -76,25 +52,12 @@ def build_tsp_qubo_alternative(D, lam):
 import itertools
 
 def build_tsp_qubo(D, lam):
-    """
-    Same encoding as build_tsp_qubo_alternative():
-      - cost terms for transitions (including wrap-around)
-      - constraints via (sum - 1)^2 expansion
-        * linear: -lam
-        * quadratic: +2*lam using combinations (unordered pairs)
-    """
     N = len(D)
     Q = {}
-
     def v(i, j):
         return f"x_{i}_{j}"
-
     def add(a, b, val):
         Q[(a, b)] = Q.get((a, b), 0.0) + float(val)
-
-    # -----------------------------
-    # Cost term: tour length
-    # -----------------------------
     for j in range(N):
         jp = (j + 1) % N
         for u in range(N):
@@ -102,40 +65,22 @@ def build_tsp_qubo(D, lam):
                 if u == w:
                     continue
                 add(v(u, j), v(w, jp), D[u][w])
-
-    # -----------------------------
-    # Constraint 1: each city exactly once
-    #   sum_j x_{i,j} = 1
-    # -----------------------------
     for i in range(N):
-        # linear: -lam * x_{i,j}
+        # linear: 
         for j in range(N):
             add(v(i, j), v(i, j), -lam)
-
-        # quadratic: +2*lam * x_{i,j} x_{i,k} for j<k
+        # quadratic:
         for j, k in itertools.combinations(range(N), 2):
             add(v(i, j), v(i, k), 2 * lam)
-
-    # -----------------------------
-    # Constraint 2: each position exactly once
-    #   sum_i x_{i,j} = 1
-    # -----------------------------
     for j in range(N):
-        # linear: -lam * x_{i,j}
+        # linear: 
         for i in range(N):
             add(v(i, j), v(i, j), -lam)
-
-        # quadratic: +2*lam * x_{i,j} x_{k,j} for i<k
+        # quadratic: 
         for i, k in itertools.combinations(range(N), 2):
             add(v(i, j), v(k, j), 2 * lam)
 
     return Q
-
-
-
-
-
-
 
 
 ####### Test Instances
@@ -201,11 +146,11 @@ if __name__=="__main__":
     sampler = neal.SimulatedAnnealingSampler()
     sampleset_sa = sampler.sample(bqm, num_reads=1000)
     best_sa = sampleset_sa.first
-    tour_sa, cost_sa = decode_tour(best_sa.sample, D)
-    print("Simulated Annealing: ")
-    print("Tour (Reihenfolge der Städte):", tour_sa)
-    print("Kosten (inkl. Rückweg):", cost_sa)
-    print("Energy aus QUBO:", best_sa.energy)
+    # tour_sa, cost_sa = decode_tour(best_sa.sample, D)
+    # print("Simulated Annealing: ")
+    # print("Tour (Reihenfolge der Städte):", tour_sa)
+    # print("Kosten (inkl. Rückweg):", cost_sa)
+    # print("Energy aus QUBO:", best_sa.energy)
 
 
 
