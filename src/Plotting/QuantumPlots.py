@@ -36,9 +36,6 @@ COLOR_MAP = {
 def solver_label(solver: str) -> str:
     return SOLVER_ORDER.get(solver, solver)
 
-# ============================================================
-# COST PLOT
-# ============================================================
 def plot_normalized_costs(filename: str, location: Path, output_name = None):
     path = location / filename
     if not path.exists():
@@ -140,38 +137,6 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
             zorder=5,
         )
 
-    '''fail_stack_counter = {}
-    for solver in solvers:
-        fail_idx = np.where(failed[solver])[0]
-        if len(fail_idx) == 0:
-            continue
-
-        ax.scatter(
-            fail_idx,
-            np.full(len(fail_idx), fail_y),
-            marker="x",
-            s=80,
-            linewidths=2.2,
-            color="red",
-            zorder=20,
-        )
-
-        for xi in fail_idx:
-            k = fail_stack_counter.get(xi, 0)
-            fail_stack_counter[xi] = k + 1
-            y_text = fail_y + k * (y_max - y_min) * 0.02
-
-            ax.text(
-                xi + 0.15,
-                y_text,
-                tag(solver),
-                color="red",
-                fontsize=8,
-                fontweight="bold",
-                verticalalignment="center",
-                zorder=25,
-            )'''
-
     ax.set_xlabel("Instance index (sorted by lower bound)")
     ax.set_ylabel("Cost / Lower Bound")
     ax.set_title("GTSP Solver Comparison — Normalized Cost")
@@ -194,9 +159,7 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
     plt.savefig(os.path.join(folder_name, plot_filename), dpi=400)
     plt.close()
 
-# ============================================================
-# TIME PLOT (AVERAGED BAR PLOT)
-# ============================================================
+
 def plot_runtime(filename: str, location: Path, output_name = None):
     path = location / filename
     if not path.exists():
@@ -265,9 +228,7 @@ def plot_runtime(filename: str, location: Path, output_name = None):
     plt.savefig(os.path.join(folder_name, plot_filename), dpi=400)
     plt.close()
 
-# ============================================================
-# BOXPLOTS, FIGURES, AND OTHER PLOTS
-# ============================================================
+
 def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path, output_name=None):
     file_path = location / filename
     df = pd.read_csv(file_path)
@@ -370,10 +331,9 @@ def plot_scaling_behavior(csv_name, data_dir, output_name=None):
     plt.ylabel("Mean Normalized Cost")
     plt.xticks(rotation=45)
 
-    # Move legend outside to the right
     ax.legend(
         title="Solver",
-        bbox_to_anchor=(1.02, 1),  # slightly outside axes
+        bbox_to_anchor=(1.02, 1),
         loc='upper left',
         borderaxespad=0,
         frameon=True
