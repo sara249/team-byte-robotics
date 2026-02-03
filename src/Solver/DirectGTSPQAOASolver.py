@@ -16,14 +16,9 @@ class DirectGTSPQAOASolver(SolverInterface):
 
     def solve(self, instance, penalty, config):
 
-        
-        #start = time.time()
-
         group = config["group"]
 
-        #results_folder = Path(__file__).parent.parent / "results" / group
         results_folder = f"results/{group}"
-        #results_folder.mkdir(parents=True, exist_ok=True)
 
         useRealIBM = config["useRealIBMQ"]
 
@@ -38,8 +33,6 @@ class DirectGTSPQAOASolver(SolverInterface):
             shots=500
         )
 
-        #classical_time = time.time() - start
-        #quantum_time = 0
         classical_time = 0
         
         return gtsp_tour, gtsp_cost, classical_time, quantum_time
