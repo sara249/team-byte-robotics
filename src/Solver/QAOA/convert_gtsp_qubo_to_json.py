@@ -1,6 +1,8 @@
 import ast, json
 from pathlib import Path
 
+
+# set path to convert gtsp_qubo files to json files
 in_dir = Path("Dataset/Cluster_subsample_Instances/3_20_Nodes")     
 out_dir = Path("src/Solver/QAOA/Data_subsample_3_20/qubos_json")          
 out_dir.mkdir(parents=True, exist_ok=True)

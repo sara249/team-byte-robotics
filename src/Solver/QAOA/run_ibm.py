@@ -199,7 +199,6 @@ def run_energies_ibm_compiled(
     return out
 
 
-# Optional: keep a one-shot convenience wrapper (transpiles every time)
 def run_counts_ibm(
     circuit: QuantumCircuit,
     *,

@@ -26,7 +26,7 @@ from qiskit.circuit import Parameter
 from .qaoa_circuit import IsingModel, build_qaoa_p1_circuit
 
 from qiskit_aer import AerSimulator
-backend = AerSimulator(method="matrix_product_state")  # oder "mps"
+backend = AerSimulator(method="matrix_product_state")
 
 
 def run_counts_local(
@@ -46,9 +46,8 @@ def run_counts_local(
     n = bound.num_qubits
 
     try:
-        from qiskit_aer import AerSimulator  # type: ignore
+        from qiskit_aer import AerSimulator
 
-        # Für größere n: MPS statt Statevector
         method = "matrix_product_state" if n > 30 else "automatic"
         backend = AerSimulator(method=method)
 
@@ -56,7 +55,7 @@ def run_counts_local(
         result = backend.run(tqc, shots=int(shots)).result()
         return result.get_counts()
     
-        """from qiskit_aer import AerSimulator  # type: ignore
+        """from qiskit_aer import AerSimulator
 
         n = bound.num_qubits
         method = "matrix_product_state" if n > 30 else "automatic"
@@ -70,7 +69,6 @@ def run_counts_local(
         
 
     except ImportError:
-        # Aer nicht installiert: Statevector nur für kleine n praktikabel
         if n > 30:
             raise RuntimeError(
                 f"qiskit-aer not installed and n={n} too large for StatevectorSampler. "

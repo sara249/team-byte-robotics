@@ -8,7 +8,6 @@ service = QiskitRuntimeService(
 job = service.job("d5l82tl9j2ac739jgafg")
 
 print("Job status:", job.status())
-# Diese Infos sind je nach Client-Version unterschiedlich verfügbar:
 for attr in ["backend", "program_id", "creation_date", "tags"]:
     if hasattr(job, attr):
         try:

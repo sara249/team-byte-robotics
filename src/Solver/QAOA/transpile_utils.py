@@ -23,25 +23,19 @@ def extract_layout_mapping(qc) -> Optional[List[List[Any]]]:
         return None
 
     try:
-        # Qiskit Layout typically supports get_virtual_bits(): {Bit: physical_index}
         v2p = layout.get_virtual_bits()
         pairs: List[Tuple[Any, int]] = []
         for bit, phys in v2p.items():
             logical = getattr(bit, "index", str(bit))
             pairs.append((logical, int(phys)))
 
-        # sort by logical index if it is an int
         pairs.sort(key=lambda x: x[0] if isinstance(x[0], int) else 10**9)
         return [[p[0], p[1]] for p in pairs]
     except Exception:
-        # fallback: at least record something printable
         return [["layout_str", str(layout)]]
 
 
 def circuit_metrics(qc) -> Dict[str, Any]:
-    """
-    Backend-agnostic metrics of a (possibly transpiled) circuit.
-    """
     op_counts = _json_safe_op_counts(qc)
     twoq = sum(op_counts.get(g, 0) for g in _TWO_Q_GATES)
     swaps = op_counts.get("swap", 0)

@@ -67,7 +67,6 @@ def spsa_optimize_2d(
         ak = cfg.a / ((k + 1 + cfg.A) ** cfg.alpha)
         ck = cfg.c / ((k + 1) ** cfg.gamma)
 
-        # Bernoulli ±1 perturbations
         dg = 1.0 if rng.random() < 0.5 else -1.0
         db = 1.0 if rng.random() < 0.5 else -1.0
 
@@ -90,11 +89,9 @@ def spsa_optimize_2d(
         y_plus = eval_avg(g_plus, b_plus)
         y_minus = eval_avg(g_minus, b_minus)
 
-        # gradient estimate (delta^{-1} == delta for ±1)
         ghat_gamma = (y_plus - y_minus) / (2.0 * ck) * dg
         ghat_beta = (y_plus - y_minus) / (2.0 * ck) * db
 
-        # update
         g = g - ak * ghat_gamma
         b = b - ak * ghat_beta
 
