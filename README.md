@@ -187,7 +187,7 @@ The QAOA module provides a standalone optimizer (`grid` or `SPSA`) for **p=1**:
 
 ```bash
 export PYTHONPATH=src
-python -m Solver.QAOA.optimize_p1   --mode local   --optimizer grid   --ising-file src/Solver/QAOA/Data_subsample_3_5/ising_scaled/<instance>.ising.json   --shots 4000   --grid 11   --outdir results/qaoa_local/<instance>
+python -m Solver.QAOA.optimize_p1   --mode local   --optimizer grid   --ising-file src/Solver/QAOA/Data_subsample_3_5/ising_scaled/<instance>.ising.json   --shots 500   --grid 5   --outdir results/qaoa_local/<instance>
 ```
 
 ### 7.2 IBM SPSA + final sampling (example)
