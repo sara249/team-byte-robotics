@@ -86,7 +86,7 @@ def postprocess_counts_step_cluster(
     n_steps: int,
     clusters: Optional[Sequence[Sequence[int]]] = None,
     bit_order: str = "qiskit",
-    source_file: Optional[str] = None,   # <-- neu (Pfad zur .tmp)
+    source_file: Optional[str] = None,
 ) -> PostprocessResult:
     """Compute feasible rate and best feasible sample (by Ising energy)."""
     if n_nodes <= 0 or n_steps <= 0:

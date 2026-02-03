@@ -13,11 +13,6 @@ l = ants
 cluster
 """
 
-"""
-Von ChatGPT, weil Paper keine antowrt liefert
- α groß, β klein → Ameisen folgen stark den Pheromonen, werden schnell „blind“ und explorieren wenig.
- α klein, β groß → Ameisen folgen stark der Distanzheuristik (1/d), verhalten sich fast wie ein gieriger Algorithmus.
-"""
 
 instance = GTSPInstance(
     filepath="data/testinstances/TestInstance.gtsp",

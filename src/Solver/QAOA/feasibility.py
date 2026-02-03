@@ -10,7 +10,6 @@ from .decoding import bitstring_to_xvec, decode_step_node, normalize_count_key
 class FeasibilityReport:
     is_step_onehot: bool
     is_cluster_once: Optional[bool]
-    # Optional diagnostic details:
     step_violations: List[int]          # steps that violate one-hot
     cluster_violations: List[int]       # indices of clusters violating exactly-once (if clusters provided)
 

@@ -8,6 +8,6 @@ ising = IsingModel(
 )
 
 qc_x, gammas, betas = build_qaoa_circuit(ising, p=1, mixer="x", measure=False)
-latex_src = qc_x.draw(output="latex_source")  # Qiskit liefert qcircuit LaTeX
+latex_src = qc_x.draw(output="latex_source")
 with open("fig_qaoa_x.tex", "w") as f:
     f.write(latex_src)

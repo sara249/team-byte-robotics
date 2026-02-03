@@ -10,10 +10,6 @@ from typing import Dict, List, Tuple, Any
 from .qaoa_circuit import IsingModel
 
 
-# -----------------------
-# Energy / statistics
-# -----------------------
-
 def _bitstring_to_z(bitstring: str, n: int, reverse_bits: bool = True) -> List[int]:
     """
     Convert measured bitstring to z-values in {+1,-1}.
@@ -77,11 +73,6 @@ def energy_stats_from_counts(
         "best_energy": float(energies[best_b]),
     }
 
-
-# -----------------------
-# Circuit metrics (lightweight, backend-agnostic)
-# -----------------------
-
 _TWO_Q_GATES = {"cx", "ecr", "cz", "rzz", "iswap", "swap"}
 
 def circuit_metrics(qc) -> Dict[str, Any]:
@@ -100,10 +91,6 @@ def circuit_metrics(qc) -> Dict[str, Any]:
     }
 
 
-# -----------------------
-# JSON-safe serialization helpers
-# -----------------------
-
 def ising_to_jsonable(ising: IsingModel) -> Dict[str, Any]:
     """
     Convert IsingModel to JSON-safe dict (tuple keys are not allowed in JSON).
@@ -115,10 +102,6 @@ def ising_to_jsonable(ising: IsingModel) -> Dict[str, Any]:
         "offset": float(ising.offset),
     }
 
-
-# -----------------------
-# Result writing
-# -----------------------
 
 def save_grid_results(
     outdir: Path,
