@@ -12,26 +12,29 @@ from matplotlib.ticker import MaxNLocator
 
 sns.set_theme(style="whitegrid", context="paper", font_scale=1.2)
 
-SOLVER_ORDER = [
-    "ClassicalSimulatedAnnealing",
-    "ClassicalLocalSearch",
-    "DirectGTSPQAOASolver",
-    "ClusterDynProgSolver",
-    "DirectGTSPQuboSolver",
-    #"Tommy_QAOA"
-]
+SOLVER_ORDER = {
+    "ClassicalSimulatedAnnealing": "CSA",
+    "ClassicalLocalSearch": "CLS",
+    "ClassicalGLNS": "CGLNS",
+    "DirectGTSPQuboSolver": "Q-GTSP",
+    "ClusterDynProgSolver": "CO-TSP-DP",
+    "DirectGTSPQAOASolver": "HF-QAOA",
+    "QAOAGTSPSolver": "C-QAOA",
+}
+SOLVER_LABEL_ORDER = [SOLVER_ORDER[s] for s in SOLVER_ORDER]
 
 COLOR_MAP = {
     "ClassicalSimulatedAnnealing": "#F8634A",
     "ClassicalLocalSearch": "#33C1F2",
+    "ClassicalGLNS": "#23A849",
     "DirectGTSPQAOASolver": "#DC4BDC",
     "ClusterDynProgSolver": "#FFB83D",
-    "DirectGTSPQuboSolver": "#23A849",
-    "QAOAGTSPSolver": "#87CEBF",
-    "ClassicalGLNS": "#23A849",
-    "Tommy_QAOA": "#87CEBF",
     "DirectGTSPQuboSolver": "#5D3FD3",
+    "QAOAGTSPSolver": "#87CEBF",
 }
+
+def solver_label(solver: str) -> str:
+    return SOLVER_ORDER.get(solver, solver)
 
 # ============================================================
 # COST PLOT
@@ -132,12 +135,12 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
             markersize=6.5,
             markeredgecolor="black",
             markeredgewidth=0.8,
-            label=solver,
+            label=solver_label(solver),
             alpha=0.95,
             zorder=5,
         )
 
-    fail_stack_counter = {}
+    '''fail_stack_counter = {}
     for solver in solvers:
         fail_idx = np.where(failed[solver])[0]
         if len(fail_idx) == 0:
@@ -167,7 +170,7 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
                 fontweight="bold",
                 verticalalignment="center",
                 zorder=25,
-            )
+            )'''
 
     ax.set_xlabel("Instance index (sorted by lower bound)")
     ax.set_ylabel("Cost / Lower Bound")
@@ -188,7 +191,7 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
     folder_name = os.path.join(location, f"normalized_cost_vs_instance_index")
     os.makedirs(folder_name, exist_ok=True)
     plot_filename = f"fig7_normalized_costs" + (output_name if output_name else "") + ".png"
-    plt.savefig(os.path.join(folder_name, plot_filename), dpi=300)
+    plt.savefig(os.path.join(folder_name, plot_filename), dpi=400)
     plt.close()
 
 # ============================================================
@@ -241,7 +244,13 @@ def plot_runtime(filename: str, location: Path, output_name = None):
         alpha=1.0,
     )
 
-    plt.xticks(x, solvers, rotation=30, ha="right")
+    plt.xticks(
+    x,
+    [solver_label(s) for s in solvers],
+    rotation=30,
+    ha="right"
+    )
+
     plt.ylabel("Average runtime (seconds)")
     plt.title("GTSP Solver Comparison — Average Runtime")
     plt.grid(axis="y", alpha=0.3)
@@ -253,17 +262,20 @@ def plot_runtime(filename: str, location: Path, output_name = None):
     folder_name = os.path.join(location, f"time_plots")
     os.makedirs(folder_name, exist_ok=True)
     plot_filename = f"fig6total_runtime" + (output_name if output_name else "") + ".png"
-    plt.savefig(os.path.join(folder_name, plot_filename), dpi=300)
+    plt.savefig(os.path.join(folder_name, plot_filename), dpi=400)
     plt.close()
 
 # ============================================================
 # BOXPLOTS, FIGURES, AND OTHER PLOTS
 # ============================================================
-def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path, output_name = None):
+def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path, output_name=None):
     file_path = location / filename
     df = pd.read_csv(file_path)
     df = df.dropna(subset=['dimension', 'solver', 'normalized_cost'])
     df['dimension'] = df['dimension'].astype(int)
+
+    # Map solver names to display labels
+    df['solver_label'] = df['solver'].map(SOLVER_ORDER)
 
     sns.set_theme(style="whitegrid")
     plt.figure(figsize=(10, 6))
@@ -271,45 +283,51 @@ def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path, ou
         data=df,
         x='dimension',
         y='normalized_cost',
-        hue='solver',
-        palette=COLOR_MAP,
+        hue='solver_label', 
+        hue_order=SOLVER_LABEL_ORDER,
+        palette={SOLVER_ORDER[k]: v for k, v in COLOR_MAP.items()},
     )
 
-    ax.set_xlabel("Dimension (Integer)")
+    ax.set_xlabel("Dimension")
     ax.set_ylabel("Normalized Cost")
     ax.set_title("Normalized Cost by Dimension for Each Solver")
     plt.legend(title="Solver", bbox_to_anchor=(1.05, 1), loc='upper left')
     plt.tight_layout()
 
     os.makedirs(location, exist_ok=True)
-    #plt.savefig(location / "normalized_cost_by_dimension.svg", bbox_inches="tight")
-    folder_name = os.path.join(location, f"boxplots_normalized_cost_by_dimension")
+    folder_name = os.path.join(location, "boxplots_normalized_cost_by_dimension")
     os.makedirs(folder_name, exist_ok=True)
     plot_filename = f"fig5_normalized_cost_by_dimension" + (output_name if output_name else "") + ".png"
-    plt.savefig(os.path.join(folder_name, plot_filename), dpi=300)
+    plt.savefig(os.path.join(folder_name, plot_filename), dpi=400)
     plt.close()
 
-def plot_normalized_cost_boxplot(csv_name, data_dir, output_name = None):
+def plot_normalized_cost_boxplot(csv_name, data_dir, output_name=None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
+
+    df["solver_label"] = df["solver"].map(SOLVER_ORDER)
+
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
+    label_order = [SOLVER_ORDER[s] for s in solver_order]
 
     plt.figure(figsize=(6, 4))
     sns.boxplot(
         data=df,
-        x="solver",
+        x="solver_label", 
         y="normalized_cost",
-        hue="solver",
-        order=solver_order,
-        palette=COLOR_MAP,
-        legend=False
+        order=label_order,
+        palette={SOLVER_ORDER[k]: v for k, v in COLOR_MAP.items()},
+        hue="solver_label",
+        hue_order=SOLVER_LABEL_ORDER,
+        dodge=False,
+        showfliers=False 
     )
+
     sns.stripplot(
         data=df,
-        x="solver",
+        x="solver_label",
         y="normalized_cost",
-        hue="solver",
-        order=solver_order,
-        palette='dark:black',
+        order=label_order,
+        color="black",
         alpha=0.4,
         jitter=True
     )
@@ -318,71 +336,96 @@ def plot_normalized_cost_boxplot(csv_name, data_dir, output_name = None):
     plt.xlabel("")
     plt.xticks(rotation=45)
     plt.tight_layout()
-    #plt.savefig(os.path.join(data_dir, "fig1_normalized_cost_boxplot.svg"), format="svg")
-    folder_name = os.path.join(data_dir, f"normalized_cost")
+
+    folder_name = os.path.join(data_dir, "normalized_cost_box")
     os.makedirs(folder_name, exist_ok=True)
     filename = f"fig1_normalized_cost_boxplot" + (output_name if output_name else "") + ".png"
-    plt.savefig(os.path.join(folder_name, filename), dpi=300)
+    plt.savefig(os.path.join(folder_name, filename), dpi=400)
     plt.close()
 
-def plot_scaling_behavior(csv_name, data_dir, output_name = None):
+def plot_scaling_behavior(csv_name, data_dir, output_name=None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
+
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
+
+    df["solver_label"] = df["solver"].map(SOLVER_ORDER)
+
+    label_order = [SOLVER_ORDER[s] for s in solver_order]
+    label_palette = {SOLVER_ORDER[k]: v for k, v in COLOR_MAP.items()}
 
     plt.figure(figsize=(10, 4))
     ax = sns.lineplot(
         data=df,
         x="dimension",
         y="normalized_cost",
-        hue="solver",
-        hue_order=solver_order,
-        palette=COLOR_MAP,
+        hue="solver_label",
+        hue_order=SOLVER_LABEL_ORDER,
+        palette=label_palette,
         errorbar="sd",
-        marker="o"
+        marker="o",
     )
 
-    ax.xaxis.set_major_locator(MaxNLocator(nbins=10))
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     plt.xlabel("Problem Dimension")
     plt.ylabel("Mean Normalized Cost")
+    plt.xticks(rotation=45)
+
+    # Move legend outside to the right
+    ax.legend(
+        title="Solver",
+        bbox_to_anchor=(1.02, 1),  # slightly outside axes
+        loc='upper left',
+        borderaxespad=0,
+        frameon=True
+    )
+
     plt.tight_layout()
     plt.xticks(rotation=45)
-    #plt.savefig(os.path.join(data_dir, f"fig2_dimension_vs_normalized_cost{output_name}.svg"), format="svg")
-    folder_name = os.path.join(data_dir, f"scaling_behavior")
+
+    folder_name = os.path.join(data_dir, "scaling_behavior")
     os.makedirs(folder_name, exist_ok=True)
     filename = f"fig2_dimension_vs_normalized_cost" + (output_name if output_name else "") + ".png"
-    plt.savefig(os.path.join(folder_name, filename), dpi=300)
+    plt.savefig(os.path.join(folder_name, filename), dpi=400)
     plt.close()
 
 def plot_classical_vs_quantum_time(csv_name, data_dir, output_name = None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
-    df_long = df.melt(
-        id_vars=['solver'], 
-        value_vars=['classical_time', 'quantum_time'], 
-        var_name='time_type', 
-        value_name='time'
-    )
-    df_long = df_long[df_long['time'] != 0]
 
-    plt.figure(figsize=(10,6))
+    df_long = df.melt(
+        id_vars=["solver"],
+        value_vars=["classical_time", "quantum_time"],
+        var_name="time_type",
+        value_name="time",
+    )
+    df_long = df_long[df_long["time"] != 0]
+
+    df_long["solver_label"] = df_long["solver"].map(SOLVER_ORDER)
+
+    plt.figure(figsize=(10, 6))
     sns.barplot(
         data=df_long,
-        x='solver',
-        y='time',
-        hue = 'solver',
-        errorbar='sd',
-        palette=COLOR_MAP
+        x="solver_label",
+        y="time",
+        hue="solver_label", 
+        hue_order=SOLVER_LABEL_ORDER,
+        errorbar="sd",
+        palette={
+            SOLVER_ORDER[k]: v for k, v in COLOR_MAP.items()
+        },
     )
 
-    plt.yscale('log')
+    plt.yscale("log")
     plt.ylabel("Time (s)")
+    plt.xlabel("")
     plt.title("Solver Times (Classical vs Quantum)")
     plt.xticks(rotation=45)
     plt.tight_layout()
+
     #plt.savefig(os.path.join(data_dir, "fig3_classical_vs_quantum_time.svg"), format="svg")
     folder_name = os.path.join(data_dir, f"time_plots")
     os.makedirs(folder_name, exist_ok=True)
     filename = f"fig3_classical_vs_quantum_time" + (output_name if output_name else "") + ".png"
-    plt.savefig(os.path.join(folder_name, filename), dpi=300)
+    plt.savefig(os.path.join(folder_name, filename), dpi=400)
     plt.close()
 
 def plot_normalized_cost_bar_chart(csv_name, data_dir, output_name = None):
@@ -395,10 +438,12 @@ def plot_normalized_cost_bar_chart(csv_name, data_dir, output_name = None):
         .reindex(solver_order)
         .reset_index()
     )
+    stats["solver_label"] = stats["solver"].map(SOLVER_ORDER)
+
 
     plt.figure(figsize=(6, 4))
     plt.bar(
-        stats["solver"],
+        stats["solver_label"],
         stats["mean"],
         yerr=stats["std"],
         capsize=5,
@@ -415,5 +460,5 @@ def plot_normalized_cost_bar_chart(csv_name, data_dir, output_name = None):
     folder_name = os.path.join(data_dir, f"bar_mean_normalized_cost")
     os.makedirs(folder_name, exist_ok=True)
     filename = f"fig4_bar_mean_normalized_cost" + (output_name if output_name else "") + ".png"
-    plt.savefig(os.path.join(folder_name, filename), dpi=300)
+    plt.savefig(os.path.join(folder_name, filename), dpi=400)
     plt.close()

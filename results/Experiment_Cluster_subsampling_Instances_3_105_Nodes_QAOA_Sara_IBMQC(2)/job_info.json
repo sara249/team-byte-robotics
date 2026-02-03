@@ -1,0 +1,122 @@
+{
+    "4ulysses16.tsp_nodes_10": {
+        "job_id": "d60do21mvbjc73adg2vg",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 13
+    },
+    "4ulysses16.tsp_nodes_12": {
+        "job_id": "d60doahmvbjc73adg39g",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 4
+    },
+    "6fri26_nodes_15": {
+        "job_id": "d60dofpmvbjc73adg3eg",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 7
+    },
+    "4ulysses16.tsp_nodes_16": {
+        "job_id": "d60dop9mvbjc73adg3r0",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 8
+    },
+    "6fri26_nodes_17": {
+        "job_id": "d60dp6hmvbjc73adg4e0",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 6
+    },
+    "6fri26_nodes_25": {
+        "job_id": "d60dpd9mvbjc73adg4ng",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 4
+    },
+    "6fri26_nodes_26": {
+        "job_id": "d60dpkqbju6s73bcsq80",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 11
+    },
+    "14ft70_nodes_38": {
+        "job_id": "d60dqa1mvbjc73adg5m0",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 9
+    },
+    "14ft70_nodes_40": {
+        "job_id": "d60drdabju6s73bcss5g",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 14
+    },
+    "14ft70_nodes_42": {
+        "job_id": "d60dsd3uf71s73cjm48g",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 6
+    },
+    "20kroD100_nodes_44": {
+        "job_id": "d60dt9pmvbjc73adg900",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 5
+    },
+    "14ft70_nodes_45": {
+        "job_id": "d60du32bju6s73bcsv1g",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 6
+    },
+    "20kroB100_nodes_53": {
+        "job_id": "d60dv1ibju6s73bct010",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 5
+    },
+    "20kroD100_nodes_54": {
+        "job_id": "d60dvdqbju6s73bct0fg",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 5
+    },
+    "14ft70_nodes_56": {
+        "job_id": "d60ectabju6s73bcteu0",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 7
+    },
+    "20kroD100_nodes_61": {
+        "job_id": "d60eembuf71s73cjmn70",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 5
+    },
+    "20kroB100_nodes_62": {
+        "job_id": "d60eferuf71s73cjmo20",
+        "backend_name": "<IBMBackend('ibm_boston')>",
+        "status": "DONE",
+        "quantum_seconds": 5
+    },
+    "14ft70_nodes_65": {
+        "job_id": "d60es1juf71s73cjn4pg",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 9
+    },
+    "20kroB100_nodes_66": {
+        "job_id": "d60etsabju6s73bcu050",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 5
+    },
+    "20kroD100_nodes_69": {
+        "job_id": "d60euo2bju6s73bcu14g",
+        "backend_name": "<IBMBackend('ibm_pittsburgh')>",
+        "status": "DONE",
+        "quantum_seconds": 7
+    }
+}
