@@ -1,5 +1,13 @@
 """
-qubo_parser.py
+mkdir -p src/Solver/QAOA/Data/isings
+
+for f in src/Solver/QAOA/Data/qubos_json/*.json; do
+  base=$(basename "$f" .json)
+  PYTHONPATH=src python3 -m Solver.QAOA.qubo_parser \
+    --qubo-file "$f" \
+    --out "src/Solver/QAOA/Data/isings/${base}.ising.json"
+done
+
 
 Purpose
 -------
@@ -183,7 +191,6 @@ def load_qubo_artifact(path: Union[str, Path]) -> Tuple[int, List[Tuple[int, flo
                     quadratic.append((i, j, v))
             return n, linear, quadratic
 
-        # Optional: dimod serialization (best-effort)
         if isinstance(data, dict) and data.get("type") in {"BinaryQuadraticModel", "bqm"}:
             try:
                 import dimod  # type: ignore

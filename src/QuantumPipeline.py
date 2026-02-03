@@ -41,7 +41,7 @@ def getDim(ins: GTSPInstance):
 
 def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=False):
     config = load_config()
-    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+    dataset_path = Path(__file__).parent.parent / "Dataset/Cluster_subsample_Instances/3_20_Nodes"
     tmp_paths = list(dataset_path.rglob("*.tmp"))
     gtsp_problems = []
     for path in tmp_paths:

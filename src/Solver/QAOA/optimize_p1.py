@@ -28,9 +28,6 @@ from .optimizers import SPSAConfig, spsa_optimize_2d_batched
 from .postprocess import postprocess_counts_step_cluster
 
 
-# -----------------------------
-# Model loading (Ising JSON)
-# -----------------------------
 def load_ising_json(path: Path) -> IsingModel:
     """
     Expected JSON format:
@@ -57,9 +54,6 @@ def load_ising_json(path: Path) -> IsingModel:
     return IsingModel(n=n, h=h, J=J, offset=offset)
 
 
-# -----------------------------
-# Utilities
-# -----------------------------
 def make_grid(num: int, lo: float, hi: float) -> List[float]:
     if num < 2:
         return [float(lo)]
@@ -81,9 +75,6 @@ def _batched(points: List[Tuple[float, float]], batch_size: int) -> List[List[Tu
     return [points[i : i + batch_size] for i in range(0, len(points), batch_size)]
 
 
-# -----------------------------
-# Grid search (energy objective)
-# -----------------------------
 def grid_search_energy(
     objective_batch: Callable[[List[Tuple[float, float]]], List[float]],
     gammas: List[float],
@@ -110,9 +101,6 @@ def grid_search_energy(
     return best, rows
 
 
-# -----------------------------
-# Main
-# -----------------------------
 def main() -> None:
     ap = argparse.ArgumentParser(description="QAOA p=1 optimizer (grid or SPSA) in local or IBM mode.")
     ap.add_argument("--mode", choices=["local", "ibm"], default="local")
@@ -184,14 +172,11 @@ def main() -> None:
 
     ising = load_ising_json(Path(args.ising_file))
 
-    # Optional problem meta (clusters, encoding_type, etc.)
     problem_meta: Dict[str, Any] = {}
     if args.problem_meta is not None:
         problem_meta = json.loads(Path(args.problem_meta).read_text(encoding="utf-8"))
 
-    # -----------------------------
-    # Mixer / constraints
-    # -----------------------------
+
     constraints: Optional[OneHotConstraints] = None
     if args.mixer == "xy_step":
         if args.n_nodes is None or args.n_steps is None:
@@ -222,9 +207,6 @@ def main() -> None:
         xy_topology="ring",
     )
 
-    # -----------------------------
-    # Objective functions
-    # -----------------------------
     meta_extra: Dict[str, Any] = {}
 
     if args.mode == "ibm":
@@ -300,9 +282,6 @@ def main() -> None:
                 shots=int(args.shots),
             )
 
-    # -----------------------------
-    # Run optimizer
-    # -----------------------------
     gammas = make_grid(int(args.grid), float(args.gamma_min), float(args.gamma_max))
     betas = make_grid(int(args.grid), float(args.beta_min), float(args.beta_max))
 
@@ -384,9 +363,6 @@ def main() -> None:
                     }
                 )
 
-    # -----------------------------
-    # Final sampling + stats + postprocess
-    # -----------------------------
     counts = final_counts(best_params["gamma"], best_params["beta"])
     final_stats = energy_stats_from_counts(ising, counts)
 
