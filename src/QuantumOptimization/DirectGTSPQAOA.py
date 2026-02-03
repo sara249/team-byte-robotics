@@ -24,24 +24,14 @@ from Util.ConfigLoader import load_config
 from QuantumOptimization.IBMQuantumBackend import get_backend
 
 
-# ============================================================
-# HARDWARE-FEASIBLE GTSP QUBO HAMILTONIAN
-# ============================================================
-def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
-    """
-    One qubit per node.
-    Enforces exactly one node per GTSP cluster.
-    Approximates tour cost using pairwise distances.
-    """
 
-    # >>> HARDWARE CHANGE <<<
+def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
+
     N = len(distance_matrix)
     num_qubits = N
     pauli_terms = []
 
-    # ------------------------------------------------------------
-    # Approximate cost term
-    # ------------------------------------------------------------
+
     for i in range(N):
         for j in range(i + 1, N):
             weight = distance_matrix[i][j]
@@ -49,9 +39,7 @@ def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
                 continue
             pauli_terms.append(("ZZ", [i, j], weight / 4))
 
-    # ------------------------------------------------------------
-    # Cluster constraints (exactly one node per cluster)
-    # ------------------------------------------------------------
+   
     for cluster in gtsp_sets:
         for i in cluster:
             pauli_terms.append(("Z", [i], -penalty))
@@ -64,27 +52,18 @@ def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
     return H, num_qubits
 
 
-# ============================================================
-# Decode bitstring → GTSP solution
-# ============================================================
+
 def bitstring_to_gtsp_solution(bitlist, gtsp_sets):
-    """
-    Decode a bitstring into a GTSP solution.
-    - If a cluster has multiple selected nodes, pick the first (or highest-weight) one.
-    - If a cluster has no selected node, pick a default node (e.g., the first node).
-    """
+
     selected = [i for i, b in enumerate(bitlist) if b == 1]
 
     solution = []
     for cluster in gtsp_sets:
-        # Nodes in this cluster that are selected
         chosen = [i for i in cluster if i in selected]
 
         if len(chosen) == 0:
-            # No node selected → pick first node in cluster
             solution.append(cluster[0])
         else:
-            # Multiple nodes selected → pick the first one
             solution.append(chosen[0])
 
     return solution
@@ -99,8 +78,6 @@ objective_func_vals = []
 
 
 def cost_func_estimator(params, ansatz, hamiltonian, estimator):
-    # transform the observable defined on virtual qubits to
-    # an observable defined on all physical qubits
     isa_hamiltonian = hamiltonian.apply_layout(ansatz.layout)
  
     pub = (ansatz, isa_hamiltonian, params)
@@ -121,21 +98,15 @@ def save_json_by_key(
     encoder=None,
     indent=4,
 ):
-    """
-    Save data to a JSON file under a given key.
-    If the file exists, it appends/updates; otherwise, it creates it.
-    """
 
     os.makedirs(os.path.dirname(file_path), exist_ok=True)
 
-    # Load existing data
     if os.path.exists(file_path):
         with open(file_path, "r") as f:
             data = json.load(f)
     else:
         data = {}
 
-    # Add or update entry
     data[str(key)] = new_data
 
     # Write back to file
@@ -146,9 +117,6 @@ def save_json_by_key(
             json.dump(data, f, indent=indent)
 
 
-# ============================================================
-# Main QAOA routine (SIMULATOR + HARDWARE SAFE)
-# ============================================================
 def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=256):
 
     instance_key = instance.name
@@ -175,11 +143,7 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
         bbox_inches="tight"
     )
 
-    
-    backend = get_backend(use_real_ibm)
 
-    # Create pass manager for transpilation
-    pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
     
     candidate_circuit = pm.run(circuit)
     fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
@@ -193,20 +157,16 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
 
     plt.close(fig)
 
-    #initial_gamma = np.pi
-    #initial_beta = np.pi / 2
-    #init_params = [initial_beta, initial_gamma]
-    
-    #TODO Ask Jonas: What is T?
     T = 7.5
     initial_beta = [-(1 - i / reps) * T / reps for i in range(reps)]
     initial_gamma = [(i / reps) * T / reps for i in range(reps)]
     init_params = np.concatenate([initial_beta, initial_gamma])
 
+    backend = get_backend(use_real_ibm)
+
+    pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
+
     if use_real_ibm:
-        # -------- IBM Quantum Runtime --------
-        #service = QiskitRuntimeService()
-        #backend = service.least_busy(operational=True, simulator=False, min_num_qubits=127)
         sim_backend = AerSimulator()
         estimator = Estimator(sim_backend)
         pass
@@ -219,7 +179,6 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
 
     estimator.options.default_shots = 1000
  
-    # Set simple error suppression/mitigation options
     estimator.options.dynamical_decoupling.enable = True
     estimator.options.dynamical_decoupling.sequence_type = "XY4"
     estimator.options.twirling.enable_gates = True
@@ -232,7 +191,6 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
         method="COBYLA",
         tol=1e-2,
     )
-    #print(result)
 
     optimized_circuit = candidate_circuit.assign_parameters(result.x)
     fig = optimized_circuit.draw("mpl", fold=False, idle_wires=False)
@@ -245,11 +203,9 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     )
     plt.close(fig)
 
-    #Run Quantum Sampler
     sampler = Sampler(mode=backend)
     sampler.options.default_shots = 10000
     
-    # Set simple error suppression/mitigation options
     sampler.options.dynamical_decoupling.enable = True
     sampler.options.dynamical_decoupling.sequence_type = "XY4"
     sampler.options.twirling.enable_gates = True
@@ -261,12 +217,10 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     counts_int = job.result()[0].data.meas.get_int_counts()
     counts_bin = job.result()[0].data.meas.get_counts()
 
-    #Get run time in seconds
     metrics = job.metrics()
     quantum_seconds = metrics["usage"]["quantum_seconds"]
 
 
-    # Save job result
     save_json_by_key(
         file_path=f"{results_folder}/job_result.json",
         key=instance_key,
@@ -274,7 +228,6 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
         encoder=RuntimeEncoder,
     )
 
-    # Save job info
     if use_real_ibm:
         job_info = {
             "job_id": job.job_id(),
@@ -299,7 +252,6 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     shots = sum(counts_int.values())
     final_distribution_int = {key: val / shots for key, val in counts_int.items()}
     final_distribution_bin = {key: val / shots for key, val in counts_bin.items()}
-    #print(final_distribution_int)
 
     keys = list(final_distribution_int.keys())
     values = list(final_distribution_int.values())
@@ -309,7 +261,6 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     
     print("Result bitstring:", most_likely_bitstring)
 
-    #Bitstring Probabilities visualization
     matplotlib.rcParams.update({"font.size": 10})
     final_bits = final_distribution_bin
     values = np.abs(list(final_bits.values()))
@@ -339,15 +290,11 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
 
     plt.close(fig)
 
-    #My functions
     solution = bitstring_to_gtsp_solution(most_likely_bitstring, instance.gtsp_set_section)
     cost = calculateSolutionCost(solution, instance)
     return solution, cost, quantum_seconds
 
 
-# ============================================================
-# Entry point
-# ============================================================
 if __name__ == "__main__":
 
     instance = GTSPInstance(
@@ -378,9 +325,7 @@ if __name__ == "__main__":
     
     group = config["group"]
     
-    #results_folder = Path(__file__).parent.parent / "results" / group
     results_folder = f"results/{group}"
-    #results_folder.mkdir(parents=True, exist_ok=True)
 
     useRealIBM = config["useRealIBMQ"]
 
