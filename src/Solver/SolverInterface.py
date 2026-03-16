@@ -86,7 +86,7 @@ class SolverInterface(ABC):
 
 
         if not luna_has_samples(solution):
-            print("No valid samples returned (job failed / timed out / invalid model).")
+            print("No valid samples returned.")
 
         if solution is None:
             raise ValueError(solve_job.error_message)
@@ -97,11 +97,12 @@ class SolverInterface(ABC):
 def luna_has_samples(solution) -> bool:
     if solution is None:
         return False
-    samples = getattr(solution, "samples", None)
+
+    samples = getattr(solution, "samples", None) # solution objkt must have samples otherwise useless
     if samples is None:
         return False
+
     try:
         return len(samples) > 0
     except TypeError:
-        # samples exists but isn't a sized container
         return True

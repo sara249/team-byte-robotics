@@ -36,11 +36,6 @@ class NoonBeanTSPSolver(SolverInterface):
 
     @staticmethod
     def decode_tour(solution, instance):
-        """
-        Decodes your GTSP encoding from build_gtsp_qubo():
-          idx(step, node) = step * N + node
-        Returns: tour (list of node indices, length K)
-        """
         N = instance.dimension
 
         bits = [int(b) for b in solution.sample]  # length N*K
@@ -73,16 +68,8 @@ class NoonBeanTSPSolver(SolverInterface):
 
     @staticmethod
     def build_noonbean_weightmatrix(instance):
-        """
-        Transforms a GTSP instance into a noonbean weight matrix (relaxing cluster edges etc.)
-        Computes the
-        :param instance:
-        :return:
-        """
         transformed_cost_matrix = transform_instance(instance)
         number_of_nodes = instance.dimension
-
-        # Start with everything forbidden
         weight_matrix = np.full(
             (number_of_nodes, number_of_nodes),
             SolverInterface.INF,
@@ -93,7 +80,7 @@ class NoonBeanTSPSolver(SolverInterface):
             for v in range(number_of_nodes):
 
                 edge_cost = transformed_cost_matrix[u][v]
-                if 0 < edge_cost < SolverInterface.INF: # TODO: Check why zero edges need to be "punished" here. QUBO formulation should prevent this but doesnt!
+                if 0 < edge_cost < SolverInterface.INF:
                     weight_matrix[u, v] = edge_cost
                 else :
                     weight_matrix[u, v] = SolverInterface.INF

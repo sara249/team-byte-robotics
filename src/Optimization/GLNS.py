@@ -63,11 +63,6 @@ def gLargeNeighborhoodSearch (instance: GTSPInstance, config, wandb_run) -> tupl
     return cost, tour
 
 def gLargeNeighborhoodSearch_simple(instance: GTSPInstance) -> tuple[int, list]:
-    """
-    Minimal GLNS wrapper.
-    Calls GLNS_dev.solver and returns (cost, tour).
-    No logging, no config, no side effects.
-    """
     instance_path = str(Path(instance.filepath).resolve())
     current_seed = Randomizer.getSeed()
 
@@ -87,6 +82,6 @@ def gLargeNeighborhoodSearch_simple(instance: GTSPInstance) -> tuple[int, list]:
             logs.append(log_tuple)
             last_log = log_tuple
 
-    tour = [int(node -1) for node in tour]
+    tour = [int(node - 1) for node in tour]
 
     return cost, tour

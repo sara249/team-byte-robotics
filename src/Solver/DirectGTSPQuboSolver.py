@@ -1,18 +1,9 @@
 import sys
 import time
-
-from dimod import SimulatedAnnealingSampler
-from luna_quantum import LunaSolve
-import numpy as np
-import dimod
-from dwave.samplers import TabuSampler
-
 from QuantumOptimization.GTSPQuboMatrix import build_gtsp_qubo
 from Util.Dataclasses import calculateSolutionCost, validateSolution
-from Util.Randomizer import Randomizer
 from .SolverInterface import SolverInterface
-from luna_quantum.algorithms import QBSolvLikeQpu
-from luna_quantum.algorithms import QuantumAnnealing
+
 class DirectGTSPQuboSolver(SolverInterface):
 
     def solve(self, instance, penalty, config):
@@ -33,7 +24,7 @@ class DirectGTSPQuboSolver(SolverInterface):
                 if cost < bestCost:
                     bestCost = cost
                     bestSolution = tour
-            except Exception as e:
+            except Exception:
                 continue
 
 
@@ -47,11 +38,6 @@ class DirectGTSPQuboSolver(SolverInterface):
 
     @staticmethod
     def decode_tour(solution, instance):
-        """
-        Decodes your GTSP encoding from build_gtsp_qubo():
-          idx(step, node) = step * N + node
-        Returns: tour (list of node indices, length K)
-        """
         N = instance.dimension
         K = instance.gtsp_sets
 

@@ -13,7 +13,6 @@ def build_tsp_qubo_alternative(D, lam):
 
     def idx(city, position):
         # row-major flattening: (position block) then city
-        # consistent with GTSP's idx(step, node) = step*N + node
         return position * N + city
 
     for j in range(N):

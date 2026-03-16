@@ -47,7 +47,7 @@ def build_gtsp_qubo(instance: GTSPInstance):
     # Constraint 2: Each cluster must be visited exactly once in the solution
     for currentStepInSolution in range(K):
         for nextStepInSolution in range(currentStepInSolution + 1, K):
-            for cluster in clusters: # Nodes in the clusters are indexed starting with 0 in GTSPinstances. Therefore they directly map on the QUBO indexes.
+            for cluster in clusters: # Nodes in the clusters are indexed starting with 0 in GTSPinstances. Terefore they directly map on the QUBO indexes.
                 for u in cluster:
                     for v in cluster:
                         QUBO[idx(currentStepInSolution, u), idx(nextStepInSolution, v)] += PenaltyFactor

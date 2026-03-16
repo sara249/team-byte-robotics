@@ -1,26 +1,13 @@
 import sys
 import time
-from typing import List
-
-import dimod
-from dimod import SimulatedAnnealingSampler
-from dwave.samplers import TabuSampler
 import numpy as np
 
 from QuantumOptimization.QUBO_TSP import build_tsp_qubo_alternative
-from Util.Dataclasses import GTSPInstance, calculateSolutionCost
-from Util.Randomizer import Randomizer
-from .DirectGTSPQuboSolver import DirectGTSPQuboSolver
-from .NoonBeanTSPSolver import NoonBeanTSPSolver
+from Util.Dataclasses import calculateSolutionCost
 from .SolverInterface import SolverInterface
 
 
 class ClusterDynProgSolver(SolverInterface):
-    """
-    QUBO on cluster-level TSP matrix W -> decode cluster order -> DP to choose nodes.
-
-    Returns a GTSP tour (nodes) and true GTSP cost.
-    """
 
     def solve(self, instance, penalty, config):
         # Solve cluster-order via TSP-QUBO
@@ -87,11 +74,6 @@ class ClusterDynProgSolver(SolverInterface):
 
     @staticmethod
     def decode_tour(solution, num_nodes):
-        """
-        Decodes your GTSP encoding from build_gtsp_qubo():
-          idx(step, node) = step * N + node
-        Returns: tour (list of node indices, length K)
-        """
         N = num_nodes
 
         bits = [int(b) for b in solution]  # length N*K
@@ -107,14 +89,6 @@ class ClusterDynProgSolver(SolverInterface):
 
     @staticmethod
     def build_cluster_tsp_qubo(instance, penalty):
-        """
-        Uses your existing TSP-QUBO encoding implicitly via the interface decoder format.
-        Since decode_tour assumes variables x_i_j, you must build QUBO using that encoding.
-
-        If you already expose build_tsp_qubo_alternative somewhere and prefer using it directly,
-        replace this function by importing it and returning build_tsp_qubo_alternative(W, penalty).
-
-        """
         D = instance.edge_weights
         clusters = instance.gtsp_set_section
         K = instance.gtsp_sets
