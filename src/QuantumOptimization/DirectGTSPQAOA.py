@@ -52,8 +52,8 @@ def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
     return H, num_qubits
 
 
-
-def bitstring_to_gtsp_solution(bitlist, gtsp_sets):
+#With Repair Heuristic
+def bitstring_to_valid_gtsp_solution(bitlist, gtsp_sets):
 
     selected = [i for i, b in enumerate(bitlist) if b == 1]
 
@@ -67,6 +67,13 @@ def bitstring_to_gtsp_solution(bitlist, gtsp_sets):
             solution.append(chosen[0])
 
     return solution
+
+#No Repair Heuristic
+def bitstring_to_outputed_solution(bitlist):
+
+    selected_nodes = [i for i, b in enumerate(bitlist) if b == 1]
+
+    return selected_nodes
 
 
 def to_bitstring(integer, num_bits):
@@ -290,7 +297,8 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
 
     plt.close(fig)
 
-    solution = bitstring_to_gtsp_solution(most_likely_bitstring, instance.gtsp_set_section)
+    solution = bitstring_to_outputed_solution(most_likely_bitstring, instance.gtsp_set_section)
+    #solution = bitstring_to_valid_gtsp_solution(most_likely_bitstring, instance.gtsp_set_section)
     cost = calculateSolutionCost(solution, instance)
     return solution, cost, quantum_seconds
 

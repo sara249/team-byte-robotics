@@ -16,7 +16,7 @@ from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_norm
 #from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Solver.QAOAGTSPSolver import QAOAGTSPSolver
 from Plotting.QuantumPlots import plot_normalized_costs, plot_runtime, plot_normalized_costs_by_dimension_boxplot, plot_normalized_cost_bar_chart, plot_classical_vs_quantum_time, plot_scaling_behavior, plot_normalized_cost_boxplot
-from Solver.ClassicalGLNS import ClassicalGLNS
+#from Solver.ClassicalGLNS import ClassicalGLNS
 from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
@@ -100,13 +100,11 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
     #gtsp_problems = [ins for ins in gtsp_problems if ins.dimension < 20]
     solvers = [
         ClassicalSimulatedAnnealing(),
-        ClassicalLocalSearch(),
-        ClassicalGLNS(),
-
-        DirectGTSPQuboSolver(),
-        ClusterDynProgSolver(),
-
-        #QAOAGTSPSolver(),
+        #ClassicalLocalSearch(),
+        #ClassicalGLNS(),
+        #DirectGTSPQuboSolver(),
+        #ClusterDynProgSolver(),
+        QAOAGTSPSolver(),
         #DirectGTSPQAOASolver()
     ]
 

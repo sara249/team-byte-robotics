@@ -18,12 +18,7 @@ def gather_results_by_tokens(
     filename_prefix="merged",
     merged_plots_dir = "MERGED_PLOTS"
 ):
-    """
-    method_tokens: list[str]
-        e.g. ['preprocess'] or ['cluster', 'subsampling']
-    param_token: str
-        e.g. '3_5'
-    """
+
     if not method_tokens or not param_token:
         raise ValueError("method_tokens and param_token must be provided")
 

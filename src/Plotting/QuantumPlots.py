@@ -327,6 +327,8 @@ def plot_scaling_behavior(csv_name, data_dir, output_name=None):
     )
 
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+    #ax.set_xlim(0, 300)
+    #ax.set_yscale("log")
     plt.xlabel("Problem Dimension")
     plt.ylabel("Mean Normalized Cost")
     plt.xticks(rotation=45)
@@ -348,7 +350,8 @@ def plot_scaling_behavior(csv_name, data_dir, output_name=None):
     plt.savefig(os.path.join(folder_name, filename), dpi=400)
     plt.close()
 
-def plot_classical_vs_quantum_time(csv_name, data_dir, output_name = None):
+def plot_classical_vs_quantum_time(csv_name, data_dir, output_name=None):
+
     df = pd.read_csv(os.path.join(data_dir, csv_name))
 
     df_long = df.melt(
@@ -357,7 +360,7 @@ def plot_classical_vs_quantum_time(csv_name, data_dir, output_name = None):
         var_name="time_type",
         value_name="time",
     )
-    df_long = df_long[df_long["time"] != 0]
+    df_long = df_long[df_long["time"] > 0]
 
     df_long["solver_label"] = df_long["solver"].map(SOLVER_ORDER)
 
@@ -366,12 +369,9 @@ def plot_classical_vs_quantum_time(csv_name, data_dir, output_name = None):
         data=df_long,
         x="solver_label",
         y="time",
-        hue="solver_label", 
-        hue_order=SOLVER_LABEL_ORDER,
+        order=SOLVER_LABEL_ORDER,
         errorbar="sd",
-        palette={
-            SOLVER_ORDER[k]: v for k, v in COLOR_MAP.items()
-        },
+        palette={SOLVER_ORDER[k]: v for k, v in COLOR_MAP.items()},
     )
 
     plt.yscale("log")
@@ -422,3 +422,6 @@ def plot_normalized_cost_bar_chart(csv_name, data_dir, output_name = None):
     filename = f"fig4_bar_mean_normalized_cost" + (output_name if output_name else "") + ".png"
     plt.savefig(os.path.join(folder_name, filename), dpi=400)
     plt.close()
+
+if __name__ == "__main__":
+    plot_scaling_behavior("merged_preprocess_3_105.csv", "MERGED_PLOTS"), 
