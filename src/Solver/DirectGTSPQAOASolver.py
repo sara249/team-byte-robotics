@@ -6,10 +6,7 @@ from typing import Tuple, Dict, Any, Optional
 from dotenv import load_dotenv
 
 from QuantumOptimization.DirectGTSPQAOA import run_gtsp_qaoa
-from QuantumOptimization.IBMQuantumBackend import load_ibmq_account
 from .SolverInterface import SolverInterface
-
-from QuantumOptimization.Noon_Bean import transform_instance
 
 
 class DirectGTSPQAOASolver(SolverInterface):
