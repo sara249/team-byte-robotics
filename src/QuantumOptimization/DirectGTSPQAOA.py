@@ -37,7 +37,10 @@ def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
             weight = distance_matrix[i][j]
             if weight > 1e18:
                 continue
-            pauli_terms.append(("ZZ", [i, j], weight / 4))
+            # Full QUBO->Ising conversion for x_i*x_j: ZZ term + two Z terms (constant offset omitted)
+            pauli_terms.append(("ZZ", [i, j],  weight / 4))
+            pauli_terms.append(("Z",  [i],     -weight / 4))
+            pauli_terms.append(("Z",  [j],     -weight / 4))
 
    
     for cluster in gtsp_sets:
@@ -139,7 +142,7 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
 
     circuit = QAOAAnsatz(cost_operator=H, reps=reps)
     circuit.measure_all()
- 
+
     fig = circuit.draw("mpl")
     out_dir = os.path.join(results_folder, "circuits")
     os.makedirs(out_dir, exist_ok=True)
@@ -150,8 +153,10 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
         bbox_inches="tight"
     )
 
+    # Fix 1: backend and pass manager must be ready before transpiling the circuit
+    backend = get_backend(use_real_ibm)
+    pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
 
-    
     candidate_circuit = pm.run(circuit)
     fig = candidate_circuit.draw("mpl", fold=False, idle_wires=False)
 
@@ -169,27 +174,17 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
     initial_gamma = [(i / reps) * T / reps for i in range(reps)]
     init_params = np.concatenate([initial_beta, initial_gamma])
 
-    backend = get_backend(use_real_ibm)
+    print(backend)
 
-    pm = generate_preset_pass_manager(optimization_level=3, backend=backend)
+    # Fix 3: use the selected backend for both paths; only enable IBM noise-mitigation on real hardware
+    estimator = Estimator(mode=backend)
+    estimator.options.default_shots = 1000
 
     if use_real_ibm:
-        sim_backend = AerSimulator()
-        estimator = Estimator(sim_backend)
-        pass
-    else: 
-        backend = AerSimulator()
-        estimator = Estimator(backend)
-
-    print(backend)
-    
-
-    estimator.options.default_shots = 1000
- 
-    estimator.options.dynamical_decoupling.enable = True
-    estimator.options.dynamical_decoupling.sequence_type = "XY4"
-    estimator.options.twirling.enable_gates = True
-    estimator.options.twirling.num_randomizations = "auto"
+        estimator.options.dynamical_decoupling.enable = True
+        estimator.options.dynamical_decoupling.sequence_type = "XY4"
+        estimator.options.twirling.enable_gates = True
+        estimator.options.twirling.num_randomizations = "auto"
  
     result = minimize(
         cost_func_estimator,
@@ -212,20 +207,24 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
 
     sampler = Sampler(mode=backend)
     sampler.options.default_shots = 10000
-    
-    sampler.options.dynamical_decoupling.enable = True
-    sampler.options.dynamical_decoupling.sequence_type = "XY4"
-    sampler.options.twirling.enable_gates = True
-    sampler.options.twirling.num_randomizations = "auto"
-    sampler.options.max_execution_time = 16
-    
+
+    if use_real_ibm:
+        sampler.options.dynamical_decoupling.enable = True
+        sampler.options.dynamical_decoupling.sequence_type = "XY4"
+        sampler.options.twirling.enable_gates = True
+        sampler.options.twirling.num_randomizations = "auto"
+        sampler.options.max_execution_time = 16
+
     pub = (optimized_circuit,)
     job = sampler.run([pub], shots=int(1e4))
     counts_int = job.result()[0].data.meas.get_int_counts()
     counts_bin = job.result()[0].data.meas.get_counts()
 
-    metrics = job.metrics()
-    quantum_seconds = metrics["usage"]["quantum_seconds"]
+    if use_real_ibm:
+        metrics = job.metrics()
+        quantum_seconds = metrics["usage"]["quantum_seconds"]
+    else:
+        quantum_seconds = 0.0
 
 
     save_json_by_key(
@@ -240,14 +239,13 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
             "job_id": job.job_id(),
             "backend_name": str(backend),
             "status": job.status(),
-            "quantum_seconds": metrics["usage"]["quantum_seconds"],
+            "quantum_seconds": quantum_seconds,
         }
     else:
         job_info = {
-            "job_id": job.job_id(),
             "backend_name": str(backend),
-            "quantum_seconds": metrics["usage"]["quantum_seconds"],
-        }        
+            "quantum_seconds": quantum_seconds,
+        }
 
     save_json_by_key(
         file_path=f"{results_folder}/job_info.json",
@@ -297,7 +295,7 @@ def run_gtsp_qaoa(results_folder, instance, penalty, use_real_ibm, reps, shots=2
 
     plt.close(fig)
 
-    solution = bitstring_to_outputed_solution(most_likely_bitstring, instance.gtsp_set_section)
+    solution = bitstring_to_outputed_solution(most_likely_bitstring)
     #solution = bitstring_to_valid_gtsp_solution(most_likely_bitstring, instance.gtsp_set_section)
     cost = calculateSolutionCost(solution, instance)
     return solution, cost, quantum_seconds
