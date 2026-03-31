@@ -14,6 +14,8 @@ jl = Julia(compiled_modules=False)
 from julia import Main
 print("Main imported:", Main)
 
+Main.eval('push!(LOAD_PATH, "/home/gymrat/Projects/team-byte-robotics/src/Optimization/GLNS_dev/src")')
+
 from julia import GLNS_dev
 
 def gLargeNeighborhoodSearch (instance: GTSPInstance, config, wandb_run) -> tuple[int, list]:

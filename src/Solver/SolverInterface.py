@@ -20,7 +20,7 @@ class SolverInterface(ABC):
         instance: GTSPInstance,
         penalty: float,
         config,
-    ) -> Tuple[List[int], float, Optional[float], Dict[str, Any]]:
+    ) -> Tuple[List[int], float, Optional[float], Optional[float]]:
         """Run the solver on a GTSP instance.
 
         Returns:

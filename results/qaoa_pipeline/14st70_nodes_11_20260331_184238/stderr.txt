@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/gymrat/Projects/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 388, in <module>
+    main()
+    ~~~~^^
+  File "/home/gymrat/Projects/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 294, in main
+    best, rows = grid_search_energy(objective_batch, gammas, betas, batch_size=int(args.grid_batch))
+                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gymrat/Projects/team-byte-robotics/src/Solver/CQAOA/optimizers.py", line 99, in grid_search_energy
+    energies.extend(objective_batch(points[i: i + batch_size]))
+                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gymrat/Projects/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 269, in objective_batch
+    counts = run_counts_local(qc_sample, gamma_s, beta_s,
+                              _wrap_gamma(g), _wrap_beta(b), int(args.shots))
+  File "/home/gymrat/Projects/team-byte-robotics/src/Solver/CQAOA/backends.py", line 53, in run_counts_local
+    from qiskit_aer import AerSimulator
+ModuleNotFoundError: No module named 'qiskit_aer'

@@ -60,12 +60,14 @@ def randomSearch(instance: GTSPInstance, config, wandb_run) -> Tuple[int, List]:
     return int(best_cost), best_solution
 
 
-def OneShotRandom(instance: GTSPInstance, config, wandb_run) -> Tuple[int, List[int]]:
+def OneShotRandom(instance: GTSPInstance, config=None, wandb_run=None) -> Tuple[int, List[int]]:
     """does not search, just generates a random solution and returns its cost"""
     solution = generateRandomSolution(instance)
     cost = calculateSolutionCost(solution, instance)
     lowerBound = calculateLowerBoundSolutionCost(instance)
-    log_data_step(wandb_run, "Stochastic Local Search", instance, 1, cost/lowerBound,)
-    for i in range(int(config["iteration_limit"])):
-        log_best_solution(wandb_run, "Random Search", instance.dimension, cost/lowerBound)
+    if (wandb_run) and ( config):
+        log_data_step(wandb_run, "Stochastic Local Search", instance, 1, cost/lowerBound,)
+        for i in range(int(config["iteration_limit"])):
+            log_best_solution(wandb_run, "Random Search", instance.dimension, cost/lowerBound)
+
     return cost, solution

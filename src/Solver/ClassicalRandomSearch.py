@@ -1,7 +1,7 @@
 import time
 
-from src.Optimization.RandomSearch import OneShotRandom
-from .SolverInterface import SolverInterface
+from Solver.SolverInterface import SolverInterface
+from Optimization.RandomSearch import OneShotRandom
 
 class ClassicalRandomSearch(SolverInterface):
 

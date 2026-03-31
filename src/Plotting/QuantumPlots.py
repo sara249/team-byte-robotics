@@ -13,25 +13,23 @@ from matplotlib.ticker import MaxNLocator
 sns.set_theme(style="whitegrid", context="paper", font_scale=1.2)
 
 SOLVER_ORDER = {
-    "ClassicalSimulatedAnnealing": "CSA",
-    "ClassicalLocalSearch": "CLS",
-    "ClassicalGLNS": "CGLNS",
+    "ClassicalGLNS": "CGLNS (No Preproc)",
+    "ClassicalGLNS_NN2C": "CGLNS (NN2C)",
+    "GLNS_NN2C": "GLNS_NN2C",
     "DirectGTSPQuboSolver": "Q-GTSP",
-    "ClusterDynProgSolver": "CO-TSP-DP",
-    "DirectGTSPQAOASolver": "HF-QAOA",
     "QAOAGTSPSolver": "C-QAOA",
 }
 SOLVER_LABEL_ORDER = [SOLVER_ORDER[s] for s in SOLVER_ORDER]
 
 COLOR_MAP = {
-    "ClassicalSimulatedAnnealing": "#F8634A",
-    "ClassicalLocalSearch": "#33C1F2",
-    "ClassicalGLNS": "#23A849",
-    "DirectGTSPQAOASolver": "#DC4BDC",
-    "ClusterDynProgSolver": "#FFB83D",
-    "DirectGTSPQuboSolver": "#5D3FD3",
-    "QAOAGTSPSolver": "#87CEBF",
+    "ClassicalGLNS": "#FF3B3B",        # bright red
+    "ClassicalGLNS_NN2C": "#F1C40F",  # yellow
+    "DirectGTSPQuboSolver": "#2ECC71", # nice green
+    "QAOAGTSPSolver": "#1F77FF",       # nice blue
+    "GLNS_NN2C": "#9B59B6",           # purple
 }
+
+SOLVER_WHITELIST = list(SOLVER_ORDER.keys())
 
 def solver_label(solver: str) -> str:
     return SOLVER_ORDER.get(solver, solver)
@@ -42,6 +40,7 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
         raise FileNotFoundError(f"Results file not found: {path}")
 
     df = pd.read_csv(path)
+    df = df[df["solver"].isin(SOLVER_WHITELIST)]
 
     if "normalized_cost" not in df.columns:
         if "cost" in df.columns and "lower_bound" in df.columns:
@@ -61,6 +60,8 @@ def plot_normalized_costs(filename: str, location: Path, output_name = None):
 
     solvers = sorted(df["solver"].unique())
     n_instances = len(instances)
+
+    print(f"[plot_normalized_costs] Plotted solvers: {solvers}")
     x = np.arange(n_instances)
 
     Y = {solver: np.full(n_instances, np.nan) for solver in solvers}
@@ -167,8 +168,10 @@ def plot_runtime(filename: str, location: Path, output_name = None):
 
     df = pd.read_csv(path)
     df = df[df["valid"] == True]
+    df = df[df["solver"].isin(SOLVER_WHITELIST)]
 
     solvers = sorted(df["solver"].unique())
+    print(f"[plot_runtime] Plotted solvers: {solvers}")
 
     avg_classical = []
     avg_quantum = []
@@ -232,8 +235,13 @@ def plot_runtime(filename: str, location: Path, output_name = None):
 def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path, output_name=None):
     file_path = location / filename
     df = pd.read_csv(file_path)
+    df = df[df["solver"].isin(SOLVER_WHITELIST)]
+
     df = df.dropna(subset=['dimension', 'solver', 'normalized_cost'])
     df['dimension'] = df['dimension'].astype(int)
+
+    solvers = df['solver'].unique()
+    print(f"[plot_normalized_costs_by_dimension_boxplot] Plotted solvers: {solvers}")
 
     # Map solver names to display labels
     df['solver_label'] = df['solver'].map(SOLVER_ORDER)
@@ -264,10 +272,12 @@ def plot_normalized_costs_by_dimension_boxplot(filename: str, location: Path, ou
 
 def plot_normalized_cost_boxplot(csv_name, data_dir, output_name=None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
+    df = df[df["solver"].isin(SOLVER_WHITELIST)]
 
     df["solver_label"] = df["solver"].map(SOLVER_ORDER)
 
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
+    print(f"[plot_normalized_cost_boxplot] Plotted solvers: {solver_order}")
     label_order = [SOLVER_ORDER[s] for s in solver_order]
 
     plt.figure(figsize=(6, 4))
@@ -306,8 +316,10 @@ def plot_normalized_cost_boxplot(csv_name, data_dir, output_name=None):
 
 def plot_scaling_behavior(csv_name, data_dir, output_name=None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
+    df = df[df["solver"].isin(SOLVER_WHITELIST)]
 
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
+    print(f"[plot_scaling_behavior] Plotted solvers: {solver_order}")
 
     df["solver_label"] = df["solver"].map(SOLVER_ORDER)
 
@@ -351,8 +363,11 @@ def plot_scaling_behavior(csv_name, data_dir, output_name=None):
     plt.close()
 
 def plot_classical_vs_quantum_time(csv_name, data_dir, output_name=None):
-
     df = pd.read_csv(os.path.join(data_dir, csv_name))
+    df = df[df["solver"].isin(SOLVER_WHITELIST)]
+
+    solvers = df["solver"].unique()
+    print(f"[plot_classical_vs_quantum_time] Plotted solvers: {solvers}")
 
     df_long = df.melt(
         id_vars=["solver"],
@@ -380,7 +395,6 @@ def plot_classical_vs_quantum_time(csv_name, data_dir, output_name=None):
     plt.title("Solver Times (Classical vs Quantum)")
     plt.xticks(rotation=45)
     plt.tight_layout()
-
     #plt.savefig(os.path.join(data_dir, "fig3_classical_vs_quantum_time.svg"), format="svg")
     folder_name = os.path.join(data_dir, f"time_plots")
     os.makedirs(folder_name, exist_ok=True)
@@ -390,7 +404,9 @@ def plot_classical_vs_quantum_time(csv_name, data_dir, output_name=None):
 
 def plot_normalized_cost_bar_chart(csv_name, data_dir, output_name = None):
     df = pd.read_csv(os.path.join(data_dir, csv_name))
+    df = df[df["solver"].isin(SOLVER_WHITELIST)]
     solver_order = [s for s in SOLVER_ORDER if s in df["solver"].unique()]
+    print(f"[plot_normalized_cost_bar_chart] Plotted solvers: {solver_order}")
 
     stats = (
         df.groupby("solver")["normalized_cost"]
@@ -424,4 +440,19 @@ def plot_normalized_cost_bar_chart(csv_name, data_dir, output_name = None):
     plt.close()
 
 if __name__ == "__main__":
-    plot_scaling_behavior("merged_preprocess_3_105.csv", "MERGED_PLOTS"), 
+    RESULTS_DIR = Path(__file__).parent.parent.parent / "results" / "MERGEPLOTS"
+    CSV_NAME = "QuantumPipelineResults.csv"
+    OUTPUT_SUFFIX = "_glns_comparison"
+
+    print(f"Generating plots for GLNS preprocessing comparison...")
+    print(f"Results directory: {RESULTS_DIR}")
+    print(f"CSV file: {CSV_NAME}")
+
+    plot_normalized_cost_boxplot(CSV_NAME, RESULTS_DIR, OUTPUT_SUFFIX)
+    plot_normalized_costs_by_dimension_boxplot(CSV_NAME, RESULTS_DIR, OUTPUT_SUFFIX)
+    plot_scaling_behavior(CSV_NAME, RESULTS_DIR, OUTPUT_SUFFIX)
+    plot_normalized_cost_bar_chart(CSV_NAME, RESULTS_DIR, OUTPUT_SUFFIX)
+    plot_normalized_costs(CSV_NAME, RESULTS_DIR, OUTPUT_SUFFIX)
+    plot_runtime(CSV_NAME, RESULTS_DIR, OUTPUT_SUFFIX)
+
+    print(f"\nAll plots saved to: {RESULTS_DIR}")

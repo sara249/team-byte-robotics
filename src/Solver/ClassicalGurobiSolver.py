@@ -1,7 +1,7 @@
 import time
 
 from .SolverInterface import SolverInterface
-from src.Optimization.Gurobi import solve_gtsp_gurobi
+from Optimization.Gurobi import solve_gtsp_gurobi
 
 class ClassicalGurobiSolver(SolverInterface):
 

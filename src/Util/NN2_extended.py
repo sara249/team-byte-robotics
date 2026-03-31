@@ -1,7 +1,7 @@
 from pathlib import Path
 from Util.Dataclasses import GTSPInstance, printInstanceToConsole
 from typing import List, Any
-from src.InputParsing.InstanceParser import readInstance
+from InputParsing.InstanceParser import readInstance
 
 from itertools import permutations
 import itertools

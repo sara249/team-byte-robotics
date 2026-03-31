@@ -1,8 +1,6 @@
 import time
 
 from Optimization.GLNS import gLargeNeighborhoodSearch_simple
-from Optimization.LocalSearch import stochasticLocalSearch, stochasticLocalSearch_simple
-from Optimization.SimulatedAnnealing import simulatedAnnealing_simple, simulatedAnnealing
 from Util.Dataclasses import calculateSolutionCost
 from .SolverInterface import SolverInterface
 

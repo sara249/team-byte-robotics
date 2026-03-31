@@ -19,16 +19,6 @@ instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,
 5ulysses22.tsp_nodes_4,4,3,DirectGTSPQAOASolver,3749.0,2242,1.6721677074041037,True,,0.0,4.0,"[3, 0, 1]",Experiment_Cluster_subsampling_Instances_3_5_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_5
 16pr76_nodes_3,3,2,DirectGTSPQAOASolver,18722.0,9361,2.0,True,,0.0,4.0,"[2, 1]",Experiment_Cluster_subsampling_Instances_3_5_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_5
 20gr96_nodes_5,5,4,DirectGTSPQAOASolver,21312.0,12788,1.6665624022521113,True,,0.0,5.0,"[4, 3, 2, 0]",Experiment_Cluster_subsampling_Instances_3_5_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_5
-9ftv44_nodes_5,5,2,QAOAGTSPSolver,110.0,43,2.558139534883721,True,,0.0020270347595214,62.248106956481934,"[0, 3]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-16eil76_nodes_4,4,2,QAOAGTSPSolver,138.0,69,2.0,True,,0.0018742084503173,42.63456892967224,"[0, 3]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-6fri26_nodes_3,3,2,QAOAGTSPSolver,370.0,185,2.0,True,,0.0015769004821777,44.01368594169617,"[1, 0]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-12ftv55_nodes_3,3,2,QAOAGTSPSolver,431.0,187,2.304812834224599,True,,0.0017616748809814,68.91870307922363,"[1, 2]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-6fri26_nodes_4,4,3,QAOAGTSPSolver,376.0,191,1.968586387434555,True,,0.0019962787628173,53.33387207984924,"[1, 3, 0]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-9p43_nodes_5,5,3,QAOAGTSPSolver,5536.0,412,13.436893203883496,True,,0.0017390251159667,45.212700843811035,"[4, 2, 0]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-4ulysses16.tsp_nodes_4,4,2,QAOAGTSPSolver,3008.0,1504,2.0,True,,0.0018258094787597,60.32704305648804,"[0, 1]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-5ulysses22.tsp_nodes_4,4,3,QAOAGTSPSolver,3749.0,2242,1.6721677074041037,True,,0.0019562244415283,146.20216608047485,"[3, 1, 0]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-16pr76_nodes_3,3,2,QAOAGTSPSolver,18722.0,9361,2.0,True,,0.0021402835845947,49.786895751953125,"[1, 2]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
-20gr96_nodes_5,5,4,QAOAGTSPSolver,,12788,,False,"('Cluster [4] is not represented in the solution [].', '20gr96_nodes_5')",0.0,0.0,[],Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
 6fri26_nodes_3,3,2,ClassicalSimulatedAnnealing,370.0,185,2.0,True,,0.0023269653320312,0.0,"[0, 1]",Experiments_3_5_nodes_cluster_subsampling_trial1,cluster_subsampling,3_5
 16pr76_nodes_3,3,2,ClassicalSimulatedAnnealing,18722.0,9361,2.0,True,,0.0021677017211914,0.0,"[2, 1]",Experiments_3_5_nodes_cluster_subsampling_trial1,cluster_subsampling,3_5
 12ftv55_nodes_3,3,2,ClassicalSimulatedAnnealing,431.0,187,2.304812834224599,True,,0.0020833015441894,0.0,"[2, 1]",Experiments_3_5_nodes_cluster_subsampling_trial1,cluster_subsampling,3_5
@@ -79,3 +69,13 @@ instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,
 9ftv44_nodes_5,5,2,ClusterDynProgSolver,107.0,43,2.488372093023256,True,,0.0001745223999023,0.030344248,"[1, 2]",Experiments_3_5_nodes_cluster_subsampling_trial1,cluster_subsampling,3_5
 9p43_nodes_5,5,3,ClusterDynProgSolver,5452.0,412,13.233009708737864,True,,0.0004258155822753,0.064077139,"[1, 2, 3]",Experiments_3_5_nodes_cluster_subsampling_trial1,cluster_subsampling,3_5
 20gr96_nodes_5,5,4,ClusterDynProgSolver,20847.0,12788,1.6302001876759462,True,,0.0020983219146728,0.187806368,"[2, 1, 4, 3]",Experiments_3_5_nodes_cluster_subsampling_trial1,cluster_subsampling,3_5
+9ftv44_nodes_5,5,2,QAOAGTSPSolver,110.0,43,2.558139534883721,True,,0.0020270347595214,62.248106956481934,"[0, 3]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+16eil76_nodes_4,4,2,QAOAGTSPSolver,138.0,69,2.0,True,,0.0018742084503173,42.63456892967224,"[0, 3]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+6fri26_nodes_3,3,2,QAOAGTSPSolver,370.0,185,2.0,True,,0.0015769004821777,44.01368594169617,"[1, 0]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+12ftv55_nodes_3,3,2,QAOAGTSPSolver,431.0,187,2.304812834224599,True,,0.0017616748809814,68.91870307922363,"[1, 2]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+6fri26_nodes_4,4,3,QAOAGTSPSolver,376.0,191,1.968586387434555,True,,0.0019962787628173,53.33387207984924,"[1, 3, 0]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+9p43_nodes_5,5,3,QAOAGTSPSolver,5536.0,412,13.436893203883496,True,,0.0017390251159667,45.21270084381104,"[4, 2, 0]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+4ulysses16.tsp_nodes_4,4,2,QAOAGTSPSolver,3008.0,1504,2.0,True,,0.0018258094787597,60.32704305648804,"[0, 1]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+5ulysses22.tsp_nodes_4,4,3,QAOAGTSPSolver,3749.0,2242,1.6721677074041037,True,,0.0019562244415283,146.20216608047485,"[3, 1, 0]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+16pr76_nodes_3,3,2,QAOAGTSPSolver,18722.0,9361,2.0,True,,0.0021402835845947,49.786895751953125,"[1, 2]",Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5
+20gr96_nodes_5,5,4,QAOAGTSPSolver,,12788,,False,"('Cluster [4] is not represented in the solution [].', '20gr96_nodes_5')",0.0,0.0,[],Experiments_Cluster_subsampling_3_5_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_5

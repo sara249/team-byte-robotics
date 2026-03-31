@@ -1,7 +1,7 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "Sara_Test_no_repair_heuristic"
+group: "testgurobi"
 useRealIBMQ: False
 justPlot : False
 preprocessing: False
@@ -19,8 +19,8 @@ simulated_annealing:
 #  - Gurobi
 
 qaoa:
-  mode: local               # local | ibm
-  backend_name: #ibm_marrakesh    # nur relevant wenn mode: ibm
+  mode: ibm               # local | ibm
+  backend_name: ibm_marrakesh    # nur relevant wenn mode: ibm
 
   optimizer: grid             # grid | spsa
   mixer: xy_step              # xy_step für Step-Cluster
@@ -28,7 +28,7 @@ qaoa:
   shots: 500
 
   # grid-Parameter
-  grid: 10
+  grid: 5
   grid_batch: 1
   gamma_min: 0.5
   gamma_max: 2.0

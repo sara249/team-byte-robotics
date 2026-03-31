@@ -17,12 +17,12 @@ from Plotting.QuantumPlots import (
     plot_runtime,
     plot_scaling_behavior,
 )
-from Solver.ClassicalLocalSearch import ClassicalLocalSearch
-from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
+from Solver.ClassicalGLNS import ClassicalGLNS
+from Solver.ClassicalGurobiSolver import ClassicalGurobiSolver
+from Solver.ClassicalRandomSearch import ClassicalRandomSearch
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
 from Solver.CQAOASolver import CQAOASolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
-from Solver.NoonBeanTSPSolver import NoonBeanTSPSolver
 from Util.ConfigLoader import load_config
 from Util.Dataclasses import validateSolution
 from Util.NN2_extended import nn2c_get_reducedInstance
@@ -72,26 +72,28 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
     config = load_config()
     repo_root = Path(__file__).parent.parent
 
-    dataset_path = repo_root / "Dataset" / "Cluster_subsample_Instances" / "3_20_Nodes"
+    dataset_path = repo_root / "Dataset/Cluster_subsample_Instances/3_20_Nodes"
     tmp_paths = list(dataset_path.rglob("*.tmp"))
     gtsp_problems = [inst for path in tmp_paths if (inst := readInstance(path)) is not None]
     gtsp_problems.sort(key=lambda ins: ins.dimension)
 
     print(f"[Pipeline] {len(gtsp_problems)} instances loaded from {dataset_path}")
 
-    _check_cqaoa_artifacts(gtsp_problems, repo_root)
+    # _check_cqaoa_artifacts(gtsp_problems, repo_root)
 
     # --- Configure solvers ---
     # Uncomment any solver you want to include in the benchmark run.
     solvers = [
-        ClassicalSimulatedAnnealing(),
+        # ClassicalSimulatedAnnealing(),
         # ClassicalLocalSearch(),
         # ClassicalGLNS(),
         # ClusterDynProgSolver(),
         # NoonBeanTSPSolver(),
         # DirectGTSPQuboSolver(),   # D-Wave via Luna Quantum
         # DirectGTSPQAOASolver(),   # Sara's QAOA (node encoding, COBYLA)
-        CQAOASolver(),              # Teammate's C-QAOA (step×node encoding, XY mixer)
+        CQAOASolver(), # Teammate's C-QAOA (step×node encoding, XY mixer)
+        #ClassicalRandomSearch(),
+        #ClassicalGurobiSolver(),
     ]
 
     # Solvers that benefit from instance preprocessing (nearest-neighbour reduction)
@@ -109,6 +111,7 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
             try:
                 if use_instance_preprocessing and isinstance(solver, _preprocess_solvers):
                     instance = nn2c_get_reducedInstance(instance)
+                    lb = calculateLowerBoundSolutionCost(instance)
 
                 tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
                 valid = validateSolution(tour, instance)
@@ -117,7 +120,7 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
                     "instance":        instance.name,
                     "dimension":       instance.dimension,
                     "clusters":        instance.gtsp_sets,
-                    "solver":          solver_name,
+                    "solver":          solver_name + "_NN2C",
                     "cost":            cost,
                     "lower_bound":     lb,
                     "normalized_cost": cost / lb,
@@ -134,7 +137,7 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
                     "instance":        instance.name,
                     "dimension":       instance.dimension,
                     "clusters":        instance.gtsp_sets,
-                    "solver":          solver_name,
+                    "solver":          solver_name+ "_NN2C",
                     "cost":            None,
                     "lower_bound":     lb,
                     "normalized_cost": None,
@@ -160,25 +163,29 @@ if __name__ == "__main__":
     results_folder.mkdir(parents=True, exist_ok=True)
     filename     = "QuantumPipelineResults.csv"
     results_file = results_folder / filename
-
+    print(config["mergeExperimentResults"])
     if config["justPlot"]:
         pass  # fall through to plotting
 
     elif config["mergeExperimentResults"]:
+        print("Success")
         configs = [
             (["preprocess"], "3_5"),   (["preprocess"], "3_20"),   (["preprocess"], "3_105"),
             (["cluster", "subsampling"], "3_5"),
             (["cluster", "subsampling"], "3_20"),
             (["cluster", "subsampling"], "3_105"),
         ]
-        MERGED_PLOTS_DIR = "MERGED_PLOTS"
+        MERGED_PLOTS_DIR = Path(__file__).parents[1] / "MERGED_PLOTS"
         os.makedirs(MERGED_PLOTS_DIR, exist_ok=True)
 
         for method_tokens, param in configs:
             csv_path = gather_results_by_tokens(
-                base_folder="results", method_tokens=method_tokens,
+                base_folder=Path(__file__).parents[1]/"results", method_tokens=method_tokens,
                 param_token=param, merged_plots_dir=MERGED_PLOTS_DIR,
             )
+            print(csv_path)
+
+
             if csv_path:
                 name = f"{'_'.join(method_tokens)}_{param}"
                 for fn in [plot_scaling_behavior, plot_runtime,

@@ -4,7 +4,7 @@ import os
 from os.path import exists
 from pathlib import Path
 from Dataclasses import GTSPInstance, printInstanceToConsole
-from src.InputParsing.InstanceParser import readInstance
+from InputParsing.InstanceParser import readInstance
 from NN2_extended import writeInstance_Cluster1based, diagonal_to_zero
 import random
 from typing import List

@@ -6,52 +6,52 @@ instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,
 14st70_nodes_11,11,2,DirectGTSPQAOASolver,56.0,6,9.333333333333334,True,,0.0,6.0,"[3, 0]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,DirectGTSPQAOASolver,765.0,328,2.332317073170732,True,,0.0,6.0,"[2, 6, 7, 1]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 20kroD100_nodes_15,15,4,DirectGTSPQAOASolver,7024.0,3105,2.262157809983897,True,,0.0,6.0,"[3, 7, 1, 2]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
-20gr96_nodes_16,16,7,DirectGTSPQAOASolver,35541.0,13021,2.729513862222563,True,,0.0,5.0,"[14, 10, 6, 9, 13, 1, 11]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
+20gr96_nodes_16,16,7,DirectGTSPQAOASolver,35541.0,13021,2.7295138622225634,True,,0.0,5.0,"[14, 10, 6, 9, 13, 1, 11]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 12brazil58_nodes_18,18,6,DirectGTSPQAOASolver,24524.0,7645,3.2078482668410726,True,,0.0,7.0,"[1, 2, 9, 6, 0, 14]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,DirectGTSPQAOASolver,3663.0,1275,2.8729411764705883,True,,0.0,8.0,"[17, 11, 5, 0, 14, 9, 16]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 5ulysses22.tsp_nodes_3,3,2,ClassicalSimulatedAnnealing,1710.0,855,2.0,True,,0.0022211074829101,0.0,"[0, 2]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 9p43_nodes_5,5,3,ClassicalSimulatedAnnealing,5452.0,412,13.233009708737864,True,,0.001493215560913,0.0,"[2, 1, 3]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
-10att48_nodes_7,7,3,ClassicalSimulatedAnnealing,3165.0,1680,1.8839285714285712,True,,0.0013751983642578,0.0,"[4, 3, 2]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
+10att48_nodes_7,7,3,ClassicalSimulatedAnnealing,3165.0,1680,1.8839285714285716,True,,0.0013751983642578,0.0,"[4, 3, 2]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,ClassicalSimulatedAnnealing,2815.0,891,3.159371492704826,True,,0.00142502784729,0.0,"[3, 7, 6]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 14st70_nodes_11,11,2,ClassicalSimulatedAnnealing,18.0,6,3.0,True,,0.0022380352020263,0.0,"[8, 7]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,ClassicalSimulatedAnnealing,752.0,328,2.292682926829268,True,,0.0016987323760986,0.0,"[5, 7, 4, 6]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
-20kroD100_nodes_15,15,4,ClassicalSimulatedAnnealing,5807.0,3105,1.8702093397745572,True,,0.0013129711151123,0.0,"[12, 7, 2, 9]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
+20kroD100_nodes_15,15,4,ClassicalSimulatedAnnealing,5807.0,3105,1.8702093397745567,True,,0.0013129711151123,0.0,"[12, 7, 2, 9]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 20gr96_nodes_16,16,7,ClassicalSimulatedAnnealing,22284.0,13021,1.711389294217034,True,,0.0014479160308837,0.0,"[14, 11, 10, 9, 7, 3, 13]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
-12brazil58_nodes_18,18,6,ClassicalSimulatedAnnealing,13873.0,7645,1.8146500981033356,True,,0.0019361972808837,0.0,"[12, 6, 7, 9, 15, 5]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
+12brazil58_nodes_18,18,6,ClassicalSimulatedAnnealing,13873.0,7645,1.814650098103336,True,,0.0019361972808837,0.0,"[12, 6, 7, 9, 15, 5]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,ClassicalSimulatedAnnealing,2231.0,1275,1.7498039215686274,True,,0.0015420913696289,0.0,"[15, 10, 1, 0, 8, 14, 19]",Experiment_Cluster_Subsampling_3_20_Nodes_QAOA_Sara_IBMQC,cluster_subsampling,3_20
 5ulysses22.tsp_nodes_3,3,2,ClassicalSimulatedAnnealing,1710.0,855,2.0,True,,0.0026438236236572,0.0,"[2, 0]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 9p43_nodes_5,5,3,ClassicalSimulatedAnnealing,5452.0,412,13.233009708737864,True,,0.0022788047790527,0.0,"[2, 1, 4]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-10att48_nodes_7,7,3,ClassicalSimulatedAnnealing,3165.0,1680,1.8839285714285712,True,,0.0022864341735839,0.0,"[4, 3, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+10att48_nodes_7,7,3,ClassicalSimulatedAnnealing,3165.0,1680,1.8839285714285716,True,,0.0022864341735839,0.0,"[4, 3, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,ClassicalSimulatedAnnealing,2187.0,891,2.4545454545454546,True,,0.0022201538085937,0.0,"[6, 5, 4]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 14st70_nodes_11,11,2,ClassicalSimulatedAnnealing,12.0,6,2.0,True,,0.002138614654541,0.0,"[9, 4]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,ClassicalSimulatedAnnealing,1313.0,328,4.003048780487805,True,,0.0023443698883056,0.0,"[11, 8, 4, 3]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20kroD100_nodes_15,15,4,ClassicalSimulatedAnnealing,5665.0,3105,1.8244766505636072,True,,0.0023503303527832,0.0,"[9, 3, 7, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20gr96_nodes_16,16,7,ClassicalSimulatedAnnealing,22284.0,13021,1.711389294217034,True,,0.0025758743286132,0.0,"[14, 11, 10, 9, 7, 3, 13]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-12brazil58_nodes_18,18,6,ClassicalSimulatedAnnealing,13873.0,7645,1.8146500981033356,True,,0.0025608539581298,0.0,"[5, 12, 6, 7, 9, 15]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+12brazil58_nodes_18,18,6,ClassicalSimulatedAnnealing,13873.0,7645,1.814650098103336,True,,0.0025608539581298,0.0,"[5, 12, 6, 7, 9, 15]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,ClassicalSimulatedAnnealing,2195.0,1275,1.7215686274509805,True,,0.0025913715362548,0.0,"[8, 14, 19, 9, 10, 1, 0]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 5ulysses22.tsp_nodes_3,3,2,ClassicalLocalSearch,1710.0,855,2.0,True,,0.0082414150238037,0.0,"[2, 0]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 9p43_nodes_5,5,3,ClassicalLocalSearch,5452.0,412,13.233009708737864,True,,0.0202939510345459,0.0,"[4, 1, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-10att48_nodes_7,7,3,ClassicalLocalSearch,3165.0,1680,1.8839285714285712,True,,0.0181806087493896,0.0,"[2, 4, 3]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+10att48_nodes_7,7,3,ClassicalLocalSearch,3165.0,1680,1.8839285714285716,True,,0.0181806087493896,0.0,"[2, 4, 3]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,ClassicalLocalSearch,2187.0,891,2.4545454545454546,True,,0.0185368061065673,0.0,"[4, 5, 6]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 14st70_nodes_11,11,2,ClassicalLocalSearch,18.0,6,3.0,True,,0.0182816982269287,0.0,"[10, 6]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,ClassicalLocalSearch,965.0,328,2.942073170731707,True,,0.0076582431793212,0.0,"[12, 0, 4, 5]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-20kroD100_nodes_15,15,4,ClassicalLocalSearch,5725.0,3105,1.8438003220611916,True,,0.0072073936462402,0.0,"[3, 9, 13, 7]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+20kroD100_nodes_15,15,4,ClassicalLocalSearch,5725.0,3105,1.843800322061192,True,,0.0072073936462402,0.0,"[3, 9, 13, 7]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20gr96_nodes_16,16,7,ClassicalLocalSearch,22284.0,13021,1.711389294217034,True,,0.0106432437896728,0.0,"[14, 11, 10, 9, 7, 3, 13]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-12brazil58_nodes_18,18,6,ClassicalLocalSearch,13873.0,7645,1.8146500981033356,True,,0.0079283714294433,0.0,"[15, 5, 12, 6, 7, 9]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+12brazil58_nodes_18,18,6,ClassicalLocalSearch,13873.0,7645,1.814650098103336,True,,0.0079283714294433,0.0,"[15, 5, 12, 6, 7, 9]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,ClassicalLocalSearch,2195.0,1275,1.7215686274509805,True,,0.0087125301361083,0.0,"[19, 9, 10, 1, 0, 8, 14]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 5ulysses22.tsp_nodes_3,3,2,ClassicalGLNS,1710.0,855,2.0,True,,4.948354482650757,0.0,"[0, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 9p43_nodes_5,5,3,ClassicalGLNS,5452.0,412,13.233009708737864,True,,0.8877129554748535,0.0,"[4, 1, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-10att48_nodes_7,7,3,ClassicalGLNS,3165.0,1680,1.8839285714285712,True,,1.006627082824707,0.0,"[2, 3, 4]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+10att48_nodes_7,7,3,ClassicalGLNS,3165.0,1680,1.8839285714285716,True,,1.006627082824707,0.0,"[2, 3, 4]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,ClassicalGLNS,2187.0,891,2.4545454545454546,True,,1.0444698333740234,0.0,"[6, 5, 4]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 14st70_nodes_11,11,2,ClassicalGLNS,12.0,6,2.0,True,,0.7379810810089111,0.0,"[4, 9]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,ClassicalGLNS,732.0,328,2.231707317073171,True,,1.4304611682891846,0.0,"[12, 0, 3, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20kroD100_nodes_15,15,4,ClassicalGLNS,5665.0,3105,1.8244766505636072,True,,1.4529731273651123,0.0,"[2, 7, 3, 9]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20gr96_nodes_16,16,7,ClassicalGLNS,22284.0,13021,1.711389294217034,True,,2.645158290863037,0.0,"[11, 10, 9, 7, 3, 13, 14]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-12brazil58_nodes_18,18,6,ClassicalGLNS,13873.0,7645,1.8146500981033356,True,,2.3448703289031982,0.0,"[6, 12, 5, 15, 9, 7]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+12brazil58_nodes_18,18,6,ClassicalGLNS,13873.0,7645,1.814650098103336,True,,2.3448703289031982,0.0,"[6, 12, 5, 15, 9, 7]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,ClassicalGLNS,2195.0,1275,1.7215686274509805,True,,2.812598705291748,0.0,"[0, 8, 14, 19, 9, 10, 1]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 5ulysses22.tsp_nodes_3,3,2,DirectGTSPQuboSolver,1710.0,855,2.0,True,,0.0001564025878906,0.030229807,"[2, 0]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 9p43_nodes_5,5,3,DirectGTSPQuboSolver,5452.0,412,13.233009708737864,True,,0.0023937225341796,0.275223494,"[1, 2, 3]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-10att48_nodes_7,7,3,DirectGTSPQuboSolver,3165.0,1680,1.8839285714285712,True,,0.0044190883636474,0.820165872,"[2, 4, 3]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+10att48_nodes_7,7,3,DirectGTSPQuboSolver,3165.0,1680,1.8839285714285716,True,,0.0044190883636474,0.820165872,"[2, 4, 3]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,DirectGTSPQuboSolver,2187.0,891,2.4545454545454546,True,,0.005397081375122,4.026622772,"[4, 6, 5]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 14st70_nodes_11,11,2,DirectGTSPQuboSolver,12.0,6,2.0,True,,0.0041220188140869,0.79547596,"[4, 9]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,DirectGTSPQuboSolver,732.0,328,2.231707317073171,True,,0.0082893371582031,10.923309326,"[0, 3, 2, 12]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
@@ -61,23 +61,23 @@ instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,
 20rd100_nodes_20,20,7,DirectGTSPQuboSolver,2749.0,1275,2.156078431372549,True,,0.0224692821502685,187.741449595,"[2, 16, 1, 4, 15, 7, 13]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 5ulysses22.tsp_nodes_3,3,2,ClusterDynProgSolver,1710.0,855,2.0,True,,0.0001540184020996,0.028062821,"[0, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 9p43_nodes_5,5,3,ClusterDynProgSolver,5452.0,412,13.233009708737864,True,,0.0002422332763671,0.05091095,"[1, 3, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-10att48_nodes_7,7,3,ClusterDynProgSolver,3165.0,1680,1.8839285714285712,True,,0.0002608299255371,0.049570322,"[4, 3, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+10att48_nodes_7,7,3,ClusterDynProgSolver,3165.0,1680,1.8839285714285716,True,,0.0002608299255371,0.049570322,"[4, 3, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,ClusterDynProgSolver,2187.0,891,2.4545454545454546,True,,0.0004084110260009,0.055284023,"[6, 4, 5]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 14st70_nodes_11,11,2,ClusterDynProgSolver,12.0,6,2.0,True,,0.0001509189605712,0.025264978,"[4, 9]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,ClusterDynProgSolver,732.0,328,2.231707317073171,True,,0.0010719299316406,0.195018768,"[12, 0, 3, 2]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20kroD100_nodes_15,15,4,ClusterDynProgSolver,5709.0,3105,1.838647342995169,True,,0.0015292167663574,0.219603777,"[13, 1, 3, 7]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20gr96_nodes_16,16,7,ClusterDynProgSolver,23339.0,13021,1.792412257123109,True,,0.0117449760437011,8.981073379,"[9, 7, 3, 14, 13, 12, 10]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
-12brazil58_nodes_18,18,6,ClusterDynProgSolver,13873.0,7645,1.8146500981033356,True,,0.0087041854858398,3.489699603,"[6, 7, 9, 15, 5, 12]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
+12brazil58_nodes_18,18,6,ClusterDynProgSolver,13873.0,7645,1.814650098103336,True,,0.0087041854858398,3.489699603,"[6, 7, 9, 15, 5, 12]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,ClusterDynProgSolver,2195.0,1275,1.7215686274509805,True,,0.0111494064331054,6.026485681,"[0, 8, 14, 19, 9, 10, 1]",Experiments_3_20_Nodes_cluster_subsampling,cluster_subsampling,3_20
 14st70_nodes_11,11,2,ClusterDynProgSolver,12.0,6,2.0,True,,0.0001351833343505,0.053982496,"[9, 4]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,ClusterDynProgSolver,732.0,328,2.231707317073171,True,,0.0011882781982421,0.221604347,"[12, 0, 3, 2]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 9p43_nodes_5,5,3,ClusterDynProgSolver,5452.0,412,13.233009708737864,True,,0.0002140998840332,0.1056149,"[2, 1, 3]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 5ulysses22.tsp_nodes_3,3,2,ClusterDynProgSolver,1710.0,855,2.0,True,,8.058547973632812e-05,0.052801848,"[0, 2]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,ClusterDynProgSolver,2316.0,891,2.5993265993265995,True,,0.0002083778381347,0.09593606,"[5, 4, 9]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-20rd100_nodes_20,20,7,ClusterDynProgSolver,2548.0,1275,1.9984313725490197,True,,0.0115551948547363,7.934301376,"[19, 8, 1, 0, 14, 10, 9]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-10att48_nodes_7,7,3,ClusterDynProgSolver,3165.0,1680,1.8839285714285712,True,,0.0001838207244873,0.074988603,"[2, 3, 4]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+20rd100_nodes_20,20,7,ClusterDynProgSolver,2548.0,1275,1.99843137254902,True,,0.0115551948547363,7.934301376,"[19, 8, 1, 0, 14, 10, 9]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+10att48_nodes_7,7,3,ClusterDynProgSolver,3165.0,1680,1.8839285714285716,True,,0.0001838207244873,0.074988603,"[2, 3, 4]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20kroD100_nodes_15,15,4,ClusterDynProgSolver,5665.0,3105,1.8244766505636072,True,,0.0009303092956542,0.318259717,"[7, 3, 9, 2]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-12brazil58_nodes_18,18,6,ClusterDynProgSolver,13873.0,7645,1.8146500981033356,True,,0.0105769634246826,4.461212397,"[15, 5, 12, 6, 7, 9]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+12brazil58_nodes_18,18,6,ClusterDynProgSolver,13873.0,7645,1.814650098103336,True,,0.0105769634246826,4.461212397,"[15, 5, 12, 6, 7, 9]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20gr96_nodes_16,16,7,ClusterDynProgSolver,22818.0,13021,1.752399969280393,True,,0.0116703510284423,4.0694139,"[13, 12, 14, 10, 9, 7, 2]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 14st70_nodes_11,11,2,DirectGTSPQuboSolver,12.0,6,2.0,True,,0.001744270324707,0.628261089,"[4, 9]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,DirectGTSPQuboSolver,764.0,328,2.3292682926829267,True,,0.0102114677429199,30.290516854,"[2, 6, 7, 3]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
@@ -85,7 +85,7 @@ instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,
 5ulysses22.tsp_nodes_3,3,2,DirectGTSPQuboSolver,1710.0,855,2.0,True,,0.0001211166381835,0.064498901,"[0, 2]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,DirectGTSPQuboSolver,2187.0,891,2.4545454545454546,True,,0.0077214241027832,10.833580494,"[4, 5, 6]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,DirectGTSPQuboSolver,3165.0,1275,2.4823529411764707,True,,0.0227088928222656,253.257161618,"[10, 1, 6, 5, 8, 14, 18]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-10att48_nodes_7,7,3,DirectGTSPQuboSolver,3165.0,1680,1.8839285714285712,True,,0.0033328533172607,0.716138601,"[2, 3, 4]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+10att48_nodes_7,7,3,DirectGTSPQuboSolver,3165.0,1680,1.8839285714285716,True,,0.0033328533172607,0.716138601,"[2, 3, 4]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20kroD100_nodes_15,15,4,DirectGTSPQuboSolver,5689.0,3105,1.8322061191626409,True,,0.0111100673675537,26.194837331,"[2, 7, 3, 1]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 12brazil58_nodes_18,18,6,DirectGTSPQuboSolver,16996.0,7645,2.2231523871811643,True,,0.0184063911437988,152.432745933,"[4, 9, 7, 3, 14, 2]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20gr96_nodes_16,16,7,DirectGTSPQuboSolver,37217.0,13021,2.858229014668612,True,,0.0186493396759033,70.470310688,"[9, 1, 12, 14, 10, 4, 13]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
@@ -95,8 +95,8 @@ instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,
 5ulysses22.tsp_nodes_3,3,2,ClassicalLocalSearch,1710.0,855,2.0,True,,0.0082905292510986,0.0,"[2, 0]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,ClassicalLocalSearch,2187.0,891,2.4545454545454546,True,,0.0186259746551513,0.0,"[6, 4, 5]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,ClassicalLocalSearch,2384.0,1275,1.8698039215686275,True,,0.0089643001556396,0.0,"[6, 1, 10, 9, 19, 14, 8]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-10att48_nodes_7,7,3,ClassicalLocalSearch,3165.0,1680,1.8839285714285712,True,,0.0149784088134765,0.0,"[2, 4, 3]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-20kroD100_nodes_15,15,4,ClassicalLocalSearch,5807.0,3105,1.8702093397745572,True,,0.0063111782073974,0.0,"[7, 2, 9, 12]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+10att48_nodes_7,7,3,ClassicalLocalSearch,3165.0,1680,1.8839285714285716,True,,0.0149784088134765,0.0,"[2, 4, 3]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+20kroD100_nodes_15,15,4,ClassicalLocalSearch,5807.0,3105,1.8702093397745567,True,,0.0063111782073974,0.0,"[7, 2, 9, 12]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 12brazil58_nodes_18,18,6,ClassicalLocalSearch,14037.0,7645,1.836102027468934,True,,0.0078406333923339,0.0,"[12, 6, 7, 9, 15, 11]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20gr96_nodes_16,16,7,ClassicalLocalSearch,22284.0,13021,1.711389294217034,True,,0.0121567249298095,0.0,"[11, 10, 9, 7, 3, 13, 14]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 14st70_nodes_11,11,2,ClassicalGLNS,12.0,6,2.0,True,,4.821346759796143,0.0,"[4, 9]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
@@ -105,10 +105,10 @@ instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,
 5ulysses22.tsp_nodes_3,3,2,ClassicalGLNS,1710.0,855,2.0,True,,0.5851480960845947,0.0,"[0, 2]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 10hk48_nodes_10,10,3,ClassicalGLNS,2187.0,891,2.4545454545454546,True,,1.078181505203247,0.0,"[6, 5, 4]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20rd100_nodes_20,20,7,ClassicalGLNS,2195.0,1275,1.7215686274509805,True,,2.762861728668213,0.0,"[0, 8, 14, 19, 9, 10, 1]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-10att48_nodes_7,7,3,ClassicalGLNS,3165.0,1680,1.8839285714285712,True,,0.9681835174560548,0.0,"[2, 3, 4]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+10att48_nodes_7,7,3,ClassicalGLNS,3165.0,1680,1.8839285714285716,True,,0.9681835174560548,0.0,"[2, 3, 4]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 20kroD100_nodes_15,15,4,ClassicalGLNS,5665.0,3105,1.8244766505636072,True,,1.397705316543579,0.0,"[2, 7, 3, 9]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-12brazil58_nodes_18,18,6,ClassicalGLNS,13873.0,7645,1.8146500981033356,True,,2.3106532096862793,0.0,"[6, 12, 5, 15, 9, 7]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
-20gr96_nodes_16,16,7,ClassicalGLNS,22284.0,13021,1.711389294217034,True,,2.6925671100616455,0.0,"[11, 10, 9, 7, 3, 13, 14]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+12brazil58_nodes_18,18,6,ClassicalGLNS,13873.0,7645,1.814650098103336,True,,2.3106532096862797,0.0,"[6, 12, 5, 15, 9, 7]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
+20gr96_nodes_16,16,7,ClassicalGLNS,22284.0,13021,1.711389294217034,True,,2.692567110061645,0.0,"[11, 10, 9, 7, 3, 13, 14]",Experiments_3_20_nodes_clustersubsampling_backup,cluster_subsampling,3_20
 14st70_nodes_11,11,2,QAOAGTSPSolver,38.0,6,6.333333333333333,True,,0.0021629333496093,67.63543701171875,"[9, 0]",Experiments_Cluster_subsampling_3_20_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_20
 11ft53_nodes_13,13,4,QAOAGTSPSolver,732.0,328,2.231707317073171,True,,0.0035393238067626,18.5736620426178,"[0, 3, 2, 12]",Experiments_Cluster_subsampling_3_20_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_20
 9p43_nodes_5,5,3,QAOAGTSPSolver,5452.0,412,13.233009708737864,True,,0.0017220973968505,9.971867799758911,"[2, 1, 3]",Experiments_Cluster_subsampling_3_20_Nodes_QAOA_Tommy_IBMQC,cluster_subsampling,3_20
