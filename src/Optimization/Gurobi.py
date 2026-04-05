@@ -77,12 +77,7 @@ def build_gtsp_model_from_instance(instance, env=None):
     y = m.addVars(n, vtype=GRB.BINARY, name="y")
 
     for i in range(n):
-        x[i, i].setAttr("ub", 0)
-
-    for i in range(n):
-        for j in range(n):
-            if i != j and cost[i][j] == 0:
-                x[i, j].setAttr("ub", 0)
+        x[i, i].ub = 0
 
     m.setObjective(
         gp.quicksum(cost[i][j] * x[i, j] for i in range(n) for j in range(n)),
@@ -155,9 +150,9 @@ def solve_gtsp_gurobi(instance, time_limit=None, mip_gap=None, wandb_run=None):
             break
         tour.append(nxt)
 
-    path_1based = [i + 1 for i in tour]
+    path_1based = [i + 1 for i in tour] + [tour[0] + 1]
 
     lower_bound = calculateLowerBoundSolutionCost(instance)
     #log_best_solution(wandb_run, "Gurobi", instance.dimension, int(best_cost)/lower_bound)
 
-    return int(best_cost), path_1based
+    return int(best_cost), tour

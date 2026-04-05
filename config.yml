@@ -1,11 +1,11 @@
 #seed: 1
 #dataset_path: "Dataset/GTSPLIB"
 iteration_limit: 1000
-group: "testgurobi"
+group: "Experiment_Preprocess_Instances_3_20_Nodes_QAOA_Sara_IBMQC"
 useRealIBMQ: False
 justPlot : False
-preprocessing: False
-mergeExperimentResults : False
+preprocessing: True
+mergeExperimentResults : True
 
 simulated_annealing:
   initial_temperature: 200

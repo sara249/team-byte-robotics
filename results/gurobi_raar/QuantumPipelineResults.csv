@@ -1,0 +1,151 @@
+instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch_NN2C,1710,855,2.0,True,,3.1948089599609375e-05,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalRandomSearch_NN2C,5452,412,13.233009708737864,True,,1.9788742065429688e-05,0,"[3, 1, 2]"
+10att48_nodes_7,7,3,ClassicalRandomSearch_NN2C,3724,1680,2.216666666666667,True,,1.9073486328125e-05,0,"[2, 5, 6]"
+10hk48_nodes_10,10,3,ClassicalRandomSearch_NN2C,2537,891,2.8473625140291805,True,,1.3828277587890625e-05,0,"[0, 7, 6]"
+14st70_nodes_11,11,2,ClassicalRandomSearch_NN2C,18,6,3.0,True,,1.1205673217773438e-05,0,"[10, 6]"
+11ft53_nodes_13,13,4,ClassicalRandomSearch_NN2C,1656,328,5.048780487804878,True,,1.7881393432617188e-05,0,"[2, 3, 8, 10]"
+20kroD100_nodes_15,15,4,ClassicalRandomSearch_NN2C,6131,3105,1.9745571658615138,True,,1.9311904907226562e-05,0,"[7, 2, 12, 9]"
+20gr96_nodes_16,16,7,ClassicalRandomSearch_NN2C,36444,13021,2.7988633745488056,True,,2.8848648071289062e-05,0,"[9, 15, 11, 0, 14, 4, 10]"
+12brazil58_nodes_18,18,6,ClassicalRandomSearch_NN2C,25066,7645,3.2787442773054285,True,,2.9087066650390625e-05,0,"[10, 4, 17, 7, 8, 15]"
+20rd100_nodes_20,20,7,ClassicalRandomSearch_NN2C,3797,1275,2.9780392156862745,True,,3.5762786865234375e-05,0,"[16, 18, 13, 19, 2, 3, 17]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalGurobiSolver_NN2C,,855,,False,list index out of range,0,0,[]
+9p43_nodes_5,5,3,ClassicalGurobiSolver_NN2C,,412,,False,"('Zero edge has been traversed: 3 -> 4; Solution: [2, 3, 4]', '9p43_nodes_5')",0,0,[]
+10att48_nodes_7,7,3,ClassicalGurobiSolver_NN2C,,1680,,False,"('Cluster [1, 3, 5] has been visited twice [3, 4, 5].', '10att48_nodes_7')",0,0,[]
+10hk48_nodes_10,10,3,ClassicalGurobiSolver_NN2C,2187,891,2.4545454545454546,True,,0.013883113861083984,0,"[5, 7, 6]"
+14st70_nodes_11,11,2,ClassicalGurobiSolver_NN2C,,6,,False,"('Cluster [3, 6, 8, 9] is not represented in the solution [5, 10].', '14st70_nodes_11')",0,0,[]
+11ft53_nodes_13,13,4,ClassicalGurobiSolver_NN2C,,328,,False,list index out of range,0,0,[]
+20kroD100_nodes_15,15,4,ClassicalGurobiSolver_NN2C,,3105,,False,"('Cluster [3, 4, 5, 12] has been visited twice [3, 10, 4, 8].', '20kroD100_nodes_15')",0,0,[]
+20gr96_nodes_16,16,7,ClassicalGurobiSolver_NN2C,,13021,,False,"('Cluster [4, 5, 6, 7, 8] has been visited twice [4, 8, 10, 11, 12, 15, 14].', '20gr96_nodes_16')",0,0,[]
+12brazil58_nodes_18,18,6,ClassicalGurobiSolver_NN2C,,7645,,False,"('Cluster [2, 8, 12, 13, 16] has been visited twice [6, 16, 10, 8, 7, 13].', '12brazil58_nodes_18')",0,0,[]
+20rd100_nodes_20,20,7,ClassicalGurobiSolver_NN2C,,1275,,False,list index out of range,0,0,[]
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1710,855,2.0,True,,2.2411346435546875e-05,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalRandomSearch,5452,412,13.233009708737864,True,,2.0503997802734375e-05,0,"[3, 1, 2]"
+10att48_nodes_7,7,3,ClassicalRandomSearch,3724,1680,2.216666666666667,True,,1.5974044799804688e-05,0,"[2, 5, 6]"
+10hk48_nodes_10,10,3,ClassicalRandomSearch,2537,891,2.8473625140291805,True,,1.5735626220703125e-05,0,"[0, 7, 6]"
+14st70_nodes_11,11,2,ClassicalRandomSearch,18,6,3.0,True,,1.2636184692382812e-05,0,"[10, 6]"
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1656,328,5.048780487804878,True,,1.9073486328125e-05,0,"[2, 3, 8, 10]"
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,6131,3105,1.9745571658615138,True,,2.002716064453125e-05,0,"[7, 2, 12, 9]"
+20gr96_nodes_16,16,7,ClassicalRandomSearch,36444,13021,2.7988633745488056,True,,2.956390380859375e-05,0,"[9, 15, 11, 0, 14, 4, 10]"
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,25066,7645,3.2787442773054285,True,,2.6941299438476562e-05,0,"[10, 4, 17, 7, 8, 15]"
+20rd100_nodes_20,20,7,ClassicalRandomSearch,3797,1275,2.9780392156862745,True,,3.719329833984375e-05,0,"[16, 18, 13, 19, 2, 3, 17]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalGurobiSolver_NN2C,,855,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+9p43_nodes_5,5,3,ClassicalGurobiSolver_NN2C,,412,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+10att48_nodes_7,7,3,ClassicalGurobiSolver_NN2C,,1680,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+10hk48_nodes_10,10,3,ClassicalGurobiSolver_NN2C,,891,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+14st70_nodes_11,11,2,ClassicalGurobiSolver_NN2C,,6,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+11ft53_nodes_13,13,4,ClassicalGurobiSolver_NN2C,,328,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+20kroD100_nodes_15,15,4,ClassicalGurobiSolver_NN2C,,3105,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+20gr96_nodes_16,16,7,ClassicalGurobiSolver_NN2C,,13021,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+12brazil58_nodes_18,18,6,ClassicalGurobiSolver_NN2C,,7645,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+20rd100_nodes_20,20,7,ClassicalGurobiSolver_NN2C,,1275,,False,'gurobipy.Model' object has no attribute 'setCallback',0,0,[]
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1710,855,2.0,True,,2.4318695068359375e-05,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalRandomSearch,5452,412,13.233009708737864,True,,3.218650817871094e-05,0,"[3, 1, 2]"
+10att48_nodes_7,7,3,ClassicalRandomSearch,3724,1680,2.216666666666667,True,,1.71661376953125e-05,0,"[2, 5, 6]"
+10hk48_nodes_10,10,3,ClassicalRandomSearch,2537,891,2.8473625140291805,True,,1.6450881958007812e-05,0,"[0, 7, 6]"
+14st70_nodes_11,11,2,ClassicalRandomSearch,18,6,3.0,True,,1.33514404296875e-05,0,"[10, 6]"
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1656,328,5.048780487804878,True,,1.9788742065429688e-05,0,"[2, 3, 8, 10]"
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,6131,3105,1.9745571658615138,True,,2.0265579223632812e-05,0,"[7, 2, 12, 9]"
+20gr96_nodes_16,16,7,ClassicalRandomSearch,36444,13021,2.7988633745488056,True,,2.9087066650390625e-05,0,"[9, 15, 11, 0, 14, 4, 10]"
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,25066,7645,3.2787442773054285,True,,4.0531158447265625e-05,0,"[10, 4, 17, 7, 8, 15]"
+20rd100_nodes_20,20,7,ClassicalRandomSearch,3797,1275,2.9780392156862745,True,,3.409385681152344e-05,0,"[16, 18, 13, 19, 2, 3, 17]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalGurobiSolver_NN2C,,855,,False,list index out of range,0,0,[]
+9p43_nodes_5,5,3,ClassicalGurobiSolver_NN2C,,412,,False,"('Zero edge has been traversed: 3 -> 4; Solution: [2, 3, 4]', '9p43_nodes_5')",0,0,[]
+10att48_nodes_7,7,3,ClassicalGurobiSolver_NN2C,,1680,,False,"('Cluster [1, 3, 5] has been visited twice [3, 4, 5].', '10att48_nodes_7')",0,0,[]
+10hk48_nodes_10,10,3,ClassicalGurobiSolver,2187,891,2.4545454545454546,True,,0.007699251174926758,0,"[5, 7, 6]"
+14st70_nodes_11,11,2,ClassicalGurobiSolver_NN2C,,6,,False,"('Cluster [3, 6, 8, 9] is not represented in the solution [5, 10].', '14st70_nodes_11')",0,0,[]
+11ft53_nodes_13,13,4,ClassicalGurobiSolver_NN2C,,328,,False,list index out of range,0,0,[]
+20kroD100_nodes_15,15,4,ClassicalGurobiSolver_NN2C,,3105,,False,"('Cluster [3, 4, 5, 12] has been visited twice [3, 10, 4, 8].', '20kroD100_nodes_15')",0,0,[]
+20gr96_nodes_16,16,7,ClassicalGurobiSolver_NN2C,,13021,,False,"('Cluster [4, 5, 6, 7, 8] has been visited twice [4, 8, 10, 11, 12, 15, 14].', '20gr96_nodes_16')",0,0,[]
+12brazil58_nodes_18,18,6,ClassicalGurobiSolver_NN2C,,7645,,False,"('Cluster [2, 8, 12, 13, 16] has been visited twice [6, 16, 10, 8, 7, 13].', '12brazil58_nodes_18')",0,0,[]
+20rd100_nodes_20,20,7,ClassicalGurobiSolver_NN2C,,1275,,False,list index out of range,0,0,[]
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1710,855,2.0,True,,2.09808349609375e-05,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalRandomSearch,5452,412,13.233009708737864,True,,2.0503997802734375e-05,0,"[3, 1, 2]"
+10att48_nodes_7,7,3,ClassicalRandomSearch,3724,1680,2.216666666666667,True,,1.430511474609375e-05,0,"[2, 5, 6]"
+10hk48_nodes_10,10,3,ClassicalRandomSearch,2537,891,2.8473625140291805,True,,1.4543533325195312e-05,0,"[0, 7, 6]"
+14st70_nodes_11,11,2,ClassicalRandomSearch,18,6,3.0,True,,1.5020370483398438e-05,0,"[10, 6]"
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1656,328,5.048780487804878,True,,2.3603439331054688e-05,0,"[2, 3, 8, 10]"
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,6131,3105,1.9745571658615138,True,,2.1457672119140625e-05,0,"[7, 2, 12, 9]"
+20gr96_nodes_16,16,7,ClassicalRandomSearch,36444,13021,2.7988633745488056,True,,3.933906555175781e-05,0,"[9, 15, 11, 0, 14, 4, 10]"
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,25066,7645,3.2787442773054285,True,,3.147125244140625e-05,0,"[10, 4, 17, 7, 8, 15]"
+20rd100_nodes_20,20,7,ClassicalRandomSearch,3797,1275,2.9780392156862745,True,,4.9591064453125e-05,0,"[16, 18, 13, 19, 2, 3, 17]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalGurobiSolver_NN2C,,855,,False,list index out of range,0,0,[]
+9p43_nodes_5,5,3,ClassicalGurobiSolver_NN2C,,412,,False,"('Zero edge has been traversed: 3 -> 4; Solution: [2, 3, 4]', '9p43_nodes_5')",0,0,[]
+10att48_nodes_7,7,3,ClassicalGurobiSolver_NN2C,,1680,,False,"('Cluster [1, 3, 5] has been visited twice [3, 4, 5].', '10att48_nodes_7')",0,0,[]
+10hk48_nodes_10,10,3,ClassicalGurobiSolver,2187,891,2.4545454545454546,True,,0.01317143440246582,0,"[5, 7, 6]"
+14st70_nodes_11,11,2,ClassicalGurobiSolver_NN2C,,6,,False,"('Cluster [3, 6, 8, 9] is not represented in the solution [5, 10].', '14st70_nodes_11')",0,0,[]
+11ft53_nodes_13,13,4,ClassicalGurobiSolver_NN2C,,328,,False,list index out of range,0,0,[]
+20kroD100_nodes_15,15,4,ClassicalGurobiSolver_NN2C,,3105,,False,"('Cluster [3, 4, 5, 12] has been visited twice [3, 10, 4, 8].', '20kroD100_nodes_15')",0,0,[]
+20gr96_nodes_16,16,7,ClassicalGurobiSolver_NN2C,,13021,,False,"('Cluster [4, 5, 6, 7, 8] has been visited twice [4, 8, 10, 11, 12, 15, 14].', '20gr96_nodes_16')",0,0,[]
+12brazil58_nodes_18,18,6,ClassicalGurobiSolver_NN2C,,7645,,False,"('Cluster [2, 8, 12, 13, 16] has been visited twice [6, 16, 10, 8, 7, 13].', '12brazil58_nodes_18')",0,0,[]
+20rd100_nodes_20,20,7,ClassicalGurobiSolver_NN2C,,1275,,False,list index out of range,0,0,[]
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1710,855,2.0,True,,2.2172927856445312e-05,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalRandomSearch,5452,412,13.233009708737864,True,,2.3126602172851562e-05,0,"[3, 1, 2]"
+10att48_nodes_7,7,3,ClassicalRandomSearch,3724,1680,2.216666666666667,True,,1.4543533325195312e-05,0,"[2, 5, 6]"
+10hk48_nodes_10,10,3,ClassicalRandomSearch,2537,891,2.8473625140291805,True,,1.3828277587890625e-05,0,"[0, 7, 6]"
+14st70_nodes_11,11,2,ClassicalRandomSearch,18,6,3.0,True,,1.2159347534179688e-05,0,"[10, 6]"
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1656,328,5.048780487804878,True,,1.9788742065429688e-05,0,"[2, 3, 8, 10]"
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,6131,3105,1.9745571658615138,True,,1.9550323486328125e-05,0,"[7, 2, 12, 9]"
+20gr96_nodes_16,16,7,ClassicalRandomSearch,36444,13021,2.7988633745488056,True,,2.9325485229492188e-05,0,"[9, 15, 11, 0, 14, 4, 10]"
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,25066,7645,3.2787442773054285,True,,2.7179718017578125e-05,0,"[10, 4, 17, 7, 8, 15]"
+20rd100_nodes_20,20,7,ClassicalRandomSearch,3797,1275,2.9780392156862745,True,,3.4809112548828125e-05,0,"[16, 18, 13, 19, 2, 3, 17]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalGurobiSolver_NN2C,,855,,False,list index out of range,0,0,[]
+9p43_nodes_5,5,3,ClassicalGurobiSolver_NN2C,,412,,False,"('Zero edge has been traversed: 3 -> 4; Solution: [2, 3, 4]', '9p43_nodes_5')",0,0,[]
+10att48_nodes_7,7,3,ClassicalGurobiSolver_NN2C,,1680,,False,"('Cluster [1, 3, 5] has been visited twice [3, 4, 5].', '10att48_nodes_7')",0,0,[]
+10hk48_nodes_10,10,3,ClassicalGurobiSolver,2187,891,2.4545454545454546,True,,0.007910013198852539,0,"[5, 7, 6]"
+14st70_nodes_11,11,2,ClassicalGurobiSolver_NN2C,,6,,False,"('Cluster [3, 6, 8, 9] is not represented in the solution [5, 10].', '14st70_nodes_11')",0,0,[]
+11ft53_nodes_13,13,4,ClassicalGurobiSolver_NN2C,,328,,False,list index out of range,0,0,[]
+20kroD100_nodes_15,15,4,ClassicalGurobiSolver_NN2C,,3105,,False,"('Cluster [3, 4, 5, 12] has been visited twice [3, 10, 4, 8].', '20kroD100_nodes_15')",0,0,[]
+20gr96_nodes_16,16,7,ClassicalGurobiSolver_NN2C,,13021,,False,"('Cluster [4, 5, 6, 7, 8] has been visited twice [4, 8, 10, 11, 12, 15, 14].', '20gr96_nodes_16')",0,0,[]
+12brazil58_nodes_18,18,6,ClassicalGurobiSolver_NN2C,,7645,,False,"('Cluster [2, 8, 12, 13, 16] has been visited twice [6, 16, 10, 8, 7, 13].', '12brazil58_nodes_18')",0,0,[]
+20rd100_nodes_20,20,7,ClassicalGurobiSolver_NN2C,,1275,,False,list index out of range,0,0,[]
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1710,855,2.0,True,,6.651878356933594e-05,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalRandomSearch,5452,412,13.233009708737864,True,,5.245208740234375e-05,0,"[3, 1, 2]"
+10att48_nodes_7,7,3,ClassicalRandomSearch,3724,1680,2.216666666666667,True,,4.5299530029296875e-05,0,"[2, 5, 6]"
+10hk48_nodes_10,10,3,ClassicalRandomSearch,2537,891,2.8473625140291805,True,,4.315376281738281e-05,0,"[0, 7, 6]"
+14st70_nodes_11,11,2,ClassicalRandomSearch,18,6,3.0,True,,2.86102294921875e-05,0,"[10, 6]"
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1656,328,5.048780487804878,True,,5.125999450683594e-05,0,"[2, 3, 8, 10]"
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,6131,3105,1.9745571658615138,True,,4.458427429199219e-05,0,"[7, 2, 12, 9]"
+20gr96_nodes_16,16,7,ClassicalRandomSearch,36444,13021,2.7988633745488056,True,,7.081031799316406e-05,0,"[9, 15, 11, 0, 14, 4, 10]"
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,25066,7645,3.2787442773054285,True,,6.556510925292969e-05,0,"[10, 4, 17, 7, 8, 15]"
+20rd100_nodes_20,20,7,ClassicalRandomSearch,3797,1275,2.9780392156862745,True,,7.796287536621094e-05,0,"[16, 18, 13, 19, 2, 3, 17]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1710,855,2.0,True,,2.3603439331054688e-05,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalRandomSearch,5452,412,13.233009708737864,True,,2.09808349609375e-05,0,"[3, 1, 2]"
+10att48_nodes_7,7,3,ClassicalRandomSearch,3724,1680,2.216666666666667,True,,1.5974044799804688e-05,0,"[2, 5, 6]"
+10hk48_nodes_10,10,3,ClassicalRandomSearch,2537,891,2.8473625140291805,True,,1.6689300537109375e-05,0,"[0, 7, 6]"
+14st70_nodes_11,11,2,ClassicalRandomSearch,18,6,3.0,True,,1.3113021850585938e-05,0,"[10, 6]"
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1656,328,5.048780487804878,True,,2.4080276489257812e-05,0,"[2, 3, 8, 10]"
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,6131,3105,1.9745571658615138,True,,1.9788742065429688e-05,0,"[7, 2, 12, 9]"
+20gr96_nodes_16,16,7,ClassicalRandomSearch,36444,13021,2.7988633745488056,True,,3.6716461181640625e-05,0,"[9, 15, 11, 0, 14, 4, 10]"
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,25066,7645,3.2787442773054285,True,,3.075599670410156e-05,0,"[10, 4, 17, 7, 8, 15]"
+20rd100_nodes_20,20,7,ClassicalRandomSearch,3797,1275,2.9780392156862745,True,,3.743171691894531e-05,0,"[16, 18, 13, 19, 2, 3, 17]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalGurobiSolver,1710,855,2.0,True,,0.004701375961303711,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalGurobiSolver,5452,412,13.233009708737864,True,,0.0034918785095214844,0,"[1, 2, 3]"
+10att48_nodes_7,7,3,ClassicalGurobiSolver,3165,1680,1.8839285714285714,True,,0.003993988037109375,0,"[2, 3, 4]"
+10hk48_nodes_10,10,3,ClassicalGurobiSolver,2187,891,2.4545454545454546,True,,0.009065866470336914,0,"[4, 6, 5]"
+14st70_nodes_11,11,2,ClassicalGurobiSolver,12,6,2.0,True,,0.05634021759033203,0,"[4, 9]"
+11ft53_nodes_13,13,4,ClassicalGurobiSolver,732,328,2.231707317073171,True,,0.020307064056396484,0,"[0, 3, 2, 12]"
+20kroD100_nodes_15,15,4,ClassicalGurobiSolver,5665,3105,1.8244766505636072,True,,0.06223750114440918,0,"[2, 9, 3, 7]"
+20gr96_nodes_16,16,7,ClassicalGurobiSolver,22284,13021,1.7113892942170341,True,,0.15721440315246582,0,"[3, 7, 9, 10, 11, 14, 13]"
+12brazil58_nodes_18,18,6,ClassicalGurobiSolver,13873,7645,1.8146500981033356,True,,0.05793595314025879,0,"[5, 15, 9, 7, 6, 12]"
+20rd100_nodes_20,20,7,ClassicalGurobiSolver,2195,1275,1.7215686274509805,True,,0.08651208877563477,0,"[0, 1, 10, 9, 19, 14, 8]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1710,855,2.0,True,,2.2411346435546875e-05,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalRandomSearch,5452,412,13.233009708737864,True,,2.0503997802734375e-05,0,"[3, 1, 2]"
+10att48_nodes_7,7,3,ClassicalRandomSearch,3724,1680,2.216666666666667,True,,1.5974044799804688e-05,0,"[2, 5, 6]"
+10hk48_nodes_10,10,3,ClassicalRandomSearch,2537,891,2.8473625140291805,True,,1.430511474609375e-05,0,"[0, 7, 6]"
+14st70_nodes_11,11,2,ClassicalRandomSearch,18,6,3.0,True,,1.3589859008789062e-05,0,"[10, 6]"
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1656,328,5.048780487804878,True,,1.9550323486328125e-05,0,"[2, 3, 8, 10]"
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,6131,3105,1.9745571658615138,True,,2.0265579223632812e-05,0,"[7, 2, 12, 9]"
+20gr96_nodes_16,16,7,ClassicalRandomSearch,36444,13021,2.7988633745488056,True,,2.956390380859375e-05,0,"[9, 15, 11, 0, 14, 4, 10]"
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,25066,7645,3.2787442773054285,True,,2.765655517578125e-05,0,"[10, 4, 17, 7, 8, 15]"
+20rd100_nodes_20,20,7,ClassicalRandomSearch,3797,1275,2.9780392156862745,True,,3.5762786865234375e-05,0,"[16, 18, 13, 19, 2, 3, 17]"
+5ulysses22.tsp_nodes_3,3,2,ClassicalGurobiSolver,1710,855,2.0,True,,0.0042569637298583984,0,"[0, 2]"
+9p43_nodes_5,5,3,ClassicalGurobiSolver,5452,412,13.233009708737864,True,,0.003161907196044922,0,"[1, 2, 3]"
+10att48_nodes_7,7,3,ClassicalGurobiSolver,3165,1680,1.8839285714285714,True,,0.0037529468536376953,0,"[2, 3, 4]"
+10hk48_nodes_10,10,3,ClassicalGurobiSolver,2187,891,2.4545454545454546,True,,0.008086204528808594,0,"[4, 6, 5]"
+14st70_nodes_11,11,2,ClassicalGurobiSolver,12,6,2.0,True,,0.051999568939208984,0,"[4, 9]"
+11ft53_nodes_13,13,4,ClassicalGurobiSolver,732,328,2.231707317073171,True,,0.019662141799926758,0,"[0, 3, 2, 12]"
+20kroD100_nodes_15,15,4,ClassicalGurobiSolver,5665,3105,1.8244766505636072,True,,0.0679929256439209,0,"[2, 9, 3, 7]"
+20gr96_nodes_16,16,7,ClassicalGurobiSolver,22284,13021,1.7113892942170341,True,,0.15444707870483398,0,"[3, 7, 9, 10, 11, 14, 13]"
+12brazil58_nodes_18,18,6,ClassicalGurobiSolver,13873,7645,1.8146500981033356,True,,0.053127288818359375,0,"[5, 15, 9, 7, 6, 12]"
+20rd100_nodes_20,20,7,ClassicalGurobiSolver,2195,1275,1.7215686274509805,True,,0.08638262748718262,0,"[0, 1, 10, 9, 19, 14, 8]"

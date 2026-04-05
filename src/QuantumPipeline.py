@@ -17,7 +17,7 @@ from Plotting.QuantumPlots import (
     plot_runtime,
     plot_scaling_behavior,
 )
-from Solver.ClassicalGLNS import ClassicalGLNS
+#from Solver.ClassicalGLNS import ClassicalGLNS
 from Solver.ClassicalGurobiSolver import ClassicalGurobiSolver
 from Solver.ClassicalRandomSearch import ClassicalRandomSearch
 from Solver.ClusterDynProgSolver import ClusterDynProgSolver
@@ -72,7 +72,7 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
     config = load_config()
     repo_root = Path(__file__).parent.parent
 
-    dataset_path = repo_root / "Dataset/Cluster_subsample_Instances/3_20_Nodes"
+    dataset_path = repo_root / "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
     tmp_paths = list(dataset_path.rglob("*.tmp"))
     gtsp_problems = [inst for path in tmp_paths if (inst := readInstance(path)) is not None]
     gtsp_problems.sort(key=lambda ins: ins.dimension)
@@ -91,9 +91,9 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
         # NoonBeanTSPSolver(),
         # DirectGTSPQuboSolver(),   # D-Wave via Luna Quantum
         # DirectGTSPQAOASolver(),   # Sara's QAOA (node encoding, COBYLA)
-        CQAOASolver(), # Teammate's C-QAOA (step×node encoding, XY mixer)
-        #ClassicalRandomSearch(),
-        #ClassicalGurobiSolver(),
+        # CQAOASolver(), # Teammate's C-QAOA (step×node encoding, XY mixer)
+        ClassicalRandomSearch(),
+        ClassicalGurobiSolver(),
     ]
 
     # Solvers that benefit from instance preprocessing (nearest-neighbour reduction)
@@ -120,7 +120,7 @@ def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=
                     "instance":        instance.name,
                     "dimension":       instance.dimension,
                     "clusters":        instance.gtsp_sets,
-                    "solver":          solver_name + "_NN2C",
+                    "solver":          solver_name,
                     "cost":            cost,
                     "lower_bound":     lb,
                     "normalized_cost": cost / lb,
@@ -175,7 +175,7 @@ if __name__ == "__main__":
             (["cluster", "subsampling"], "3_20"),
             (["cluster", "subsampling"], "3_105"),
         ]
-        MERGED_PLOTS_DIR = Path(__file__).parents[1] / "MERGED_PLOTS"
+        MERGED_PLOTS_DIR = Path(__file__).parents[1] / "MERGED_PLOTS_NEW"
         os.makedirs(MERGED_PLOTS_DIR, exist_ok=True)
 
         for method_tokens, param in configs:

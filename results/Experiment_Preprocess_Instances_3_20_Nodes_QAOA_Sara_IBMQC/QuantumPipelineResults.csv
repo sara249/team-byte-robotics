@@ -29,3 +29,24 @@ instance,dimension,clusters,solver,cost,lower_bound,normalized_cost,valid,error,
 14st70,70,14,ClassicalLocalSearch,321,118,2.7203389830508473,True,,0.01402592658996582,0,"[42, 26, 45, 13, 25, 6, 56, 58, 68, 22, 15, 63, 64, 11]"
 16pr76,76,16,ClassicalLocalSearch,74950,29522,2.538784635187318,True,,0.013529062271118164,0,"[1, 20, 18, 10, 11, 73, 9, 33, 56, 50, 64, 70, 69, 68, 45, 74]"
 20kroA100,100,20,ClassicalLocalSearch,11060,4381,2.524537776763296,True,,0.017532825469970703,0,"[26, 56, 50, 97, 46, 5, 18, 65, 17, 23, 83, 7, 66, 43, 49, 81, 95, 77, 47, 28]"
+3burma14,14,3,ClassicalRandomSearch,1986,553,3.5913200723327305,True,,3.2901763916015625e-05,0,"[4, 8, 6]"
+3burma14,14,3,ClassicalRandomSearch,1986,553,3.5913200723327305,True,,3.0040740966796875e-05,0,"[4, 8, 6]"
+6bayg29,29,6,ClassicalRandomSearch,1199,231,5.190476190476191,True,,4.839897155761719e-05,0,"[25, 6, 26, 8, 17, 20]"
+7ftv33,34,7,ClassicalRandomSearch,947,204,4.642156862745098,True,,4.935264587402344e-05,0,"[7, 28, 4, 33, 22, 10, 9]"
+8ftv38,39,8,ClassicalRandomSearch,1030,227,4.537444933920705,True,,6.198883056640625e-05,0,"[29, 21, 8, 30, 25, 34, 7, 38]"
+9ftv44,45,9,ClassicalRandomSearch,1590,203,7.832512315270936,True,,8.392333984375e-05,0,"[43, 6, 42, 2, 32, 41, 23, 19, 37]"
+10ftv47,48,10,ClassicalRandomSearch,1360,302,4.503311258278146,True,,9.441375732421875e-05,0,"[20, 17, 34, 31, 21, 10, 47, 19, 42, 12]"
+12ftv55,56,12,ClassicalRandomSearch,1618,245,6.604081632653061,True,,0.00013375282287597656,0,"[50, 25, 16, 35, 9, 6, 30, 3, 47, 43, 49, 32]"
+14st70,70,14,ClassicalRandomSearch,862,118,7.305084745762712,True,,0.00018167495727539062,0,"[34, 41, 65, 26, 10, 1, 22, 49, 38, 23, 48, 13, 63, 11]"
+16pr76,76,16,ClassicalRandomSearch,148283,29522,5.022796558498746,True,,0.00022292137145996094,0,"[73, 50, 75, 69, 61, 70, 68, 38, 3, 1, 20, 49, 26, 16, 45, 11]"
+20kroA100,100,20,ClassicalRandomSearch,32243,4381,7.359735220269345,True,,0.0004036426544189453,0,"[38, 62, 87, 63, 30, 64, 3, 77, 76, 68, 46, 20, 70, 45, 35, 14, 75, 0, 6, 84]"
+3burma14,14,3,ClassicalGurobiSolver,1805,553,3.264014466546112,True,,0.024670839309692383,0,"[4, 7, 6]"
+6bayg29,29,6,ClassicalGurobiSolver,707,231,3.0606060606060606,True,,0.4928305149078369,0,"[0, 26, 24, 17, 28, 4]"
+7ftv33,34,7,ClassicalGurobiSolver,,204,,False,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information,0,0,[]
+8ftv38,39,8,ClassicalGurobiSolver,,227,,False,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information,0,0,[]
+9ftv44,45,9,ClassicalGurobiSolver,,203,,False,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information,0,0,[]
+10ftv47,48,10,ClassicalGurobiSolver,,302,,False,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information,0,0,[]
+12ftv55,56,12,ClassicalGurobiSolver,,245,,False,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information,0,0,[]
+14st70,70,14,ClassicalGurobiSolver,,118,,False,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information,0,0,[]
+16pr76,76,16,ClassicalGurobiSolver,,29522,,False,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information,0,0,[]
+20kroA100,100,20,ClassicalGurobiSolver,,4381,,False,Model too large for size-limited license; visit https://gurobi.com/unrestricted for more information,0,0,[]
