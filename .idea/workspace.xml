@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="e5035b4c-8054-41d3-83ec-df54dbf917f8" name="Changes" comment="MERGED Results">
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_cost_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_cost_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_cost_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_cost_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_costcluster_subsampling_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_costcluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_costcluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_costpreprocess_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_costpreprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/bar_mean_normalized_cost/fig4_bar_mean_normalized_costpreprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimension_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimension_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimension_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimension_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimensioncluster_subsampling_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimensioncluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimensioncluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimensionpreprocess_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimensionpreprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/boxplots_normalized_cost_by_dimension/fig5_normalized_cost_by_dimensionpreprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/merged_cluster_subsampling_3_20.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/merged_cluster_subsampling_3_5.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/merged_preprocess_3_20.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/merged_preprocess_3_5.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplot_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplot_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplot_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplot_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplotcluster_subsampling_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplotcluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplotcluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplotpreprocess_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplotpreprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_box/fig1_normalized_cost_boxplotpreprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_vs_instance_index/fig7_normalized_costscluster_subsampling_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_vs_instance_index/fig7_normalized_costscluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_vs_instance_index/fig7_normalized_costscluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_vs_instance_index/fig7_normalized_costspreprocess_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_vs_instance_index/fig7_normalized_costspreprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/normalized_cost_vs_instance_index/fig7_normalized_costspreprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_boxplot_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_boxplot_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_boxplot_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_boxplot_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_by_dimension_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_by_dimension_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_by_dimension_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_by_dimension_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_instance_dimension_scatter_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_instance_dimension_scatter_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_instance_dimension_scatter_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_instance_dimension_scatter_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_violin_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_violin_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_violin_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_comparison/raar_violin_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_vs_instance_index/fig_raar_vs_instance_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_vs_instance_index/fig_raar_vs_instance_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_vs_instance_index/fig_raar_vs_instance_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/raar_vs_instance_index/fig_raar_vs_instance_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_cost_cluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_cost_cluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_cost_preprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_cost_preprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_costcluster_subsampling_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_costcluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_costcluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_costpreprocess_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_costpreprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/scaling_behavior/fig2_dimension_vs_normalized_costpreprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig3_classical_vs_quantum_timecluster_subsampling_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig3_classical_vs_quantum_timecluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig3_classical_vs_quantum_timecluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig3_classical_vs_quantum_timepreprocess_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig3_classical_vs_quantum_timepreprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig3_classical_vs_quantum_timepreprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig6total_runtimecluster_subsampling_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig6total_runtimecluster_subsampling_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig6total_runtimecluster_subsampling_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig6total_runtimepreprocess_3_105.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig6total_runtimepreprocess_3_20.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/MERGED_PLOTS_NEW/time_plots/fig6total_runtimepreprocess_3_5.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/all_experiments.csv" beforeDir="false" afterPath="$PROJECT_DIR$/results/all_experiments.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Plotting/QuantumPlots.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Plotting/QuantumPlots.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.QuantumPipeline.executor": "Run",
+    "git-widget-placeholder": "newExps"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="QuantumPipeline" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="team-byte-robotics" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/src" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/QuantumPipeline.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.QuantumPipeline" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="TaskManager">
+    <servers />
+  </component>
+</project>

@@ -32,30 +32,38 @@ COLOR_MAP = {
 
 SOLVER_WHITELIST = list(SOLVER_ORDER.keys())
 
+SOLVERS_TO_PLOT = ["QAOAGTSPSolver", "DirectGTSPQuboSolver", "ClassicalGLNS"]
+SOLVER_LABELS = {
+    "QAOAGTSPSolver": "C-QAOA",
+    "DirectGTSPQuboSolver": "Q-GTSP",
+    "ClassicalGLNS": "GLNS",
+}
+
+print("SOLVER_ORDER keys:", SOLVER_ORDER.keys())
+
 
 def solver_label(solver: str) -> str:
     return SOLVER_ORDER.get(solver, solver)
 
 
-def _raar_from_df(df: pd.DataFrame):
+def _raar_from_df_by_group(df: pd.DataFrame, experiment_group: str):
+    group_df = df[df["experiment_group"] == experiment_group]
     gurobi_costs = dict(zip(
-        df[df["solver"] == "ClassicalGurobiSolver"]["instance"],
-        df[df["solver"] == "ClassicalGurobiSolver"]["cost"]
+        group_df[group_df["solver"] == "ClassicalGurobiSolver"]["instance"],
+        group_df[group_df["solver"] == "ClassicalGurobiSolver"]["cost"]
     ))
     random_costs = dict(zip(
-        df[df["solver"] == "ClassicalRandomSearch"]["instance"],
-        df[df["solver"] == "ClassicalRandomSearch"]["cost"]
+        group_df[group_df["solver"] == "ClassicalRandomSearch"]["instance"],
+        group_df[group_df["solver"] == "ClassicalRandomSearch"]["cost"]
     ))
     common = set(gurobi_costs.keys()) & set(random_costs.keys())
     
-    eval_solvers = [s for s in df["solver"].unique() 
-                    if s not in ["ClassicalGurobiSolver", "ClassicalRandomSearch"] 
-                    and s in SOLVER_WHITELIST]
+    eval_solvers = SOLVERS_TO_PLOT
     
     raar_data = []
     for solver in eval_solvers:
         for inst in common:
-            sdf = df[(df["solver"] == solver) & (df["instance"] == inst)]
+            sdf = group_df[(group_df["solver"] == solver) & (group_df["instance"] == inst)]
             if len(sdf) == 0:
                 continue
             cost = sdf.iloc[0]["cost"]
@@ -78,216 +86,106 @@ def plot_all(csv_path: str, output_dir: Path):
     df = pd.read_csv(csv_path)
     df = df[df["solver"].isin(SOLVER_WHITELIST)]
     
-    raar_df = _raar_from_df(df)
+    print(f"DEBUG: After whitelist filter, df has {len(df)} rows")
+    print(f"DEBUG: Unique solvers in df: {df['solver'].unique().tolist()}")
     
-    solvers = sorted(df["solver"].unique())
-    print(f"[plot_all] Solvers: {solvers}")
+    experiment_groups = df["experiment_group"].unique()
+    print(f"[plot_all] Experiment groups: {experiment_groups}")
     
-    _plot_normalized_costs(df, output_dir, solvers)
-    _plot_runtime(df, output_dir, solvers)
-    _plot_boxplot(df, output_dir)
-    _plot_scaling(df, output_dir)
-    
-    if len(raar_df) > 0:
-        _plot_raar_boxplot(raar_df, output_dir, solvers)
-        _plot_raar_scaling(raar_df, output_dir)
+    for group in experiment_groups:
+        group_output_dir = output_dir / group
+        os.makedirs(group_output_dir, exist_ok=True)
+        
+        group_df = df[df["experiment_group"] == group]
+        print(f"DEBUG: For group '{group}', group_df has {len(group_df)} rows, solvers: {group_df['solver'].unique().tolist()}")
+        
+        raar_df = _raar_from_df_by_group(df, group)
+        print(f"DEBUG: raar_df has {len(raar_df)} rows")
+        print(f"DEBUG: raar_df solvers: {raar_df['solver'].unique().tolist() if len(raar_df) > 0 else 'empty'}")
+        
+        if len(raar_df) > 0:
+            _plot_raar_boxplot(raar_df, group_output_dir, group)
+            _plot_raar_scaling(raar_df, group_output_dir, group)
+            _plot_raar_by_instance(raar_df, group_output_dir, group)
 
 
-def _plot_normalized_costs(df: pd.DataFrame, output_dir: Path, solvers: list):
-    if "normalized_cost" not in df.columns:
-        if "cost" in df.columns and "lower_bound" in df.columns:
-            df["normalized_cost"] = df["cost"] / df["lower_bound"]
-        else:
-            return
+def _plot_raar_boxplot(raar_df: pd.DataFrame, output_dir: Path, group_name: str):
+    raar_df = raar_df.copy()
+    raar_df["solver_label"] = raar_df["solver"].map(SOLVER_LABELS)
     
-    df = df[df["valid"] == True]
+    solver_order = ["C-QAOA", "Q-GTSP", "GLNS"]
+    label_palette = {k: COLOR_MAP[k] for k in SOLVERS_TO_PLOT}
+    label_palette = {solver_order[i]: list(label_palette.values())[i] for i in range(len(solver_order))}
     
-    inst_order = df[["instance", "dimension"]].drop_duplicates().sort_values("dimension")["instance"].tolist()
+    plt.figure(figsize=(6, 4))
+    sns.boxplot(data=raar_df, x="solver_label", y="raar", 
+                order=solver_order, hue="solver_label", palette=label_palette, legend=False)
+    plt.axhline(1.0, color="green", linestyle="--", alpha=0.7, label="Optimal")
+    plt.axhline(0.0, color="red", linestyle="--", alpha=0.7, label="Random")
+    plt.ylabel("RAAR")
+    plt.xlabel("")
+    plt.xticks(rotation=30, ha="right")
+    plt.legend()
+    plt.tight_layout()
+    plt.savefig(output_dir / "raar_boxplot.png", dpi=400)
+    plt.close()
+
+
+def _plot_raar_scaling(raar_df: pd.DataFrame, output_dir: Path, group_name: str):
+    raar_df = raar_df.copy()
+    raar_df["solver_label"] = raar_df["solver"].map(SOLVER_LABELS)
+    
+    solver_order = ["C-QAOA", "Q-GTSP", "GLNS"]
+    label_palette = {k: COLOR_MAP[k] for k in SOLVERS_TO_PLOT}
+    label_palette = {solver_order[i]: list(label_palette.values())[i] for i in range(len(solver_order))}
+    
+    plt.figure(figsize=(8, 4))
+    sns.lineplot(data=raar_df, x="dimension", y="raar", hue="solver_label",
+                 hue_order=solver_order, palette=label_palette, errorbar="sd", marker="o")
+    plt.axhline(1.0, color="green", linestyle="--", alpha=0.5)
+    plt.axhline(0.0, color="red", linestyle="--", alpha=0.5)
+    plt.xlabel("Dimension")
+    plt.ylabel("Mean RAAR")
+    plt.legend(bbox_to_anchor=(1.02, 1))
+    plt.tight_layout()
+    plt.savefig(output_dir / "raar_scaling.png", dpi=400)
+    plt.close()
+
+
+def _plot_raar_by_instance(raar_df: pd.DataFrame, output_dir: Path, group_name: str):
+    raar_df = raar_df.copy()
+    raar_df["solver_label"] = raar_df["solver"].map(SOLVER_LABELS)
+    
+    inst_order = raar_df[["instance", "dimension"]].drop_duplicates().sort_values("dimension")["instance"].tolist()
     inst_to_idx = {i: idx for idx, i in enumerate(inst_order)}
     
     n = len(inst_order)
+    solvers = SOLVERS_TO_PLOT
     Y = {s: np.full(n, np.nan) for s in solvers}
     
-    for _, row in df.iterrows():
+    for _, row in raar_df.iterrows():
         if row["solver"] not in Y:
             continue
         idx = inst_to_idx.get(row["instance"])
         if idx is None:
             continue
-        val = row.get("normalized_cost")
+        val = row.get("raar")
         if pd.notna(val):
             Y[row["solver"]][idx] = val
     
     plt.figure(figsize=(10, 5))
     for s in solvers:
-        plt.plot(range(n), Y[s], label=solver_label(s), color=COLOR_MAP.get(s, "#888"), 
+        plt.plot(range(n), Y[s], label=SOLVER_LABELS[s], color=COLOR_MAP.get(s, "#888"), 
                  linewidth=2, marker="o", markersize=4)
     
-    plt.axhline(1.0, color="gray", linestyle="--", alpha=0.7)
+    plt.axhline(1.0, color="green", linestyle="--", alpha=0.5, label="Optimal")
+    plt.axhline(0.0, color="red", linestyle="--", alpha=0.5, label="Random")
     plt.xlabel("Instance")
-    plt.ylabel("Cost / Lower Bound")
-    plt.title("Normalized Cost by Instance")
-    plt.legend(bbox_to_anchor=(1.02, 1))
-    plt.tight_layout()
-    plt.savefig(output_dir / "normalized_costs.png", dpi=400)
-    plt.close()
-
-
-def _plot_runtime(df: pd.DataFrame, output_dir: Path, solvers: list):
-    df = df[df["valid"] == True]
-    
-    stats = df.groupby("solver").agg({
-        "classical_time": "mean",
-        "quantum_time": "mean"
-    }).reindex(solvers).fillna(0)
-    
-    plt.figure(figsize=(8, 4))
-    x = np.arange(len(solvers))
-    plt.bar(x, stats["classical_time"], label="Classical", color=[COLOR_MAP.get(s, "#888") for s in solvers])
-    plt.bar(x, stats["quantum_time"], bottom=stats["classical_time"], label="Quantum", 
-            color=[COLOR_MAP.get(s, "#888") for s in solvers], hatch="///", alpha=0.7)
-    plt.xticks(x, [solver_label(s) for s in solvers], rotation=30, ha="right")
-    plt.ylabel("Average time (s)")
-    plt.title("Average Runtime")
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(output_dir / "runtime.png", dpi=400)
-    plt.close()
-
-
-def _plot_boxplot(df: pd.DataFrame, output_dir: Path):
-    if "normalized_cost" not in df.columns:
-        if "cost" in df.columns and "lower_bound" in df.columns:
-            df = df.copy()
-            df["normalized_cost"] = df["cost"] / df["lower_bound"]
-        else:
-            return
-    
-    df = df[df["valid"] == True].copy()
-    df["solver_label"] = df["solver"].map(SOLVER_ORDER)
-    
-    present_labels = df["solver_label"].unique()
-    reverse_order = {v: k for k, v in SOLVER_ORDER.items()}
-    label_palette = {k: COLOR_MAP[reverse_order[k]] for k in present_labels}
-    
-    plt.figure(figsize=(6, 4))
-    sns.boxplot(data=df, x="solver_label", y="normalized_cost", 
-                order=present_labels, hue="solver_label", palette=label_palette, legend=False)
-    plt.ylabel("Normalized Cost")
-    plt.xlabel("")
-    plt.xticks(rotation=30, ha="right")
-    plt.tight_layout()
-    plt.savefig(output_dir / "cost_boxplot.png", dpi=400)
-    plt.close()
-
-
-def _plot_raar_boxplot(raar_df: pd.DataFrame, output_dir: Path, solvers: list):
-    raar_df = raar_df.copy()
-    raar_df["solver_label"] = raar_df["solver"].map(SOLVER_ORDER)
-    
-    present_labels = raar_df["solver_label"].unique()
-    reverse_order = {v: k for k, v in SOLVER_ORDER.items()}
-    label_palette = {k: COLOR_MAP[reverse_order[k]] for k in present_labels}
-    
-    plt.figure(figsize=(6, 4))
-    sns.boxplot(data=raar_df, x="solver_label", y="raar", 
-                order=present_labels, hue="solver_label", palette=label_palette, legend=False)
-    plt.axhline(1.0, color="green", linestyle="--", alpha=0.7, label="Optimal")
-    plt.axhline(0.0, color="red", linestyle="--", alpha=0.7, label="Random")
     plt.ylabel("RAAR")
-    plt.xlabel("")
-    plt.xticks(rotation=30, ha="right")
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(output_dir / "raar_boxplot.png", dpi=400)
-    plt.close()
-
-
-def _plot_scaling(df: pd.DataFrame, output_dir: Path):
-    if "normalized_cost" not in df.columns:
-        if "cost" in df.columns and "lower_bound" in df.columns:
-            df = df.copy()
-            df["normalized_cost"] = df["cost"] / df["lower_bound"]
-        else:
-            return
-    
-    df = df[df["valid"] == True].copy()
-    df["solver_label"] = df["solver"].map(SOLVER_ORDER)
-    
-    present_labels = df["solver_label"].unique()
-    reverse_order = {v: k for k, v in SOLVER_ORDER.items()}
-    label_palette = {k: COLOR_MAP[reverse_order[k]] for k in present_labels}
-    
-    plt.figure(figsize=(8, 4))
-    sns.lineplot(data=df, x="dimension", y="normalized_cost", hue="solver_label",
-                 hue_order=present_labels, palette=label_palette, errorbar="sd", marker="o")
-    plt.xlabel("Dimension")
-    plt.ylabel("Mean Normalized Cost")
+    plt.title("RAAR by Instance")
     plt.legend(bbox_to_anchor=(1.02, 1))
     plt.tight_layout()
-    plt.savefig(output_dir / "scaling.png", dpi=400)
-    plt.close()
-
-
-def _plot_raar_scaling(raar_df: pd.DataFrame, output_dir: Path):
-    raar_df = raar_df.copy()
-    raar_df["solver_label"] = raar_df["solver"].map(SOLVER_ORDER)
-    
-    present_labels = raar_df["solver_label"].unique()
-    reverse_order = {v: k for k, v in SOLVER_ORDER.items()}
-    label_palette = {k: COLOR_MAP[reverse_order[k]] for k in present_labels}
-    
-    plt.figure(figsize=(8, 4))
-    sns.lineplot(data=raar_df, x="dimension", y="raar", hue="solver_label",
-                 hue_order=present_labels, palette=label_palette, errorbar="sd", marker="o")
-    plt.axhline(1.0, color="green", linestyle="--", alpha=0.5)
-    plt.axhline(0.0, color="red", linestyle="--", alpha=0.5)
-    plt.xlabel("Dimension")
-    plt.ylabel("Mean RAAR")
-    plt.legend(bbox_to_anchor=(1.02, 1))
-    plt.tight_layout()
-    plt.savefig(output_dir / "raar_scaling.png", dpi=400)
-    plt.close()
-
-
-def _plot_raar_boxplot(raar_df: pd.DataFrame, output_dir: Path, solvers: list):
-    raar_df = raar_df.copy()
-    raar_df["solver_label"] = raar_df["solver"].map(SOLVER_ORDER)
-    
-    label_palette = {SOLVER_ORDER[s]: COLOR_MAP[s] for s in SOLVER_ORDER if s in raar_df["solver"].values}
-    
-    plt.figure(figsize=(6, 4))
-    sns.boxplot(data=raar_df, x="solver_label", y="raar", 
-                order=SOLVER_LABEL_ORDER, hue="solver_label", palette=label_palette, legend=False)
-    plt.axhline(1.0, color="green", linestyle="--", alpha=0.7, label="Optimal")
-    plt.axhline(0.0, color="red", linestyle="--", alpha=0.7, label="Random")
-    plt.ylabel("RAAR")
-    plt.xlabel("")
-    plt.xticks(rotation=30, ha="right")
-    plt.legend()
-    plt.tight_layout()
-    plt.savefig(output_dir / "raar_boxplot.png", dpi=400)
-    plt.close()
-
-
-def _plot_raar_scaling(raar_df: pd.DataFrame, output_dir: Path):
-    raar_df = raar_df.copy()
-    raar_df["solver_label"] = raar_df["solver"].map(SOLVER_ORDER)
-    
-    present_labels = raar_df["solver_label"].unique()
-    reverse_order = {v: k for k, v in SOLVER_ORDER.items()}
-    label_palette = {k: COLOR_MAP[reverse_order[k]] for k in present_labels}
-    
-    plt.figure(figsize=(8, 4))
-    sns.lineplot(data=raar_df, x="dimension", y="raar", hue="solver_label",
-                 hue_order=present_labels, palette=label_palette, errorbar="sd", marker="o")
-    plt.axhline(1.0, color="green", linestyle="--", alpha=0.5)
-    plt.axhline(0.0, color="red", linestyle="--", alpha=0.5)
-    plt.xlabel("Dimension")
-    plt.ylabel("Mean RAAR")
-    plt.legend(bbox_to_anchor=(1.02, 1))
-    plt.tight_layout()
-    plt.savefig(output_dir / "raar_scaling.png", dpi=400)
+    plt.savefig(output_dir / "raar_by_instance.png", dpi=400)
     plt.close()
 
 
