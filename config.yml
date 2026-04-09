@@ -1,40 +1,48 @@
-#seed: 1
-#dataset_path: "Dataset/GTSPLIB"
-iteration_limit: 1000
-group: "Experiment_Preprocess_Instances_3_20_Nodes_QAOA_Sara_IBMQC"
-useRealIBMQ: False
-justPlot : False
-preprocessing: True
-mergeExperimentResults : True
+experiments:
+  - group: "Preprocess_3_5_Nodes"
+    dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_5_Nodes"
+    iteration_limit: 1000
+    preprocessing: True
+    useRealIBMQ: False
+    
+  - group: "Preprocess_3_20_Nodes"
+    dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
+    iteration_limit: 1000
+    preprocessing: True
+    useRealIBMQ: False
+
+  - group: "Subsample_3_5_Nodes"
+    dataset_path: "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+    iteration_limit: 1000
+    preprocessing: False
+    useRealIBMQ: False
+    
+  - group: "Subsample_3_20_Nodes"
+    dataset_path: "Dataset/Cluster_subsample_Instances/3_20_Nodes"
+    iteration_limit: 1000
+    preprocessing: False
+    useRealIBMQ: False
+
+justPlot: True
+mergeExperimentResults: False
 
 simulated_annealing:
   initial_temperature: 200
 
-#algorithms:
- # - Stochastic Local Search
- # - Simulated Annealing
- # - Random Search
- # - Random Sampling
-#  - GLNS
-#  - Gurobi
+gurobi:
+  mip_gap: 0.05
 
 qaoa:
-  mode: ibm               # local | ibm
-  backend_name: ibm_marrakesh    # nur relevant wenn mode: ibm
-
-  optimizer: grid             # grid | spsa
-  mixer: xy_step              # xy_step für Step-Cluster
-
+  mode: ibm
+  backend_name: ibm_marrakesh
+  optimizer: grid
+  mixer: xy_step
   shots: 500
-
-  # grid-Parameter
   grid: 5
   grid_batch: 1
   gamma_min: 0.5
   gamma_max: 2.0
   beta_min: 0.1
   beta_max: 1.2
-
-  # IBM-spezifisch
   ibm_opt_level: 1
   resilience_level: 1

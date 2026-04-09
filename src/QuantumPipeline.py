@@ -4,24 +4,21 @@ import os
 import traceback
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+
 from tqdm import tqdm
 
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import saveResults
-from Plotting.QuantumPlots import (
-    plot_classical_vs_quantum_time,
-    plot_normalized_cost_bar_chart,
-    plot_normalized_cost_boxplot,
-    plot_normalized_costs,
-    plot_normalized_costs_by_dimension_boxplot,
-    plot_runtime,
-    plot_scaling_behavior,
-)
-#from Solver.ClassicalGLNS import ClassicalGLNS
+from Plotting.QuantumPlots import plot_all
+from Solver.ClassicalGLNS import ClassicalGLNS
 from Solver.ClassicalGurobiSolver import ClassicalGurobiSolver
+from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalRandomSearch import ClassicalRandomSearch
-from Solver.ClusterDynProgSolver import ClusterDynProgSolver
+from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
 from Solver.CQAOASolver import CQAOASolver
+from Solver.DirectGTSPQAOASolver import DirectGTSPQAOASolver
 from Solver.DirectGTSPQuboSolver import DirectGTSPQuboSolver
 from Util.ConfigLoader import load_config
 from Util.Dataclasses import validateSolution
@@ -32,11 +29,6 @@ from Util.Randomizer import Randomizer
 
 
 def _check_cqaoa_artifacts(gtsp_problems, repo_root):
-    """Validate that pre-computed Ising and metadata files exist for every instance.
-
-    Prints a warning (but does not abort) if any files are missing or dimensions
-    are inconsistent.  Errors will surface naturally when CQAOASolver runs.
-    """
     ising_dir = repo_root / "src" / "Solver" / "CQAOA" / "Data_subsample_3_20" / "ising_scaled"
     meta_dir  = repo_root / "src" / "Solver" / "CQAOA" / "Data_subsample_3_20" / "problem_meta"
 
@@ -68,147 +60,150 @@ def _check_cqaoa_artifacts(gtsp_problems, repo_root):
             print(msg)
 
 
-def runPipeline(results_folder: Path, filename: str, use_instance_preprocessing=False):
-    config = load_config()
+def runExperiment(experiment_config, config, results_folder, filename):
     repo_root = Path(__file__).parent.parent
+    dataset_path = experiment_config["dataset_path"]
+    use_instance_preprocessing = experiment_config.get("preprocessing", False)
+    group_name = experiment_config["group"]
 
-    dataset_path = repo_root / "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
     tmp_paths = list(dataset_path.rglob("*.tmp"))
     gtsp_problems = [inst for path in tmp_paths if (inst := readInstance(path)) is not None]
     gtsp_problems.sort(key=lambda ins: ins.dimension)
 
     print(f"[Pipeline] {len(gtsp_problems)} instances loaded from {dataset_path}")
+    print(f"[Pipeline] Group: {group_name}, Preprocessing: {use_instance_preprocessing}")
 
-    # _check_cqaoa_artifacts(gtsp_problems, repo_root)
-
-    # --- Configure solvers ---
-    # Uncomment any solver you want to include in the benchmark run.
     solvers = [
-        # ClassicalSimulatedAnnealing(),
-        # ClassicalLocalSearch(),
-        # ClassicalGLNS(),
-        # ClusterDynProgSolver(),
-        # NoonBeanTSPSolver(),
-        # DirectGTSPQuboSolver(),   # D-Wave via Luna Quantum
-        # DirectGTSPQAOASolver(),   # Sara's QAOA (node encoding, COBYLA)
-        # CQAOASolver(), # Teammate's C-QAOA (step×node encoding, XY mixer)
-        ClassicalRandomSearch(),
-        ClassicalGurobiSolver(),
+        #ClassicalRandomSearch(),
+        #ClassicalGurobiSolver(),
+        #ClassicalGLNS(),
+        DirectGTSPQuboSolver(),
+        #CQAOASolver(),
     ]
 
-    # Solvers that benefit from instance preprocessing (nearest-neighbour reduction)
-    _preprocess_solvers = (ClusterDynProgSolver, DirectGTSPQuboSolver, CQAOASolver)
-
+    _preprocess_solvers = (DirectGTSPQuboSolver, CQAOASolver)
+    #_preprocess_solvers = ( CQAOASolver)
     results = []
+    num_repetitions = 5
 
     for solver in solvers:
         solver_name = solver.__class__.__name__
-        for original_instance in tqdm(gtsp_problems, desc=f"{solver_name}", unit="instance", dynamic_ncols=True):
-            instance = copy.deepcopy(original_instance)
-            lb      = calculateLowerBoundSolutionCost(instance)
-            penalty = 10 * calculateUpperBoundWorstInterClusterSum(instance)
+        for rep in range(num_repetitions):
+            Randomizer.setSeed(rep + 1)
+            for original_instance in tqdm(gtsp_problems, desc=f"{solver_name} rep={rep+1}/{num_repetitions}", unit="instance", dynamic_ncols=True):
+                instance = copy.deepcopy(original_instance)
+                lb      = calculateLowerBoundSolutionCost(instance)
+                penalty = 10 * calculateUpperBoundWorstInterClusterSum(instance)
+                preprocessed = False
 
-            try:
-                if use_instance_preprocessing and isinstance(solver, _preprocess_solvers):
-                    instance = nn2c_get_reducedInstance(instance)
-                    lb = calculateLowerBoundSolutionCost(instance)
+                try:
+                    if use_instance_preprocessing and isinstance(solver, _preprocess_solvers):
+                        instance = nn2c_get_reducedInstance(instance)
+                        lb = calculateLowerBoundSolutionCost(instance)
+                        preprocessed = True
 
-                tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
-                valid = validateSolution(tour, instance)
+                    tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
+                    valid = validateSolution(tour, instance)
 
-                row = {
-                    "instance":        instance.name,
-                    "dimension":       instance.dimension,
-                    "clusters":        instance.gtsp_sets,
-                    "solver":          solver_name,
-                    "cost":            cost,
-                    "lower_bound":     lb,
-                    "normalized_cost": cost / lb,
-                    "valid":           valid,
-                    "error":           None,
-                    "classical_time":  classical_time,
-                    "quantum_time":    quantum_time,
-                    "tour":            tour,
-                }
+                    row = {
+                        "instance":        instance.name,
+                        "dimension":       instance.dimension,
+                        "clusters":        instance.gtsp_sets,
+                        "solver":          solver_name,
+                        "repetition":      rep + 1,
+                        "cost":            cost,
+                        "lower_bound":     lb,
+                        "normalized_cost": cost / lb,
+                        "valid":           valid,
+                        "error":           None,
+                        "classical_time":  classical_time,
+                        "quantum_time":    quantum_time,
+                        "tour":            tour,
+                        "experiment_group": group_name,
+                        "preprocessed":    preprocessed,
+                    }
 
-            except Exception as e:
-                traceback.print_exc()
-                row = {
-                    "instance":        instance.name,
-                    "dimension":       instance.dimension,
-                    "clusters":        instance.gtsp_sets,
-                    "solver":          solver_name+ "_NN2C",
-                    "cost":            None,
-                    "lower_bound":     lb,
-                    "normalized_cost": None,
-                    "valid":           False,
-                    "error":           str(e),
-                    "classical_time":  0,
-                    "quantum_time":    0,
-                    "tour":            [],
-                }
-            finally:
-                results.append(row)
-                saveResults(row, results_folder, filename)
+                except Exception as e:
+                    traceback.print_exc()
+                    row = {
+                        "instance":        instance.name,
+                        "dimension":       instance.dimension,
+                        "clusters":        instance.gtsp_sets,
+                        "solver":          solver_name + "_NN2C",
+                        "repetition":      rep + 1,
+                        "cost":            None,
+                        "lower_bound":     lb,
+                        "normalized_cost": None,
+                        "valid":           False,
+                        "error":           str(e),
+                        "classical_time":  0,
+                        "quantum_time":    0,
+                        "tour":            [],
+                        "experiment_group": group_name,
+                        "preprocessed":    preprocessed,
+                    }
+                finally:
+                    results.append(row)
+                    saveResults(row, results_folder, filename)
 
     return results
+
+
+def runAllExperiments(results_folder: Path, filename: str):
+    config = load_config()
+    experiments = config.get("experiments", [])
+
+    if not experiments:
+        raise ValueError("No experiments defined in config")
+
+    all_results = []
+    for experiment in experiments:
+        results = runExperiment(experiment, config, results_folder, filename)
+        all_results.extend(results)
+
+    return all_results
+
+
+def plot_all_experiments(csv_path: str, output_dir: Path):
+    from Plotting.QuantumPlots import plot_all as simple_plot_all
+    simple_plot_all(csv_path, output_dir)
 
 
 if __name__ == "__main__":
     Randomizer.setSeed(5)
     config = load_config()
-    group  = config["group"]
 
-    results_folder = Path(__file__).parent.parent / "results" / group
+    repo_root = Path(__file__).parent.parent
+    results_folder = repo_root / "results"
     results_folder.mkdir(parents=True, exist_ok=True)
-    filename     = "QuantumPipelineResults.csv"
-    results_file = results_folder / filename
-    print(config["mergeExperimentResults"])
+    filename = "all_experiments.csv"
+    csv_path = results_folder / filename
+
     if config["justPlot"]:
-        pass  # fall through to plotting
+        PLOTS_DIR = repo_root / "PLOTS_ALL_EXPERIMENTS"
+        os.makedirs(PLOTS_DIR, exist_ok=True)
+        plot_all_experiments(str(csv_path), PLOTS_DIR)
 
     elif config["mergeExperimentResults"]:
-        print("Success")
         configs = [
             (["preprocess"], "3_5"),   (["preprocess"], "3_20"),   (["preprocess"], "3_105"),
             (["cluster", "subsampling"], "3_5"),
             (["cluster", "subsampling"], "3_20"),
             (["cluster", "subsampling"], "3_105"),
         ]
-        MERGED_PLOTS_DIR = Path(__file__).parents[1] / "MERGED_PLOTS_NEW"
+        MERGED_PLOTS_DIR = repo_root / "MERGED_PLOTS_NEW"
         os.makedirs(MERGED_PLOTS_DIR, exist_ok=True)
 
+        from Plotting.QuantumPlots import plot_all as simple_plot_all
         for method_tokens, param in configs:
             csv_path = gather_results_by_tokens(
-                base_folder=Path(__file__).parents[1]/"results", method_tokens=method_tokens,
+                base_folder=repo_root / "results", method_tokens=method_tokens,
                 param_token=param, merged_plots_dir=MERGED_PLOTS_DIR,
             )
             print(csv_path)
-
-
             if csv_path:
-                name = f"{'_'.join(method_tokens)}_{param}"
-                for fn in [plot_scaling_behavior, plot_runtime,
-                           plot_normalized_costs_by_dimension_boxplot,
-                           plot_normalized_cost_bar_chart,
-                           plot_classical_vs_quantum_time,
-                           plot_normalized_cost_boxplot,
-                           plot_normalized_costs]:
-                    fn(csv_path, MERGED_PLOTS_DIR, name)
+                simple_plot_all(csv_path, MERGED_PLOTS_DIR)
 
     else:
-        results = runPipeline(results_folder, filename,
-                              use_instance_preprocessing=config["preprocessing"])
-
-        if not results_file.is_file():
-            raise RuntimeError(f"No results written: {results_file}")
-
-    # Always plot (unless merging, which plots inline above)
-    if not config["mergeExperimentResults"] and results_file.is_file():
-        plot_normalized_costs(results_file.name, results_folder)
-        plot_runtime(results_file.name, results_folder)
-        plot_normalized_costs_by_dimension_boxplot(results_file.name, results_folder)
-        plot_normalized_cost_bar_chart(results_file.name, results_folder)
-        plot_classical_vs_quantum_time(results_file.name, results_folder)
-        plot_scaling_behavior(results_file.name, results_folder)
-        plot_normalized_cost_boxplot(results_file.name, results_folder)
+        all_results = runAllExperiments(results_folder, filename)
+        print(f"Ran {len(all_results)} total experiment results")
