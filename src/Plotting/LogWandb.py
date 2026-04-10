@@ -10,8 +10,8 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()  # Load variables from .env
-api_key = os.getenv("API_KEY")
-wandb.login(key=api_key, relogin=True)
+#api_key = os.getenv("API_KEY")
+#wandb.login(key=api_key, relogin=True)
 
 def initialize_run_wandb(config, algo_name, group):
 

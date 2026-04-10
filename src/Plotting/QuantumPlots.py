@@ -19,7 +19,7 @@ SOLVER_ORDER = {
     "DirectGTSPQuboSolver": "Q-GTSP",
     "ClusterDynProgSolver": "CO-TSP-DP",
     "DirectGTSPQAOASolver": "HF-QAOA",
-    "QAOAGTSPSolver": "C-QAOA",
+    "CQAOASolver": "C-QAOA",
 }
 SOLVER_LABEL_ORDER = [SOLVER_ORDER[s] for s in SOLVER_ORDER]
 
@@ -30,7 +30,7 @@ COLOR_MAP = {
     "DirectGTSPQAOASolver": "#DC4BDC",
     "ClusterDynProgSolver": "#FFB83D",
     "DirectGTSPQuboSolver": "#5D3FD3",
-    "QAOAGTSPSolver": "#87CEBF",
+    "CQAOASolver": "#87CEBF",
 }
 
 def solver_label(solver: str) -> str:
