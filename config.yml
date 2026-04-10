@@ -1,40 +1,40 @@
-#seed: 1
-#dataset_path: "Dataset/GTSPLIB"
-iteration_limit: 1000
-group: "Sara_Test_no_repair_heuristic"
-useRealIBMQ: False
-justPlot : False
-preprocessing: False
-mergeExperimentResults : False
+# Pipeline settings
+group: "Sara_test_cqaoa_aer1_3_20_Subsampling"        # results subfolder name
+seed: 5
 
+justPlot: true                 # skip solving, only regenerate plots
+preprocessing: false            # apply NN2 instance reduction before solving
+mergeExperimentResults: false   # merge CSVs from multiple runs for plotting
+
+# Classical solver settings
 simulated_annealing:
   initial_temperature: 200
 
-#algorithms:
- # - Stochastic Local Search
- # - Simulated Annealing
- # - Random Search
- # - Random Sampling
-#  - GLNS
-#  - Gurobi
+iteration_limit: 1000
 
+
+# C-QAOA settings  (used by CQAOASolver -> run_cqaoa.py)
 qaoa:
-  mode: local               # local | ibm
-  backend_name: #ibm_marrakesh    # nur relevant wenn mode: ibm
+  # --- Backend ---
+  mode: ibm                   # local (Aer simulator) | ibm (real hardware)
+  backend_name: ibm_marrakesh                 # only needed when mode: ibm  e.g. ibm_marrakesh
 
-  optimizer: grid             # grid | spsa
-  mixer: xy_step              # xy_step für Step-Cluster
+  # --- Algorithm ---
+  mixer: xy_step                # xy_step = constraint-preserving XY mixer (C-QAOA)
+  shots: 200                    # number of measurement samples per circuit evaluation
 
-  shots: 500
-
-  # grid-Parameter
-  grid: 10
+  # --- Optimizer ---
+  optimizer: grid               # grid | spsa
+  grid: 5                       # grid points per axis (5x5 = 25 evaluations — fast test)
   grid_batch: 1
   gamma_min: 0.5
   gamma_max: 2.0
   beta_min: 0.1
   beta_max: 1.2
 
-  # IBM-spezifisch
+  # --- IBM-specific (ignored when mode: local) ---
   ibm_opt_level: 1
   resilience_level: 1
+
+  #HF-QAOA settings
+  useRealIBMQ: False
