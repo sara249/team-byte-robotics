@@ -1,0 +1,15 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 3,
+  "n_steps": 2,
+  "clusters": [
+    [
+      1,
+      2
+    ],
+    [
+      0
+    ]
+  ],
+  "source_file": "/Users/sara/Developer/team-byte-robotics/Dataset/Cluster_subsample_Instances/3_5_Nodes/6fri26_nodes_3.tmp"
+}

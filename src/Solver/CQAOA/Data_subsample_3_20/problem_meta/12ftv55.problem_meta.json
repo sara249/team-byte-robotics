@@ -1,0 +1,52 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 20,
+  "n_steps": 12,
+  "clusters": [
+    [
+      3,
+      13
+    ],
+    [
+      17,
+      18
+    ],
+    [
+      0
+    ],
+    [
+      15
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      9,
+      19
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      2
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      10,
+      16
+    ],
+    [
+      11
+    ],
+    [
+      1,
+      12
+    ]
+  ],
+  "source_file": "/Users/sara/Developer/team-byte-robotics/Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes/12ftv55.gtsp/TSP_to_GTSP.tmp"
+}
