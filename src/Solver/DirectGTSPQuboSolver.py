@@ -75,8 +75,9 @@ class DirectGTSPQuboSolver(SolverInterface):
 
 def _sample_with_luna_quantum(QUBO):
     """Submit a QUBO to D-Wave QPU via Luna Quantum and return (solution, runtime_seconds)."""
-    model = QuboTranslator.to_aq(QUBO, name="QUBO", vtype=Vtype.Binary)
-    model.set_sense(Sense.Min)
+    model = QuboTranslator.to_lm(QUBO, name="QUBO", vtype=Vtype.Binary)
+    #model.set_sense(Sense.Min) #depracated
+    model.sense = Sense.MIN
 
     LunaSolve.authenticate(os.environ["AQARIOS_API_KEY"])
     group_qpu_token = GroupQpuToken(
