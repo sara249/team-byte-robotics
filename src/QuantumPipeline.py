@@ -180,7 +180,7 @@ if __name__ == "__main__":
     csv_path = results_folder / filename
 
     if config["justPlot"]:
-        PLOTS_DIR = repo_root / "PLOTS_ALL_EXPERIMENTS"
+        PLOTS_DIR = repo_root / "plots"/ "PLOTS_ALL_EXPERIMENTS"
         os.makedirs(PLOTS_DIR, exist_ok=True)
         plot_all_experiments(str(csv_path), PLOTS_DIR)
 
@@ -191,7 +191,7 @@ if __name__ == "__main__":
             (["cluster", "subsampling"], "3_20"),
             (["cluster", "subsampling"], "3_105"),
         ]
-        MERGED_PLOTS_DIR = repo_root / "MERGED_PLOTS_NEW"
+        MERGED_PLOTS_DIR = repo_root / "plots" / "MERGED_PLOTS_NEW"
         os.makedirs(MERGED_PLOTS_DIR, exist_ok=True)
 
         from Plotting.QuantumPlots import plot_all as simple_plot_all
