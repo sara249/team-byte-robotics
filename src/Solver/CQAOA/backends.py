@@ -61,7 +61,7 @@ def run_counts_local(
     method = "matrix_product_state" if n > 30 else "automatic"
     backend = AerSimulator(method=method)
 
-    tqc = transpile(bound, backend=backend, optimization_level=1)
+    tqc = transpile(bound, optimization_level=1)
     result = backend.run(tqc, shots=int(shots)).result()
     return result.get_counts()
 
