@@ -1,0 +1,17 @@
+{
+  "encoding_type": "direct_gtsp_step",
+  "n_nodes": 3,
+  "n_steps": 3,
+  "clusters": [
+    [
+      0
+    ],
+    [
+      2
+    ],
+    [
+      1
+    ]
+  ],
+  "source_file": "/Users/sara/Developer/team-byte-robotics/Dataset/PreprocessInstances/GTSPLIB_originals/3_5_Nodes/3burma14.gtsp/TSP_to_GTSP.tmp"
+}
