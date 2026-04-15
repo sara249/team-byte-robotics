@@ -27,6 +27,27 @@ from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBound
 from Util.PlottingUtil import gather_results_by_tokens
 from Util.Randomizer import Randomizer
 
+SOLVER_MAP = {
+    "ClassicalRandomSearch": ClassicalRandomSearch,
+    "ClassicalGurobiSolver": ClassicalGurobiSolver,
+    "ClassicalGLNS": ClassicalGLNS,
+    "ClassicalLocalSearch": ClassicalLocalSearch,
+    "ClassicalSimulatedAnnealing": ClassicalSimulatedAnnealing,
+    "CQAOASolver": CQAOASolver,
+    "DirectGTSPQAOASolver": DirectGTSPQAOASolver,
+    "DirectGTSPQuboSolver": DirectGTSPQuboSolver,
+}
+
+def _load_solvers_from_config(config):
+    solvers = []
+    solver_names = config.get("solvers", [])
+    for name in solver_names:
+        solver_cls = SOLVER_MAP.get(name)
+        if solver_cls:
+            solvers.append(solver_cls())
+        else:
+            print(f"[Pipeline] WARNING: Unknown solver '{name}' - skipping")
+    return solvers
 
 def _check_cqaoa_artifacts(gtsp_problems, repo_root):
     ising_dir = repo_root / "src" / "Solver" / "CQAOA" / "Data_subsample_3_20" / "ising_scaled"
@@ -66,25 +87,19 @@ def runExperiment(experiment_config, config, results_folder, filename):
     use_instance_preprocessing = experiment_config.get("preprocessing", False)
     group_name = experiment_config["group"]
 
-    tmp_paths = list(dataset_path.rglob("*.tmp"))
+    tmp_paths = list(Path(dataset_path).rglob("*.tmp"))
     gtsp_problems = [inst for path in tmp_paths if (inst := readInstance(path)) is not None]
     gtsp_problems.sort(key=lambda ins: ins.dimension)
 
     print(f"[Pipeline] {len(gtsp_problems)} instances loaded from {dataset_path}")
     print(f"[Pipeline] Group: {group_name}, Preprocessing: {use_instance_preprocessing}")
 
-    solvers = [
-        #ClassicalRandomSearch(),
-        #ClassicalGurobiSolver(),
-        #ClassicalGLNS(),
-        DirectGTSPQuboSolver(),
-        #CQAOASolver(),
-    ]
+    solvers = _load_solvers_from_config(config)
 
     _preprocess_solvers = (DirectGTSPQuboSolver, CQAOASolver)
     #_preprocess_solvers = ( CQAOASolver)
     results = []
-    num_repetitions = 5
+    num_repetitions = int(config["repetitions"])
 
     for solver in solvers:
         solver_name = solver.__class__.__name__
@@ -97,7 +112,7 @@ def runExperiment(experiment_config, config, results_folder, filename):
                 preprocessed = False
 
                 try:
-                    if use_instance_preprocessing and isinstance(solver, _preprocess_solvers):
+                    if use_instance_preprocessing and isinstance(solver, _preprocess_solvers): # the quantum solvers always have preprocessed instances. Pass the gtsplib original if preprocessing shoudl be active.
                         instance = nn2c_get_reducedInstance(instance)
                         lb = calculateLowerBoundSolutionCost(instance)
                         preprocessed = True

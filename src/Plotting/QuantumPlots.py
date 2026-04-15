@@ -39,7 +39,7 @@ SOLVER_LABELS = {
     "ClassicalGLNS": "GLNS",
 }
 
-print("SOLVER_ORDER keys:", SOLVER_ORDER.keys())
+#print("SOLVER_ORDER keys:", SOLVER_ORDER.keys())
 
 
 def solver_label(solver: str) -> str:

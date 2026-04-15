@@ -12,7 +12,7 @@ from luna_quantum import LunaSolve, Sense
 from luna_quantum.client.schemas.enums.status import StatusEnum
 from luna_quantum.client.schemas.qpu_token.qpu_token import GroupQpuToken
 from luna_quantum.algorithms import QuantumAnnealing
-from luna_quantum.solve.parameters.backends import DWaveQpu
+from luna_quantum.solve.parameters.backends import *
 from luna_quantum.translator import QuboTranslator
 from luna_quantum import Vtype
 
@@ -78,12 +78,12 @@ def _sample_with_luna_quantum(QUBO):
     model = QuboTranslator.to_aq(QUBO, name="QUBO", vtype=Vtype.Binary)
     model.set_sense(Sense.Min)
 
-    LunaSolve.authenticate(os.environ["LUNA_API_KEY"])
+    LunaSolve.authenticate(os.environ["AQARIOS_API_KEY"])
     group_qpu_token = GroupQpuToken(
         name="D-Wave-QuCUN-11-2025-until-10-2026-50-hours-per-month-Robotics"
     )
-    backend = DWaveQpu(token=group_qpu_token)
 
+    backend = DWave()
     algorithm = QuantumAnnealing(
         backend=backend,
         flux_drift_compensation=True,
