@@ -189,8 +189,99 @@ def _plot_raar_by_instance(raar_df: pd.DataFrame, output_dir: Path, group_name: 
     plt.close()
 
 
+def plot_raar_quantum_solvers(csv_path: str, output_dir: Path):
+    """Plot RAAR for DirectGTSPQuboSolver and QAOAGTSPSolver, one plot per experiment group.
+
+    RAAR = (RandomCost - SolverCost) / (RandomCost - GuroboCost)
+    X axis: instances sorted by dimension (ascending).
+    Y axis: RAAR (0 = random, 1 = optimal).
+    Saves one PNG per experiment group into output_dir.
+    """
+    df = pd.read_csv(csv_path)
+    df = df[df["valid"].astype(str).str.lower() == "true"]
+
+    label_palette = {
+        SOLVER_LABELS["DirectGTSPQuboSolver"]: COLOR_MAP["DirectGTSPQuboSolver"],
+        SOLVER_LABELS["QAOAGTSPSolver"]: COLOR_MAP["QAOAGTSPSolver"],
+    }
+    target_solvers = ["DirectGTSPQuboSolver", "QAOAGTSPSolver"]
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    for group in sorted(df["experiment_group"].unique()):
+        group_df = df[df["experiment_group"] == group]
+
+        # Average cost per (solver, instance, dimension) across repetitions within this group
+        avg = (
+            group_df.groupby(["solver", "instance", "dimension"])["cost"]
+            .mean()
+            .reset_index()
+        )
+
+        random_costs = (
+            avg[avg["solver"] == "ClassicalRandomSearch"][["instance", "cost"]]
+            .rename(columns={"cost": "random_cost"})
+        )
+        gurobi_costs = (
+            avg[avg["solver"] == "ClassicalGurobiSolver"][["instance", "cost"]]
+            .rename(columns={"cost": "gurobi_cost"})
+        )
+
+        pieces = []
+        for solver in target_solvers:
+            sdf = avg[avg["solver"] == solver][["instance", "dimension", "cost"]].copy()
+            sdf = sdf.merge(random_costs, on="instance").merge(gurobi_costs, on="instance")
+            sdf = sdf[sdf["random_cost"] != sdf["gurobi_cost"]]
+            sdf["raar"] = (sdf["random_cost"] - sdf["cost"]) / (sdf["random_cost"] - sdf["gurobi_cost"])
+            sdf["solver_label"] = SOLVER_LABELS.get(solver, solver)
+            pieces.append(sdf)
+
+        if not pieces or all(p.empty for p in pieces):
+            print(f"[plot_raar_quantum_solvers] No data for group '{group}', skipping.")
+            continue
+
+        raar_df = pd.concat(pieces, ignore_index=True)
+
+        inst_order = (
+            raar_df[["instance", "dimension"]].drop_duplicates()
+            .sort_values(["dimension", "instance"])["instance"]
+            .tolist()
+        )
+        inst_idx = {inst: i for i, inst in enumerate(inst_order)}
+        raar_df["x"] = raar_df["instance"].map(inst_idx)
+
+        _, ax = plt.subplots(figsize=(max(10, len(inst_order) * 0.6), 5))
+
+        sns.lineplot(
+            data=raar_df, x="x", y="raar", hue="solver_label",
+            hue_order=[SOLVER_LABELS["QAOAGTSPSolver"], SOLVER_LABELS["DirectGTSPQuboSolver"]],
+            palette=label_palette, marker="o", markersize=7, linewidth=2, ax=ax,
+        )
+
+        ax.axhline(1.0, color="#2ECC71", linestyle="--", alpha=0.65, linewidth=1.4, label="Optimal (Gurobi)")
+        ax.axhline(0.0, color="#888888", linestyle="--", alpha=0.65, linewidth=1.4, label="Random baseline")
+
+        ax.set_xticks(range(len(inst_order)))
+        ax.set_xticklabels(inst_order, rotation=45, ha="right", fontsize=8)
+        ax.set_xlabel("Instance  (sorted by dimension →)")
+        ax.set_ylabel("RAAR")
+        ax.set_title(f"RAAR by Instance — {group}")
+
+        handles, labels = ax.get_legend_handles_labels()
+        ax.legend(handles, labels, bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+
+        plt.tight_layout()
+        out_path = output_dir / f"raar_quantum_solvers_{group}.png"
+        plt.savefig(out_path, dpi=300)
+        plt.close()
+        print(f"Saved RAAR plot to {out_path}")
+
+
 if __name__ == "__main__":
     csv_path = Path(__file__).parent.parent.parent / "results" / "all_experiments.csv"
     output_dir = Path(__file__).parent.parent.parent / "PLOTS_SIMPLE"
     plot_all(str(csv_path), output_dir)
     print(f"Plots saved to {output_dir}")
+
+    raar_output_dir = Path(__file__).parent.parent.parent / "plots" / "raar_quantum_solvers"
+    plot_raar_quantum_solvers(str(csv_path), raar_output_dir)
