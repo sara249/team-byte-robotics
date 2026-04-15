@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 388, in <module>
+    main()
+    ~~~~^^
+  File "/home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 233, in main
+    compiled_est = compile_once_ibm_estimator(
+        qc_obj, observable, offset=offset,
+    ...<2 lines>...
+        resilience_level=int(args.resilience_level),
+    )
+  File "/home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/backends.py", line 198, in compile_once_ibm_estimator
+    service = QiskitRuntimeService()
+  File "/home/arch/Projects/team-byte-robotics/.venv/lib/python3.14/site-packages/qiskit_ibm_runtime/qiskit_runtime_service.py", line 206, in __init__
+    self._account = self._discover_account(
+                    ~~~~~~~~~~~~~~~~~~~~~~^
+        token=token,
+        ^^^^^^^^^^^^
+    ...<6 lines>...
+        verify=verify,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/arch/Projects/team-byte-robotics/.venv/lib/python3.14/site-packages/qiskit_ibm_runtime/qiskit_runtime_service.py", line 438, in _discover_account
+    account = AccountManager.get(filename=filename)
+  File "/home/arch/Projects/team-byte-robotics/.venv/lib/python3.14/site-packages/qiskit_ibm_runtime/accounts/management.py", line 213, in get
+    raise AccountNotFoundError(
+    ...<2 lines>...
+    )
+qiskit_ibm_runtime.accounts.exceptions.AccountNotFoundError: "Unable to find account. Please make sure an account with the channel name 'ibm_quantum_platform' is saved."
