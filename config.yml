@@ -23,7 +23,17 @@ experiments:
     preprocessing: False
     useRealIBMQ: False
 
-justPlot: True
+
+repetitions: 1
+
+solvers:
+  #- ClassicalGurobiSolver
+  #- ClassicalGLNS
+  #- ClassicalRandomSearch
+  - DirectGTSPQuboSolver
+  #- CQAOASolver
+
+justPlot: False
 mergeExperimentResults: False
 
 simulated_annealing:

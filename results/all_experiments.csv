@@ -1,0 +1,351 @@
+instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
+3burma14,14,3,ClassicalGurobiSolver,1,1805,553,3.264014466546112,True,,0.027089357376098633,0,"[4, 7, 6]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalGurobiSolver,1,4539,1845,2.460162601626016,True,,0.015618324279785156,0,"[5, 10, 15, 13]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalGurobiSolver,1,31,19,1.631578947368421,True,,0.030926942825317383,0,"[0, 16, 3, 15]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalGurobiSolver,1,1309,512,2.556640625,True,,0.033356428146362305,0,"[1, 10, 5, 8]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalGurobiSolver,1,1740,690,2.5217391304347827,True,,0.08098697662353516,0,"[2, 13, 14, 5, 15]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalGurobiSolver,1,5307,2078,2.553897978825794,True,,0.11823368072509766,0,"[4, 10, 9, 20, 21]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalGurobiSolver,1,334,173,1.930635838150289,True,,0.07538890838623047,0,"[4, 19, 13, 9, 23]",Preprocess_3_5_Nodes,False
+3burma14,14,3,ClassicalGurobiSolver,2,1805,553,3.264014466546112,True,,0.011806726455688477,0,"[4, 7, 6]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalGurobiSolver,2,4539,1845,2.460162601626016,True,,0.015322685241699219,0,"[5, 10, 15, 13]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalGurobiSolver,2,31,19,1.631578947368421,True,,0.028624534606933594,0,"[0, 16, 3, 15]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalGurobiSolver,2,1309,512,2.556640625,True,,0.03330588340759277,0,"[1, 10, 5, 8]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalGurobiSolver,2,1740,690,2.5217391304347827,True,,0.0807943344116211,0,"[2, 13, 14, 5, 15]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalGurobiSolver,2,5307,2078,2.553897978825794,True,,0.11291122436523438,0,"[4, 10, 9, 20, 21]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalGurobiSolver,2,334,173,1.930635838150289,True,,0.07474851608276367,0,"[4, 19, 13, 9, 23]",Preprocess_3_5_Nodes,False
+3burma14,14,3,ClassicalGLNS,1,1805,553,3.264014466546112,True,,5.185248374938965,0,"[6, 7, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalGLNS,1,4539,1845,2.460162601626016,True,,1.093517541885376,0,"[5, 13, 15, 10]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalGLNS,1,31,19,1.631578947368421,True,,0.9803874492645264,0,"[4, 7, 12, 15]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalGLNS,1,1309,512,2.556640625,True,,1.016711711883545,0,"[5, 8, 1, 10]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalGLNS,1,1740,690,2.5217391304347827,True,,1.4931232929229736,0,"[13, 14, 5, 15, 2]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalGLNS,1,5307,2078,2.553897978825794,True,,1.59059476852417,0,"[9, 20, 21, 4, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalGLNS,1,334,173,1.930635838150289,True,,1.7863962650299072,0,"[4, 23, 9, 13, 19]",Preprocess_3_5_Nodes,False
+3burma14,14,3,ClassicalGLNS,2,1805,553,3.264014466546112,True,,0.7907969951629639,0,"[6, 7, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalGLNS,2,4539,1845,2.460162601626016,True,,1.0890781879425049,0,"[5, 13, 15, 10]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalGLNS,2,31,19,1.631578947368421,True,,0.9751567840576172,0,"[10, 6, 4, 16]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalGLNS,2,1309,512,2.556640625,True,,1.036428451538086,0,"[8, 5, 10, 1]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalGLNS,2,1740,690,2.5217391304347827,True,,1.53788161277771,0,"[13, 14, 5, 15, 2]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalGLNS,2,5307,2078,2.553897978825794,True,,1.5592548847198486,0,"[4, 21, 20, 9, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalGLNS,2,334,173,1.930635838150289,True,,1.7288415431976318,0,"[9, 23, 4, 19, 13]",Preprocess_3_5_Nodes,False
+3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,3.075599670410156e-05,0,"[8, 13, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalRandomSearch,1,5542,1845,3.0037940379403794,True,,2.6702880859375e-05,0,"[13, 2, 10, 6]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalRandomSearch,1,76,19,4.0,True,,2.002716064453125e-05,0,"[12, 14, 8, 3]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalRandomSearch,1,1927,512,3.763671875,True,,2.193450927734375e-05,0,"[11, 1, 12, 10]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalRandomSearch,1,2945,690,4.268115942028985,True,,3.0517578125e-05,0,"[8, 12, 10, 2, 1]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalRandomSearch,1,6942,2078,3.3407122232916264,True,,2.7894973754882812e-05,0,"[2, 5, 4, 9, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalRandomSearch,1,1041,173,6.017341040462428,True,,3.147125244140625e-05,0,"[10, 8, 1, 5, 17]",Preprocess_3_5_Nodes,False
+3burma14,14,3,ClassicalRandomSearch,2,2000,553,3.616636528028933,True,,2.5510787963867188e-05,0,"[0, 13, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalRandomSearch,2,5515,1845,2.989159891598916,True,,2.7179718017578125e-05,0,"[3, 5, 4, 10]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalRandomSearch,2,92,19,4.842105263157895,True,,2.002716064453125e-05,0,"[8, 13, 15, 4]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalRandomSearch,2,1634,512,3.19140625,True,,2.2411346435546875e-05,0,"[15, 4, 1, 0]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalRandomSearch,2,2830,690,4.101449275362318,True,,2.8371810913085938e-05,0,"[20, 4, 13, 2, 0]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalRandomSearch,2,6281,2078,3.0226179018286814,True,,2.9087066650390625e-05,0,"[10, 17, 6, 4, 8]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalRandomSearch,2,1039,173,6.005780346820809,True,,3.337860107421875e-05,0,"[5, 14, 6, 12, 16]",Preprocess_3_5_Nodes,False
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,DirectGTSPQuboSolver_NN2C,1,,2299,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,DirectGTSPQuboSolver_NN2C,1,,19,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,DirectGTSPQuboSolver_NN2C,1,,734,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,DirectGTSPQuboSolver_NN2C,1,,1165,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,DirectGTSPQuboSolver_NN2C,1,,3283,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,DirectGTSPQuboSolver_NN2C,1,,206,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,2,,903,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,DirectGTSPQuboSolver_NN2C,2,,2299,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,DirectGTSPQuboSolver_NN2C,2,,19,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,DirectGTSPQuboSolver_NN2C,2,,734,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,DirectGTSPQuboSolver_NN2C,2,,1165,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,DirectGTSPQuboSolver_NN2C,2,,3283,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,DirectGTSPQuboSolver_NN2C,2,,206,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+3burma14,3,3,CQAOASolver_NN2C,1,,903,,False,Missing ising file for '3burma14': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/3burma14.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver_NN2C,1,,2299,,False,Missing ising file for '4ulysses16': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4ulysses16.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver_NN2C,1,,19,,False,Missing ising file for '4br17': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4br17.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver_NN2C,1,,734,,False,Missing ising file for '4gr17': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4gr17.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver_NN2C,1,,1165,,False,Missing ising file for '5gr21': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5gr21.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,1,,3283,,False,C-QAOA subprocess failed for '5ulysses22' (returncode=1). See: /home/arch/Projects/team-byte-robotics/results/qaoa_pipeline/5ulysses22_20260415_131255/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver_NN2C,1,,206,,False,Missing ising file for '5gr24': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5gr24.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+3burma14,3,3,CQAOASolver_NN2C,2,,903,,False,Missing ising file for '3burma14': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/3burma14.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver_NN2C,2,,2299,,False,Missing ising file for '4ulysses16': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4ulysses16.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver_NN2C,2,,19,,False,Missing ising file for '4br17': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4br17.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver_NN2C,2,,734,,False,Missing ising file for '4gr17': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4gr17.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver_NN2C,2,,1165,,False,Missing ising file for '5gr21': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5gr21.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,2,,3283,,False,C-QAOA subprocess failed for '5ulysses22' (returncode=1). See: /home/arch/Projects/team-byte-robotics/results/qaoa_pipeline/5ulysses22_20260415_131256/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver_NN2C,2,,206,,False,Missing ising file for '5gr24': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5gr24.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+3burma14,14,3,ClassicalGurobiSolver,1,1805,553,3.264014466546112,True,,0.009162187576293945,0,"[4, 7, 6]",Preprocess_3_20_Nodes,False
+6bayg29,29,6,ClassicalGurobiSolver,1,707,231,3.0606060606060606,True,,0.36242198944091797,0,"[0, 26, 24, 17, 28, 4]",Preprocess_3_20_Nodes,False
+7ftv33,34,7,ClassicalGurobiSolver,1,475,204,2.3284313725490198,True,,0.19103193283081055,0,"[5, 30, 29, 26, 23, 17, 32]",Preprocess_3_20_Nodes,False
+8ftv38,39,8,ClassicalGurobiSolver,1,511,227,2.251101321585903,True,,0.2569310665130615,0,"[5, 35, 32, 33, 29, 27, 20, 8]",Preprocess_3_20_Nodes,False
+9ftv44,45,9,ClassicalGurobiSolver,1,510,203,2.5123152709359604,True,,0.47893214225769043,0,"[4, 7, 14, 17, 25, 28, 32, 36, 44]",Preprocess_3_20_Nodes,False
+10ftv47,48,10,ClassicalGurobiSolver,1,569,302,1.8841059602649006,True,,0.5624244213104248,0,"[2, 41, 39, 19, 20, 17, 13, 12, 6, 3]",Preprocess_3_20_Nodes,False
+12ftv55,56,12,ClassicalGurobiSolver,1,689,245,2.8122448979591836,True,,3.5326786041259766,0,"[1, 35, 4, 36, 10, 26, 24, 50, 27, 44, 45, 55]",Preprocess_3_20_Nodes,False
+14st70,70,14,ClassicalGurobiSolver,1,316,118,2.6779661016949152,True,,154.04519033432007,0,"[3, 25, 7, 67, 60, 38, 47, 10, 63, 15, 22, 68, 58, 56]",Preprocess_3_20_Nodes,False
+16pr76,76,16,ClassicalGurobiSolver,1,65737,29522,2.2267122823656935,True,,1.7471771240234375,0,"[1, 74, 7, 73, 12, 10, 31, 58, 57, 56, 70, 64, 69, 67, 46, 20]",Preprocess_3_20_Nodes,False
+20kroA100,100,20,ClassicalGurobiSolver,1,32698,4381,7.463592787034924,True,,0.22336173057556152,0,"[2, 83, 87, 27, 80, 88, 43, 49, 76, 40, 29, 14, 37, 25, 74, 36, 5, 12, 46, 19]",Preprocess_3_20_Nodes,False
+3burma14,14,3,ClassicalGurobiSolver,2,1805,553,3.264014466546112,True,,0.009801149368286133,0,"[4, 7, 6]",Preprocess_3_20_Nodes,False
+6bayg29,29,6,ClassicalGurobiSolver,2,718,231,3.1082251082251084,True,,0.2135937213897705,0,"[4, 25, 14, 10, 24, 26]",Preprocess_3_20_Nodes,False
+7ftv33,34,7,ClassicalGurobiSolver,2,475,204,2.3284313725490198,True,,0.18927645683288574,0,"[5, 30, 29, 26, 23, 17, 32]",Preprocess_3_20_Nodes,False
+8ftv38,39,8,ClassicalGurobiSolver,2,511,227,2.251101321585903,True,,0.1786363124847412,0,"[5, 35, 32, 33, 29, 27, 20, 8]",Preprocess_3_20_Nodes,False
+9ftv44,45,9,ClassicalGurobiSolver,2,803,203,3.955665024630542,True,,0.17471766471862793,0,"[4, 24, 23, 32, 36, 38, 35, 7, 10]",Preprocess_3_20_Nodes,False
+10ftv47,48,10,ClassicalGurobiSolver,2,675,302,2.2350993377483444,True,,0.1686561107635498,0,"[6, 24, 42, 22, 39, 19, 20, 38, 12, 13]",Preprocess_3_20_Nodes,False
+12ftv55,56,12,ClassicalGurobiSolver_NN2C,2,,245,,False,Unable to retrieve attribute 'X',0,0,[],Preprocess_3_20_Nodes,False
+14st70,70,14,ClassicalGurobiSolver_NN2C,2,,118,,False,Unable to retrieve attribute 'X',0,0,[],Preprocess_3_20_Nodes,False
+16pr76,76,16,ClassicalGurobiSolver_NN2C,2,,29522,,False,Unable to retrieve attribute 'X',0,0,[],Preprocess_3_20_Nodes,False
+20kroA100,100,20,ClassicalGurobiSolver,2,32698,4381,7.463592787034924,True,,0.3654348850250244,0,"[2, 83, 87, 27, 80, 88, 43, 49, 76, 40, 29, 14, 37, 25, 74, 36, 5, 12, 46, 19]",Preprocess_3_20_Nodes,False
+20kroA100,100,20,ClassicalGurobiSolver,2,32698,4381,7.463592787034924,True,,0.3654348850250244,0,"[2, 83, 87, 27, 80, 88, 43, 49, 76, 40, 29, 14, 37, 25, 74, 36, 5, 12, 46, 19]",Preprocess_3_20_Nodes,False
+3burma14,14,3,ClassicalGLNS,1,1805,553,3.264014466546112,True,,5.096198558807373,0,"[6, 7, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalGLNS,1,4539,1845,2.460162601626016,True,,1.111691951751709,0,"[5, 13, 15, 10]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalGLNS,1,31,19,1.631578947368421,True,,1.0036289691925049,0,"[4, 7, 12, 15]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalGLNS,1,1309,512,2.556640625,True,,1.032170057296753,0,"[5, 8, 1, 10]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalGLNS,1,1740,690,2.5217391304347827,True,,1.5411615371704102,0,"[13, 14, 5, 15, 2]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalGLNS,1,5307,2078,2.553897978825794,True,,1.6144862174987793,0,"[9, 20, 21, 4, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalGLNS,1,334,173,1.930635838150289,True,,1.8144350051879883,0,"[4, 23, 9, 13, 19]",Preprocess_3_5_Nodes,False
+3burma14,14,3,ClassicalGLNS,2,1805,553,3.264014466546112,True,,0.7984583377838135,0,"[6, 7, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalGLNS,2,4539,1845,2.460162601626016,True,,1.104443073272705,0,"[5, 13, 15, 10]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalGLNS,2,31,19,1.631578947368421,True,,0.9870603084564209,0,"[10, 6, 4, 16]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalGLNS,2,1309,512,2.556640625,True,,1.0493125915527344,0,"[8, 5, 10, 1]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalGLNS,2,1740,690,2.5217391304347827,True,,1.5589501857757568,0,"[13, 14, 5, 15, 2]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalGLNS,2,5307,2078,2.553897978825794,True,,1.568051815032959,0,"[4, 21, 20, 9, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalGLNS,2,334,173,1.930635838150289,True,,1.737865924835205,0,"[9, 23, 4, 19, 13]",Preprocess_3_5_Nodes,False
+3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,3.337860107421875e-05,0,"[8, 13, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalRandomSearch,1,5542,1845,3.0037940379403794,True,,2.288818359375e-05,0,"[13, 2, 10, 6]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalRandomSearch,1,76,19,4.0,True,,1.8835067749023438e-05,0,"[12, 14, 8, 3]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalRandomSearch,1,1927,512,3.763671875,True,,2.193450927734375e-05,0,"[11, 1, 12, 10]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalRandomSearch,1,2945,690,4.268115942028985,True,,2.9802322387695312e-05,0,"[8, 12, 10, 2, 1]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalRandomSearch,1,6942,2078,3.3407122232916264,True,,2.7894973754882812e-05,0,"[2, 5, 4, 9, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalRandomSearch,1,1041,173,6.017341040462428,True,,3.1948089599609375e-05,0,"[10, 8, 1, 5, 17]",Preprocess_3_5_Nodes,False
+3burma14,14,3,ClassicalRandomSearch,2,2000,553,3.616636528028933,True,,1.5735626220703125e-05,0,"[0, 13, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalRandomSearch,2,5515,1845,2.989159891598916,True,,2.0742416381835938e-05,0,"[3, 5, 4, 10]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalRandomSearch,2,92,19,4.842105263157895,True,,1.9311904907226562e-05,0,"[8, 13, 15, 4]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalRandomSearch,2,1634,512,3.19140625,True,,2.1696090698242188e-05,0,"[15, 4, 1, 0]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalRandomSearch,2,2830,690,4.101449275362318,True,,2.86102294921875e-05,0,"[20, 4, 13, 2, 0]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalRandomSearch,2,6281,2078,3.0226179018286814,True,,2.8371810913085938e-05,0,"[10, 17, 6, 4, 8]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalRandomSearch,2,1039,173,6.005780346820809,True,,3.409385681152344e-05,0,"[5, 14, 6, 12, 16]",Preprocess_3_5_Nodes,False
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,DirectGTSPQuboSolver_NN2C,1,,2299,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,DirectGTSPQuboSolver_NN2C,1,,19,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,DirectGTSPQuboSolver_NN2C,1,,734,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,DirectGTSPQuboSolver_NN2C,1,,1165,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,DirectGTSPQuboSolver_NN2C,1,,3283,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,DirectGTSPQuboSolver_NN2C,1,,206,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,2,,903,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,DirectGTSPQuboSolver_NN2C,2,,2299,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,DirectGTSPQuboSolver_NN2C,2,,19,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,DirectGTSPQuboSolver_NN2C,2,,734,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,DirectGTSPQuboSolver_NN2C,2,,1165,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,DirectGTSPQuboSolver_NN2C,2,,3283,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,DirectGTSPQuboSolver_NN2C,2,,206,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_5_Nodes,True
+3burma14,14,3,ClassicalGLNS,1,1805,553,3.264014466546112,True,,0.7977426052093506,0,"[6, 7, 4]",Preprocess_3_20_Nodes,False
+6bayg29,29,6,ClassicalGLNS,1,707,231,3.0606060606060606,True,,1.9827489852905273,0,"[26, 0, 4, 28, 17, 24]",Preprocess_3_20_Nodes,False
+7ftv33,34,7,ClassicalGLNS,1,476,204,2.3333333333333335,True,,2.3891968727111816,0,"[29, 26, 22, 17, 7, 4, 30]",Preprocess_3_20_Nodes,False
+8ftv38,39,8,ClassicalGLNS,1,511,227,2.251101321585903,True,,2.8894541263580322,0,"[33, 29, 27, 20, 11, 6, 35, 32]",Preprocess_3_20_Nodes,False
+9ftv44,45,9,ClassicalGLNS,1,510,203,2.5123152709359604,True,,3.5904438495635986,0,"[36, 3, 4, 6, 10, 15, 25, 28, 32]",Preprocess_3_20_Nodes,False
+10ftv47,48,10,ClassicalGLNS,1,569,302,1.8841059602649006,True,,4.455759048461914,0,"[20, 18, 13, 12, 6, 3, 2, 41, 39, 19]",Preprocess_3_20_Nodes,False
+12ftv55,56,12,ClassicalGLNS,1,689,245,2.8122448979591836,True,,4.765395402908325,0,"[4, 36, 10, 24, 21, 27, 28, 45, 55, 1, 2, 35]",Preprocess_3_20_Nodes,False
+14st70,70,14,ClassicalGLNS,1,316,118,2.6779661016949152,True,,6.534076690673828,0,"[15, 22, 68, 58, 56, 3, 25, 7, 67, 39, 38, 53, 10, 63]",Preprocess_3_20_Nodes,False
+16pr76,76,16,ClassicalGLNS,1,64925,29522,2.199207370774338,True,,8.466285467147827,0,"[12, 10, 31, 33, 57, 56, 70, 64, 69, 68, 44, 23, 0, 74, 7, 73]",Preprocess_3_20_Nodes,False
+20kroA100,100,20,ClassicalGLNS,1,9711,4381,2.2166172106824926,True,,12.370875120162964,0,"[83, 23, 17, 65, 74, 91, 7, 66, 68, 72, 43, 81, 95, 77, 47, 28, 82, 76, 97, 46]",Preprocess_3_20_Nodes,False
+3burma14,14,3,ClassicalGLNS,2,1805,553,3.264014466546112,True,,0.7969179153442383,0,"[6, 7, 4]",Preprocess_3_20_Nodes,False
+6bayg29,29,6,ClassicalGLNS,2,707,231,3.0606060606060606,True,,2.14725399017334,0,"[17, 28, 4, 0, 26, 24]",Preprocess_3_20_Nodes,False
+7ftv33,34,7,ClassicalGLNS,2,476,204,2.3333333333333335,True,,2.3562333583831787,0,"[22, 17, 9, 32, 4, 30, 26]",Preprocess_3_20_Nodes,False
+8ftv38,39,8,ClassicalGLNS,2,511,227,2.251101321585903,True,,2.687990188598633,0,"[33, 29, 27, 20, 8, 5, 35, 32]",Preprocess_3_20_Nodes,False
+9ftv44,45,9,ClassicalGLNS,2,510,203,2.5123152709359604,True,,3.659313678741455,0,"[36, 3, 4, 6, 14, 17, 25, 28, 32]",Preprocess_3_20_Nodes,False
+10ftv47,48,10,ClassicalGLNS,2,569,302,1.8841059602649006,True,,4.097833871841431,0,"[39, 19, 20, 17, 13, 32, 6, 3, 2, 41]",Preprocess_3_20_Nodes,False
+12ftv55,56,12,ClassicalGLNS,2,689,245,2.8122448979591836,True,,4.968721866607666,0,"[7, 36, 14, 24, 21, 27, 28, 45, 55, 1, 35, 4]",Preprocess_3_20_Nodes,False
+14st70,70,14,ClassicalGLNS,2,316,118,2.6779661016949152,True,,6.620511531829834,0,"[15, 22, 68, 58, 56, 3, 25, 7, 67, 8, 38, 47, 10, 63]",Preprocess_3_20_Nodes,False
+16pr76,76,16,ClassicalGLNS,2,64925,29522,2.199207370774338,True,,8.451481103897095,0,"[7, 74, 0, 21, 45, 68, 69, 64, 70, 56, 57, 33, 31, 10, 12, 73]",Preprocess_3_20_Nodes,False
+20kroA100,100,20,ClassicalGLNS,2,9711,4381,2.2166172106824926,True,,12.76641583442688,0,"[97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66, 7, 91, 74, 65, 17, 23, 83, 46]",Preprocess_3_20_Nodes,False
+3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,2.574920654296875e-05,0,"[8, 13, 4]",Preprocess_3_20_Nodes,False
+6bayg29,29,6,ClassicalRandomSearch,1,1259,231,5.45021645021645,True,,4.601478576660156e-05,0,"[24, 3, 5, 7, 16, 25]",Preprocess_3_20_Nodes,False
+7ftv33,34,7,ClassicalRandomSearch,1,1052,204,5.1568627450980395,True,,5.435943603515625e-05,0,"[26, 30, 6, 20, 10, 25, 7]",Preprocess_3_20_Nodes,False
+8ftv38,39,8,ClassicalRandomSearch,1,850,227,3.7444933920704844,True,,6.651878356933594e-05,0,"[20, 10, 30, 27, 32, 1, 5, 14]",Preprocess_3_20_Nodes,False
+9ftv44,45,9,ClassicalRandomSearch,1,1390,203,6.847290640394089,True,,8.392333984375e-05,0,"[13, 31, 39, 5, 37, 22, 9, 26, 32]",Preprocess_3_20_Nodes,False
+10ftv47,48,10,ClassicalRandomSearch,1,1487,302,4.923841059602649,True,,9.799003601074219e-05,0,"[5, 34, 41, 15, 32, 43, 1, 17, 39, 19]",Preprocess_3_20_Nodes,False
+12ftv55,56,12,ClassicalRandomSearch,1,1931,245,7.881632653061224,True,,0.00012969970703125,0,"[11, 31, 35, 54, 36, 3, 25, 52, 53, 50, 45, 4]",Preprocess_3_20_Nodes,False
+14st70,70,14,ClassicalRandomSearch,1,778,118,6.593220338983051,True,,0.00018644332885742188,0,"[10, 38, 63, 62, 1, 67, 39, 66, 23, 9, 69, 28, 5, 54]",Preprocess_3_20_Nodes,False
+16pr76,76,16,ClassicalRandomSearch,1,151553,29522,5.133561411828467,True,,0.00023126602172851562,0,"[73, 2, 69, 24, 75, 1, 63, 35, 55, 29, 58, 65, 72, 11, 47, 67]",Preprocess_3_20_Nodes,False
+20kroA100,100,20,ClassicalRandomSearch,1,35708,4381,8.150650536407213,True,,0.0003991127014160156,0,"[78, 79, 81, 46, 39, 59, 56, 98, 0, 29, 60, 16, 64, 2, 18, 91, 22, 49, 51, 40]",Preprocess_3_20_Nodes,False
+3burma14,14,3,ClassicalRandomSearch,2,2000,553,3.616636528028933,True,,1.6689300537109375e-05,0,"[0, 13, 4]",Preprocess_3_20_Nodes,False
+6bayg29,29,6,ClassicalRandomSearch,2,1176,231,5.090909090909091,True,,4.124641418457031e-05,0,"[26, 6, 2, 5, 10, 18]",Preprocess_3_20_Nodes,False
+7ftv33,34,7,ClassicalRandomSearch,2,987,204,4.838235294117647,True,,5.1975250244140625e-05,0,"[8, 19, 0, 10, 30, 26, 6]",Preprocess_3_20_Nodes,False
+8ftv38,39,8,ClassicalRandomSearch,2,1296,227,5.709251101321586,True,,6.699562072753906e-05,0,"[26, 5, 32, 12, 15, 11, 31, 4]",Preprocess_3_20_Nodes,False
+9ftv44,45,9,ClassicalRandomSearch,2,1265,203,6.231527093596059,True,,8.559226989746094e-05,0,"[7, 36, 5, 18, 12, 31, 41, 32, 27]",Preprocess_3_20_Nodes,False
+10ftv47,48,10,ClassicalRandomSearch,2,1370,302,4.5364238410596025,True,,9.72747802734375e-05,0,"[19, 2, 0, 37, 24, 32, 40, 21, 34, 14]",Preprocess_3_20_Nodes,False
+12ftv55,56,12,ClassicalRandomSearch,2,1737,245,7.089795918367347,True,,0.0001327991485595703,0,"[9, 47, 35, 32, 16, 19, 45, 3, 6, 41, 49, 43]",Preprocess_3_20_Nodes,False
+14st70,70,14,ClassicalRandomSearch,2,821,118,6.9576271186440675,True,,0.00018405914306640625,0,"[21, 56, 63, 34, 39, 1, 32, 57, 51, 43, 24, 0, 25, 3]",Preprocess_3_20_Nodes,False
+16pr76,76,16,ClassicalRandomSearch,2,182137,29522,6.169534584377752,True,,0.00023508071899414062,0,"[48, 71, 68, 73, 20, 7, 36, 69, 13, 49, 19, 74, 62, 0, 33, 46]",Preprocess_3_20_Nodes,False
+20kroA100,100,20,ClassicalRandomSearch,2,36769,4381,8.392832686601233,True,,0.00038695335388183594,0,"[46, 45, 55, 39, 35, 79, 66, 8, 68, 65, 97, 76, 51, 16, 5, 94, 17, 47, 38, 67]",Preprocess_3_20_Nodes,False
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+6bayg29,6,6,DirectGTSPQuboSolver_NN2C,1,,579,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+7ftv33,12,7,DirectGTSPQuboSolver_NN2C,1,,296,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,DirectGTSPQuboSolver_NN2C,1,,317,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,DirectGTSPQuboSolver_NN2C,1,,349,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,DirectGTSPQuboSolver_NN2C,1,,399,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,DirectGTSPQuboSolver_NN2C,1,,426,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,DirectGTSPQuboSolver_NN2C,1,,262,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,DirectGTSPQuboSolver_NN2C,1,,54632,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,DirectGTSPQuboSolver_NN2C,1,,9503,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,2,,903,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+6bayg29,6,6,DirectGTSPQuboSolver_NN2C,2,,579,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+7ftv33,12,7,DirectGTSPQuboSolver_NN2C,2,,296,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,DirectGTSPQuboSolver_NN2C,2,,317,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,DirectGTSPQuboSolver_NN2C,2,,349,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,DirectGTSPQuboSolver_NN2C,2,,399,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,DirectGTSPQuboSolver_NN2C,2,,426,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,DirectGTSPQuboSolver_NN2C,2,,262,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,DirectGTSPQuboSolver_NN2C,2,,54632,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,DirectGTSPQuboSolver_NN2C,2,,9503,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Preprocess_3_20_Nodes,True
+12ftv55_nodes_3,3,2,ClassicalGLNS,1,431,187,2.304812834224599,True,,0.46302056312561035,0,"[2, 1]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,ClassicalGLNS,1,18722,9361,2.0,True,,0.4609801769256592,0,"[2, 1]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,ClassicalGLNS,1,370,185,2.0,True,,0.4603893756866455,0,"[1, 0]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,ClassicalGLNS,1,138,69,2.0,True,,0.48812127113342285,0,"[0, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,ClassicalGLNS,1,3008,1504,2.0,True,,0.49021100997924805,0,"[0, 1]",Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,ClassicalGLNS,1,3749,2242,1.6721677074041035,True,,0.695932149887085,0,"[1, 3, 0]",Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,ClassicalGLNS,1,376,191,1.968586387434555,True,,0.6838259696960449,0,"[1, 3, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,ClassicalGLNS,1,20847,12788,1.6302001876759462,True,,0.9441778659820557,0,"[4, 3, 2, 1]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,ClassicalGLNS,1,107,43,2.488372093023256,True,,0.5037028789520264,0,"[2, 1]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,ClassicalGLNS,1,5452,412,13.233009708737864,True,,0.690730094909668,0,"[4, 1, 2]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,ClassicalGLNS,2,431,187,2.304812834224599,True,,0.4645111560821533,0,"[1, 2]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,ClassicalGLNS,2,18722,9361,2.0,True,,0.45772361755371094,0,"[1, 2]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,ClassicalGLNS,2,370,185,2.0,True,,0.4710714817047119,0,"[1, 0]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,ClassicalGLNS,2,138,69,2.0,True,,0.48428964614868164,0,"[0, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,ClassicalGLNS,2,3008,1504,2.0,True,,0.48406219482421875,0,"[0, 1]",Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,ClassicalGLNS,2,3749,2242,1.6721677074041035,True,,0.6826808452606201,0,"[0, 3, 1]",Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,ClassicalGLNS,2,376,191,1.968586387434555,True,,0.6810760498046875,0,"[1, 0, 3]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,ClassicalGLNS,2,20847,12788,1.6302001876759462,True,,0.963425874710083,0,"[1, 4, 3, 2]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,ClassicalGLNS,2,107,43,2.488372093023256,True,,0.5169732570648193,0,"[2, 1]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,ClassicalGLNS,2,5452,412,13.233009708737864,True,,0.6940503120422363,0,"[1, 2, 3]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,ClassicalRandomSearch,1,451,187,2.411764705882353,True,,1.5974044799804688e-05,0,"[1, 0]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,ClassicalRandomSearch,1,18722,9361,2.0,True,,1.7881393432617188e-05,0,"[1, 2]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,ClassicalRandomSearch,1,440,185,2.3783783783783785,True,,1.4543533325195312e-05,0,"[2, 0]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,ClassicalRandomSearch,1,150,69,2.1739130434782608,True,,8.821487426757812e-06,0,"[3, 2]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,ClassicalRandomSearch,1,3682,1504,2.4481382978723403,True,,1.0728836059570312e-05,0,"[2, 1]",Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,ClassicalRandomSearch,1,4056,2242,1.8090990187332738,True,,2.5272369384765625e-05,0,"[2, 3, 0]",Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,ClassicalRandomSearch,1,376,191,1.968586387434555,True,,2.1219253540039062e-05,0,"[3, 1, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,ClassicalRandomSearch,1,21312,12788,1.6665624022521113,True,,1.6689300537109375e-05,0,"[3, 2, 0, 4]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,ClassicalRandomSearch,1,153,43,3.558139534883721,True,,1.7642974853515625e-05,0,"[1, 3]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,ClassicalRandomSearch,1,5536,412,13.436893203883495,True,,1.3828277587890625e-05,0,"[2, 0, 4]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,ClassicalRandomSearch,2,431,187,2.304812834224599,True,,1.7881393432617188e-05,0,"[1, 2]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,ClassicalRandomSearch,2,20936,9361,2.236513193034932,True,,1.0013580322265625e-05,0,"[2, 0]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,ClassicalRandomSearch,2,370,185,2.0,True,,7.867813110351562e-06,0,"[1, 0]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,ClassicalRandomSearch,2,150,69,2.1739130434782608,True,,9.059906005859375e-06,0,"[2, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,ClassicalRandomSearch,2,3682,1504,2.4481382978723403,True,,1.8835067749023438e-05,0,"[2, 1]",Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,ClassicalRandomSearch,2,3749,2242,1.6721677074041035,True,,1.621246337890625e-05,0,"[3, 0, 1]",Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,ClassicalRandomSearch,2,376,191,1.968586387434555,True,,1.0967254638671875e-05,0,"[1, 0, 3]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,ClassicalRandomSearch,2,20847,12788,1.6302001876759462,True,,1.2874603271484375e-05,0,"[1, 2, 3, 4]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,ClassicalRandomSearch,2,153,43,3.558139534883721,True,,1.811981201171875e-05,0,"[3, 1]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,ClassicalRandomSearch,2,5452,412,13.233009708737864,True,,1.6450881958007812e-05,0,"[2, 1, 4]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,187,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,9361,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,185,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,1,,69,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,1,,1504,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,1,,2242,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,1,,191,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,DirectGTSPQuboSolver_NN2C,1,,12788,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,DirectGTSPQuboSolver_NN2C,1,,43,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,1,,412,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,2,,187,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,2,,9361,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,2,,185,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,2,,69,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,2,,1504,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,2,,2242,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,2,,191,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,DirectGTSPQuboSolver_NN2C,2,,12788,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,DirectGTSPQuboSolver_NN2C,2,,43,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,2,,412,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,ClassicalGLNS,1,1710,855,2.0,True,,0.4680020809173584,0,"[0, 2]",Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,ClassicalGLNS,1,5452,412,13.233009708737864,True,,0.6938090324401855,0,"[4, 1, 2]",Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,ClassicalGLNS,1,3165,1680,1.8839285714285714,True,,0.792510986328125,0,"[3, 2, 4]",Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,ClassicalGLNS,1,2187,891,2.4545454545454546,True,,0.8435845375061035,0,"[6, 5, 4]",Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,ClassicalGLNS,1,12,6,2.0,True,,0.5478403568267822,0,"[4, 9]",Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,ClassicalGLNS,1,732,328,2.231707317073171,True,,1.089189052581787,0,"[12, 0, 3, 2]",Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,ClassicalGLNS,1,5665,3105,1.8244766505636072,True,,1.0814168453216553,0,"[3, 7, 2, 9]",Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,ClassicalGLNS,1,22284,13021,1.7113892942170341,True,,2.078336000442505,0,"[13, 3, 7, 9, 10, 11, 14]",Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,ClassicalGLNS,1,13873,7645,1.8146500981033356,True,,1.766486406326294,0,"[6, 12, 5, 15, 9, 7]",Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,ClassicalGLNS,1,2195,1275,1.7215686274509805,True,,2.178677558898926,0,"[0, 8, 14, 19, 9, 10, 1]",Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,ClassicalGLNS,2,1710,855,2.0,True,,0.47317934036254883,0,"[2, 0]",Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,ClassicalGLNS,2,5452,412,13.233009708737864,True,,0.6887111663818359,0,"[1, 2, 3]",Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,ClassicalGLNS,2,3165,1680,1.8839285714285714,True,,0.7616510391235352,0,"[3, 2, 4]",Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,ClassicalGLNS,2,2187,891,2.4545454545454546,True,,0.8208155632019043,0,"[5, 6, 4]",Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,ClassicalGLNS,2,12,6,2.0,True,,0.5374608039855957,0,"[4, 9]",Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,ClassicalGLNS,2,732,328,2.231707317073171,True,,1.131756067276001,0,"[12, 0, 3, 2]",Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,ClassicalGLNS,2,5665,3105,1.8244766505636072,True,,1.1217334270477295,0,"[2, 7, 3, 9]",Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,ClassicalGLNS,2,22284,13021,1.7113892942170341,True,,2.038090705871582,0,"[9, 10, 11, 14, 13, 3, 7]",Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,ClassicalGLNS,2,13873,7645,1.8146500981033356,True,,1.8213858604431152,0,"[6, 12, 5, 15, 9, 7]",Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,ClassicalGLNS,2,2195,1275,1.7215686274509805,True,,2.161356210708618,0,"[10, 9, 19, 14, 8, 0, 1]",Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1,1716,855,2.007017543859649,True,,1.33514404296875e-05,0,"[1, 0]",Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,ClassicalRandomSearch,1,5532,412,13.427184466019417,True,,1.1920928955078125e-05,0,"[4, 0, 2]",Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,ClassicalRandomSearch,1,3526,1680,2.098809523809524,True,,1.430511474609375e-05,0,"[4, 2, 5]",Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,ClassicalRandomSearch,1,2912,891,3.2682379349046013,True,,1.3828277587890625e-05,0,"[4, 6, 3]",Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,ClassicalRandomSearch,1,82,6,13.666666666666666,True,,1.049041748046875e-05,0,"[3, 2]",Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1,1300,328,3.9634146341463414,True,,1.71661376953125e-05,0,"[6, 2, 8, 5]",Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,1,6479,3105,2.0866344605475042,True,,1.7881393432617188e-05,0,"[3, 1, 13, 11]",Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,ClassicalRandomSearch,1,38943,13021,2.99078411796329,True,,2.86102294921875e-05,0,"[14, 9, 12, 4, 10, 1, 13]",Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,1,19458,7645,2.545192936559843,True,,2.765655517578125e-05,0,"[14, 4, 8, 1, 10, 3]",Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,ClassicalRandomSearch,1,2911,1275,2.283137254901961,True,,3.2901763916015625e-05,0,"[15, 5, 0, 17, 8, 14, 10]",Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,2,1716,855,2.007017543859649,True,,9.059906005859375e-06,0,"[1, 0]",Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,ClassicalRandomSearch,2,5536,412,13.436893203883495,True,,1.7404556274414062e-05,0,"[3, 2, 0]",Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,ClassicalRandomSearch,2,4428,1680,2.6357142857142857,True,,1.1444091796875e-05,0,"[0, 6, 1]",Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,ClassicalRandomSearch,2,2995,891,3.361391694725028,True,,1.2874603271484375e-05,0,"[7, 1, 6]",Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,ClassicalRandomSearch,2,38,6,6.333333333333333,True,,1.0251998901367188e-05,0,"[9, 10]",Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,ClassicalRandomSearch,2,926,328,2.823170731707317,True,,2.47955322265625e-05,0,"[8, 0, 3, 2]",Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,2,8659,3105,2.788727858293076,True,,1.8358230590820312e-05,0,"[5, 11, 1, 2]",Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,ClassicalRandomSearch,2,38311,13021,2.942247139236618,True,,2.9325485229492188e-05,0,"[14, 10, 11, 6, 1, 13, 9]",Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,2,22431,7645,2.93407455853499,True,,4.00543212890625e-05,0,"[7, 2, 15, 3, 10, 6]",Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,ClassicalRandomSearch,2,3190,1275,2.5019607843137255,True,,3.2901763916015625e-05,0,"[15, 2, 16, 1, 10, 13, 19]",Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,855,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,1,,412,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,DirectGTSPQuboSolver_NN2C,1,,1680,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,DirectGTSPQuboSolver_NN2C,1,,891,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,DirectGTSPQuboSolver_NN2C,1,,6,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,DirectGTSPQuboSolver_NN2C,1,,328,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,DirectGTSPQuboSolver_NN2C,1,,3105,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,DirectGTSPQuboSolver_NN2C,1,,13021,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,DirectGTSPQuboSolver_NN2C,1,,7645,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,DirectGTSPQuboSolver_NN2C,1,,1275,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,2,,855,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,2,,412,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,DirectGTSPQuboSolver_NN2C,2,,1680,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,DirectGTSPQuboSolver_NN2C,2,,891,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,DirectGTSPQuboSolver_NN2C,2,,6,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,DirectGTSPQuboSolver_NN2C,2,,328,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,DirectGTSPQuboSolver_NN2C,2,,3105,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,DirectGTSPQuboSolver_NN2C,2,,13021,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,DirectGTSPQuboSolver_NN2C,2,,7645,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,DirectGTSPQuboSolver_NN2C,2,,1275,,False,type object 'Vtype' has no attribute 'Binary',0,0,[],Subsample_3_20_Nodes,False
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,DirectGTSPQuboSolver_NN2C,1,,2299,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,DirectGTSPQuboSolver_NN2C,1,,19,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,DirectGTSPQuboSolver_NN2C,1,,734,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,DirectGTSPQuboSolver_NN2C,1,,1165,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,DirectGTSPQuboSolver_NN2C,1,,3283,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,DirectGTSPQuboSolver_NN2C,1,,206,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+6bayg29,6,6,DirectGTSPQuboSolver_NN2C,1,,579,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+7ftv33,12,7,DirectGTSPQuboSolver_NN2C,1,,296,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,DirectGTSPQuboSolver_NN2C,1,,317,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,DirectGTSPQuboSolver_NN2C,1,,349,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,DirectGTSPQuboSolver_NN2C,1,,399,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,DirectGTSPQuboSolver_NN2C,1,,426,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,DirectGTSPQuboSolver_NN2C,1,,262,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,DirectGTSPQuboSolver_NN2C,1,,54632,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,DirectGTSPQuboSolver_NN2C,1,,9503,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,187,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,9361,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,185,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,1,,69,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,1,,1504,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,1,,2242,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,1,,191,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,DirectGTSPQuboSolver_NN2C,1,,12788,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,DirectGTSPQuboSolver_NN2C,1,,43,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,1,,412,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,855,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,1,,412,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,DirectGTSPQuboSolver_NN2C,1,,1680,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,DirectGTSPQuboSolver_NN2C,1,,891,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,DirectGTSPQuboSolver_NN2C,1,,6,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,DirectGTSPQuboSolver_NN2C,1,,328,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,DirectGTSPQuboSolver_NN2C,1,,3105,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,DirectGTSPQuboSolver_NN2C,1,,13021,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,DirectGTSPQuboSolver_NN2C,1,,7645,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,DirectGTSPQuboSolver_NN2C,1,,1275,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False

@@ -205,7 +205,8 @@ if __name__ == "__main__":
     repo_root = Path(__file__).parent.parent
     results_folder = repo_root / "results"
     results_folder.mkdir(parents=True, exist_ok=True)
-    filename = "all_experiments.csv"
+    group_name = config["group"]
+    filename = f"all_experiments_{group_name}.csv"
     csv_path = results_folder / filename
 
     if config["justPlot"]:
