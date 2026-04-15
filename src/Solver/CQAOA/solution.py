@@ -280,7 +280,10 @@ class PostprocessResult:
     best_feasible_bitstring: Optional[str]          # raw bitstring with lowest Ising energy
     best_feasible_energy: Optional[float]           # its Ising energy
     best_feasible_chosen_nodes: Optional[List[int]] # decoded tour (node index per step)
-    best_feasible_tour_cost: Optional[float]        # GTSP tour cost (from distance matrix)
+    best_feasible_tour_cost: Optional[float]        # GTSP tour cost of the best feasible bitstring
+    p_optimal: Optional[float]                      # fraction of shots that hit the best feasible bitstring
+    cost_expected_feasible: Optional[float]         # probability-weighted avg tour cost over all feasible bitstrings
+    feasible_distribution: Optional[List[Dict]]     # [{probability, tour_cost}] for every feasible bitstring, desc by prob
 
 
 def best_feasible_by_energy(
@@ -353,7 +356,7 @@ def postprocess_counts_step_cluster(
         PostprocessResult with all solution information.
     """
     if n_nodes <= 0 or n_steps <= 0:
-        return PostprocessResult(None, None, None, None, None)
+        return PostprocessResult(None, None, None, None, None, None, None, None)
 
     fr = feasible_rate_from_counts(
         counts, n_nodes=n_nodes, n_steps=n_steps,
@@ -365,11 +368,58 @@ def postprocess_counts_step_cluster(
     )
 
     tour_cost: Optional[float] = None
+    p_optimal: Optional[float] = None
+    cost_expected_feasible: Optional[float] = None
+    feasible_distribution: Optional[List[Dict]] = None
+
     if source_file and best_nodes is not None:
         from InputParsing.InstanceParser import readInstance
         from Util.Dataclasses import calculateSolutionCost
+
         inst = readInstance(Path(source_file))
-        tour_cost = float(calculateSolutionCost(best_nodes, inst))
+        total_shots = sum(int(v) for v in counts.values())
+
+        # Iterate once over all counts, collecting tour cost for every feasible bitstring
+        feasible_entries: List[Dict] = []
+        for key, c in counts.items():
+            rep = feasibility_report_step_cluster(
+                key, n_nodes=n_nodes, n_steps=n_steps,
+                clusters=clusters, bit_order=bit_order,
+            )
+            if not (rep.is_step_onehot and rep.is_cluster_once in (None, True)):
+                continue
+            dec = decode_step_node(key, n_nodes=n_nodes, n_steps=n_steps, bit_order=bit_order)
+            tc = float(calculateSolutionCost(dec.chosen_node_per_step, inst))
+            feasible_entries.append({
+                "probability": float(c) / total_shots,
+                "tour_cost":   tc,
+                "bitstring":   key,
+            })
+
+        if feasible_entries:
+            # Tour cost of the best feasible bitstring (by Ising energy)
+            best_entry = next((e for e in feasible_entries if e["bitstring"] == best_key), None)
+            if best_entry is not None:
+                tour_cost = best_entry["tour_cost"]
+
+            # P(optimal): fraction of shots that landed on the best feasible bitstring
+            p_optimal = float(counts.get(best_key, 0)) / total_shots
+
+            # E[tour_cost | feasible]: probability-weighted average, conditioned on feasibility
+            total_feasible_prob = sum(e["probability"] for e in feasible_entries)
+            if total_feasible_prob > 0:
+                cost_expected_feasible = (
+                    sum(e["probability"] * e["tour_cost"] for e in feasible_entries)
+                    / total_feasible_prob
+                )
+
+            # Full distribution sorted by probability descending (bitstring key stripped for storage)
+            feasible_distribution = sorted(
+                [{"probability": e["probability"], "tour_cost": e["tour_cost"]}
+                 for e in feasible_entries],
+                key=lambda x: x["probability"],
+                reverse=True,
+            )
 
     return PostprocessResult(
         feasible_rate=float(fr),
@@ -377,4 +427,7 @@ def postprocess_counts_step_cluster(
         best_feasible_energy=best_e,
         best_feasible_chosen_nodes=best_nodes,
         best_feasible_tour_cost=tour_cost,
+        p_optimal=p_optimal,
+        cost_expected_feasible=cost_expected_feasible,
+        feasible_distribution=feasible_distribution,
     )

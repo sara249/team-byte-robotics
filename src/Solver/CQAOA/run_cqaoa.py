@@ -68,7 +68,7 @@ from .cqaoa_circuit import (
     ising_to_sparse_pauli_op,
     onehot_constraints_for_steps,
 )
-from .reporting import energy_stats_from_counts, save_grid_results
+from .reporting import energy_stats_from_counts, save_grid_results, shot_distribution_from_counts
 from .backends import (
     run_counts_local,
     compile_once_ibm,
@@ -333,6 +333,7 @@ def main() -> None:
     # --- Final sampling at best parameters ---
     counts = final_counts(best_params["gamma"], best_params["beta"])
     final_stats = energy_stats_from_counts(ising, counts)
+    shot_dist = shot_distribution_from_counts(ising, counts)
 
     if args.mode == "ibm" and args.ibm_sample_only:
         best_params["objective"] = float(final_stats["expected_energy"])
@@ -363,6 +364,9 @@ def main() -> None:
         "best_feasible_energy":      (None if postproc is None else postproc.best_feasible_energy),
         "best_feasible_chosen_nodes":(None if postproc is None else postproc.best_feasible_chosen_nodes),
         "best_feasible_tour_cost":   (None if postproc is None else postproc.best_feasible_tour_cost),
+        "p_optimal":                 (None if postproc is None else postproc.p_optimal),
+        "cost_expected_feasible":    (None if postproc is None else postproc.cost_expected_feasible),
+        "feasible_distribution":     (None if postproc is None else postproc.feasible_distribution),
     }
 
     meta: Dict[str, Any] = {
@@ -376,7 +380,8 @@ def main() -> None:
     }
     meta.update(meta_extra)
 
-    paths = save_grid_results(outdir, meta=meta, ising=ising, rows=trace_rows, best=best, qc=qc_sample)
+    paths = save_grid_results(outdir, meta=meta, ising=ising, rows=trace_rows, best=best, qc=qc_sample,
+                              shot_distribution=shot_dist)
 
     print("Best result:")
     print(best)

@@ -45,6 +45,7 @@ class CQAOASolver(SolverInterface):
     ) -> Tuple[List[int], float, float, float]:
 
         t0_total = time.time()
+        self.last_distribution_metrics = None  # set before any early exit / exception
 
         repo_root = Path(__file__).resolve().parents[2]
         inst_id = Path(str(getattr(instance, "name", "unknown"))).stem
@@ -172,6 +173,15 @@ class CQAOASolver(SolverInterface):
 
         tour = best.get("best_feasible_chosen_nodes") or []
         cost = best.get("best_feasible_tour_cost")
+
+        # Stash distribution metrics so the pipeline can add them to the result row
+        raw_dist = best.get("feasible_distribution")
+        self.last_distribution_metrics = {
+            "p_optimal":              best.get("p_optimal"),
+            "cost_expected_feasible": best.get("cost_expected_feasible"),
+            # Store as JSON string so it fits in a single CSV cell
+            "feasible_distribution":  json.dumps(raw_dist) if raw_dist is not None else None,
+        }
 
         if cost is None and tour:
             cost = float(calculateSolutionCost(tour, instance))

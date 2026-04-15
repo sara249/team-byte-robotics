@@ -78,6 +78,84 @@ def ising_energy(ising: IsingModel, bitstring: str) -> float:
     return float(e)
 
 
+def shot_distribution_from_counts(
+    ising: IsingModel,
+    counts: Dict[str, int],
+    *,
+    top_n: int = 100,
+) -> Dict[str, Any]:
+    """Analyse the full probability distribution of measured bitstrings.
+
+    Answers the question: did the QPU/simulator reliably produce the
+    optimal bitstring, or was it a rare lucky shot?
+
+    Each entry in ``distribution`` is sorted by shot count (descending),
+    so rank 1 = most frequently measured.  ``freq_rank`` tells you where
+    the lowest-energy bitstring sits in that ordering: rank 1 means it
+    was the dominant outcome; a high rank means it appeared rarely.
+
+    Args:
+        ising:   IsingModel used during the QAOA run (for energy evaluation).
+        counts:  Qiskit measurement counts {bitstring: count}.
+        top_n:   Maximum number of entries to include in ``distribution``
+                 (sorted by count descending).  Set to 0 for all.
+
+    Returns a dict with:
+        total_shots              -- total number of shots
+        n_unique_bitstrings      -- number of distinct bitstrings observed
+        optimal_bitstring        -- bitstring with the lowest Ising energy
+        optimal_energy           -- its Ising energy
+        optimal_probability      -- fraction of shots that produced it
+        optimal_freq_rank        -- rank by frequency (1 = most common)
+        distribution             -- list of up to top_n entries, each:
+                                    {bitstring, count, probability, energy,
+                                     freq_rank, energy_rank}
+    """
+    total = int(sum(counts.values()))
+    if total <= 0:
+        raise ValueError("Empty counts.")
+
+    energies = {b: ising_energy(ising, b) for b in counts}
+
+    # Sort by count descending to assign frequency ranks
+    sorted_by_freq = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)
+    # Sort by energy ascending to assign energy ranks
+    sorted_by_energy = sorted(energies.items(), key=lambda kv: kv[1])
+
+    energy_rank_map = {b: r + 1 for r, (b, _) in enumerate(sorted_by_energy)}
+    optimal_b = sorted_by_energy[0][0]
+    optimal_e = sorted_by_energy[0][1]
+    optimal_count = counts[optimal_b]
+
+    # Find frequency rank of the optimal bitstring
+    optimal_freq_rank = next(
+        r + 1 for r, (b, _) in enumerate(sorted_by_freq) if b == optimal_b
+    )
+
+    entries = sorted_by_freq if top_n == 0 else sorted_by_freq[:top_n]
+    distribution = [
+        {
+            "bitstring":   b,
+            "count":       int(c),
+            "probability": float(c) / total,
+            "energy":      float(energies[b]),
+            "freq_rank":   r + 1,
+            "energy_rank": energy_rank_map[b],
+        }
+        for r, (b, c) in enumerate(entries)
+    ]
+
+    return {
+        "total_shots":          total,
+        "n_unique_bitstrings":  len(counts),
+        "optimal_bitstring":    optimal_b,
+        "optimal_energy":       float(optimal_e),
+        "optimal_probability":  float(optimal_count) / total,
+        "optimal_freq_rank":    optimal_freq_rank,
+        "distribution":         distribution,
+    }
+
+
 def energy_stats_from_counts(
     ising: IsingModel,
     counts: Dict[str, int],
@@ -137,12 +215,14 @@ def save_grid_results(
     rows: List[Dict[str, Any]],
     best: Dict[str, Any],
     qc,
+    shot_distribution: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Path]:
     """Save optimization results to CSV and JSON.
 
     Files written:
         grid_p1_<timestamp>.csv   -- flat table of all evaluated (gamma, beta) points
-        grid_p1_<timestamp>.json  -- full payload: meta, ising, circuit metrics, best, rows
+        grid_p1_<timestamp>.json  -- full payload: meta, ising, circuit metrics, best,
+                                     shot_distribution, rows
     """
     outdir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -162,6 +242,7 @@ def save_grid_results(
         "ising": ising_to_jsonable(ising),
         "circuit_metrics": circuit_metrics(qc),
         "best": best,
+        "shot_distribution": shot_distribution,
         "rows": rows,
     }
     json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")

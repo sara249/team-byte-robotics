@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -39,7 +40,7 @@ SOLVER_LABELS = {
     "ClassicalGLNS": "GLNS",
 }
 
-print("SOLVER_ORDER keys:", SOLVER_ORDER.keys())
+#print("SOLVER_ORDER keys:", SOLVER_ORDER.keys())
 
 
 def solver_label(solver: str) -> str:
@@ -192,7 +193,7 @@ def _plot_raar_by_instance(raar_df: pd.DataFrame, output_dir: Path, group_name: 
 def plot_raar_quantum_solvers(csv_path: str, output_dir: Path):
     """Plot RAAR for DirectGTSPQuboSolver and QAOAGTSPSolver, one plot per experiment group.
 
-    RAAR = (RandomCost - SolverCost) / (RandomCost - GuroboCost)
+    RAAR = (RandomCost - SolverCost) / (RandomCost - GurobiCost)
     X axis: instances sorted by dimension (ascending).
     Y axis: RAAR (0 = random, 1 = optimal).
     Saves one PNG per experiment group into output_dir.
@@ -275,6 +276,251 @@ def plot_raar_quantum_solvers(csv_path: str, output_dir: Path):
         plt.savefig(out_path, dpi=300)
         plt.close()
         print(f"Saved RAAR plot to {out_path}")
+
+
+def _ref_costs(df_all: pd.DataFrame):
+    """Return (gurobi_costs, random_costs) dicts keyed by instance, averaged over repetitions."""
+    avg = df_all.groupby(["solver", "instance"])["cost"].mean().reset_index()
+    gurobi = dict(zip(
+        avg[avg["solver"] == "ClassicalGurobiSolver"]["instance"],
+        avg[avg["solver"] == "ClassicalGurobiSolver"]["cost"],
+    ))
+    random = dict(zip(
+        avg[avg["solver"] == "ClassicalRandomSearch"]["instance"],
+        avg[avg["solver"] == "ClassicalRandomSearch"]["cost"],
+    ))
+    return gurobi, random
+
+
+def plot_raar_best_vs_expected(csv_path: str, output_dir: Path):
+    """Plot RAAR_best vs RAAR_expected per instance for CQAOASolver.
+
+    RAAR_best     uses the single best feasible bitstring's tour cost (best-case / lucky-shot).
+    RAAR_expected uses the probability-weighted average tour cost over all feasible bitstrings
+                  (true reliability of the QPU/simulator).
+
+    The shaded gap between the two lines shows the 'luck factor' for each instance.
+    One plot per experiment group, instances sorted by dimension.
+    """
+    df_all = pd.read_csv(csv_path)
+    gurobi_costs, random_costs = _ref_costs(df_all)
+
+    cqaoa_df = df_all[
+        (df_all["solver"] == "CQAOASolver") &
+        (df_all["valid"].astype(str).str.lower() == "true") &
+        (df_all["cost_expected_feasible"].notna())
+    ].copy()
+
+    if cqaoa_df.empty:
+        print("[plot_raar_best_vs_expected] No valid CQAOASolver rows with cost_expected_feasible, skipping.")
+        return
+
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
+
+    for group in sorted(cqaoa_df["experiment_group"].unique()):
+        group_df = cqaoa_df[cqaoa_df["experiment_group"] == group]
+
+        # Average across repetitions per instance
+        agg = (
+            group_df.groupby(["instance", "dimension"])
+            .agg(cost_best=("cost", "mean"), cost_exp=("cost_expected_feasible", "mean"))
+            .reset_index()
+        )
+
+        rows = []
+        for _, r in agg.iterrows():
+            gc = gurobi_costs.get(r["instance"])
+            rc = random_costs.get(r["instance"])
+            if gc is None or rc is None or rc == gc:
+                continue
+            if pd.isna(r["cost_best"]) or pd.isna(r["cost_exp"]):
+                continue
+            rows.append({
+                "instance":      r["instance"],
+                "dimension":     r["dimension"],
+                "raar_best":     (rc - r["cost_best"]) / (rc - gc),
+                "raar_expected": (rc - r["cost_exp"])  / (rc - gc),
+            })
+
+        if not rows:
+            print(f"[plot_raar_best_vs_expected] No complete data for group '{group}', skipping.")
+            continue
+
+        plot_df = pd.DataFrame(rows).sort_values(["dimension", "instance"]).reset_index(drop=True)
+        x = np.arange(len(plot_df))
+
+        fig, ax = plt.subplots(figsize=(max(10, len(plot_df) * 0.6), 5))
+
+        ax.fill_between(x, plot_df["raar_expected"], plot_df["raar_best"],
+                        alpha=0.18, color=COLOR_MAP["CQAOASolver"], label="Luck gap")
+        ax.plot(x, plot_df["raar_best"], "o-",
+                color=COLOR_MAP["CQAOASolver"], linewidth=2, markersize=7,
+                label="RAAR best (lucky shot)")
+        ax.plot(x, plot_df["raar_expected"], "s--",
+                color="#B7770D", linewidth=2, markersize=7,
+                label="RAAR expected (reliability)")
+
+        ax.axhline(1.0, color="#2ECC71", linestyle="--", alpha=0.65, linewidth=1.4, label="Optimal (Gurobi)")
+        ax.axhline(0.0, color="#888888", linestyle="--", alpha=0.65, linewidth=1.4, label="Random baseline")
+
+        ax.set_xticks(x)
+        ax.set_xticklabels(plot_df["instance"].tolist(), rotation=45, ha="right", fontsize=8)
+        ax.set_xlabel("Instance  (sorted by dimension →)")
+        ax.set_ylabel("RAAR")
+        ax.set_title(f"C-QAOA: RAAR Best vs Expected — {group}")
+        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+
+        plt.tight_layout()
+        out_path = Path(output_dir) / f"raar_best_vs_expected_{group}.png"
+        plt.savefig(out_path, dpi=300)
+        plt.close()
+        print(f"Saved RAAR best-vs-expected plot to {out_path}")
+
+
+def plot_p_optimal_vs_dimension(csv_path: str, output_dir: Path):
+    """Plot P(optimal bitstring) vs problem dimension for CQAOASolver.
+
+    P(optimal) is the fraction of final sampling shots that produced the
+    best feasible bitstring.  A high value means the QPU/simulator reliably
+    finds the solution; a low value means the result depended on luck.
+    One plot per experiment group.
+    """
+    df_all = pd.read_csv(csv_path)
+
+    cqaoa_df = df_all[
+        (df_all["solver"] == "CQAOASolver") &
+        (df_all["p_optimal"].notna())
+    ].copy()
+
+    if cqaoa_df.empty:
+        print("[plot_p_optimal_vs_dimension] No CQAOASolver rows with p_optimal, skipping.")
+        return
+
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
+
+    for group in sorted(cqaoa_df["experiment_group"].unique()):
+        group_df = cqaoa_df[cqaoa_df["experiment_group"] == group].copy()
+
+        fig, ax = plt.subplots(figsize=(8, 5))
+
+        # Individual run scatter
+        ax.scatter(group_df["dimension"], group_df["p_optimal"],
+                   color=COLOR_MAP["CQAOASolver"], alpha=0.45, s=45, zorder=3,
+                   label="Individual runs")
+
+        # Mean per dimension
+        mean_df = group_df.groupby("dimension")["p_optimal"].mean().reset_index()
+        ax.plot(mean_df["dimension"], mean_df["p_optimal"], "o-",
+                color="#B7770D", linewidth=2, markersize=8, zorder=4,
+                label="Mean per dimension")
+
+        ax.set_xlabel("Dimension (number of nodes)")
+        ax.set_ylabel("P(optimal bitstring)")
+        ax.set_title(f"C-QAOA: Reliability vs Problem Size — {group}")
+        ax.set_ylim(bottom=0)
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True))
+        ax.legend(frameon=True)
+
+        plt.tight_layout()
+        out_path = Path(output_dir) / f"p_optimal_vs_dimension_{group}.png"
+        plt.savefig(out_path, dpi=300)
+        plt.close()
+        print(f"Saved P(optimal) plot to {out_path}")
+
+
+def plot_raar_cdf_per_instance(csv_path: str, output_dir: Path):
+    """Plot the RAAR survival function P(RAAR ≥ r | feasible) per instance.
+
+    For every feasible bitstring in the final sampling, its RAAR is computed as:
+        raar = (random_cost − tour_cost) / (random_cost − gurobi_cost)
+
+    The survival function answers: 'with what probability does a single shot
+    achieve at least a given RAAR?'  Curves are coloured by problem dimension.
+    One plot per experiment group.
+    """
+    df_all = pd.read_csv(csv_path)
+    gurobi_costs, random_costs = _ref_costs(df_all)
+
+    cqaoa_df = df_all[
+        (df_all["solver"] == "CQAOASolver") &
+        (df_all["feasible_distribution"].notna())
+    ].copy()
+
+    if cqaoa_df.empty:
+        print("[plot_raar_cdf_per_instance] No C-QAOA rows with feasible_distribution, skipping.")
+        return
+
+    Path(output_dir).mkdir(parents=True, exist_ok=True)
+
+    for group in sorted(cqaoa_df["experiment_group"].unique()):
+        group_df = cqaoa_df[cqaoa_df["experiment_group"] == group]
+
+        dims = sorted(group_df["dimension"].dropna().unique())
+        if not dims:
+            continue
+
+        fig, ax = plt.subplots(figsize=(9, 5))
+        norm = plt.Normalize(min(dims), max(dims))
+        cmap = plt.cm.plasma
+
+        plotted = False
+        for _, row in group_df.iterrows():
+            inst = row["instance"]
+            gc = gurobi_costs.get(inst)
+            rc = random_costs.get(inst)
+            if gc is None or rc is None or rc == gc:
+                continue
+
+            try:
+                dist = json.loads(row["feasible_distribution"])
+            except (json.JSONDecodeError, TypeError):
+                continue
+            if not dist:
+                continue
+
+            probs = np.array([d["probability"] for d in dist], dtype=float)
+            tour_costs = np.array([d["tour_cost"] for d in dist], dtype=float)
+            raars = (rc - tour_costs) / (rc - gc)
+
+            # Normalise probabilities conditional on being feasible
+            total = probs.sum()
+            if total == 0:
+                continue
+            probs = probs / total
+
+            # Survival function: P(RAAR >= r)
+            sort_idx = np.argsort(raars)
+            raars_s = raars[sort_idx]
+            probs_s = probs[sort_idx]
+            # At each sorted RAAR value, survival = 1 − cumulative prob of all lower values
+            cum = np.cumsum(probs_s)
+            survival = np.concatenate([[1.0], 1.0 - cum[:-1]])
+
+            color = cmap(norm(row["dimension"]))
+            ax.step(raars_s, survival, where="pre", color=color, alpha=0.65, linewidth=1.5)
+            plotted = True
+
+        if not plotted:
+            plt.close()
+            continue
+
+        sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+        sm.set_array([])
+        plt.colorbar(sm, ax=ax, label="Dimension")
+
+        ax.axvline(1.0, color="#2ECC71", linestyle="--", alpha=0.65, linewidth=1.4, label="Optimal (Gurobi)")
+        ax.axvline(0.0, color="#888888", linestyle="--", alpha=0.65, linewidth=1.4, label="Random baseline")
+        ax.set_xlabel("RAAR threshold  r")
+        ax.set_ylabel("P(RAAR ≥ r  |  feasible)")
+        ax.set_title(f"C-QAOA: RAAR Survival Function — {group}")
+        ax.set_ylim(0, 1.05)
+        ax.legend(loc="upper right", frameon=True)
+
+        plt.tight_layout()
+        out_path = Path(output_dir) / f"raar_cdf_{group}.png"
+        plt.savefig(out_path, dpi=300)
+        plt.close()
+        print(f"Saved RAAR CDF plot to {out_path}")
 
 
 if __name__ == "__main__":
