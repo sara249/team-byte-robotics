@@ -83,11 +83,11 @@ def _check_cqaoa_artifacts(gtsp_problems, repo_root):
 
 def runExperiment(experiment_config, config, results_folder, filename):
     repo_root = Path(__file__).parent.parent
-    dataset_path = experiment_config["dataset_path"]
+    dataset_path = repo_root / experiment_config["dataset_path"]
     use_instance_preprocessing = experiment_config.get("preprocessing", False)
     group_name = experiment_config["group"]
 
-    tmp_paths = list(Path(dataset_path).rglob("*.tmp"))
+    tmp_paths = list(dataset_path.rglob("*.tmp"))
     gtsp_problems = [inst for path in tmp_paths if (inst := readInstance(path)) is not None]
     gtsp_problems.sort(key=lambda ins: ins.dimension)
 

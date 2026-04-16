@@ -75,30 +75,35 @@ class DirectGTSPQuboSolver(SolverInterface):
 
 def _sample_with_luna_quantum(QUBO):
     """Submit a QUBO to D-Wave QPU via Luna Quantum and return (solution, runtime_seconds)."""
-    model = QuboTranslator.to_lm(QUBO, name="QUBO", vtype=Vtype.BINARY)
-    #model.set_sense(Sense.Min) #depracated
-    model.sense = Sense.MIN
+    model = QuboTranslator.to_aq(QUBO, name="QUBO", vtype=Vtype.Binary)
+    model.set_sense(Sense.Min)
 
     LunaSolve.authenticate(os.environ["AQARIOS_API_KEY"])
     group_qpu_token = GroupQpuToken(
         name="D-Wave-QuCUN-11-2025-until-10-2026-50-hours-per-month-Robotics"
     )
 
-    backend = DWave()
+    backend = DWaveQpu(token=group_qpu_token)
+
     algorithm = QuantumAnnealing(
         backend=backend,
-        flux_drift_compensation=True,
-        num_reads=1000,
+        anneal_offsets=None,
+        anneal_schedule=None,
+        annealing_time=None,
+        auto_scale=None,
         fast_anneal=False,
+        flux_biases=None,
+        flux_drift_compensation=True,
+        h_gain_schedule=None,
+        initial_state=None,
+        max_answers=None,
+        num_reads=500,
+        programming_thermalization=None,
+        readout_thermalization=None,
         reduce_intersample_correlation=False,
-        anneal_offsets=None, anneal_schedule=None, annealing_time=None,
-        auto_scale=None, flux_biases=None, h_gain_schedule=None,
-        initial_state=None, max_answers=None,
-        programming_thermalization=None, readout_thermalization=None,
-        reinitialize_state=None,
+        reinitialize_state=None
     )
-
-    solve_job = algorithm.run(model, name="Quantum_qubo_solve")
+    solve_job = algorithm.run(model, name="my-solve-job")
     solution = solve_job.result()
 
     print("STATUS:", getattr(solve_job, "status", None))

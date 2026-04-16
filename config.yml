@@ -5,34 +5,33 @@ experiments:
     preprocessing: True
     useRealIBMQ: False
     
-  - group: "Preprocess_3_20_Nodes"
-    dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
-    iteration_limit: 1000
-    preprocessing: True
-    useRealIBMQ: False
+  # - group: "Preprocess_3_20_Nodes"
+  #   dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
+  #   iteration_limit: 1000
+  #   preprocessing: True
+  #   useRealIBMQ: False
 
-  - group: "Subsample_3_5_Nodes"
-    dataset_path: "Dataset/Cluster_subsample_Instances/3_5_Nodes"
-    iteration_limit: 1000
-    preprocessing: False
-    useRealIBMQ: False
+  # - group: "Subsample_3_5_Nodes"
+  #   dataset_path: "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+  #   iteration_limit: 1000
+  #   preprocessing: False
+  #   useRealIBMQ: False
     
-  - group: "Subsample_3_20_Nodes"
-    dataset_path: "Dataset/Cluster_subsample_Instances/3_20_Nodes"
-    iteration_limit: 1000
-    preprocessing: False
-    useRealIBMQ: False
+  # - group: "Subsample_3_20_Nodes"
+  #   dataset_path: "Dataset/Cluster_subsample_Instances/3_20_Nodes"
+  #   iteration_limit: 1000
+  #   preprocessing: False
+  #   useRealIBMQ: False
 
-group: sara_test_cqaoa_simulator_preprocessing #for CSV name
-
-repetitions: 1
+group: Debuggging
+repetitions: 2
 
 solvers:
   #- ClassicalGurobiSolver
   #- ClassicalGLNS
   #- ClassicalRandomSearch
-  #- DirectGTSPQuboSolver
-  - CQAOASolver
+  - DirectGTSPQuboSolver
+  #- CQAOASolver
 
 justPlot: False
 mergeExperimentResults: False
@@ -44,8 +43,8 @@ gurobi:
   mip_gap: 0.05
 
 qaoa:
-  mode: local
-  backend_name: ibm_marrakesh
+  mode: local #ibm for actual quantum qpu, otherwise simulator
+  backend_name: ibm_marrakesh #irrelevant on local
   optimizer: grid
   mixer: xy_step
   shots: 500
