@@ -24,7 +24,7 @@ experiments:
   #   useRealIBMQ: False
 
 group: Debuggging
-repetitions: 2
+repetitions: 1
 
 solvers:
   #- ClassicalGurobiSolver

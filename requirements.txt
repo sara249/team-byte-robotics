@@ -1,4 +1,6 @@
 annotated-types==0.7.0
+dimod==0.12.14
+dwave-neal==0.6.1
 certifi==2025.11.12
 charset-normalizer==3.4.4
 click==8.3.1

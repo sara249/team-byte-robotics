@@ -5,11 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e5035b4c-8054-41d3-83ec-df54dbf917f8" name="Changes" comment="MERGED Results">
+      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/all_experiments.csv" beforeDir="false" afterPath="$PROJECT_DIR$/results/all_experiments.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/all_experiments_0904.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/QuantumPipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/QuantumPipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/all_experiments_Debuggging.csv" beforeDir="false" afterPath="$PROJECT_DIR$/results/all_experiments_Debuggging.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -129,13 +129,18 @@
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py</url>
-          <line>108</line>
+          <line>91</line>
           <option name="timeStamp" value="10" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py</url>
-          <line>36</line>
-          <option name="timeStamp" value="11" />
+          <line>166</line>
+          <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py</url>
+          <line>204</line>
+          <option name="timeStamp" value="15" />
         </line-breakpoint>
       </breakpoints>
       <default-breakpoints>

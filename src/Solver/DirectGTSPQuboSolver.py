@@ -8,10 +8,13 @@ import os
 import sys
 import time
 
-from luna_quantum import LunaSolve, Sense
+from dwave.samplers import SimulatedAnnealingSampler
+from dwave.system import DWaveSampler, EmbeddingComposite
+from luna_quantum import LunaSolve, Sense, algorithms
 from luna_quantum.client.schemas.enums.status import StatusEnum
 from luna_quantum.client.schemas.qpu_token.qpu_token import GroupQpuToken
 from luna_quantum.algorithms import QuantumAnnealing
+from luna_quantum.solve.parameters.algorithms import TabuSearch
 from luna_quantum.solve.parameters.backends import *
 from luna_quantum.translator import QuboTranslator
 from luna_quantum import Vtype
@@ -28,19 +31,23 @@ class DirectGTSPQuboSolver(SolverInterface):
         Q = build_gtsp_qubo(instance)
         time_interval = time.time() - time_start
 
-        solveJobResult, quantumTime = _sample_with_luna_quantum(Q)
+        samples, quantumTime = _sampleWithDwave(Q)
+        #samples, quantumTime = _sample_with_luna_quantum(Q)
 
         time_start_2 = time.time()
         bestCost = sys.maxsize
         bestSolution = None
-        for sample in solveJobResult.samples:
+
+        for bits, energy in samples:
             try:
-                tour = self._decode_tour(sample, instance)
+                tour = self._decode_tour(bits, instance)
                 cost = calculateSolutionCost(tour, instance)
                 validateSolution(tour, instance)
+
                 if cost < bestCost:
                     bestCost = cost
                     bestSolution = tour
+
             except Exception:
                 continue
 
@@ -52,20 +59,35 @@ class DirectGTSPQuboSolver(SolverInterface):
         return bestSolution, bestCost, classicalTime, quantumTime
 
     @staticmethod
-    def _decode_tour(solution, instance):
-        """Decode a D-Wave bitstring sample into a GTSP tour.
-
-        The QUBO uses a Step x Node encoding: bits[step*N + node] = 1
-        means 'node' is chosen at 'step'.
+    def _decode_tour(sample, instance):
+        """
+        Decode a QUBO sample into a GTSP tour.
+        Supports dict-based and list-based samples.
         """
         N = instance.dimension
         K = instance.gtsp_sets
-        bits = [int(b) for b in solution]
+
+        # --- Normalize sample into ordered bit list ---
+        if isinstance(sample, dict):
+            # ensure correct ordering by index
+            bits = [int(sample[i]) for i in range(N * K)]
+        else:
+            # assume iterable (list, tuple, etc.)
+            bits = list(map(int, sample))
+
+        # --- Decode ---
         tour = []
         for step in range(K):
             row = bits[step * N: (step + 1) * N]
-            chosen = row.index(1)
-            tour.append(chosen)
+
+            # enforce "exactly one" more safely
+            ones = [i for i, v in enumerate(row) if v == 1]
+
+            if len(ones) != 1:
+                raise ValueError(f"Invalid encoding at step {step}: {row}")
+
+            tour.append(ones[0])
+
         return tour
 
 
@@ -75,8 +97,8 @@ class DirectGTSPQuboSolver(SolverInterface):
 
 def _sample_with_luna_quantum(QUBO):
     """Submit a QUBO to D-Wave QPU via Luna Quantum and return (solution, runtime_seconds)."""
-    model = QuboTranslator.to_aq(QUBO, name="QUBO", vtype=Vtype.Binary)
-    model.set_sense(Sense.Min)
+    model = QuboTranslator.to_lm(QUBO, name="QUBO", vtype=Vtype.BINARY)
+    model.set_sense(Sense.MIN)
 
     LunaSolve.authenticate(os.environ["AQARIOS_API_KEY"])
     group_qpu_token = GroupQpuToken(
@@ -103,18 +125,46 @@ def _sample_with_luna_quantum(QUBO):
         reduce_intersample_correlation=False,
         reinitialize_state=None
     )
+    #algorithm = TabuSearch(num_reads=4, timeout=100, num_restarts=3)
     solve_job = algorithm.run(model, name="my-solve-job")
     solution = solve_job.result()
 
-    print("STATUS:", getattr(solve_job, "status", None))
-    print("ERROR:", getattr(solve_job, "error", None))
-
     if solve_job.status != StatusEnum.DONE:
         raise ValueError(solve_job.error_message)
+
     if not _luna_has_samples(solution):
         raise ValueError("No valid samples returned by D-Wave.")
 
-    return solution, solution.runtime.total_seconds
+    # --- Normalize samples ---
+    samples = []
+
+    energies = None
+    if hasattr(solution, "obj_values"):
+        energies = solution.obj_values
+    elif hasattr(solution, "raw_energies"):
+        energies = solution.raw_energies
+
+    for i, s in enumerate(solution.samples):
+
+        # --- extract sample ---
+        if hasattr(s, "values"):
+            sample = s.values
+        elif hasattr(s, "sample"):
+            sample = s.sample
+        else:
+            sample = s
+
+        # --- extract aligned energy ---
+        energy = None
+        if energies is not None and i < len(energies):
+            energy = float(energies[i])
+
+        samples.append({
+            "sample": sample,
+            "energy": energy
+        })
+
+    return samples, solution.runtime.total_seconds
 
 
 def _luna_has_samples(solution) -> bool:
@@ -127,3 +177,29 @@ def _luna_has_samples(solution) -> bool:
         return len(samples) > 0
     except TypeError:
         return True
+
+
+def _sampleWithDwave(QUBO):
+    Q_dict = {}
+    n = QUBO.shape[0]
+
+    for i in range(n):
+        for j in range(n):
+            if QUBO[i, j] != 0:
+                Q_dict[(i, j)] = QUBO[i, j]
+
+    sampler = EmbeddingComposite(DWaveSampler())
+    #sampler = SimulatedAnnealingSampler()
+    sampleset = sampler.sample_qubo(Q_dict, num_reads=500)
+
+    # --- CORRECT normalization ---
+    samples = [
+        (list(map(int, row[0])), float(row[1]))
+        for row in sampleset.record
+    ]
+    quantum_runtime = 0
+    try:
+        quantum_runtime = sampleset.info.get('timing')['qpu_access_time'] # in microseconds
+    except KeyError:
+            quantum_runtime = 0
+    return samples, quantum_runtime / 1000 # now its MILLIseconds
