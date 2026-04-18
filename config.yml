@@ -1,4 +1,4 @@
-runName: sara_test_folder_structure1
+runName: sara_test_sample_distribution_strings
 repetitions: 1
 
 experiments:
@@ -31,8 +31,8 @@ solvers:
   #- ClassicalGurobiSolver
   #- ClassicalGLNS
   #- ClassicalRandomSearch
-  #- DirectGTSPQuboSolver
-  - CQAOASolver
+  - DirectGTSPQuboSolver
+  #- CQAOASolver
 
 justPlot: False
 mergeExperimentResults: False

@@ -1,0 +1,8 @@
+instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
+3burma14,3,3,DirectGTSPQuboSolver,1,1805,903,1.9988925802879292,True,,0.00023818016052246094,69.64116,"[0, 1, 2]",Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,DirectGTSPQuboSolver,1,4547,2299,1.9778164419312745,True,,0.0004799365997314453,73.14036,"[1, 2, 0, 3]",Preprocess_3_5_Nodes,True
+4br17,4,4,DirectGTSPQuboSolver,1,31,19,1.631578947368421,True,,0.0004169940948486328,76.12075999999999,"[1, 2, 0, 3]",Preprocess_3_5_Nodes,True
+4gr17,4,4,DirectGTSPQuboSolver,1,1323,734,1.8024523160762942,True,,0.0004830360412597656,92.70116,"[0, 2, 1, 3]",Preprocess_3_5_Nodes,True
+5gr21,5,5,DirectGTSPQuboSolver,1,1750,1165,1.502145922746781,True,,0.0010039806365966797,69.10076,"[3, 0, 2, 4, 1]",Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,DirectGTSPQuboSolver,1,5533,3283,1.6853487663722204,True,,0.0013535022735595703,76.14116,"[4, 2, 3, 0, 1]",Preprocess_3_5_Nodes,True
+5gr24,5,5,DirectGTSPQuboSolver,1,334,206,1.6213592233009708,True,,0.001070261001586914,77.50116,"[2, 1, 4, 0, 3]",Preprocess_3_5_Nodes,True
