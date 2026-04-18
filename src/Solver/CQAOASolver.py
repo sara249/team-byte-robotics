@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -177,6 +178,12 @@ class CQAOASolver(SolverInterface):
             cost = float(calculateSolutionCost(tour, instance))
         if cost is None:
             cost = 1e18  # marks invalid in the pipeline
+
+        raw_dir = config.get("raw_dist_dir") if isinstance(config, dict) else None
+        raw_prefix = config.get("raw_dist_prefix", "run") if isinstance(config, dict) else "run"
+        if raw_dir:
+            dest = Path(raw_dir) / f"{raw_prefix}.cqaoa_result.json"
+            shutil.copy2(candidates[0], dest)
 
         # Optional Weights & Biases logging
         try:

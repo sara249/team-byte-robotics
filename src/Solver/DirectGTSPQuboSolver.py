@@ -7,6 +7,7 @@ cloud API.  The best feasible sample is returned as the solution.
 import os
 import sys
 import time
+from pathlib import Path
 
 from dwave.samplers import SimulatedAnnealingSampler
 from dwave.system import DWaveSampler, EmbeddingComposite
@@ -31,8 +32,8 @@ class DirectGTSPQuboSolver(SolverInterface):
         Q = build_gtsp_qubo(instance)
         time_interval = time.time() - time_start
 
-        samples, quantumTime = _sampleWithDwave(Q)
-        #samples, quantumTime = _sample_with_luna_quantum(Q)
+        samples, quantumTime, sampleset = _sampleWithDwave(Q)
+        #samples, quantumTime, sampleset = _sample_with_luna_quantum(Q)
 
         time_start_2 = time.time()
         bestCost = sys.maxsize
@@ -54,6 +55,13 @@ class DirectGTSPQuboSolver(SolverInterface):
         if bestSolution is None:
             raise ValueError("No valid solution found by D-Wave solver.")
         time_interval_2 = time.time() - time_start_2
+
+        raw_dir = config.get("raw_dist_dir") if isinstance(config, dict) else None
+        raw_prefix = config.get("raw_dist_prefix", "run") if isinstance(config, dict) else "run"
+        if raw_dir and sampleset is not None:
+            import json as _json
+            out_path = Path(raw_dir) / f"{raw_prefix}.sampleset.json"
+            out_path.write_text(_json.dumps(sampleset.to_serializable(), indent=2))
 
         classicalTime = time_interval + time_interval_2
         return bestSolution, bestCost, classicalTime, quantumTime
@@ -164,7 +172,7 @@ def _sample_with_luna_quantum(QUBO):
             "energy": energy
         })
 
-    return samples, solution.runtime.total_seconds
+    return samples, solution.runtime.total_seconds, None
 
 
 def _luna_has_samples(solution) -> bool:
@@ -202,4 +210,4 @@ def _sampleWithDwave(QUBO):
         quantum_runtime = sampleset.info.get('timing')['qpu_access_time'] # in microseconds
     except KeyError:
             quantum_runtime = 0
-    return samples, quantum_runtime / 1000 # now its MILLIseconds
+    return samples, quantum_runtime / 1000, sampleset # quantum_runtime now in MILLIseconds

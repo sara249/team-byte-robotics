@@ -96,6 +96,9 @@ def runExperiment(experiment_config, config, results_folder, filename):
 
     solvers = _load_solvers_from_config(config)
 
+    raw_dist_dir = results_folder / group_name / "raw_distributions"
+    raw_dist_dir.mkdir(parents=True, exist_ok=True)
+
     _preprocess_solvers = (DirectGTSPQuboSolver, CQAOASolver)
     #_preprocess_solvers = ( CQAOASolver)
     results = []
@@ -116,6 +119,10 @@ def runExperiment(experiment_config, config, results_folder, filename):
                         instance = nn2c_get_reducedInstance(instance)
                         lb = calculateLowerBoundSolutionCost(instance)
                         preprocessed = True
+
+                    inst_stem = Path(str(instance.name)).stem
+                    config["raw_dist_dir"] = str(raw_dist_dir)
+                    config["raw_dist_prefix"] = f"{inst_stem}_{solver_name}_rep{rep+1}"
 
                     tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
                     valid = validateSolution(tour, instance)
@@ -189,9 +196,9 @@ if __name__ == "__main__":
     config = load_config()
 
     repo_root = Path(__file__).parent.parent
-    results_folder = repo_root / "results"
+    group_name = config["runName"]
+    results_folder = repo_root / "results" / group_name
     results_folder.mkdir(parents=True, exist_ok=True)
-    group_name = config["group"]
     filename = f"all_experiments_{group_name}.csv"
     csv_path = results_folder / filename
 

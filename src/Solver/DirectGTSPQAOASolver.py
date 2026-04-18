@@ -13,7 +13,7 @@ class DirectGTSPQAOASolver(SolverInterface):
 
     def solve(self, instance, penalty, config):
 
-        group = config["group"]
+        group = config["runName"]
 
         results_folder = f"results/{group}"
 
