@@ -1,20 +1,23 @@
+runName: sara_test_folder_structure1
+repetitions: 1
+
 experiments:
   - group: "Preprocess_3_5_Nodes"
     dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_5_Nodes"
     iteration_limit: 1000
     preprocessing: True
     useRealIBMQ: False
+
+ # - group: "Subsample_3_5_Nodes"
+ #   dataset_path: "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+ #   iteration_limit: 1000
+ #   preprocessing: False
+ #   useRealIBMQ: False
     
   # - group: "Preprocess_3_20_Nodes"
   #   dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
   #   iteration_limit: 1000
   #   preprocessing: True
-  #   useRealIBMQ: False
-
-  # - group: "Subsample_3_5_Nodes"
-  #   dataset_path: "Dataset/Cluster_subsample_Instances/3_5_Nodes"
-  #   iteration_limit: 1000
-  #   preprocessing: False
   #   useRealIBMQ: False
     
   # - group: "Subsample_3_20_Nodes"
@@ -23,15 +26,13 @@ experiments:
   #   preprocessing: False
   #   useRealIBMQ: False
 
-group: Debuggging
-repetitions: 1
 
 solvers:
   #- ClassicalGurobiSolver
   #- ClassicalGLNS
   #- ClassicalRandomSearch
-  - DirectGTSPQuboSolver
-  #- CQAOASolver
+  #- DirectGTSPQuboSolver
+  - CQAOASolver
 
 justPlot: False
 mergeExperimentResults: False

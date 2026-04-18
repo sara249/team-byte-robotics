@@ -329,7 +329,7 @@ if __name__ == "__main__":
         )
     )
     
-    group = config["group"]
+    group = config["runName"]
     
     results_folder = f"results/{group}"
 

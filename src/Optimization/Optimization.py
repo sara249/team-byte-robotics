@@ -27,7 +27,7 @@ def optimize(gtsp_problems):
     solutions = {algo: [] for algo in ALGO_MAP.keys()}
 
     for algo_name, algo_func in ALGORITHMS.items():
-        group = config["group"]
+        group = config["runName"]
         wandb_run = initialize_run_wandb(config, algo_name, group)
 
         for problem in gtsp_problems:

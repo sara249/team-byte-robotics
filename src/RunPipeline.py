@@ -39,7 +39,7 @@ plot_simple_instance_lines(all)
 # Save solutions and results
 logging.info("Logging results to Weights & Biases...")
 
-group = config["group"]
+group = config["runName"]
 log_table(group, config, *[(algo_name, algorithm_results[algo_name]) for algo_name in ALGO_MAP.keys()])
 
 logging.info("Finished!")
