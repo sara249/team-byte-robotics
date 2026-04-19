@@ -9,6 +9,9 @@ import sys
 import time
 from pathlib import Path
 
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
+
 from dwave.samplers import SimulatedAnnealingSampler
 from dwave.system import DWaveSampler, EmbeddingComposite
 from luna_quantum import LunaSolve, Sense, algorithms
@@ -32,7 +35,7 @@ class DirectGTSPQuboSolver(SolverInterface):
         Q = build_gtsp_qubo(instance)
         time_interval = time.time() - time_start
 
-        samples, quantumTime, sampleset = _sampleWithDwave(Q)
+        samples, quantumTime, sampleset, anneal_time_per_read, num_reads = _sampleWithDwave(Q)
         #samples, quantumTime, sampleset = _sample_with_luna_quantum(Q)
 
         time_start_2 = time.time()
@@ -75,9 +78,12 @@ class DirectGTSPQuboSolver(SolverInterface):
                 except Exception:
                     continue
             dist_path = Path(raw_dir) / f"{raw_prefix}.sample_distribution.json"
-            dist_path.write_text(_json.dumps(
-                sorted(dist, key=lambda s: s["tour_cost"]), indent=2
-            ))
+            dist_path.write_text(_json.dumps({
+                "num_reads": num_reads,
+                "anneal_time_per_read_us": anneal_time_per_read,
+                "qpu_access_time_ms": quantumTime,
+                "distribution": sorted(dist, key=lambda s: s["tour_cost"]),
+            }, indent=2))
 
         classicalTime = time_interval + time_interval_2
         return bestSolution, bestCost, classicalTime, quantumTime
@@ -221,9 +227,8 @@ def _sampleWithDwave(QUBO):
         (list(map(int, row[0])), float(row[1]))
         for row in sampleset.record
     ]
-    quantum_runtime = 0
-    try:
-        quantum_runtime = sampleset.info.get('timing')['qpu_access_time'] # in microseconds
-    except KeyError:
-            quantum_runtime = 0
-    return samples, quantum_runtime / 1000, sampleset # quantum_runtime now in MILLIseconds
+    timing = sampleset.info.get('timing', {})
+    quantum_runtime = timing.get('qpu_access_time', 0)          # µs, total for all reads
+    anneal_time_per_read = timing.get('qpu_anneal_time_per_sample', 0)  # µs, per single anneal
+
+    return samples, quantum_runtime / 1000, sampleset, anneal_time_per_read, 500  # quantum_runtime in ms

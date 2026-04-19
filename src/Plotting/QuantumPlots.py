@@ -60,7 +60,12 @@ def _dist_from_cqaoa_json(json_path: Path) -> Optional[list]:
 def _dist_from_qubo_dist_json(json_path: Path) -> Optional[list]:
     if not json_path.exists():
         return None
-    return json.loads(json_path.read_text()) or None
+    data = json.loads(json_path.read_text())
+    # new format: {"distribution": [...], "num_reads": ..., ...}
+    # old format: flat list
+    if isinstance(data, dict):
+        return data.get("distribution") or None
+    return data or None
 
 SOLVERS_TO_PLOT = ["QAOAGTSPSolver", "DirectGTSPQuboSolver", "ClassicalGLNS"]
 SOLVER_LABELS = {
