@@ -203,9 +203,18 @@ if __name__ == "__main__":
     csv_path = results_folder / filename
 
     if config["justPlot"]:
-        PLOTS_DIR = repo_root / "plots"/ "PLOTS_ALL_EXPERIMENTS"
-        os.makedirs(PLOTS_DIR, exist_ok=True)
-        plot_all_experiments(str(csv_path), PLOTS_DIR)
+        from Plotting.QuantumPlots import plot_distribution_raar
+        PLOTS_DIR = results_folder / "plots"
+        PLOTS_DIR.mkdir(parents=True, exist_ok=True)
+        for experiment in config.get("experiments", []):
+            group_name = experiment["group"]
+            raw_dist_dir = results_folder / group_name / "raw_distributions"
+            plot_distribution_raar(
+                run_csv_path=csv_path,
+                raw_dist_dir=raw_dist_dir,
+                output_dir=PLOTS_DIR,
+                experiment_group=group_name,
+            )
 
     elif config["mergeExperimentResults"]:
         configs = [
