@@ -63,6 +63,22 @@ class DirectGTSPQuboSolver(SolverInterface):
             out_path = Path(raw_dir) / f"{raw_prefix}.sampleset.json"
             out_path.write_text(_json.dumps(sampleset.to_serializable(), indent=2))
 
+            dist = []
+            for row in sampleset.record:
+                bits = list(map(int, row[0]))
+                num_occ = int(row[2])
+                try:
+                    tour = self._decode_tour(bits, instance)
+                    cost = float(calculateSolutionCost(tour, instance))
+                    validateSolution(tour, instance)
+                    dist.append({"tour_cost": cost, "count": num_occ})
+                except Exception:
+                    continue
+            dist_path = Path(raw_dir) / f"{raw_prefix}.sample_distribution.json"
+            dist_path.write_text(_json.dumps(
+                sorted(dist, key=lambda s: s["tour_cost"]), indent=2
+            ))
+
         classicalTime = time_interval + time_interval_2
         return bestSolution, bestCost, classicalTime, quantumTime
 
