@@ -281,6 +281,8 @@ class PostprocessResult:
     best_feasible_energy: Optional[float]           # its Ising energy
     best_feasible_chosen_nodes: Optional[List[int]] # decoded tour (node index per step)
     best_feasible_tour_cost: Optional[float]        # GTSP tour cost (from distance matrix)
+    sample_distribution: Optional[List[Dict]]       # [{"tour_cost": float, "count": int}] for feasible samples only
+    total_shots: Optional[int]                      # total shots (feasible + infeasible)
 
 
 def best_feasible_by_energy(
@@ -365,11 +367,28 @@ def postprocess_counts_step_cluster(
     )
 
     tour_cost: Optional[float] = None
+    sample_distribution: Optional[List[Dict]] = None
+    total_shots: Optional[int] = None
     if source_file and best_nodes is not None:
         from InputParsing.InstanceParser import readInstance
         from Util.Dataclasses import calculateSolutionCost
         inst = readInstance(Path(source_file))
         tour_cost = float(calculateSolutionCost(best_nodes, inst))
+
+        dist = []
+        for key, cnt in counts.items():
+            rep = feasibility_report_step_cluster(
+                key, n_nodes=n_nodes, n_steps=n_steps,
+                clusters=clusters, bit_order=bit_order,
+            )
+            if rep.is_step_onehot and rep.is_cluster_once in (None, True):
+                nodes = decode_step_node(
+                    key, n_nodes=n_nodes, n_steps=n_steps, bit_order=bit_order
+                ).chosen_node_per_step
+                tc = float(calculateSolutionCost(nodes, inst))
+                dist.append({"tour_cost": tc, "count": int(cnt)})
+        sample_distribution = sorted(dist, key=lambda x: x["tour_cost"])
+        total_shots = sum(int(c) for c in counts.values())
 
     return PostprocessResult(
         feasible_rate=float(fr),
@@ -377,4 +396,6 @@ def postprocess_counts_step_cluster(
         best_feasible_energy=best_e,
         best_feasible_chosen_nodes=best_nodes,
         best_feasible_tour_cost=tour_cost,
+        sample_distribution=sample_distribution,
+        total_shots=total_shots,
     )

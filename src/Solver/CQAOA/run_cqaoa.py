@@ -363,6 +363,8 @@ def main() -> None:
         "best_feasible_energy":      (None if postproc is None else postproc.best_feasible_energy),
         "best_feasible_chosen_nodes":(None if postproc is None else postproc.best_feasible_chosen_nodes),
         "best_feasible_tour_cost":   (None if postproc is None else postproc.best_feasible_tour_cost),
+        "sample_distribution":       (None if postproc is None else postproc.sample_distribution),
+        "total_shots":               (None if postproc is None else postproc.total_shots),
     }
 
     meta: Dict[str, Any] = {
