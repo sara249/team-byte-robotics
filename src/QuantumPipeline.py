@@ -206,15 +206,10 @@ if __name__ == "__main__":
         from Plotting.QuantumPlots import plot_distribution_raar
         PLOTS_DIR = results_folder / "plots"
         PLOTS_DIR.mkdir(parents=True, exist_ok=True)
-        for experiment in config.get("experiments", []):
-            group_name = experiment["group"]
-            raw_dist_dir = results_folder / group_name / "raw_distributions"
-            plot_distribution_raar(
-                run_csv_path=csv_path,
-                raw_dist_dir=raw_dist_dir,
-                output_dir=PLOTS_DIR,
-                experiment_group=group_name,
-            )
+        plot_distribution_raar(
+            experiment_folder=results_folder,
+            output_dir=PLOTS_DIR,
+        )
 
     elif config["mergeExperimentResults"]:
         configs = [
