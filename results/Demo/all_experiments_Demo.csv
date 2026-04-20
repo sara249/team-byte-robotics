@@ -1,0 +1,5 @@
+instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
+3burma14,3,3,CQAOASolver_NN2C,1,,903,,False,C-QAOA subprocess failed for '3burma14' (returncode=1). See: /home/arch/Projects/team-byte-robotics/results/qaoa_pipeline/3burma14_20260419_223425/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver_NN2C,1,,2299,,False,C-QAOA subprocess failed for '4ulysses16' (returncode=1). See: /home/arch/Projects/team-byte-robotics/results/qaoa_pipeline/4ulysses16_20260419_223427/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver_NN2C,1,,19,,False,C-QAOA subprocess failed for '4br17' (returncode=1). See: /home/arch/Projects/team-byte-robotics/results/qaoa_pipeline/4br17_20260419_223428/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver_NN2C,1,,734,,False,C-QAOA subprocess failed for '4gr17' (returncode=1). See: /home/arch/Projects/team-byte-robotics/results/qaoa_pipeline/4gr17_20260419_223430/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True

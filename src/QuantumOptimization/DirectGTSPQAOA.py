@@ -54,7 +54,6 @@ def build_gtsp_qubo_hamiltonian(distance_matrix, gtsp_sets, penalty=5.0):
     H = SparsePauliOp.from_sparse_list(pauli_terms, num_qubits)
     return H, num_qubits
 
-
 #With Repair Heuristic
 def bitstring_to_valid_gtsp_solution(bitlist, gtsp_sets):
 

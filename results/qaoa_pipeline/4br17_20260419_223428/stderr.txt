@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 390, in <module>
+    main()
+    ~~~~^^
+  File "/home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 346, in main
+    postproc = postprocess_counts_step_cluster(
+        counts, ising=ising, n_nodes=int(args.n_nodes), n_steps=int(args.n_steps),
+        clusters=clusters, bit_order=args.bit_order,
+        source_file=problem_meta.get("source_file"),
+    )
+  File "/home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/solution.py", line 375, in postprocess_counts_step_cluster
+    inst = readInstance(Path(source_file))
+  File "/home/arch/Projects/team-byte-robotics/src/InputParsing/InstanceParser.py", line 164, in readInstance
+    with path.open("r") as f:
+         ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/sara/Developer/team-byte-robotics/Dataset/PreprocessInstances/GTSPLIB_originals/3_5_Nodes/4br17.gtsp/TSP_to_GTSP.tmp'

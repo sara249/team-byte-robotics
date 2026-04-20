@@ -1,0 +1,107 @@
+{
+  "num_reads": 500,
+  "anneal_time_per_read_us": 20.0,
+  "qpu_access_time_ms": 71.30036,
+  "distribution": [
+    {
+      "tour_cost": 1323.0,
+      "count": 28
+    },
+    {
+      "tour_cost": 1323.0,
+      "count": 15
+    },
+    {
+      "tour_cost": 1323.0,
+      "count": 10
+    },
+    {
+      "tour_cost": 1323.0,
+      "count": 18
+    },
+    {
+      "tour_cost": 1323.0,
+      "count": 37
+    },
+    {
+      "tour_cost": 1323.0,
+      "count": 20
+    },
+    {
+      "tour_cost": 1323.0,
+      "count": 36
+    },
+    {
+      "tour_cost": 1323.0,
+      "count": 13
+    },
+    {
+      "tour_cost": 1323.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1327.0,
+      "count": 25
+    },
+    {
+      "tour_cost": 1327.0,
+      "count": 16
+    },
+    {
+      "tour_cost": 1327.0,
+      "count": 10
+    },
+    {
+      "tour_cost": 1327.0,
+      "count": 21
+    },
+    {
+      "tour_cost": 1327.0,
+      "count": 31
+    },
+    {
+      "tour_cost": 1327.0,
+      "count": 34
+    },
+    {
+      "tour_cost": 1327.0,
+      "count": 9
+    },
+    {
+      "tour_cost": 1327.0,
+      "count": 25
+    },
+    {
+      "tour_cost": 1452.0,
+      "count": 4
+    },
+    {
+      "tour_cost": 1452.0,
+      "count": 11
+    },
+    {
+      "tour_cost": 1452.0,
+      "count": 22
+    },
+    {
+      "tour_cost": 1452.0,
+      "count": 16
+    },
+    {
+      "tour_cost": 1452.0,
+      "count": 7
+    },
+    {
+      "tour_cost": 1452.0,
+      "count": 12
+    },
+    {
+      "tour_cost": 1452.0,
+      "count": 14
+    },
+    {
+      "tour_cost": 1452.0,
+      "count": 14
+    }
+  ]
+}

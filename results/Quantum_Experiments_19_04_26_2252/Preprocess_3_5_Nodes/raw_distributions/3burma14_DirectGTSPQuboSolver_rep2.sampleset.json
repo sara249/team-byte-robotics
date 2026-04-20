@@ -1,0 +1,157 @@
+{
+  "type": "SampleSet",
+  "version": {
+    "sampleset_schema": "3.2.0"
+  },
+  "num_variables": 9,
+  "num_rows": 13,
+  "sample_data": {
+    "type": "array",
+    "data": [
+      [
+        98
+      ],
+      [
+        266
+      ],
+      [
+        84
+      ],
+      [
+        161
+      ],
+      [
+        273
+      ],
+      [
+        140
+      ],
+      [
+        258
+      ],
+      [
+        20
+      ],
+      [
+        160
+      ],
+      [
+        129
+      ],
+      [
+        164
+      ],
+      [
+        68
+      ],
+      [
+        322
+      ]
+    ],
+    "data_type": "uint32",
+    "shape": [
+      13,
+      1
+    ],
+    "use_bytes": false
+  },
+  "sample_type": "int8",
+  "sample_packed": true,
+  "vectors": {
+    "energy": {
+      "type": "array",
+      "data": [
+        -5152,
+        -5152,
+        -5152,
+        -5152,
+        -5152,
+        -5152,
+        -4249,
+        -4249,
+        -4249,
+        -4124,
+        -3860,
+        -3736,
+        -3735
+      ],
+      "data_type": "float64",
+      "shape": [
+        13
+      ],
+      "use_bytes": false
+    },
+    "num_occurrences": {
+      "type": "array",
+      "data": [
+        21,
+        36,
+        56,
+        64,
+        72,
+        240,
+        1,
+        4,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "data_type": "int64",
+      "shape": [
+        13
+      ],
+      "use_bytes": false
+    },
+    "chain_break_fraction": {
+      "type": "array",
+      "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "data_type": "float64",
+      "shape": [
+        13
+      ],
+      "use_bytes": false
+    }
+  },
+  "variable_labels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "variable_type": "BINARY",
+  "info": {
+    "timing": {
+      "qpu_sampling_time": 52560.0,
+      "qpu_anneal_time_per_sample": 20.0,
+      "qpu_readout_time_per_sample": 64.54,
+      "qpu_access_time": 68319.56,
+      "qpu_access_overhead_time": 1723.44,
+      "qpu_programming_time": 15759.56,
+      "qpu_delay_time_per_sample": 20.58,
+      "total_post_processing_time": 53.0,
+      "post_processing_overhead_time": 53.0
+    },
+    "problem_id": "e41b4b47-6734-4a99-85d3-1e7a54785f4c"
+  }
+}
