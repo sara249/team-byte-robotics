@@ -1,5 +1,5 @@
-runName: Quantum_Experiments_19_04_26_2252
-repetitions: 5
+runName: sara_test_qaoa
+repetitions: 1
 
 experiments:
   - group: "Preprocess_3_5_Nodes"
@@ -28,11 +28,11 @@ experiments:
 
 
 solvers:
-  - ClassicalGurobiSolver
-  - ClassicalGLNS
-  - ClassicalRandomSearch
-  - DirectGTSPQuboSolver
-  #- CQAOASolver
+  #- ClassicalGurobiSolver
+  #- ClassicalGLNS
+  #- ClassicalRandomSearch
+  #- DirectGTSPQuboSolver
+  - CQAOASolver
 
 justPlot: False
 mergeExperimentResults: False
@@ -44,6 +44,7 @@ gurobi:
   mip_gap: 0.05
 
 qaoa:
+  cqaoa_timeout: 300  # seconds per instance before subprocess is killed
   mode: local #ibm for actual quantum qpu, otherwise simulator
   backend_name: ibm_marrakesh #irrelevant on local
   optimizer: grid

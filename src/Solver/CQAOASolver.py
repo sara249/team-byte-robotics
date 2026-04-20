@@ -144,13 +144,27 @@ class CQAOASolver(SolverInterface):
         src_path = str(repo_root / "src")
         env["PYTHONPATH"] = src_path + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
 
+        timeout_s = int(qcfg.get("cqaoa_timeout", 600))
+
         # Run the subprocess and measure quantum time
         t0_q = time.time()
-        proc = subprocess.run(cmd, cwd=str(repo_root), env=env, capture_output=True, text=True)
+        with subprocess.Popen(
+            cmd, cwd=str(repo_root), env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        ) as proc:
+            try:
+                stdout, stderr = proc.communicate(timeout=timeout_s)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.communicate()
+                quantum_time = time.time() - t0_q
+                raise RuntimeError(
+                    f"C-QAOA timed out after {timeout_s}s for '{inst_id}'."
+                ) from None
         quantum_time = time.time() - t0_q
 
-        (outdir / "stdout.txt").write_text(proc.stdout or "", encoding="utf-8")
-        (outdir / "stderr.txt").write_text(proc.stderr or "", encoding="utf-8")
+        (outdir / "stdout.txt").write_text(stdout or "", encoding="utf-8")
+        (outdir / "stderr.txt").write_text(stderr or "", encoding="utf-8")
 
         if proc.returncode != 0:
             raise RuntimeError(
