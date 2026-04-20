@@ -1,89 +1,672 @@
-instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
-3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,2.956390380859375e-05,0,"[8, 13, 4]",Preprocess_3_5_Nodes,False
-4ulysses16.tsp,16,4,ClassicalRandomSearch,1,5542,1845,3.0037940379403794,True,,2.956390380859375e-05,0,"[13, 2, 10, 6]",Preprocess_3_5_Nodes,False
-4br17,17,4,ClassicalRandomSearch,1,76,19,4.0,True,,2.5272369384765625e-05,0,"[12, 14, 8, 3]",Preprocess_3_5_Nodes,False
-4gr17,17,4,ClassicalRandomSearch,1,1927,512,3.763671875,True,,2.7179718017578125e-05,0,"[11, 1, 12, 10]",Preprocess_3_5_Nodes,False
-5gr21,21,5,ClassicalRandomSearch,1,2945,690,4.268115942028985,True,,3.1948089599609375e-05,0,"[8, 12, 10, 2, 1]",Preprocess_3_5_Nodes,False
-5ulysses22.tsp,22,5,ClassicalRandomSearch,1,6942,2078,3.3407122232916264,True,,2.9087066650390625e-05,0,"[2, 5, 4, 9, 10]",Preprocess_3_5_Nodes,False
-5gr24,24,5,ClassicalRandomSearch,1,1041,173,6.017341040462428,True,,3.409385681152344e-05,0,"[10, 8, 1, 5, 17]",Preprocess_3_5_Nodes,False
-3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
-4ulysses16.tsp,4,4,DirectGTSPQuboSolver_NN2C,1,,2299,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
-4br17,4,4,DirectGTSPQuboSolver_NN2C,1,,19,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
-4gr17,4,4,DirectGTSPQuboSolver_NN2C,1,,734,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
-5gr21,5,5,DirectGTSPQuboSolver_NN2C,1,,1165,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
-5ulysses22.tsp,5,5,DirectGTSPQuboSolver_NN2C,1,,3283,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
-5gr24,5,5,DirectGTSPQuboSolver_NN2C,1,,206,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
-3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,1.9073486328125e-05,0,"[8, 13, 4]",Preprocess_3_20_Nodes,False
-6bayg29,29,6,ClassicalRandomSearch,1,1259,231,5.45021645021645,True,,6.222724914550781e-05,0,"[24, 3, 5, 7, 16, 25]",Preprocess_3_20_Nodes,False
-7ftv33,34,7,ClassicalRandomSearch,1,1052,204,5.1568627450980395,True,,4.649162292480469e-05,0,"[26, 30, 6, 20, 10, 25, 7]",Preprocess_3_20_Nodes,False
-8ftv38,39,8,ClassicalRandomSearch,1,850,227,3.7444933920704844,True,,5.8650970458984375e-05,0,"[20, 10, 30, 27, 32, 1, 5, 14]",Preprocess_3_20_Nodes,False
-9ftv44,45,9,ClassicalRandomSearch,1,1390,203,6.847290640394089,True,,7.724761962890625e-05,0,"[13, 31, 39, 5, 37, 22, 9, 26, 32]",Preprocess_3_20_Nodes,False
-10ftv47,48,10,ClassicalRandomSearch,1,1487,302,4.923841059602649,True,,8.7738037109375e-05,0,"[5, 34, 41, 15, 32, 43, 1, 17, 39, 19]",Preprocess_3_20_Nodes,False
-12ftv55,56,12,ClassicalRandomSearch,1,1931,245,7.881632653061224,True,,0.00011706352233886719,0,"[11, 31, 35, 54, 36, 3, 25, 52, 53, 50, 45, 4]",Preprocess_3_20_Nodes,False
-14st70,70,14,ClassicalRandomSearch,1,778,118,6.593220338983051,True,,0.00016808509826660156,0,"[10, 38, 63, 62, 1, 67, 39, 66, 23, 9, 69, 28, 5, 54]",Preprocess_3_20_Nodes,False
-16pr76,76,16,ClassicalRandomSearch,1,151553,29522,5.133561411828467,True,,0.000217437744140625,0,"[73, 2, 69, 24, 75, 1, 63, 35, 55, 29, 58, 65, 72, 11, 47, 67]",Preprocess_3_20_Nodes,False
-20kroA100,100,20,ClassicalRandomSearch,1,35708,4381,8.150650536407213,True,,0.000354766845703125,0,"[78, 79, 81, 46, 39, 59, 56, 98, 0, 29, 60, 16, 64, 2, 18, 91, 22, 49, 51, 40]",Preprocess_3_20_Nodes,False
-3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-6bayg29,6,6,DirectGTSPQuboSolver_NN2C,1,,579,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-7ftv33,12,7,DirectGTSPQuboSolver_NN2C,1,,296,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-8ftv38,13,8,DirectGTSPQuboSolver_NN2C,1,,317,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-9ftv44,15,9,DirectGTSPQuboSolver_NN2C,1,,349,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-10ftv47,15,10,DirectGTSPQuboSolver_NN2C,1,,399,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-12ftv55,20,12,DirectGTSPQuboSolver_NN2C,1,,426,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-14st70,14,14,DirectGTSPQuboSolver_NN2C,1,,262,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-16pr76,16,16,DirectGTSPQuboSolver_NN2C,1,,54632,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-20kroA100,20,20,DirectGTSPQuboSolver_NN2C,1,,9503,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
-12ftv55_nodes_3,3,2,ClassicalRandomSearch,1,451,187,2.411764705882353,True,,1.4543533325195312e-05,0,"[1, 0]",Subsample_3_5_Nodes,False
-16pr76_nodes_3,3,2,ClassicalRandomSearch,1,18722,9361,2.0,True,,7.62939453125e-06,0,"[1, 2]",Subsample_3_5_Nodes,False
-6fri26_nodes_3,3,2,ClassicalRandomSearch,1,440,185,2.3783783783783785,True,,7.3909759521484375e-06,0,"[2, 0]",Subsample_3_5_Nodes,False
-16eil76_nodes_4,4,2,ClassicalRandomSearch,1,150,69,2.1739130434782608,True,,7.3909759521484375e-06,0,"[3, 2]",Subsample_3_5_Nodes,False
-4ulysses16.tsp_nodes_4,4,2,ClassicalRandomSearch,1,3682,1504,2.4481382978723403,True,,7.152557373046875e-06,0,"[2, 1]",Subsample_3_5_Nodes,False
-5ulysses22.tsp_nodes_4,4,3,ClassicalRandomSearch,1,4056,2242,1.8090990187332738,True,,9.5367431640625e-06,0,"[2, 3, 0]",Subsample_3_5_Nodes,False
-6fri26_nodes_4,4,3,ClassicalRandomSearch,1,376,191,1.968586387434555,True,,9.5367431640625e-06,0,"[3, 1, 0]",Subsample_3_5_Nodes,False
-20gr96_nodes_5,5,4,ClassicalRandomSearch,1,21312,12788,1.6665624022521113,True,,1.1444091796875e-05,0,"[3, 2, 0, 4]",Subsample_3_5_Nodes,False
-9ftv44_nodes_5,5,2,ClassicalRandomSearch,1,153,43,3.558139534883721,True,,7.3909759521484375e-06,0,"[1, 3]",Subsample_3_5_Nodes,False
-9p43_nodes_5,5,3,ClassicalRandomSearch,1,5536,412,13.436893203883495,True,,1.0967254638671875e-05,0,"[2, 0, 4]",Subsample_3_5_Nodes,False
-12ftv55_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,187,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-16pr76_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,9361,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-6fri26_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,185,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-16eil76_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,1,,69,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-4ulysses16.tsp_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,1,,1504,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-5ulysses22.tsp_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,1,,2242,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-6fri26_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,1,,191,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-20gr96_nodes_5,5,4,DirectGTSPQuboSolver_NN2C,1,,12788,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-9ftv44_nodes_5,5,2,DirectGTSPQuboSolver_NN2C,1,,43,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,1,,412,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
-5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1,1716,855,2.007017543859649,True,,1.9550323486328125e-05,0,"[1, 0]",Subsample_3_20_Nodes,False
-9p43_nodes_5,5,3,ClassicalRandomSearch,1,5532,412,13.427184466019417,True,,2.09808349609375e-05,0,"[4, 0, 2]",Subsample_3_20_Nodes,False
-10att48_nodes_7,7,3,ClassicalRandomSearch,1,3526,1680,2.098809523809524,True,,1.0728836059570312e-05,0,"[4, 2, 5]",Subsample_3_20_Nodes,False
-10hk48_nodes_10,10,3,ClassicalRandomSearch,1,2912,891,3.2682379349046013,True,,1.1682510375976562e-05,0,"[4, 6, 3]",Subsample_3_20_Nodes,False
-14st70_nodes_11,11,2,ClassicalRandomSearch,1,82,6,13.666666666666666,True,,9.059906005859375e-06,0,"[3, 2]",Subsample_3_20_Nodes,False
-11ft53_nodes_13,13,4,ClassicalRandomSearch,1,1300,328,3.9634146341463414,True,,1.621246337890625e-05,0,"[6, 2, 8, 5]",Subsample_3_20_Nodes,False
-20kroD100_nodes_15,15,4,ClassicalRandomSearch,1,6479,3105,2.0866344605475042,True,,1.6927719116210938e-05,0,"[3, 1, 13, 11]",Subsample_3_20_Nodes,False
-20gr96_nodes_16,16,7,ClassicalRandomSearch,1,38943,13021,2.99078411796329,True,,2.765655517578125e-05,0,"[14, 9, 12, 4, 10, 1, 13]",Subsample_3_20_Nodes,False
-12brazil58_nodes_18,18,6,ClassicalRandomSearch,1,19458,7645,2.545192936559843,True,,2.5272369384765625e-05,0,"[14, 4, 8, 1, 10, 3]",Subsample_3_20_Nodes,False
-20rd100_nodes_20,20,7,ClassicalRandomSearch,1,2911,1275,2.283137254901961,True,,3.1948089599609375e-05,0,"[15, 5, 0, 17, 8, 14, 10]",Subsample_3_20_Nodes,False
-5ulysses22.tsp_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,855,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,1,,412,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-10att48_nodes_7,7,3,DirectGTSPQuboSolver_NN2C,1,,1680,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-10hk48_nodes_10,10,3,DirectGTSPQuboSolver_NN2C,1,,891,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-14st70_nodes_11,11,2,DirectGTSPQuboSolver_NN2C,1,,6,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-11ft53_nodes_13,13,4,DirectGTSPQuboSolver_NN2C,1,,328,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-20kroD100_nodes_15,15,4,DirectGTSPQuboSolver_NN2C,1,,3105,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-20gr96_nodes_16,16,7,DirectGTSPQuboSolver_NN2C,1,,13021,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-12brazil58_nodes_18,18,6,DirectGTSPQuboSolver_NN2C,1,,7645,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-20rd100_nodes_20,20,7,DirectGTSPQuboSolver_NN2C,1,,1275,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
-3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,2.7418136596679688e-05,0,"[8, 13, 4]",Preprocess_3_5_Nodes,False
-4ulysses16.tsp,16,4,ClassicalRandomSearch,1,5542,1845,3.0037940379403794,True,,2.6702880859375e-05,0,"[13, 2, 10, 6]",Preprocess_3_5_Nodes,False
-4br17,17,4,ClassicalRandomSearch,1,76,19,4.0,True,,1.9788742065429688e-05,0,"[12, 14, 8, 3]",Preprocess_3_5_Nodes,False
-4gr17,17,4,ClassicalRandomSearch,1,1927,512,3.763671875,True,,2.4080276489257812e-05,0,"[11, 1, 12, 10]",Preprocess_3_5_Nodes,False
-5gr21,21,5,ClassicalRandomSearch,1,2945,690,4.268115942028985,True,,3.0040740966796875e-05,0,"[8, 12, 10, 2, 1]",Preprocess_3_5_Nodes,False
-5ulysses22.tsp,22,5,ClassicalRandomSearch,1,6942,2078,3.3407122232916264,True,,2.86102294921875e-05,0,"[2, 5, 4, 9, 10]",Preprocess_3_5_Nodes,False
-5gr24,24,5,ClassicalRandomSearch,1,1041,173,6.017341040462428,True,,3.24249267578125e-05,0,"[10, 8, 1, 5, 17]",Preprocess_3_5_Nodes,False
-3burma14,3,3,CQAOASolver_NN2C,1,,903,,False,Missing ising file for '3burma14': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/3burma14.ising.json,0,0,[],Preprocess_3_5_Nodes,True
-4ulysses16.tsp,4,4,CQAOASolver_NN2C,1,,2299,,False,Missing ising file for '4ulysses16': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4ulysses16.ising.json,0,0,[],Preprocess_3_5_Nodes,True
-4br17,4,4,CQAOASolver_NN2C,1,,19,,False,Missing ising file for '4br17': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4br17.ising.json,0,0,[],Preprocess_3_5_Nodes,True
-4gr17,4,4,CQAOASolver_NN2C,1,,734,,False,Missing ising file for '4gr17': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4gr17.ising.json,0,0,[],Preprocess_3_5_Nodes,True
-5gr21,5,5,CQAOASolver_NN2C,1,,1165,,False,Missing ising file for '5gr21': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5gr21.ising.json,0,0,[],Preprocess_3_5_Nodes,True
-5ulysses22.tsp,5,5,CQAOASolver_NN2C,1,,3283,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp')",0,0,[],Preprocess_3_5_Nodes,True
-5gr24,5,5,CQAOASolver_NN2C,1,,206,,False,Missing ising file for '5gr24': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5gr24.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+solver,instance,dimension,clusters,experiment_group,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,preprocessed
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_5_Nodes,1,2124,553,3.840867992766727,True,,4.00543212890625e-05,0,"[8, 13, 4]",False
+ClassicalRandomSearch,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,1,5542,1845,3.0037940379403794,True,,3.814697265625e-05,0,"[13, 2, 10, 6]",False
+ClassicalRandomSearch,4br17,17,4,Preprocess_3_5_Nodes,1,76,19,4.0,True,,3.2901763916015625e-05,0,"[12, 14, 8, 3]",False
+ClassicalRandomSearch,4gr17,17,4,Preprocess_3_5_Nodes,1,1927,512,3.763671875,True,,3.2901763916015625e-05,0,"[11, 1, 12, 10]",False
+ClassicalRandomSearch,5gr21,21,5,Preprocess_3_5_Nodes,1,2945,690,4.268115942028985,True,,4.315376281738281e-05,0,"[8, 12, 10, 2, 1]",False
+ClassicalRandomSearch,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,1,6942,2078,3.3407122232916264,True,,3.933906555175781e-05,0,"[2, 5, 4, 9, 10]",False
+ClassicalRandomSearch,5gr24,24,5,Preprocess_3_5_Nodes,1,1041,173,6.017341040462428,True,,4.410743713378906e-05,0,"[10, 8, 1, 5, 17]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_5_Nodes,2,2000,553,3.616636528028933,True,,2.5272369384765625e-05,0,"[0, 13, 4]",False
+ClassicalRandomSearch,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,2,5515,1845,2.989159891598916,True,,2.8371810913085938e-05,0,"[3, 5, 4, 10]",False
+ClassicalRandomSearch,4br17,17,4,Preprocess_3_5_Nodes,2,92,19,4.842105263157895,True,,2.4557113647460938e-05,0,"[8, 13, 15, 4]",False
+ClassicalRandomSearch,4gr17,17,4,Preprocess_3_5_Nodes,2,1634,512,3.19140625,True,,2.5510787963867188e-05,0,"[15, 4, 1, 0]",False
+ClassicalRandomSearch,5gr21,21,5,Preprocess_3_5_Nodes,2,2830,690,4.101449275362318,True,,3.695487976074219e-05,0,"[20, 4, 13, 2, 0]",False
+ClassicalRandomSearch,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,2,6281,2078,3.0226179018286814,True,,3.4809112548828125e-05,0,"[10, 17, 6, 4, 8]",False
+ClassicalRandomSearch,5gr24,24,5,Preprocess_3_5_Nodes,2,1039,173,6.005780346820809,True,,4.291534423828125e-05,0,"[5, 14, 6, 12, 16]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_5_Nodes,3,2024,553,3.6600361663652805,True,,2.2649765014648438e-05,0,"[8, 5, 4]",False
+ClassicalRandomSearch,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,3,4922,1845,2.667750677506775,True,,2.5033950805664062e-05,0,"[14, 6, 10, 7]",False
+ClassicalRandomSearch,4br17,17,4,Preprocess_3_5_Nodes,3,67,19,3.526315789473684,True,,2.2649765014648438e-05,0,"[10, 16, 5, 3]",False
+ClassicalRandomSearch,4gr17,17,4,Preprocess_3_5_Nodes,3,1605,512,3.134765625,True,,2.384185791015625e-05,0,"[1, 15, 16, 4]",False
+ClassicalRandomSearch,5gr21,21,5,Preprocess_3_5_Nodes,3,3250,690,4.7101449275362315,True,,3.4332275390625e-05,0,"[8, 13, 3, 2, 17]",False
+ClassicalRandomSearch,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,3,6526,2078,3.140519730510106,True,,2.9325485229492188e-05,0,"[5, 2, 4, 8, 10]",False
+ClassicalRandomSearch,5gr24,24,5,Preprocess_3_5_Nodes,3,812,173,4.69364161849711,True,,3.719329833984375e-05,0,"[15, 22, 14, 17, 6]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_5_Nodes,4,2137,553,3.864376130198915,True,,1.8596649169921875e-05,0,"[2, 7, 4]",False
+ClassicalRandomSearch,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,4,4709,1845,2.5523035230352304,True,,2.193450927734375e-05,0,"[14, 7, 12, 10]",False
+ClassicalRandomSearch,4br17,17,4,Preprocess_3_5_Nodes,4,92,19,4.842105263157895,True,,2.0742416381835938e-05,0,"[14, 13, 7, 4]",False
+ClassicalRandomSearch,4gr17,17,4,Preprocess_3_5_Nodes,4,1651,512,3.224609375,True,,2.193450927734375e-05,0,"[6, 10, 1, 15]",False
+ClassicalRandomSearch,5gr21,21,5,Preprocess_3_5_Nodes,4,3045,690,4.413043478260869,True,,3.0279159545898438e-05,0,"[8, 12, 2, 16, 19]",False
+ClassicalRandomSearch,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,4,7749,2078,3.7290664100096245,True,,3.170967102050781e-05,0,"[10, 3, 4, 8, 15]",False
+ClassicalRandomSearch,5gr24,24,5,Preprocess_3_5_Nodes,4,782,173,4.520231213872832,True,,3.2901763916015625e-05,0,"[9, 19, 6, 8, 11]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_5_Nodes,5,1986,553,3.5913200723327305,True,,2.0265579223632812e-05,0,"[4, 8, 6]",False
+ClassicalRandomSearch,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,5,5918,1845,3.207588075880759,True,,2.193450927734375e-05,0,"[0, 8, 14, 10]",False
+ClassicalRandomSearch,4br17,17,4,Preprocess_3_5_Nodes,5,31,19,1.631578947368421,True,,2.0742416381835938e-05,0,"[7, 9, 15, 4]",False
+ClassicalRandomSearch,4gr17,17,4,Preprocess_3_5_Nodes,5,1830,512,3.57421875,True,,2.2172927856445312e-05,0,"[9, 1, 12, 15]",False
+ClassicalRandomSearch,5gr21,21,5,Preprocess_3_5_Nodes,5,2455,690,3.5579710144927534,True,,2.9802322387695312e-05,0,"[2, 4, 12, 18, 19]",False
+ClassicalRandomSearch,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,5,7075,2078,3.4047160731472568,True,,2.86102294921875e-05,0,"[16, 10, 20, 8, 4]",False
+ClassicalRandomSearch,5gr24,24,5,Preprocess_3_5_Nodes,5,897,173,5.184971098265896,True,,3.218650817871094e-05,0,"[17, 5, 22, 14, 4]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_5_Nodes,1,1805,553,3.264014466546112,True,,0.020467281341552734,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,1,4709,1845,2.5523035230352304,True,,0.012474536895751953,0,"[7, 14, 10, 12]",False
+ClassicalGurobiSolver,4br17,17,4,Preprocess_3_5_Nodes,1,31,19,1.631578947368421,True,,0.028940677642822266,0,"[0, 16, 3, 15]",False
+ClassicalGurobiSolver,4gr17,17,4,Preprocess_3_5_Nodes,1,1313,512,2.564453125,True,,0.032149314880371094,0,"[1, 8, 12, 10]",False
+ClassicalGurobiSolver,5gr21,21,5,Preprocess_3_5_Nodes,1,1740,690,2.5217391304347827,True,,0.10202860832214355,0,"[2, 13, 14, 5, 15]",False
+ClassicalGurobiSolver,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,1,5307,2078,2.553897978825794,True,,0.12894535064697266,0,"[4, 10, 9, 20, 21]",False
+ClassicalGurobiSolver,5gr24,24,5,Preprocess_3_5_Nodes,1,334,173,1.930635838150289,True,,0.09974980354309082,0,"[4, 19, 13, 9, 23]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_5_Nodes,2,1805,553,3.264014466546112,True,,0.012369632720947266,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,2,4709,1845,2.5523035230352304,True,,0.014241456985473633,0,"[7, 14, 10, 12]",False
+ClassicalGurobiSolver,4br17,17,4,Preprocess_3_5_Nodes,2,31,19,1.631578947368421,True,,0.02840876579284668,0,"[0, 16, 3, 15]",False
+ClassicalGurobiSolver,4gr17,17,4,Preprocess_3_5_Nodes,2,1313,512,2.564453125,True,,0.03317117691040039,0,"[1, 8, 12, 10]",False
+ClassicalGurobiSolver,5gr21,21,5,Preprocess_3_5_Nodes,2,1740,690,2.5217391304347827,True,,0.10566234588623047,0,"[2, 13, 14, 5, 15]",False
+ClassicalGurobiSolver,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,2,5307,2078,2.553897978825794,True,,0.1671009063720703,0,"[4, 10, 9, 20, 21]",False
+ClassicalGurobiSolver,5gr24,24,5,Preprocess_3_5_Nodes,2,334,173,1.930635838150289,True,,0.0895695686340332,0,"[4, 19, 13, 9, 23]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_5_Nodes,3,1805,553,3.264014466546112,True,,0.010250568389892578,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,3,4709,1845,2.5523035230352304,True,,0.013039350509643555,0,"[7, 14, 10, 12]",False
+ClassicalGurobiSolver,4br17,17,4,Preprocess_3_5_Nodes,3,31,19,1.631578947368421,True,,0.037192583084106445,0,"[0, 16, 3, 15]",False
+ClassicalGurobiSolver,4gr17,17,4,Preprocess_3_5_Nodes,3,1313,512,2.564453125,True,,0.044342994689941406,0,"[1, 8, 12, 10]",False
+ClassicalGurobiSolver,5gr21,21,5,Preprocess_3_5_Nodes,3,1740,690,2.5217391304347827,True,,0.09893393516540527,0,"[2, 13, 14, 5, 15]",False
+ClassicalGurobiSolver,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,3,5307,2078,2.553897978825794,True,,0.12834787368774414,0,"[4, 10, 9, 20, 21]",False
+ClassicalGurobiSolver,5gr24,24,5,Preprocess_3_5_Nodes,3,334,173,1.930635838150289,True,,0.0825042724609375,0,"[4, 19, 13, 9, 23]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_5_Nodes,4,1805,553,3.264014466546112,True,,0.010669231414794922,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,4,4709,1845,2.5523035230352304,True,,0.015254974365234375,0,"[7, 14, 10, 12]",False
+ClassicalGurobiSolver,4br17,17,4,Preprocess_3_5_Nodes,4,31,19,1.631578947368421,True,,0.04158210754394531,0,"[0, 16, 3, 15]",False
+ClassicalGurobiSolver,4gr17,17,4,Preprocess_3_5_Nodes,4,1313,512,2.564453125,True,,0.08828997611999512,0,"[1, 8, 12, 10]",False
+ClassicalGurobiSolver,5gr21,21,5,Preprocess_3_5_Nodes,4,1740,690,2.5217391304347827,True,,0.09275221824645996,0,"[2, 13, 14, 5, 15]",False
+ClassicalGurobiSolver,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,4,5307,2078,2.553897978825794,True,,0.1326761245727539,0,"[4, 10, 9, 20, 21]",False
+ClassicalGurobiSolver,5gr24,24,5,Preprocess_3_5_Nodes,4,334,173,1.930635838150289,True,,0.0826869010925293,0,"[4, 19, 13, 9, 23]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_5_Nodes,5,1805,553,3.264014466546112,True,,0.012570619583129883,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,5,4709,1845,2.5523035230352304,True,,0.01575779914855957,0,"[7, 14, 10, 12]",False
+ClassicalGurobiSolver,4br17,17,4,Preprocess_3_5_Nodes,5,31,19,1.631578947368421,True,,0.033950090408325195,0,"[0, 16, 3, 15]",False
+ClassicalGurobiSolver,4gr17,17,4,Preprocess_3_5_Nodes,5,1313,512,2.564453125,True,,0.03257417678833008,0,"[1, 8, 12, 10]",False
+ClassicalGurobiSolver,5gr21,21,5,Preprocess_3_5_Nodes,5,1740,690,2.5217391304347827,True,,0.08647799491882324,0,"[2, 13, 14, 5, 15]",False
+ClassicalGurobiSolver,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,5,5307,2078,2.553897978825794,True,,0.12577366828918457,0,"[4, 10, 9, 20, 21]",False
+ClassicalGurobiSolver,5gr24,24,5,Preprocess_3_5_Nodes,5,334,173,1.930635838150289,True,,0.09324002265930176,0,"[4, 19, 13, 9, 23]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_5_Nodes,1,1805,553,3.264014466546112,True,,5.12714409828186,0,"[6, 7, 4]",False
+ClassicalGLNS,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,1,4539,1845,2.460162601626016,True,,1.1479661464691162,0,"[5, 13, 15, 10]",False
+ClassicalGLNS,4br17,17,4,Preprocess_3_5_Nodes,1,31,19,1.631578947368421,True,,1.020923137664795,0,"[4, 7, 12, 15]",False
+ClassicalGLNS,4gr17,17,4,Preprocess_3_5_Nodes,1,1309,512,2.556640625,True,,1.0820667743682861,0,"[5, 8, 1, 10]",False
+ClassicalGLNS,5gr21,21,5,Preprocess_3_5_Nodes,1,1740,690,2.5217391304347827,True,,1.5649425983428955,0,"[13, 14, 5, 15, 2]",False
+ClassicalGLNS,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,1,5307,2078,2.553897978825794,True,,1.6806390285491943,0,"[9, 20, 21, 4, 10]",False
+ClassicalGLNS,5gr24,24,5,Preprocess_3_5_Nodes,1,334,173,1.930635838150289,True,,1.8993051052093506,0,"[4, 23, 9, 13, 19]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_5_Nodes,2,1805,553,3.264014466546112,True,,0.8499834537506104,0,"[6, 7, 4]",False
+ClassicalGLNS,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,2,4539,1845,2.460162601626016,True,,1.1767537593841553,0,"[5, 13, 15, 10]",False
+ClassicalGLNS,4br17,17,4,Preprocess_3_5_Nodes,2,31,19,1.631578947368421,True,,1.062971591949463,0,"[10, 6, 4, 16]",False
+ClassicalGLNS,4gr17,17,4,Preprocess_3_5_Nodes,2,1309,512,2.556640625,True,,1.109663486480713,0,"[8, 5, 10, 1]",False
+ClassicalGLNS,5gr21,21,5,Preprocess_3_5_Nodes,2,1740,690,2.5217391304347827,True,,1.707282304763794,0,"[13, 14, 5, 15, 2]",False
+ClassicalGLNS,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,2,5307,2078,2.553897978825794,True,,1.7281205654144287,0,"[4, 21, 20, 9, 10]",False
+ClassicalGLNS,5gr24,24,5,Preprocess_3_5_Nodes,2,334,173,1.930635838150289,True,,3.202052354812622,0,"[9, 23, 4, 19, 13]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_5_Nodes,3,1805,553,3.264014466546112,True,,1.0033178329467773,0,"[6, 7, 4]",False
+ClassicalGLNS,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,3,4539,1845,2.460162601626016,True,,1.283907175064087,0,"[10, 15, 13, 5]",False
+ClassicalGLNS,4br17,17,4,Preprocess_3_5_Nodes,3,31,19,1.631578947368421,True,,1.112898826599121,0,"[4, 7, 12, 5]",False
+ClassicalGLNS,4gr17,17,4,Preprocess_3_5_Nodes,3,1309,512,2.556640625,True,,1.15545654296875,0,"[8, 5, 10, 1]",False
+ClassicalGLNS,5gr21,21,5,Preprocess_3_5_Nodes,3,1740,690,2.5217391304347827,True,,1.710252046585083,0,"[15, 5, 14, 13, 2]",False
+ClassicalGLNS,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,3,5307,2078,2.553897978825794,True,,1.8810055255889893,0,"[9, 20, 21, 4, 10]",False
+ClassicalGLNS,5gr24,24,5,Preprocess_3_5_Nodes,3,334,173,1.930635838150289,True,,2.147636890411377,0,"[4, 23, 9, 13, 19]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_5_Nodes,4,1805,553,3.264014466546112,True,,0.916405439376831,0,"[7, 6, 4]",False
+ClassicalGLNS,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,4,4539,1845,2.460162601626016,True,,1.222529411315918,0,"[15, 13, 5, 10]",False
+ClassicalGLNS,4br17,17,4,Preprocess_3_5_Nodes,4,31,19,1.631578947368421,True,,1.0948543548583984,0,"[8, 0, 5, 3]",False
+ClassicalGLNS,4gr17,17,4,Preprocess_3_5_Nodes,4,1309,512,2.556640625,True,,1.1782121658325195,0,"[1, 10, 5, 8]",False
+ClassicalGLNS,5gr21,21,5,Preprocess_3_5_Nodes,4,1740,690,2.5217391304347827,True,,1.766422986984253,0,"[15, 5, 14, 13, 2]",False
+ClassicalGLNS,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,4,5307,2078,2.553897978825794,True,,1.758979082107544,0,"[9, 20, 21, 4, 10]",False
+ClassicalGLNS,5gr24,24,5,Preprocess_3_5_Nodes,4,334,173,1.930635838150289,True,,1.9892303943634033,0,"[4, 23, 9, 13, 19]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_5_Nodes,5,1805,553,3.264014466546112,True,,0.8829965591430664,0,"[6, 7, 4]",False
+ClassicalGLNS,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,5,4539,1845,2.460162601626016,True,,1.198314905166626,0,"[5, 13, 15, 10]",False
+ClassicalGLNS,4br17,17,4,Preprocess_3_5_Nodes,5,31,19,1.631578947368421,True,,1.0914897918701172,0,"[3, 8, 1, 14]",False
+ClassicalGLNS,4gr17,17,4,Preprocess_3_5_Nodes,5,1309,512,2.556640625,True,,1.1547200679779053,0,"[8, 5, 10, 1]",False
+ClassicalGLNS,5gr21,21,5,Preprocess_3_5_Nodes,5,1740,690,2.5217391304347827,True,,1.6518170833587646,0,"[15, 5, 14, 13, 2]",False
+ClassicalGLNS,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,5,5307,2078,2.553897978825794,True,,1.732609748840332,0,"[4, 21, 20, 9, 10]",False
+ClassicalGLNS,5gr24,24,5,Preprocess_3_5_Nodes,5,334,173,1.930635838150289,True,,1.966233253479004,0,"[4, 23, 9, 13, 19]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_20_Nodes,1,2124,553,3.840867992766727,True,,2.288818359375e-05,0,"[8, 13, 4]",False
+ClassicalRandomSearch,6bayg29,29,6,Preprocess_3_20_Nodes,1,1259,231,5.45021645021645,True,,4.839897155761719e-05,0,"[24, 3, 5, 7, 16, 25]",False
+ClassicalRandomSearch,7ftv33,34,7,Preprocess_3_20_Nodes,1,1052,204,5.1568627450980395,True,,6.413459777832031e-05,0,"[26, 30, 6, 20, 10, 25, 7]",False
+ClassicalRandomSearch,8ftv38,39,8,Preprocess_3_20_Nodes,1,850,227,3.7444933920704844,True,,6.985664367675781e-05,0,"[20, 10, 30, 27, 32, 1, 5, 14]",False
+ClassicalRandomSearch,9ftv44,45,9,Preprocess_3_20_Nodes,1,1390,203,6.847290640394089,True,,9.632110595703125e-05,0,"[13, 31, 39, 5, 37, 22, 9, 26, 32]",False
+ClassicalRandomSearch,10ftv47,48,10,Preprocess_3_20_Nodes,1,1487,302,4.923841059602649,True,,0.00010275840759277344,0,"[5, 34, 41, 15, 32, 43, 1, 17, 39, 19]",False
+ClassicalRandomSearch,12ftv55,56,12,Preprocess_3_20_Nodes,1,1931,245,7.881632653061224,True,,0.00013756752014160156,0,"[11, 31, 35, 54, 36, 3, 25, 52, 53, 50, 45, 4]",False
+ClassicalRandomSearch,14st70,70,14,Preprocess_3_20_Nodes,1,778,118,6.593220338983051,True,,0.0001995563507080078,0,"[10, 38, 63, 62, 1, 67, 39, 66, 23, 9, 69, 28, 5, 54]",False
+ClassicalRandomSearch,16pr76,76,16,Preprocess_3_20_Nodes,1,151553,29522,5.133561411828467,True,,0.0002503395080566406,0,"[73, 2, 69, 24, 75, 1, 63, 35, 55, 29, 58, 65, 72, 11, 47, 67]",False
+ClassicalRandomSearch,20kroA100,100,20,Preprocess_3_20_Nodes,1,35708,4381,8.150650536407213,True,,0.00042510032653808594,0,"[78, 79, 81, 46, 39, 59, 56, 98, 0, 29, 60, 16, 64, 2, 18, 91, 22, 49, 51, 40]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_20_Nodes,2,2000,553,3.616636528028933,True,,1.7881393432617188e-05,0,"[0, 13, 4]",False
+ClassicalRandomSearch,6bayg29,29,6,Preprocess_3_20_Nodes,2,1176,231,5.090909090909091,True,,4.4345855712890625e-05,0,"[26, 6, 2, 5, 10, 18]",False
+ClassicalRandomSearch,7ftv33,34,7,Preprocess_3_20_Nodes,2,987,204,4.838235294117647,True,,5.435943603515625e-05,0,"[8, 19, 0, 10, 30, 26, 6]",False
+ClassicalRandomSearch,8ftv38,39,8,Preprocess_3_20_Nodes,2,1296,227,5.709251101321586,True,,7.05718994140625e-05,0,"[26, 5, 32, 12, 15, 11, 31, 4]",False
+ClassicalRandomSearch,9ftv44,45,9,Preprocess_3_20_Nodes,2,1265,203,6.231527093596059,True,,8.940696716308594e-05,0,"[7, 36, 5, 18, 12, 31, 41, 32, 27]",False
+ClassicalRandomSearch,10ftv47,48,10,Preprocess_3_20_Nodes,2,1370,302,4.5364238410596025,True,,0.00010013580322265625,0,"[19, 2, 0, 37, 24, 32, 40, 21, 34, 14]",False
+ClassicalRandomSearch,12ftv55,56,12,Preprocess_3_20_Nodes,2,1737,245,7.089795918367347,True,,0.00014448165893554688,0,"[9, 47, 35, 32, 16, 19, 45, 3, 6, 41, 49, 43]",False
+ClassicalRandomSearch,14st70,70,14,Preprocess_3_20_Nodes,2,821,118,6.9576271186440675,True,,0.00019407272338867188,0,"[21, 56, 63, 34, 39, 1, 32, 57, 51, 43, 24, 0, 25, 3]",False
+ClassicalRandomSearch,16pr76,76,16,Preprocess_3_20_Nodes,2,182137,29522,6.169534584377752,True,,0.00024080276489257812,0,"[48, 71, 68, 73, 20, 7, 36, 69, 13, 49, 19, 74, 62, 0, 33, 46]",False
+ClassicalRandomSearch,20kroA100,100,20,Preprocess_3_20_Nodes,2,36769,4381,8.392832686601233,True,,0.0004172325134277344,0,"[46, 45, 55, 39, 35, 79, 66, 8, 68, 65, 97, 76, 51, 16, 5, 94, 17, 47, 38, 67]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_20_Nodes,3,2024,553,3.6600361663652805,True,,1.7642974853515625e-05,0,"[8, 5, 4]",False
+ClassicalRandomSearch,6bayg29,29,6,Preprocess_3_20_Nodes,3,1327,231,5.744588744588745,True,,4.291534423828125e-05,0,"[21, 2, 6, 22, 4, 14]",False
+ClassicalRandomSearch,7ftv33,34,7,Preprocess_3_20_Nodes,3,1058,204,5.186274509803922,True,,6.29425048828125e-05,0,"[10, 5, 19, 26, 7, 25, 33]",False
+ClassicalRandomSearch,8ftv38,39,8,Preprocess_3_20_Nodes,3,1285,227,5.6607929515418505,True,,6.818771362304688e-05,0,"[18, 10, 26, 31, 12, 32, 35, 6]",False
+ClassicalRandomSearch,9ftv44,45,9,Preprocess_3_20_Nodes,3,1514,203,7.458128078817734,True,,8.797645568847656e-05,0,"[33, 3, 11, 34, 15, 6, 30, 26, 4]",False
+ClassicalRandomSearch,10ftv47,48,10,Preprocess_3_20_Nodes,3,1463,302,4.844370860927152,True,,0.00010085105895996094,0,"[25, 13, 41, 17, 26, 24, 32, 39, 44, 15]",False
+ClassicalRandomSearch,12ftv55,56,12,Preprocess_3_20_Nodes,3,1534,245,6.261224489795918,True,,0.0001308917999267578,0,"[54, 18, 22, 1, 35, 9, 28, 30, 55, 51, 4, 11]",False
+ClassicalRandomSearch,14st70,70,14,Preprocess_3_20_Nodes,3,781,118,6.61864406779661,True,,0.0001957416534423828,0,"[63, 36, 58, 66, 39, 40, 43, 51, 18, 35, 44, 48, 6, 69]",False
+ClassicalRandomSearch,16pr76,76,16,Preprocess_3_20_Nodes,3,155679,29522,5.2733215906781385,True,,0.00023698806762695312,0,"[43, 64, 36, 8, 74, 70, 69, 60, 66, 38, 73, 23, 42, 55, 0, 12]",False
+ClassicalRandomSearch,20kroA100,100,20,Preprocess_3_20_Nodes,3,39836,4381,9.092901164117782,True,,0.0004024505615234375,0,"[96, 22, 6, 9, 46, 48, 12, 95, 57, 23, 51, 61, 25, 33, 80, 1, 15, 70, 41, 67]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_20_Nodes,4,2137,553,3.864376130198915,True,,1.621246337890625e-05,0,"[2, 7, 4]",False
+ClassicalRandomSearch,6bayg29,29,6,Preprocess_3_20_Nodes,4,1351,231,5.848484848484849,True,,4.100799560546875e-05,0,"[0, 11, 24, 28, 26, 21]",False
+ClassicalRandomSearch,7ftv33,34,7,Preprocess_3_20_Nodes,4,1148,204,5.627450980392157,True,,5.173683166503906e-05,0,"[25, 6, 27, 31, 7, 33, 10]",False
+ClassicalRandomSearch,8ftv38,39,8,Preprocess_3_20_Nodes,4,1316,227,5.797356828193832,True,,6.771087646484375e-05,0,"[8, 36, 34, 20, 1, 2, 7, 31]",False
+ClassicalRandomSearch,9ftv44,45,9,Preprocess_3_20_Nodes,4,1224,203,6.029556650246305,True,,8.487701416015625e-05,0,"[10, 32, 28, 41, 4, 23, 42, 8, 34]",False
+ClassicalRandomSearch,10ftv47,48,10,Preprocess_3_20_Nodes,4,1187,302,3.9304635761589406,True,,9.942054748535156e-05,0,"[19, 46, 37, 12, 28, 6, 3, 39, 40, 15]",False
+ClassicalRandomSearch,12ftv55,56,12,Preprocess_3_20_Nodes,4,1593,245,6.502040816326531,True,,0.0001347064971923828,0,"[37, 52, 8, 35, 1, 46, 23, 55, 4, 44, 20, 45]",False
+ClassicalRandomSearch,14st70,70,14,Preprocess_3_20_Nodes,4,866,118,7.338983050847458,True,,0.00020051002502441406,0,"[33, 50, 19, 63, 40, 47, 69, 12, 45, 14, 48, 65, 31, 4]",False
+ClassicalRandomSearch,16pr76,76,16,Preprocess_3_20_Nodes,4,151093,29522,5.117979811665876,True,,0.00024080276489257812,0,"[5, 15, 47, 41, 56, 73, 66, 26, 69, 74, 22, 1, 49, 35, 37, 70]",False
+ClassicalRandomSearch,20kroA100,100,20,Preprocess_3_20_Nodes,4,33834,4381,7.722894316366126,True,,0.0003986358642578125,0,"[62, 40, 42, 95, 25, 26, 36, 49, 82, 35, 32, 0, 68, 71, 15, 74, 88, 1, 22, 46]",False
+ClassicalRandomSearch,3burma14,14,3,Preprocess_3_20_Nodes,5,1986,553,3.5913200723327305,True,,1.8358230590820312e-05,0,"[4, 8, 6]",False
+ClassicalRandomSearch,6bayg29,29,6,Preprocess_3_20_Nodes,5,1199,231,5.190476190476191,True,,4.863739013671875e-05,0,"[25, 6, 26, 8, 17, 20]",False
+ClassicalRandomSearch,7ftv33,34,7,Preprocess_3_20_Nodes,5,947,204,4.642156862745098,True,,5.626678466796875e-05,0,"[7, 28, 4, 33, 22, 10, 9]",False
+ClassicalRandomSearch,8ftv38,39,8,Preprocess_3_20_Nodes,5,1030,227,4.537444933920705,True,,8.463859558105469e-05,0,"[29, 21, 8, 30, 25, 34, 7, 38]",False
+ClassicalRandomSearch,9ftv44,45,9,Preprocess_3_20_Nodes,5,1590,203,7.832512315270936,True,,9.632110595703125e-05,0,"[43, 6, 42, 2, 32, 41, 23, 19, 37]",False
+ClassicalRandomSearch,10ftv47,48,10,Preprocess_3_20_Nodes,5,1360,302,4.503311258278146,True,,0.00011014938354492188,0,"[20, 17, 34, 31, 21, 10, 47, 19, 42, 12]",False
+ClassicalRandomSearch,12ftv55,56,12,Preprocess_3_20_Nodes,5,1618,245,6.604081632653061,True,,0.0001480579376220703,0,"[50, 25, 16, 35, 9, 6, 30, 3, 47, 43, 49, 32]",False
+ClassicalRandomSearch,14st70,70,14,Preprocess_3_20_Nodes,5,862,118,7.305084745762712,True,,0.0002243518829345703,0,"[34, 41, 65, 26, 10, 1, 22, 49, 38, 23, 48, 13, 63, 11]",False
+ClassicalRandomSearch,16pr76,76,16,Preprocess_3_20_Nodes,5,148283,29522,5.022796558498746,True,,0.0002689361572265625,0,"[73, 50, 75, 69, 61, 70, 68, 38, 3, 1, 20, 49, 26, 16, 45, 11]",False
+ClassicalRandomSearch,20kroA100,100,20,Preprocess_3_20_Nodes,5,32243,4381,7.359735220269345,True,,0.0004429817199707031,0,"[38, 62, 87, 63, 30, 64, 3, 77, 76, 68, 46, 20, 70, 45, 35, 14, 75, 0, 6, 84]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_20_Nodes,1,1805,553,3.264014466546112,True,,0.011111736297607422,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,6bayg29,29,6,Preprocess_3_20_Nodes,1,707,231,3.0606060606060606,True,,0.4541201591491699,0,"[0, 26, 24, 17, 28, 4]",False
+ClassicalGurobiSolver,7ftv33,34,7,Preprocess_3_20_Nodes,1,475,204,2.3284313725490198,True,,0.24785757064819336,0,"[5, 30, 29, 26, 23, 17, 32]",False
+ClassicalGurobiSolver,8ftv38,39,8,Preprocess_3_20_Nodes,1,511,227,2.251101321585903,True,,0.29493212699890137,0,"[5, 35, 32, 33, 29, 27, 20, 8]",False
+ClassicalGurobiSolver,9ftv44,45,9,Preprocess_3_20_Nodes,1,510,203,2.5123152709359604,True,,0.5374274253845215,0,"[4, 7, 14, 17, 25, 28, 32, 36, 44]",False
+ClassicalGurobiSolver,10ftv47,48,10,Preprocess_3_20_Nodes,1,569,302,1.8841059602649006,True,,0.6844093799591064,0,"[2, 41, 39, 19, 20, 17, 13, 12, 6, 3]",False
+ClassicalGurobiSolver,12ftv55,56,12,Preprocess_3_20_Nodes,1,689,245,2.8122448979591836,True,,4.1520185470581055,0,"[1, 35, 4, 36, 10, 26, 24, 50, 27, 44, 45, 55]",False
+ClassicalGurobiSolver,14st70,70,14,Preprocess_3_20_Nodes,1,316,118,2.6779661016949152,True,,147.07288336753845,0,"[3, 25, 7, 67, 60, 38, 47, 10, 63, 15, 22, 68, 58, 56]",False
+ClassicalGurobiSolver,16pr76,76,16,Preprocess_3_20_Nodes,1,64925,29522,2.199207370774338,True,,34.88662314414978,0,"[0, 74, 7, 73, 12, 10, 31, 33, 57, 56, 70, 64, 69, 68, 44, 21]",False
+ClassicalGurobiSolver,20kroA100,100,20,Preprocess_3_20_Nodes,1,9711,4381,2.2166172106824926,True,,733.1258025169373,0,"[7, 91, 74, 65, 17, 23, 83, 46, 97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_20_Nodes,2,1805,553,3.264014466546112,True,,0.024393081665039062,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,6bayg29,29,6,Preprocess_3_20_Nodes,2,707,231,3.0606060606060606,True,,0.5529639720916748,0,"[0, 26, 24, 17, 28, 4]",False
+ClassicalGurobiSolver,7ftv33,34,7,Preprocess_3_20_Nodes,2,475,204,2.3284313725490198,True,,0.2321305274963379,0,"[5, 30, 29, 26, 23, 17, 32]",False
+ClassicalGurobiSolver,8ftv38,39,8,Preprocess_3_20_Nodes,2,511,227,2.251101321585903,True,,0.2941889762878418,0,"[5, 35, 32, 33, 29, 27, 20, 8]",False
+ClassicalGurobiSolver,9ftv44,45,9,Preprocess_3_20_Nodes,2,510,203,2.5123152709359604,True,,0.6101186275482178,0,"[4, 7, 14, 17, 25, 28, 32, 36, 44]",False
+ClassicalGurobiSolver,10ftv47,48,10,Preprocess_3_20_Nodes,2,569,302,1.8841059602649006,True,,0.764458417892456,0,"[2, 41, 39, 19, 20, 17, 13, 12, 6, 3]",False
+ClassicalGurobiSolver,12ftv55,56,12,Preprocess_3_20_Nodes,2,689,245,2.8122448979591836,True,,4.320406913757324,0,"[1, 35, 4, 36, 10, 26, 24, 50, 27, 44, 45, 55]",False
+ClassicalGurobiSolver,14st70,70,14,Preprocess_3_20_Nodes,2,316,118,2.6779661016949152,True,,156.68926882743835,0,"[3, 25, 7, 67, 60, 38, 47, 10, 63, 15, 22, 68, 58, 56]",False
+ClassicalGurobiSolver,16pr76,76,16,Preprocess_3_20_Nodes,2,64925,29522,2.199207370774338,True,,39.281991958618164,0,"[0, 74, 7, 73, 12, 10, 31, 33, 57, 56, 70, 64, 69, 68, 44, 21]",False
+ClassicalGurobiSolver,20kroA100,100,20,Preprocess_3_20_Nodes,2,9711,4381,2.2166172106824926,True,,720.6488349437714,0,"[7, 91, 74, 65, 17, 23, 83, 46, 97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_20_Nodes,3,1805,553,3.264014466546112,True,,0.02627730369567871,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,6bayg29,29,6,Preprocess_3_20_Nodes,3,707,231,3.0606060606060606,True,,0.5575928688049316,0,"[0, 26, 24, 17, 28, 4]",False
+ClassicalGurobiSolver,7ftv33,34,7,Preprocess_3_20_Nodes,3,475,204,2.3284313725490198,True,,0.2340855598449707,0,"[5, 30, 29, 26, 23, 17, 32]",False
+ClassicalGurobiSolver,8ftv38,39,8,Preprocess_3_20_Nodes,3,511,227,2.251101321585903,True,,0.32669758796691895,0,"[5, 35, 32, 33, 29, 27, 20, 8]",False
+ClassicalGurobiSolver,9ftv44,45,9,Preprocess_3_20_Nodes,3,510,203,2.5123152709359604,True,,0.54364013671875,0,"[4, 7, 14, 17, 25, 28, 32, 36, 44]",False
+ClassicalGurobiSolver,10ftv47,48,10,Preprocess_3_20_Nodes,3,569,302,1.8841059602649006,True,,0.8100326061248779,0,"[2, 41, 39, 19, 20, 17, 13, 12, 6, 3]",False
+ClassicalGurobiSolver,12ftv55,56,12,Preprocess_3_20_Nodes,3,689,245,2.8122448979591836,True,,8.801560878753662,0,"[1, 35, 4, 36, 10, 26, 24, 50, 27, 44, 45, 55]",False
+ClassicalGurobiSolver,14st70,70,14,Preprocess_3_20_Nodes,3,316,118,2.6779661016949152,True,,163.01249814033508,0,"[3, 25, 7, 67, 60, 38, 47, 10, 63, 15, 22, 68, 58, 56]",False
+ClassicalGurobiSolver,16pr76,76,16,Preprocess_3_20_Nodes,3,64925,29522,2.199207370774338,True,,38.371476888656616,0,"[0, 74, 7, 73, 12, 10, 31, 33, 57, 56, 70, 64, 69, 68, 44, 21]",False
+ClassicalGurobiSolver,20kroA100,100,20,Preprocess_3_20_Nodes,3,9711,4381,2.2166172106824926,True,,729.9141783714294,0,"[7, 91, 74, 65, 17, 23, 83, 46, 97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_20_Nodes,4,1805,553,3.264014466546112,True,,0.024179458618164062,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,6bayg29,29,6,Preprocess_3_20_Nodes,4,707,231,3.0606060606060606,True,,0.521859884262085,0,"[0, 26, 24, 17, 28, 4]",False
+ClassicalGurobiSolver,7ftv33,34,7,Preprocess_3_20_Nodes,4,475,204,2.3284313725490198,True,,0.2516930103302002,0,"[5, 30, 29, 26, 23, 17, 32]",False
+ClassicalGurobiSolver,8ftv38,39,8,Preprocess_3_20_Nodes,4,511,227,2.251101321585903,True,,0.28679633140563965,0,"[5, 35, 32, 33, 29, 27, 20, 8]",False
+ClassicalGurobiSolver,9ftv44,45,9,Preprocess_3_20_Nodes,4,510,203,2.5123152709359604,True,,0.6314437389373779,0,"[4, 7, 14, 17, 25, 28, 32, 36, 44]",False
+ClassicalGurobiSolver,10ftv47,48,10,Preprocess_3_20_Nodes,4,569,302,1.8841059602649006,True,,0.7769379615783691,0,"[2, 41, 39, 19, 20, 17, 13, 12, 6, 3]",False
+ClassicalGurobiSolver,12ftv55,56,12,Preprocess_3_20_Nodes,4,689,245,2.8122448979591836,True,,4.525185823440552,0,"[1, 35, 4, 36, 10, 26, 24, 50, 27, 44, 45, 55]",False
+ClassicalGurobiSolver,14st70,70,14,Preprocess_3_20_Nodes,4,316,118,2.6779661016949152,True,,159.4957287311554,0,"[3, 25, 7, 67, 60, 38, 47, 10, 63, 15, 22, 68, 58, 56]",False
+ClassicalGurobiSolver,16pr76,76,16,Preprocess_3_20_Nodes,4,64925,29522,2.199207370774338,True,,38.24072766304016,0,"[0, 74, 7, 73, 12, 10, 31, 33, 57, 56, 70, 64, 69, 68, 44, 21]",False
+ClassicalGurobiSolver,20kroA100,100,20,Preprocess_3_20_Nodes,4,9711,4381,2.2166172106824926,True,,721.5947968959808,0,"[7, 91, 74, 65, 17, 23, 83, 46, 97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66]",False
+ClassicalGurobiSolver,3burma14,14,3,Preprocess_3_20_Nodes,5,1805,553,3.264014466546112,True,,0.014886856079101562,0,"[4, 7, 6]",False
+ClassicalGurobiSolver,6bayg29,29,6,Preprocess_3_20_Nodes,5,707,231,3.0606060606060606,True,,0.5073282718658447,0,"[0, 26, 24, 17, 28, 4]",False
+ClassicalGurobiSolver,7ftv33,34,7,Preprocess_3_20_Nodes,5,475,204,2.3284313725490198,True,,0.2664477825164795,0,"[5, 30, 29, 26, 23, 17, 32]",False
+ClassicalGurobiSolver,8ftv38,39,8,Preprocess_3_20_Nodes,5,511,227,2.251101321585903,True,,0.3119208812713623,0,"[5, 35, 32, 33, 29, 27, 20, 8]",False
+ClassicalGurobiSolver,9ftv44,45,9,Preprocess_3_20_Nodes,5,510,203,2.5123152709359604,True,,0.6180236339569092,0,"[4, 7, 14, 17, 25, 28, 32, 36, 44]",False
+ClassicalGurobiSolver,10ftv47,48,10,Preprocess_3_20_Nodes,5,569,302,1.8841059602649006,True,,0.7109627723693848,0,"[2, 41, 39, 19, 20, 17, 13, 12, 6, 3]",False
+ClassicalGurobiSolver,12ftv55,56,12,Preprocess_3_20_Nodes,5,689,245,2.8122448979591836,True,,4.281151533126831,0,"[1, 35, 4, 36, 10, 26, 24, 50, 27, 44, 45, 55]",False
+ClassicalGurobiSolver,14st70,70,14,Preprocess_3_20_Nodes,5,316,118,2.6779661016949152,True,,159.75346755981445,0,"[3, 25, 7, 67, 60, 38, 47, 10, 63, 15, 22, 68, 58, 56]",False
+ClassicalGurobiSolver,16pr76,76,16,Preprocess_3_20_Nodes,5,64925,29522,2.199207370774338,True,,38.6353759765625,0,"[0, 74, 7, 73, 12, 10, 31, 33, 57, 56, 70, 64, 69, 68, 44, 21]",False
+ClassicalGurobiSolver,20kroA100,100,20,Preprocess_3_20_Nodes,5,9711,4381,2.2166172106824926,True,,717.7098145484924,0,"[7, 91, 74, 65, 17, 23, 83, 46, 97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_20_Nodes,1,1805,553,3.264014466546112,True,,0.888918399810791,0,"[6, 7, 4]",False
+ClassicalGLNS,6bayg29,29,6,Preprocess_3_20_Nodes,1,707,231,3.0606060606060606,True,,2.3877151012420654,0,"[26, 0, 4, 28, 17, 24]",False
+ClassicalGLNS,7ftv33,34,7,Preprocess_3_20_Nodes,1,476,204,2.3333333333333335,True,,2.6398556232452393,0,"[29, 26, 22, 17, 7, 4, 30]",False
+ClassicalGLNS,8ftv38,39,8,Preprocess_3_20_Nodes,1,511,227,2.251101321585903,True,,3.230768918991089,0,"[33, 29, 27, 20, 11, 6, 35, 32]",False
+ClassicalGLNS,9ftv44,45,9,Preprocess_3_20_Nodes,1,510,203,2.5123152709359604,True,,4.019055128097534,0,"[36, 3, 4, 6, 10, 15, 25, 28, 32]",False
+ClassicalGLNS,10ftv47,48,10,Preprocess_3_20_Nodes,1,569,302,1.8841059602649006,True,,4.936258792877197,0,"[20, 18, 13, 12, 6, 3, 2, 41, 39, 19]",False
+ClassicalGLNS,12ftv55,56,12,Preprocess_3_20_Nodes,1,689,245,2.8122448979591836,True,,5.397468090057373,0,"[4, 36, 10, 24, 21, 27, 28, 45, 55, 1, 2, 35]",False
+ClassicalGLNS,14st70,70,14,Preprocess_3_20_Nodes,1,316,118,2.6779661016949152,True,,7.313104152679443,0,"[15, 22, 68, 58, 56, 3, 25, 7, 67, 39, 38, 53, 10, 63]",False
+ClassicalGLNS,16pr76,76,16,Preprocess_3_20_Nodes,1,64925,29522,2.199207370774338,True,,9.649448871612549,0,"[12, 10, 31, 33, 57, 56, 70, 64, 69, 68, 44, 23, 0, 74, 7, 73]",False
+ClassicalGLNS,20kroA100,100,20,Preprocess_3_20_Nodes,1,9711,4381,2.2166172106824926,True,,14.162904024124146,0,"[83, 23, 17, 65, 74, 91, 7, 66, 68, 72, 43, 81, 95, 77, 47, 28, 82, 76, 97, 46]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_20_Nodes,2,1805,553,3.264014466546112,True,,0.8803648948669434,0,"[6, 7, 4]",False
+ClassicalGLNS,6bayg29,29,6,Preprocess_3_20_Nodes,2,707,231,3.0606060606060606,True,,2.3503241539001465,0,"[17, 28, 4, 0, 26, 24]",False
+ClassicalGLNS,7ftv33,34,7,Preprocess_3_20_Nodes,2,476,204,2.3333333333333335,True,,2.6048800945281982,0,"[22, 17, 9, 32, 4, 30, 26]",False
+ClassicalGLNS,8ftv38,39,8,Preprocess_3_20_Nodes,2,511,227,2.251101321585903,True,,3.0130767822265625,0,"[33, 29, 27, 20, 8, 5, 35, 32]",False
+ClassicalGLNS,9ftv44,45,9,Preprocess_3_20_Nodes,2,510,203,2.5123152709359604,True,,4.111986398696899,0,"[36, 3, 4, 6, 14, 17, 25, 28, 32]",False
+ClassicalGLNS,10ftv47,48,10,Preprocess_3_20_Nodes,2,569,302,1.8841059602649006,True,,4.529032945632935,0,"[39, 19, 20, 17, 13, 32, 6, 3, 2, 41]",False
+ClassicalGLNS,12ftv55,56,12,Preprocess_3_20_Nodes,2,689,245,2.8122448979591836,True,,6.220028400421143,0,"[7, 36, 14, 24, 21, 27, 28, 45, 55, 1, 35, 4]",False
+ClassicalGLNS,14st70,70,14,Preprocess_3_20_Nodes,2,316,118,2.6779661016949152,True,,8.182896137237549,0,"[15, 22, 68, 58, 56, 3, 25, 7, 67, 8, 38, 47, 10, 63]",False
+ClassicalGLNS,16pr76,76,16,Preprocess_3_20_Nodes,2,64925,29522,2.199207370774338,True,,10.863819122314453,0,"[7, 74, 0, 21, 45, 68, 69, 64, 70, 56, 57, 33, 31, 10, 12, 73]",False
+ClassicalGLNS,20kroA100,100,20,Preprocess_3_20_Nodes,2,9711,4381,2.2166172106824926,True,,14.383641004562378,0,"[97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66, 7, 91, 74, 65, 17, 23, 83, 46]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_20_Nodes,3,1805,553,3.264014466546112,True,,0.8971703052520752,0,"[6, 7, 4]",False
+ClassicalGLNS,6bayg29,29,6,Preprocess_3_20_Nodes,3,707,231,3.0606060606060606,True,,2.1648473739624023,0,"[17, 24, 26, 0, 4, 28]",False
+ClassicalGLNS,7ftv33,34,7,Preprocess_3_20_Nodes,3,476,204,2.3333333333333335,True,,2.5674126148223877,0,"[29, 26, 23, 17, 32, 4, 30]",False
+ClassicalGLNS,8ftv38,39,8,Preprocess_3_20_Nodes,3,511,227,2.251101321585903,True,,3.1661899089813232,0,"[33, 29, 27, 20, 11, 6, 35, 32]",False
+ClassicalGLNS,9ftv44,45,9,Preprocess_3_20_Nodes,3,510,203,2.5123152709359604,True,,4.279412269592285,0,"[36, 3, 4, 6, 10, 15, 25, 28, 32]",False
+ClassicalGLNS,10ftv47,48,10,Preprocess_3_20_Nodes,3,569,302,1.8841059602649006,True,,5.0202248096466064,0,"[2, 41, 39, 19, 20, 38, 13, 32, 6, 3]",False
+ClassicalGLNS,12ftv55,56,12,Preprocess_3_20_Nodes,3,689,245,2.8122448979591836,True,,5.594625473022461,0,"[4, 7, 9, 14, 24, 23, 27, 44, 45, 55, 1, 35]",False
+ClassicalGLNS,14st70,70,14,Preprocess_3_20_Nodes,3,316,118,2.6779661016949152,True,,7.446898937225342,0,"[10, 53, 38, 8, 67, 7, 25, 3, 56, 58, 68, 22, 15, 63]",False
+ClassicalGLNS,16pr76,76,16,Preprocess_3_20_Nodes,3,64925,29522,2.199207370774338,True,,9.38443922996521,0,"[12, 10, 31, 33, 57, 56, 70, 64, 69, 68, 44, 23, 0, 74, 7, 73]",False
+ClassicalGLNS,20kroA100,100,20,Preprocess_3_20_Nodes,3,9711,4381,2.2166172106824926,True,,13.68600845336914,0,"[97, 76, 82, 28, 47, 77, 95, 81, 43, 72, 68, 66, 7, 91, 74, 65, 17, 23, 83, 46]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_20_Nodes,4,1805,553,3.264014466546112,True,,0.9139454364776611,0,"[7, 6, 4]",False
+ClassicalGLNS,6bayg29,29,6,Preprocess_3_20_Nodes,4,707,231,3.0606060606060606,True,,2.2683041095733643,0,"[17, 28, 4, 0, 26, 24]",False
+ClassicalGLNS,7ftv33,34,7,Preprocess_3_20_Nodes,4,476,204,2.3333333333333335,True,,2.579484462738037,0,"[29, 26, 22, 17, 32, 4, 30]",False
+ClassicalGLNS,8ftv38,39,8,Preprocess_3_20_Nodes,4,511,227,2.251101321585903,True,,3.226062774658203,0,"[33, 29, 28, 20, 8, 6, 35, 32]",False
+ClassicalGLNS,9ftv44,45,9,Preprocess_3_20_Nodes,4,510,203,2.5123152709359604,True,,3.9779856204986572,0,"[36, 3, 4, 6, 14, 15, 25, 28, 32]",False
+ClassicalGLNS,10ftv47,48,10,Preprocess_3_20_Nodes,4,569,302,1.8841059602649006,True,,4.631613254547119,0,"[20, 18, 13, 32, 6, 3, 2, 41, 39, 19]",False
+ClassicalGLNS,12ftv55,56,12,Preprocess_3_20_Nodes,4,689,245,2.8122448979591836,True,,5.665407180786133,0,"[45, 55, 34, 35, 4, 7, 36, 52, 25, 23, 54, 43]",False
+ClassicalGLNS,14st70,70,14,Preprocess_3_20_Nodes,4,316,118,2.6779661016949152,True,,7.188605070114136,0,"[10, 53, 38, 39, 67, 7, 25, 3, 56, 58, 68, 22, 15, 63]",False
+ClassicalGLNS,16pr76,76,16,Preprocess_3_20_Nodes,4,64925,29522,2.199207370774338,True,,9.395917415618896,0,"[7, 74, 0, 21, 44, 68, 69, 64, 70, 56, 57, 33, 31, 10, 12, 73]",False
+ClassicalGLNS,20kroA100,100,20,Preprocess_3_20_Nodes,4,9711,4381,2.2166172106824926,True,,12.887749910354614,0,"[83, 23, 17, 65, 74, 91, 7, 66, 68, 72, 43, 81, 95, 77, 47, 28, 82, 76, 97, 46]",False
+ClassicalGLNS,3burma14,14,3,Preprocess_3_20_Nodes,5,1805,553,3.264014466546112,True,,0.9055488109588623,0,"[6, 7, 4]",False
+ClassicalGLNS,6bayg29,29,6,Preprocess_3_20_Nodes,5,707,231,3.0606060606060606,True,,2.239917039871216,0,"[26, 0, 4, 28, 17, 24]",False
+ClassicalGLNS,7ftv33,34,7,Preprocess_3_20_Nodes,5,476,204,2.3333333333333335,True,,2.996185541152954,0,"[9, 7, 5, 30, 26, 23, 17]",False
+ClassicalGLNS,8ftv38,39,8,Preprocess_3_20_Nodes,5,511,227,2.251101321585903,True,,3.5177066326141357,0,"[35, 32, 33, 29, 28, 20, 8, 6]",False
+ClassicalGLNS,9ftv44,45,9,Preprocess_3_20_Nodes,5,510,203,2.5123152709359604,True,,4.527186870574951,0,"[25, 28, 32, 36, 44, 4, 6, 14, 17]",False
+ClassicalGLNS,10ftv47,48,10,Preprocess_3_20_Nodes,5,569,302,1.8841059602649006,True,,5.597828149795532,0,"[3, 2, 41, 39, 19, 20, 17, 13, 32, 6]",False
+ClassicalGLNS,12ftv55,56,12,Preprocess_3_20_Nodes,5,689,245,2.8122448979591836,True,,5.348617076873779,0,"[4, 7, 36, 14, 25, 23, 27, 44, 45, 55, 1, 35]",False
+ClassicalGLNS,14st70,70,14,Preprocess_3_20_Nodes,5,316,118,2.6779661016949152,True,,7.4891040325164795,0,"[10, 47, 38, 60, 42, 43, 7, 25, 18, 58, 68, 22, 15, 63]",False
+ClassicalGLNS,16pr76,76,16,Preprocess_3_20_Nodes,5,64925,29522,2.199207370774338,True,,9.459603071212769,0,"[7, 74, 0, 21, 44, 68, 69, 64, 70, 56, 57, 33, 31, 10, 12, 73]",False
+ClassicalGLNS,20kroA100,100,20,Preprocess_3_20_Nodes,5,9711,4381,2.2166172106824926,True,,13.557479858398438,0,"[83, 23, 17, 65, 74, 91, 7, 66, 68, 72, 43, 81, 95, 77, 47, 28, 82, 76, 97, 46]",False
+ClassicalRandomSearch,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,1,451,187,2.411764705882353,True,,1.5735626220703125e-05,0,"[1, 0]",False
+ClassicalRandomSearch,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,1,18722,9361,2.0,True,,1.1920928955078125e-05,0,"[1, 2]",False
+ClassicalRandomSearch,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,1,440,185,2.3783783783783785,True,,1.0728836059570312e-05,0,"[2, 0]",False
+ClassicalRandomSearch,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,1,150,69,2.1739130434782608,True,,1.0728836059570312e-05,0,"[3, 2]",False
+ClassicalRandomSearch,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,1,3682,1504,2.4481382978723403,True,,1.0251998901367188e-05,0,"[2, 1]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,1,4056,2242,1.8090990187332738,True,,1.2636184692382812e-05,0,"[2, 3, 0]",False
+ClassicalRandomSearch,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,1,376,191,1.968586387434555,True,,1.1444091796875e-05,0,"[3, 1, 0]",False
+ClassicalRandomSearch,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,1,21312,12788,1.6665624022521113,True,,1.4781951904296875e-05,0,"[3, 2, 0, 4]",False
+ClassicalRandomSearch,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,1,153,43,3.558139534883721,True,,9.5367431640625e-06,0,"[1, 3]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_5_Nodes,1,5536,412,13.436893203883495,True,,1.239776611328125e-05,0,"[2, 0, 4]",False
+ClassicalRandomSearch,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,2,431,187,2.304812834224599,True,,1.0728836059570312e-05,0,"[1, 2]",False
+ClassicalRandomSearch,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,2,20936,9361,2.236513193034932,True,,9.298324584960938e-06,0,"[2, 0]",False
+ClassicalRandomSearch,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,2,370,185,2.0,True,,8.344650268554688e-06,0,"[1, 0]",False
+ClassicalRandomSearch,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,2,150,69,2.1739130434782608,True,,9.059906005859375e-06,0,"[2, 3]",False
+ClassicalRandomSearch,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,2,3682,1504,2.4481382978723403,True,,9.059906005859375e-06,0,"[2, 1]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,2,3749,2242,1.6721677074041035,True,,1.2159347534179688e-05,0,"[3, 0, 1]",False
+ClassicalRandomSearch,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,2,376,191,1.968586387434555,True,,1.0967254638671875e-05,0,"[1, 0, 3]",False
+ClassicalRandomSearch,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,2,20847,12788,1.6302001876759462,True,,1.4066696166992188e-05,0,"[1, 2, 3, 4]",False
+ClassicalRandomSearch,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,2,153,43,3.558139534883721,True,,9.059906005859375e-06,0,"[3, 1]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_5_Nodes,2,5452,412,13.233009708737864,True,,1.1682510375976562e-05,0,"[2, 1, 4]",False
+ClassicalRandomSearch,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,3,451,187,2.411764705882353,True,,1.33514404296875e-05,0,"[1, 0]",False
+ClassicalRandomSearch,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,3,18722,9361,2.0,True,,9.298324584960938e-06,0,"[2, 1]",False
+ClassicalRandomSearch,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,3,440,185,2.3783783783783785,True,,9.059906005859375e-06,0,"[2, 0]",False
+ClassicalRandomSearch,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,3,138,69,2.0,True,,8.821487426757812e-06,0,"[0, 3]",False
+ClassicalRandomSearch,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,3,3578,1504,2.3789893617021276,True,,9.298324584960938e-06,0,"[1, 3]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,3,4056,2242,1.8090990187332738,True,,1.239776611328125e-05,0,"[0, 2, 3]",False
+ClassicalRandomSearch,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,3,440,191,2.303664921465969,True,,1.1444091796875e-05,0,"[0, 2, 3]",False
+ClassicalRandomSearch,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,3,23359,12788,1.8266343446981546,True,,1.4066696166992188e-05,0,"[1, 3, 4, 2]",False
+ClassicalRandomSearch,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,3,161,43,3.744186046511628,True,,9.5367431640625e-06,0,"[4, 0]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_5_Nodes,3,5536,412,13.436893203883495,True,,1.2636184692382812e-05,0,"[0, 3, 2]",False
+ClassicalRandomSearch,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,4,431,187,2.304812834224599,True,,1.049041748046875e-05,0,"[1, 2]",False
+ClassicalRandomSearch,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,4,18722,9361,2.0,True,,9.059906005859375e-06,0,"[2, 1]",False
+ClassicalRandomSearch,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,4,440,185,2.3783783783783785,True,,8.58306884765625e-06,0,"[0, 2]",False
+ClassicalRandomSearch,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,4,150,69,2.1739130434782608,True,,9.5367431640625e-06,0,"[3, 1]",False
+ClassicalRandomSearch,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,4,3682,1504,2.4481382978723403,True,,9.5367431640625e-06,0,"[1, 2]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,4,3749,2242,1.6721677074041035,True,,1.239776611328125e-05,0,"[1, 3, 0]",False
+ClassicalRandomSearch,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,4,440,191,2.303664921465969,True,,1.1205673217773438e-05,0,"[2, 0, 3]",False
+ClassicalRandomSearch,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,4,21312,12788,1.6665624022521113,True,,1.3828277587890625e-05,0,"[2, 0, 4, 3]",False
+ClassicalRandomSearch,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,4,107,43,2.488372093023256,True,,1.0013580322265625e-05,0,"[1, 2]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_5_Nodes,4,5452,412,13.233009708737864,True,,1.2159347534179688e-05,0,"[2, 1, 3]",False
+ClassicalRandomSearch,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,5,431,187,2.304812834224599,True,,1.049041748046875e-05,0,"[2, 1]",False
+ClassicalRandomSearch,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,5,18722,9361,2.0,True,,9.298324584960938e-06,0,"[1, 2]",False
+ClassicalRandomSearch,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,5,440,185,2.3783783783783785,True,,8.821487426757812e-06,0,"[0, 2]",False
+ClassicalRandomSearch,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,5,150,69,2.1739130434782608,True,,8.821487426757812e-06,0,"[1, 3]",False
+ClassicalRandomSearch,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,5,3578,1504,2.3789893617021276,True,,9.059906005859375e-06,0,"[1, 3]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,5,4056,2242,1.8090990187332738,True,,1.1444091796875e-05,0,"[0, 3, 2]",False
+ClassicalRandomSearch,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,5,376,191,1.968586387434555,True,,1.0967254638671875e-05,0,"[1, 3, 0]",False
+ClassicalRandomSearch,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,5,23503,12788,1.8378949014701282,True,,2.1696090698242188e-05,0,"[3, 2, 4, 0]",False
+ClassicalRandomSearch,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,5,110,43,2.558139534883721,True,,9.298324584960938e-06,0,"[0, 3]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_5_Nodes,5,5532,412,13.427184466019417,True,,1.3113021850585938e-05,0,"[2, 4, 0]",False
+ClassicalGurobiSolver,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,1,431,187,2.304812834224599,True,,0.0023941993713378906,0,"[1, 2]",False
+ClassicalGurobiSolver,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,1,18722,9361,2.0,True,,0.001506805419921875,0,"[1, 2]",False
+ClassicalGurobiSolver,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,1,370,185,2.0,True,,0.0014581680297851562,0,"[0, 1]",False
+ClassicalGurobiSolver,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,1,138,69,2.0,True,,0.002033233642578125,0,"[0, 3]",False
+ClassicalGurobiSolver,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,1,3008,1504,2.0,True,,0.0021975040435791016,0,"[0, 1]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,1,3749,2242,1.6721677074041035,True,,0.0018987655639648438,0,"[0, 1, 3]",False
+ClassicalGurobiSolver,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,1,376,191,1.968586387434555,True,,0.00189971923828125,0,"[0, 3, 1]",False
+ClassicalGurobiSolver,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,1,20847,12788,1.6302001876759462,True,,0.0030717849731445312,0,"[1, 4, 3, 2]",False
+ClassicalGurobiSolver,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,1,107,43,2.488372093023256,True,,0.005720853805541992,0,"[1, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_5_Nodes,1,5536,412,13.436893203883495,True,,0.0025866031646728516,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,2,431,187,2.304812834224599,True,,0.001985311508178711,0,"[1, 2]",False
+ClassicalGurobiSolver,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,2,18722,9361,2.0,True,,0.0017490386962890625,0,"[1, 2]",False
+ClassicalGurobiSolver,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,2,370,185,2.0,True,,0.0016760826110839844,0,"[0, 1]",False
+ClassicalGurobiSolver,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,2,138,69,2.0,True,,0.002398967742919922,0,"[0, 3]",False
+ClassicalGurobiSolver,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,2,3008,1504,2.0,True,,0.0024111270904541016,0,"[0, 1]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,2,3749,2242,1.6721677074041035,True,,0.0022525787353515625,0,"[0, 1, 3]",False
+ClassicalGurobiSolver,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,2,376,191,1.968586387434555,True,,0.002171039581298828,0,"[0, 3, 1]",False
+ClassicalGurobiSolver,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,2,20847,12788,1.6302001876759462,True,,0.0033273696899414062,0,"[1, 4, 3, 2]",False
+ClassicalGurobiSolver,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,2,107,43,2.488372093023256,True,,0.0023720264434814453,0,"[1, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_5_Nodes,2,5536,412,13.436893203883495,True,,0.0024156570434570312,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,3,431,187,2.304812834224599,True,,0.0018475055694580078,0,"[1, 2]",False
+ClassicalGurobiSolver,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,3,18722,9361,2.0,True,,0.0016255378723144531,0,"[1, 2]",False
+ClassicalGurobiSolver,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,3,370,185,2.0,True,,0.001560211181640625,0,"[0, 1]",False
+ClassicalGurobiSolver,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,3,138,69,2.0,True,,0.0023941993713378906,0,"[0, 3]",False
+ClassicalGurobiSolver,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,3,3008,1504,2.0,True,,0.0023775100708007812,0,"[0, 1]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,3,3749,2242,1.6721677074041035,True,,0.002106189727783203,0,"[0, 1, 3]",False
+ClassicalGurobiSolver,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,3,376,191,1.968586387434555,True,,0.0021436214447021484,0,"[0, 3, 1]",False
+ClassicalGurobiSolver,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,3,20847,12788,1.6302001876759462,True,,0.0031256675720214844,0,"[1, 4, 3, 2]",False
+ClassicalGurobiSolver,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,3,107,43,2.488372093023256,True,,0.0023109912872314453,0,"[1, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_5_Nodes,3,5536,412,13.436893203883495,True,,0.002519845962524414,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,4,431,187,2.304812834224599,True,,0.001992940902709961,0,"[1, 2]",False
+ClassicalGurobiSolver,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,4,18722,9361,2.0,True,,0.0017094612121582031,0,"[1, 2]",False
+ClassicalGurobiSolver,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,4,370,185,2.0,True,,0.0016224384307861328,0,"[0, 1]",False
+ClassicalGurobiSolver,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,4,138,69,2.0,True,,0.0023622512817382812,0,"[0, 3]",False
+ClassicalGurobiSolver,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,4,3008,1504,2.0,True,,0.002378225326538086,0,"[0, 1]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,4,3749,2242,1.6721677074041035,True,,0.002241373062133789,0,"[0, 1, 3]",False
+ClassicalGurobiSolver,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,4,376,191,1.968586387434555,True,,0.0022475719451904297,0,"[0, 3, 1]",False
+ClassicalGurobiSolver,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,4,20847,12788,1.6302001876759462,True,,0.0029261112213134766,0,"[1, 4, 3, 2]",False
+ClassicalGurobiSolver,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,4,107,43,2.488372093023256,True,,0.0022859573364257812,0,"[1, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_5_Nodes,4,5536,412,13.436893203883495,True,,0.0023834705352783203,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,5,431,187,2.304812834224599,True,,0.001581430435180664,0,"[1, 2]",False
+ClassicalGurobiSolver,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,5,18722,9361,2.0,True,,0.0015265941619873047,0,"[1, 2]",False
+ClassicalGurobiSolver,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,5,370,185,2.0,True,,0.0014717578887939453,0,"[0, 1]",False
+ClassicalGurobiSolver,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,5,138,69,2.0,True,,0.0022258758544921875,0,"[0, 3]",False
+ClassicalGurobiSolver,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,5,3008,1504,2.0,True,,0.001967191696166992,0,"[0, 1]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,5,3749,2242,1.6721677074041035,True,,0.0019469261169433594,0,"[0, 1, 3]",False
+ClassicalGurobiSolver,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,5,376,191,1.968586387434555,True,,0.0019817352294921875,0,"[0, 3, 1]",False
+ClassicalGurobiSolver,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,5,20847,12788,1.6302001876759462,True,,0.002996683120727539,0,"[1, 4, 3, 2]",False
+ClassicalGurobiSolver,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,5,107,43,2.488372093023256,True,,0.002695798873901367,0,"[1, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_5_Nodes,5,5536,412,13.436893203883495,True,,0.002684354782104492,0,"[0, 4, 2]",False
+ClassicalGLNS,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,1,431,187,2.304812834224599,True,,0.5559749603271484,0,"[2, 1]",False
+ClassicalGLNS,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,1,18722,9361,2.0,True,,0.517127513885498,0,"[2, 1]",False
+ClassicalGLNS,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,1,370,185,2.0,True,,0.5171477794647217,0,"[1, 0]",False
+ClassicalGLNS,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,1,138,69,2.0,True,,0.5487923622131348,0,"[0, 3]",False
+ClassicalGLNS,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,1,3008,1504,2.0,True,,0.5441803932189941,0,"[0, 1]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,1,3749,2242,1.6721677074041035,True,,0.7762606143951416,0,"[1, 3, 0]",False
+ClassicalGLNS,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,1,376,191,1.968586387434555,True,,0.762235164642334,0,"[1, 3, 0]",False
+ClassicalGLNS,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,1,20847,12788,1.6302001876759462,True,,1.0498499870300293,0,"[4, 3, 2, 1]",False
+ClassicalGLNS,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,1,107,43,2.488372093023256,True,,0.5713303089141846,0,"[2, 1]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_5_Nodes,1,5452,412,13.233009708737864,True,,0.776160478591919,0,"[4, 1, 2]",False
+ClassicalGLNS,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,2,431,187,2.304812834224599,True,,0.5331697463989258,0,"[1, 2]",False
+ClassicalGLNS,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,2,18722,9361,2.0,True,,0.5151352882385254,0,"[1, 2]",False
+ClassicalGLNS,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,2,370,185,2.0,True,,0.5142486095428467,0,"[1, 0]",False
+ClassicalGLNS,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,2,138,69,2.0,True,,0.5436840057373047,0,"[0, 3]",False
+ClassicalGLNS,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,2,3008,1504,2.0,True,,0.5423929691314697,0,"[0, 1]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,2,3749,2242,1.6721677074041035,True,,0.7754535675048828,0,"[0, 3, 1]",False
+ClassicalGLNS,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,2,376,191,1.968586387434555,True,,0.7515783309936523,0,"[1, 0, 3]",False
+ClassicalGLNS,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,2,20847,12788,1.6302001876759462,True,,1.0639879703521729,0,"[1, 4, 3, 2]",False
+ClassicalGLNS,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,2,107,43,2.488372093023256,True,,0.5723011493682861,0,"[2, 1]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_5_Nodes,2,5452,412,13.233009708737864,True,,0.7754147052764893,0,"[1, 2, 3]",False
+ClassicalGLNS,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,3,431,187,2.304812834224599,True,,0.52203369140625,0,"[1, 2]",False
+ClassicalGLNS,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,3,18722,9361,2.0,True,,0.5448715686798096,0,"[1, 2]",False
+ClassicalGLNS,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,3,370,185,2.0,True,,0.5144810676574707,0,"[1, 0]",False
+ClassicalGLNS,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,3,138,69,2.0,True,,0.5440552234649658,0,"[0, 3]",False
+ClassicalGLNS,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,3,3008,1504,2.0,True,,0.5538556575775146,0,"[0, 1]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,3,3749,2242,1.6721677074041035,True,,0.7626056671142578,0,"[1, 0, 3]",False
+ClassicalGLNS,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,3,376,191,1.968586387434555,True,,0.777369499206543,0,"[3, 1, 0]",False
+ClassicalGLNS,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,3,20847,12788,1.6302001876759462,True,,1.0724523067474365,0,"[1, 2, 3, 4]",False
+ClassicalGLNS,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,3,107,43,2.488372093023256,True,,0.5794222354888916,0,"[2, 1]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_5_Nodes,3,5452,412,13.233009708737864,True,,0.7501215934753418,0,"[4, 2, 1]",False
+ClassicalGLNS,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,4,431,187,2.304812834224599,True,,0.5192694664001465,0,"[2, 1]",False
+ClassicalGLNS,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,4,18722,9361,2.0,True,,0.5182814598083496,0,"[2, 1]",False
+ClassicalGLNS,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,4,370,185,2.0,True,,0.5124340057373047,0,"[1, 0]",False
+ClassicalGLNS,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,4,138,69,2.0,True,,0.5415499210357666,0,"[0, 3]",False
+ClassicalGLNS,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,4,3008,1504,2.0,True,,0.54718017578125,0,"[0, 1]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,4,3749,2242,1.6721677074041035,True,,0.7756197452545166,0,"[1, 3, 0]",False
+ClassicalGLNS,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,4,376,191,1.968586387434555,True,,0.7701561450958252,0,"[1, 3, 0]",False
+ClassicalGLNS,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,4,20847,12788,1.6302001876759462,True,,1.0694148540496826,0,"[4, 1, 2, 3]",False
+ClassicalGLNS,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,4,107,43,2.488372093023256,True,,0.5591120719909668,0,"[2, 1]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_5_Nodes,4,5452,412,13.233009708737864,True,,0.7629494667053223,0,"[1, 4, 2]",False
+ClassicalGLNS,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,5,431,187,2.304812834224599,True,,0.5078423023223877,0,"[2, 1]",False
+ClassicalGLNS,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,5,18722,9361,2.0,True,,0.5228228569030762,0,"[2, 1]",False
+ClassicalGLNS,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,5,370,185,2.0,True,,0.5359563827514648,0,"[1, 0]",False
+ClassicalGLNS,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,5,138,69,2.0,True,,0.5377562046051025,0,"[0, 3]",False
+ClassicalGLNS,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,5,3008,1504,2.0,True,,0.544640302658081,0,"[0, 1]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,5,3749,2242,1.6721677074041035,True,,0.7555201053619385,0,"[0, 3, 1]",False
+ClassicalGLNS,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,5,376,191,1.968586387434555,True,,0.7579450607299805,0,"[0, 1, 3]",False
+ClassicalGLNS,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,5,20847,12788,1.6302001876759462,True,,1.067366123199463,0,"[2, 3, 4, 1]",False
+ClassicalGLNS,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,5,107,43,2.488372093023256,True,,0.5613095760345459,0,"[2, 1]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_5_Nodes,5,5452,412,13.233009708737864,True,,0.7873623371124268,0,"[2, 1, 3]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,1,1716,855,2.007017543859649,True,,1.5020370483398438e-05,0,"[1, 0]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_20_Nodes,1,5532,412,13.427184466019417,True,,1.1920928955078125e-05,0,"[4, 0, 2]",False
+ClassicalRandomSearch,10att48_nodes_7,7,3,Subsample_3_20_Nodes,1,3526,1680,2.098809523809524,True,,1.3113021850585938e-05,0,"[4, 2, 5]",False
+ClassicalRandomSearch,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,1,2912,891,3.2682379349046013,True,,1.8596649169921875e-05,0,"[4, 6, 3]",False
+ClassicalRandomSearch,14st70_nodes_11,11,2,Subsample_3_20_Nodes,1,82,6,13.666666666666666,True,,1.1444091796875e-05,0,"[3, 2]",False
+ClassicalRandomSearch,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,1,1300,328,3.9634146341463414,True,,1.9550323486328125e-05,0,"[6, 2, 8, 5]",False
+ClassicalRandomSearch,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,1,6479,3105,2.0866344605475042,True,,2.0742416381835938e-05,0,"[3, 1, 13, 11]",False
+ClassicalRandomSearch,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,1,38943,13021,2.99078411796329,True,,3.24249267578125e-05,0,"[14, 9, 12, 4, 10, 1, 13]",False
+ClassicalRandomSearch,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,1,19458,7645,2.545192936559843,True,,3.1948089599609375e-05,0,"[14, 4, 8, 1, 10, 3]",False
+ClassicalRandomSearch,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,1,2911,1275,2.283137254901961,True,,3.981590270996094e-05,0,"[15, 5, 0, 17, 8, 14, 10]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,2,1716,855,2.007017543859649,True,,1.0967254638671875e-05,0,"[1, 0]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_20_Nodes,2,5536,412,13.436893203883495,True,,1.2636184692382812e-05,0,"[3, 2, 0]",False
+ClassicalRandomSearch,10att48_nodes_7,7,3,Subsample_3_20_Nodes,2,4428,1680,2.6357142857142857,True,,1.52587890625e-05,0,"[0, 6, 1]",False
+ClassicalRandomSearch,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,2,2995,891,3.361391694725028,True,,1.4066696166992188e-05,0,"[7, 1, 6]",False
+ClassicalRandomSearch,14st70_nodes_11,11,2,Subsample_3_20_Nodes,2,38,6,6.333333333333333,True,,1.0967254638671875e-05,0,"[9, 10]",False
+ClassicalRandomSearch,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,2,926,328,2.823170731707317,True,,1.9311904907226562e-05,0,"[8, 0, 3, 2]",False
+ClassicalRandomSearch,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,2,8659,3105,2.788727858293076,True,,2.0503997802734375e-05,0,"[5, 11, 1, 2]",False
+ClassicalRandomSearch,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,2,38311,13021,2.942247139236618,True,,3.409385681152344e-05,0,"[14, 10, 11, 6, 1, 13, 9]",False
+ClassicalRandomSearch,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,2,22431,7645,2.93407455853499,True,,3.123283386230469e-05,0,"[7, 2, 15, 3, 10, 6]",False
+ClassicalRandomSearch,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,2,3190,1275,2.5019607843137255,True,,3.8623809814453125e-05,0,"[15, 2, 16, 1, 10, 13, 19]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,3,1716,855,2.007017543859649,True,,1.049041748046875e-05,0,"[1, 0]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_20_Nodes,3,5536,412,13.436893203883495,True,,1.1920928955078125e-05,0,"[0, 4, 2]",False
+ClassicalRandomSearch,10att48_nodes_7,7,3,Subsample_3_20_Nodes,3,4141,1680,2.4648809523809523,True,,1.2159347534179688e-05,0,"[4, 2, 1]",False
+ClassicalRandomSearch,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,3,2815,891,3.159371492704826,True,,1.3828277587890625e-05,0,"[7, 3, 6]",False
+ClassicalRandomSearch,14st70_nodes_11,11,2,Subsample_3_20_Nodes,3,24,6,4.0,True,,1.1920928955078125e-05,0,"[7, 6]",False
+ClassicalRandomSearch,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,3,1269,328,3.8689024390243905,True,,2.8371810913085938e-05,0,"[3, 0, 2, 9]",False
+ClassicalRandomSearch,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,3,6949,3105,2.2380032206119163,True,,2.002716064453125e-05,0,"[10, 9, 2, 3]",False
+ClassicalRandomSearch,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,3,42354,13021,3.25274556485677,True,,3.314018249511719e-05,0,"[10, 14, 2, 9, 11, 5, 13]",False
+ClassicalRandomSearch,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,3,20823,7645,2.7237410071942447,True,,2.9325485229492188e-05,0,"[4, 14, 8, 17, 7, 10]",False
+ClassicalRandomSearch,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,3,3467,1275,2.71921568627451,True,,4.458427429199219e-05,0,"[1, 10, 16, 7, 14, 9, 0]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,4,1710,855,2.0,True,,2.0265579223632812e-05,0,"[2, 0]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_20_Nodes,4,5452,412,13.233009708737864,True,,1.33514404296875e-05,0,"[4, 2, 1]",False
+ClassicalRandomSearch,10att48_nodes_7,7,3,Subsample_3_20_Nodes,4,4241,1680,2.524404761904762,True,,1.2636184692382812e-05,0,"[1, 0, 4]",False
+ClassicalRandomSearch,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,4,2187,891,2.4545454545454546,True,,1.3828277587890625e-05,0,"[5, 6, 4]",False
+ClassicalRandomSearch,14st70_nodes_11,11,2,Subsample_3_20_Nodes,4,20,6,3.3333333333333335,True,,1.0251998901367188e-05,0,"[10, 8]",False
+ClassicalRandomSearch,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,4,1311,328,3.9969512195121952,True,,1.9788742065429688e-05,0,"[3, 10, 7, 4]",False
+ClassicalRandomSearch,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,4,7261,3105,2.338486312399356,True,,2.0265579223632812e-05,0,"[4, 0, 14, 9]",False
+ClassicalRandomSearch,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,4,33810,13021,2.596574763843023,True,,3.218650817871094e-05,0,"[14, 2, 9, 10, 12, 13, 5]",False
+ClassicalRandomSearch,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,4,22542,7645,2.9485938521909745,True,,3.0279159545898438e-05,0,"[1, 12, 17, 14, 9, 6]",False
+ClassicalRandomSearch,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,4,4078,1275,3.1984313725490194,True,,3.4332275390625e-05,0,"[8, 13, 6, 4, 18, 1, 19]",False
+ClassicalRandomSearch,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,5,1710,855,2.0,True,,1.0728836059570312e-05,0,"[0, 2]",False
+ClassicalRandomSearch,9p43_nodes_5,5,3,Subsample_3_20_Nodes,5,5452,412,13.233009708737864,True,,1.1444091796875e-05,0,"[3, 1, 2]",False
+ClassicalRandomSearch,10att48_nodes_7,7,3,Subsample_3_20_Nodes,5,3724,1680,2.216666666666667,True,,1.1444091796875e-05,0,"[2, 5, 6]",False
+ClassicalRandomSearch,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,5,2537,891,2.8473625140291805,True,,1.2874603271484375e-05,0,"[0, 7, 6]",False
+ClassicalRandomSearch,14st70_nodes_11,11,2,Subsample_3_20_Nodes,5,18,6,3.0,True,,9.775161743164062e-06,0,"[10, 6]",False
+ClassicalRandomSearch,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,5,1656,328,5.048780487804878,True,,1.8358230590820312e-05,0,"[2, 3, 8, 10]",False
+ClassicalRandomSearch,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,5,6131,3105,1.9745571658615138,True,,2.7894973754882812e-05,0,"[7, 2, 12, 9]",False
+ClassicalRandomSearch,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,5,36444,13021,2.7988633745488056,True,,2.9802322387695312e-05,0,"[9, 15, 11, 0, 14, 4, 10]",False
+ClassicalRandomSearch,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,5,25066,7645,3.2787442773054285,True,,2.86102294921875e-05,0,"[10, 4, 17, 7, 8, 15]",False
+ClassicalRandomSearch,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,5,3797,1275,2.9780392156862745,True,,3.62396240234375e-05,0,"[16, 18, 13, 19, 2, 3, 17]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,1,1710,855,2.0,True,,0.0016703605651855469,0,"[0, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,1,5536,412,13.436893203883495,True,,0.0021321773529052734,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,10att48_nodes_7,7,3,Subsample_3_20_Nodes,1,3165,1680,1.8839285714285714,True,,0.0032129287719726562,0,"[2, 3, 4]",False
+ClassicalGurobiSolver,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,1,2192,891,2.4601571268237934,True,,0.011117696762084961,0,"[5, 7, 6]",False
+ClassicalGurobiSolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,1,12,6,2.0,True,,0.006566524505615234,0,"[4, 9]",False
+ClassicalGurobiSolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,1,760,328,2.317073170731707,True,,0.010677099227905273,0,"[2, 3, 6, 7]",False
+ClassicalGurobiSolver,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,1,5665,3105,1.8244766505636072,True,,0.018707990646362305,0,"[2, 9, 3, 7]",False
+ClassicalGurobiSolver,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,1,22284,13021,1.7113892942170341,True,,0.11316585540771484,0,"[3, 7, 9, 10, 11, 14, 13]",False
+ClassicalGurobiSolver,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,1,13873,7645,1.8146500981033356,True,,0.06006050109863281,0,"[5, 15, 9, 7, 6, 12]",False
+ClassicalGurobiSolver,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,1,2195,1275,1.7215686274509805,True,,0.06498432159423828,0,"[0, 1, 10, 9, 19, 14, 8]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,2,1710,855,2.0,True,,0.002057313919067383,0,"[0, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,2,5536,412,13.436893203883495,True,,0.003977775573730469,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,10att48_nodes_7,7,3,Subsample_3_20_Nodes,2,3165,1680,1.8839285714285714,True,,0.004395484924316406,0,"[2, 3, 4]",False
+ClassicalGurobiSolver,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,2,2192,891,2.4601571268237934,True,,0.00851583480834961,0,"[5, 7, 6]",False
+ClassicalGurobiSolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,2,12,6,2.0,True,,0.008382081985473633,0,"[4, 9]",False
+ClassicalGurobiSolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,2,760,328,2.317073170731707,True,,0.014796733856201172,0,"[2, 3, 6, 7]",False
+ClassicalGurobiSolver,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,2,5665,3105,1.8244766505636072,True,,0.023946762084960938,0,"[2, 9, 3, 7]",False
+ClassicalGurobiSolver,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,2,22284,13021,1.7113892942170341,True,,0.0992436408996582,0,"[3, 7, 9, 10, 11, 14, 13]",False
+ClassicalGurobiSolver,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,2,13873,7645,1.8146500981033356,True,,0.05590224266052246,0,"[5, 15, 9, 7, 6, 12]",False
+ClassicalGurobiSolver,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,2,2195,1275,1.7215686274509805,True,,0.0644235610961914,0,"[0, 1, 10, 9, 19, 14, 8]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,3,1710,855,2.0,True,,0.001947164535522461,0,"[0, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,3,5536,412,13.436893203883495,True,,0.0027511119842529297,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,10att48_nodes_7,7,3,Subsample_3_20_Nodes,3,3165,1680,1.8839285714285714,True,,0.00357818603515625,0,"[2, 3, 4]",False
+ClassicalGurobiSolver,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,3,2192,891,2.4601571268237934,True,,0.007300853729248047,0,"[5, 7, 6]",False
+ClassicalGurobiSolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,3,12,6,2.0,True,,0.006688833236694336,0,"[4, 9]",False
+ClassicalGurobiSolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,3,760,328,2.317073170731707,True,,0.012644767761230469,0,"[2, 3, 6, 7]",False
+ClassicalGurobiSolver,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,3,5665,3105,1.8244766505636072,True,,0.024271488189697266,0,"[2, 9, 3, 7]",False
+ClassicalGurobiSolver,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,3,22284,13021,1.7113892942170341,True,,0.11635994911193848,0,"[3, 7, 9, 10, 11, 14, 13]",False
+ClassicalGurobiSolver,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,3,13873,7645,1.8146500981033356,True,,0.05092215538024902,0,"[5, 15, 9, 7, 6, 12]",False
+ClassicalGurobiSolver,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,3,2195,1275,1.7215686274509805,True,,0.0599210262298584,0,"[0, 1, 10, 9, 19, 14, 8]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,4,1710,855,2.0,True,,0.0020720958709716797,0,"[0, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,4,5536,412,13.436893203883495,True,,0.0028972625732421875,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,10att48_nodes_7,7,3,Subsample_3_20_Nodes,4,3165,1680,1.8839285714285714,True,,0.0036182403564453125,0,"[2, 3, 4]",False
+ClassicalGurobiSolver,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,4,2192,891,2.4601571268237934,True,,0.008311748504638672,0,"[5, 7, 6]",False
+ClassicalGurobiSolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,4,12,6,2.0,True,,0.007754325866699219,0,"[4, 9]",False
+ClassicalGurobiSolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,4,760,328,2.317073170731707,True,,0.012701749801635742,0,"[2, 3, 6, 7]",False
+ClassicalGurobiSolver,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,4,5665,3105,1.8244766505636072,True,,0.021066904067993164,0,"[2, 9, 3, 7]",False
+ClassicalGurobiSolver,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,4,22284,13021,1.7113892942170341,True,,0.10897541046142578,0,"[3, 7, 9, 10, 11, 14, 13]",False
+ClassicalGurobiSolver,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,4,13873,7645,1.8146500981033356,True,,0.060036659240722656,0,"[5, 15, 9, 7, 6, 12]",False
+ClassicalGurobiSolver,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,4,2195,1275,1.7215686274509805,True,,0.05936861038208008,0,"[0, 1, 10, 9, 19, 14, 8]",False
+ClassicalGurobiSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,5,1710,855,2.0,True,,0.0017840862274169922,0,"[0, 2]",False
+ClassicalGurobiSolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,5,5536,412,13.436893203883495,True,,0.0024645328521728516,0,"[0, 4, 2]",False
+ClassicalGurobiSolver,10att48_nodes_7,7,3,Subsample_3_20_Nodes,5,3165,1680,1.8839285714285714,True,,0.003931283950805664,0,"[2, 3, 4]",False
+ClassicalGurobiSolver,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,5,2192,891,2.4601571268237934,True,,0.007849693298339844,0,"[5, 7, 6]",False
+ClassicalGurobiSolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,5,12,6,2.0,True,,0.007325649261474609,0,"[4, 9]",False
+ClassicalGurobiSolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,5,760,328,2.317073170731707,True,,0.012131690979003906,0,"[2, 3, 6, 7]",False
+ClassicalGurobiSolver,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,5,5665,3105,1.8244766505636072,True,,0.02108144760131836,0,"[2, 9, 3, 7]",False
+ClassicalGurobiSolver,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,5,22284,13021,1.7113892942170341,True,,0.10664486885070801,0,"[3, 7, 9, 10, 11, 14, 13]",False
+ClassicalGurobiSolver,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,5,13873,7645,1.8146500981033356,True,,0.05356454849243164,0,"[5, 15, 9, 7, 6, 12]",False
+ClassicalGurobiSolver,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,5,2195,1275,1.7215686274509805,True,,0.06389451026916504,0,"[0, 1, 10, 9, 19, 14, 8]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,1,1710,855,2.0,True,,0.5443227291107178,0,"[0, 2]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_20_Nodes,1,5452,412,13.233009708737864,True,,0.7667675018310547,0,"[4, 1, 2]",False
+ClassicalGLNS,10att48_nodes_7,7,3,Subsample_3_20_Nodes,1,3165,1680,1.8839285714285714,True,,0.901322603225708,0,"[3, 2, 4]",False
+ClassicalGLNS,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,1,2187,891,2.4545454545454546,True,,0.9262533187866211,0,"[6, 5, 4]",False
+ClassicalGLNS,14st70_nodes_11,11,2,Subsample_3_20_Nodes,1,12,6,2.0,True,,0.6361477375030518,0,"[4, 9]",False
+ClassicalGLNS,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,1,732,328,2.231707317073171,True,,1.2252206802368164,0,"[12, 0, 3, 2]",False
+ClassicalGLNS,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,1,5665,3105,1.8244766505636072,True,,1.2071635723114014,0,"[3, 7, 2, 9]",False
+ClassicalGLNS,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,1,22284,13021,1.7113892942170341,True,,2.2927114963531494,0,"[13, 3, 7, 9, 10, 11, 14]",False
+ClassicalGLNS,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,1,13873,7645,1.8146500981033356,True,,1.9650914669036865,0,"[6, 12, 5, 15, 9, 7]",False
+ClassicalGLNS,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,1,2195,1275,1.7215686274509805,True,,2.4243202209472656,0,"[0, 8, 14, 19, 9, 10, 1]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,2,1710,855,2.0,True,,0.5229215621948242,0,"[2, 0]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_20_Nodes,2,5452,412,13.233009708737864,True,,0.7720482349395752,0,"[1, 2, 3]",False
+ClassicalGLNS,10att48_nodes_7,7,3,Subsample_3_20_Nodes,2,3165,1680,1.8839285714285714,True,,0.8629686832427979,0,"[3, 2, 4]",False
+ClassicalGLNS,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,2,2187,891,2.4545454545454546,True,,0.9031085968017578,0,"[5, 6, 4]",False
+ClassicalGLNS,14st70_nodes_11,11,2,Subsample_3_20_Nodes,2,12,6,2.0,True,,0.6228318214416504,0,"[4, 9]",False
+ClassicalGLNS,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,2,732,328,2.231707317073171,True,,1.2476778030395508,0,"[12, 0, 3, 2]",False
+ClassicalGLNS,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,2,5665,3105,1.8244766505636072,True,,1.2524244785308838,0,"[2, 7, 3, 9]",False
+ClassicalGLNS,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,2,22284,13021,1.7113892942170341,True,,2.6348140239715576,0,"[9, 10, 11, 14, 13, 3, 7]",False
+ClassicalGLNS,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,2,13873,7645,1.8146500981033356,True,,2.9795494079589844,0,"[6, 12, 5, 15, 9, 7]",False
+ClassicalGLNS,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,2,2195,1275,1.7215686274509805,True,,2.4112889766693115,0,"[10, 9, 19, 14, 8, 0, 1]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,3,1710,855,2.0,True,,0.5335953235626221,0,"[2, 0]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_20_Nodes,3,5452,412,13.233009708737864,True,,0.7659015655517578,0,"[4, 2, 1]",False
+ClassicalGLNS,10att48_nodes_7,7,3,Subsample_3_20_Nodes,3,3165,1680,1.8839285714285714,True,,0.8573966026306152,0,"[3, 2, 4]",False
+ClassicalGLNS,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,3,2187,891,2.4545454545454546,True,,0.926250696182251,0,"[5, 6, 4]",False
+ClassicalGLNS,14st70_nodes_11,11,2,Subsample_3_20_Nodes,3,12,6,2.0,True,,0.606306791305542,0,"[4, 9]",False
+ClassicalGLNS,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,3,732,328,2.231707317073171,True,,1.2368848323822021,0,"[12, 0, 3, 2]",False
+ClassicalGLNS,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,3,5665,3105,1.8244766505636072,True,,1.2292585372924805,0,"[2, 7, 3, 9]",False
+ClassicalGLNS,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,3,22284,13021,1.7113892942170341,True,,2.3770225048065186,0,"[11, 10, 9, 7, 3, 13, 14]",False
+ClassicalGLNS,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,3,13873,7645,1.8146500981033356,True,,2.118297815322876,0,"[6, 12, 5, 15, 9, 7]",False
+ClassicalGLNS,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,3,2195,1275,1.7215686274509805,True,,2.4748072624206543,0,"[8, 14, 19, 9, 10, 1, 0]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,4,1710,855,2.0,True,,0.5320034027099609,0,"[0, 2]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_20_Nodes,4,5452,412,13.233009708737864,True,,0.7700991630554199,0,"[1, 4, 2]",False
+ClassicalGLNS,10att48_nodes_7,7,3,Subsample_3_20_Nodes,4,3165,1680,1.8839285714285714,True,,0.8510255813598633,0,"[2, 3, 4]",False
+ClassicalGLNS,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,4,2187,891,2.4545454545454546,True,,0.9058642387390137,0,"[5, 6, 4]",False
+ClassicalGLNS,14st70_nodes_11,11,2,Subsample_3_20_Nodes,4,12,6,2.0,True,,0.6145565509796143,0,"[4, 9]",False
+ClassicalGLNS,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,4,732,328,2.231707317073171,True,,1.2007365226745605,0,"[12, 0, 3, 2]",False
+ClassicalGLNS,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,4,5665,3105,1.8244766505636072,True,,1.3184683322906494,0,"[2, 7, 3, 9]",False
+ClassicalGLNS,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,4,22284,13021,1.7113892942170341,True,,2.3886771202087402,0,"[11, 10, 9, 7, 3, 13, 14]",False
+ClassicalGLNS,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,4,13873,7645,1.8146500981033356,True,,2.0994760990142822,0,"[9, 15, 5, 12, 6, 7]",False
+ClassicalGLNS,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,4,2195,1275,1.7215686274509805,True,,2.4073245525360107,0,"[10, 9, 19, 14, 8, 0, 1]",False
+ClassicalGLNS,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,5,1710,855,2.0,True,,0.5281879901885986,0,"[0, 2]",False
+ClassicalGLNS,9p43_nodes_5,5,3,Subsample_3_20_Nodes,5,5452,412,13.233009708737864,True,,0.7655725479125977,0,"[2, 1, 3]",False
+ClassicalGLNS,10att48_nodes_7,7,3,Subsample_3_20_Nodes,5,3165,1680,1.8839285714285714,True,,0.8609797954559326,0,"[3, 2, 4]",False
+ClassicalGLNS,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,5,2187,891,2.4545454545454546,True,,0.9104037284851074,0,"[5, 6, 4]",False
+ClassicalGLNS,14st70_nodes_11,11,2,Subsample_3_20_Nodes,5,12,6,2.0,True,,0.624880313873291,0,"[4, 9]",False
+ClassicalGLNS,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,5,732,328,2.231707317073171,True,,1.3697772026062012,0,"[12, 0, 3, 2]",False
+ClassicalGLNS,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,5,5665,3105,1.8244766505636072,True,,1.2697367668151855,0,"[3, 7, 2, 9]",False
+ClassicalGLNS,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,5,22284,13021,1.7113892942170341,True,,2.310520887374878,0,"[10, 11, 14, 13, 3, 7, 9]",False
+ClassicalGLNS,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,5,13873,7645,1.8146500981033356,True,,2.2032623291015625,0,"[9, 15, 5, 12, 6, 7]",False
+ClassicalGLNS,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,5,2195,1275,1.7215686274509805,True,,2.547189712524414,0,"[10, 9, 19, 14, 8, 0, 1]",False
+DirectGTSPQAOASolver,4br17,17,4,Preprocess_3_5_Nodes,1,67.0,19,3.526315789473684,True,,0.0,4.0,"[1, 0, 3, 2]",True
+DirectGTSPQAOASolver,5gr24,24,5,Preprocess_3_5_Nodes,1,459.0,173,2.653179190751445,True,,0.0,4.0,"[3, 4, 2, 0, 1]",True
+DirectGTSPQAOASolver,4gr17,17,4,Preprocess_3_5_Nodes,1,1323.0,512,2.583984375,True,,0.0,4.0,"[0, 3, 1, 2]",True
+DirectGTSPQAOASolver,3burma14,14,3,Preprocess_3_5_Nodes,1,1805.0,553,3.264014466546112,True,,0.0,4.0,"[0, 2, 1]",True
+DirectGTSPQAOASolver,5gr21,21,5,Preprocess_3_5_Nodes,1,2045.0,690,2.963768115942029,True,,0.0,4.0,"[2, 3, 1, 0, 4]",True
+DirectGTSPQAOASolver,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,1,4617.0,1845,2.502439024390244,True,,0.0,4.0,"[0, 3, 2, 1]",True
+DirectGTSPQAOASolver,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,1,6506.0,2078,3.130895091434071,True,,0.0,4.0,"[3, 4, 0, 2, 1]",True
+DirectGTSPQuboSolver,4br17,17,4,Preprocess_3_5_Nodes,1,31.0,19,1.631578947368421,True,,0.0017399787902832,0.16186285,"[3, 0, 2, 1]",True
+DirectGTSPQuboSolver,5gr24,24,5,Preprocess_3_5_Nodes,1,334.0,173,1.930635838150289,True,,0.0058245658874511,0.58697629,"[2, 1, 4, 0, 3]",True
+DirectGTSPQuboSolver,4gr17,17,4,Preprocess_3_5_Nodes,1,1323.0,512,2.583984375,True,,0.0020308494567871,0.170105696,"[1, 2, 0, 3]",True
+DirectGTSPQuboSolver,3burma14,14,3,Preprocess_3_5_Nodes,1,1805.0,553,3.264014466546112,True,,0.0003416538238525,0.056370735,"[0, 1, 2]",True
+DirectGTSPQuboSolver,5gr21,21,5,Preprocess_3_5_Nodes,1,1750.0,690,2.536231884057971,True,,0.0056517124176025,0.725485563,"[1, 4, 2, 0, 3]",True
+DirectGTSPQuboSolver,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,1,4547.0,1845,2.46449864498645,True,,0.0018653869628906,0.287015915,"[0, 2, 1, 3]",True
+DirectGTSPQuboSolver,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,1,5533.0,2078,2.6626564003849857,True,,0.0061583518981933,1.068085432,"[4, 2, 3, 0, 1]",True
+QAOAGTSPSolver,3burma14,14,3,Preprocess_3_5_Nodes,1,1805.0,553,3.264014466546112,True,,0.0018620491027832,2.0675690174102783,"[2, 0, 1]",True
+QAOAGTSPSolver,4br17,17,4,Preprocess_3_5_Nodes,1,31.0,19,1.631578947368421,True,,0.0014941692352294,2.558562755584717,"[1, 2, 0, 3]",True
+QAOAGTSPSolver,4gr17,17,4,Preprocess_3_5_Nodes,1,1323.0,512,2.583984375,True,,0.0019190311431884,2.603768110275269,"[2, 0, 3, 1]",True
+QAOAGTSPSolver,4ulysses16.tsp,16,4,Preprocess_3_5_Nodes,1,4547.0,1845,2.46449864498645,True,,0.002357006072998,2.738178014755249,"[1, 3, 0, 2]",True
+QAOAGTSPSolver,5gr24,24,5,Preprocess_3_5_Nodes,1,338.0,173,1.953757225433526,True,,0.0016188621520996,114.42677903175354,"[1, 3, 2, 4, 0]",True
+QAOAGTSPSolver,5gr21,21,5,Preprocess_3_5_Nodes,1,1865.0,690,2.7028985507246377,True,,0.0023493766784667,125.67303967475893,"[3, 4, 2, 0, 1]",True
+QAOAGTSPSolver,5ulysses22.tsp,22,5,Preprocess_3_5_Nodes,1,5533.0,2078,2.6626564003849857,True,,0.0026919841766357,133.30070805549622,"[1, 0, 3, 2, 4]",True
+DirectGTSPQAOASolver,3burma14,14,3,Preprocess_3_20_Nodes,1,1805.0,553,3.264014466546112,True,,0.0,4.0,"[0, 2, 1]",True
+DirectGTSPQAOASolver,6bayg29,29,6,Preprocess_3_20_Nodes,1,1160.0,231,5.021645021645021,True,,0.0,5.0,"[1, 4, 2, 5, 0, 3]",True
+DirectGTSPQAOASolver,7ftv33,34,7,Preprocess_3_20_Nodes,1,886.0,204,4.3431372549019605,True,,0.0,5.0,"[5, 0, 3, 6, 7, 9, 1]",True
+DirectGTSPQAOASolver,8ftv38,39,8,Preprocess_3_20_Nodes,1,974.0,227,4.290748898678414,True,,0.0,6.0,"[6, 4, 3, 1, 10, 12, 9, 2]",True
+DirectGTSPQAOASolver,9ftv44,45,9,Preprocess_3_20_Nodes,1,929.0,203,4.576354679802956,True,,0.0,6.0,"[7, 6, 4, 1, 12, 13, 10, 3, 0]",True
+DirectGTSPQAOASolver,10ftv47,48,10,Preprocess_3_20_Nodes,1,1332.0,302,4.410596026490066,True,,0.0,6.0,"[8, 14, 2, 1, 3, 10, 7, 11, 0, 4]",True
+DirectGTSPQAOASolver,12ftv55,56,12,Preprocess_3_20_Nodes,1,1456.0,245,5.942857142857143,True,,0.0,8.0,"[3, 17, 0, 15, 7, 19, 4, 2, 6, 10, 11, 1]",True
+DirectGTSPQAOASolver,14st70,70,14,Preprocess_3_20_Nodes,1,814.0,118,6.898305084745763,True,,0.0,5.0,"[6, 13, 10, 5, 8, 2, 1, 12, 9, 3, 4, 7, 0, 11]",True
+DirectGTSPQAOASolver,16pr76,76,16,Preprocess_3_20_Nodes,1,161896.0,29522,5.4839103041799335,True,,0.0,5.0,"[13, 15, 6, 11, 3, 14, 7, 1, 12, 4, 0, 5, 2, 8, 10, 9]",True
+DirectGTSPQAOASolver,20kroA100,100,20,Preprocess_3_20_Nodes,1,33889.0,4381,7.735448527733395,True,,0.0,8.0,"[6, 11, 19, 10, 3, 0, 18, 15, 9, 7, 16, 1, 12, 2, 17, 13, 14, 8, 5, 4]",True
+DirectGTSPQuboSolver,14st70,70,14,Preprocess_3_20_Nodes,1,,118,,False,No valid solution found by quantum solver!,0.0,0.0,[],True
+DirectGTSPQuboSolver,9ftv44,45,9,Preprocess_3_20_Nodes,1,1043.0,203,5.137931034482759,True,,0.022585391998291,177.235658169,"[1, 5, 13, 7, 0, 3, 6, 11, 10]",True
+DirectGTSPQuboSolver,7ftv33,34,7,Preprocess_3_20_Nodes,1,700.0,204,3.431372549019608,True,,0.0147345066070556,65.138586759,"[0, 10, 2, 7, 11, 5, 3]",True
+DirectGTSPQuboSolver,8ftv38,39,8,Preprocess_3_20_Nodes,1,841.0,227,3.7048458149779737,True,,0.0174977779388427,42.774629593,"[2, 3, 1, 6, 0, 8, 10, 9]",True
+DirectGTSPQuboSolver,6bayg29,29,6,Preprocess_3_20_Nodes,1,803.0,231,3.4761904761904763,True,,0.0077197551727294,1.369958877,"[5, 4, 3, 0, 2, 1]",True
+DirectGTSPQuboSolver,12ftv55,56,12,Preprocess_3_20_Nodes,1,,245,,False,no embedding found,0.0,0.0,[],True
+DirectGTSPQuboSolver,10ftv47,48,10,Preprocess_3_20_Nodes,1,,302,,False,No valid solution found by quantum solver!,0.0,0.0,[],True
+DirectGTSPQuboSolver,3burma14,14,3,Preprocess_3_20_Nodes,1,1805.0,553,3.264014466546112,True,,0.000335693359375,0.061044455,"[0, 1, 2]",True
+DirectGTSPQuboSolver,20kroA100,100,20,Preprocess_3_20_Nodes,1,,4381,,False,no embedding found,0.0,0.0,[],True
+DirectGTSPQuboSolver,16pr76,76,16,Preprocess_3_20_Nodes,1,,29522,,False,no embedding found,0.0,0.0,[],True
+QAOAGTSPSolver,14st70,70,14,Preprocess_3_20_Nodes,1,,118,,False,QAOA subprocess failed for instance '14st70' (returncode=1). See logs: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/14st70_20260127_210217/stderr.txt,0.0,0.0,[],True
+QAOAGTSPSolver,7ftv33,34,7,Preprocess_3_20_Nodes,1,,204,,False,QAOA subprocess failed for instance '7ftv33' (returncode=1). See logs: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/7ftv33_20260127_210217/stderr.txt,0.0,0.0,[],True
+QAOAGTSPSolver,8ftv38,39,8,Preprocess_3_20_Nodes,1,,227,,False,QAOA subprocess failed for instance '8ftv38' (returncode=1). See logs: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/8ftv38_20260127_210218/stderr.txt,0.0,0.0,[],True
+QAOAGTSPSolver,9ftv44,45,9,Preprocess_3_20_Nodes,1,,203,,False,QAOA subprocess failed for instance '9ftv44' (returncode=1). See logs: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/9ftv44_20260127_210218/stderr.txt,0.0,0.0,[],True
+QAOAGTSPSolver,10ftv47,48,10,Preprocess_3_20_Nodes,1,,302,,False,QAOA subprocess failed for instance '10ftv47' (returncode=1). See logs: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/10ftv47_20260127_210218/stderr.txt,0.0,0.0,[],True
+QAOAGTSPSolver,12ftv55,56,12,Preprocess_3_20_Nodes,1,,245,,False,QAOA subprocess failed for instance '12ftv55' (returncode=1). See logs: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/12ftv55_20260127_210218/stderr.txt,0.0,0.0,[],True
+QAOAGTSPSolver,6bayg29,29,6,Preprocess_3_20_Nodes,1,918.0,231,3.9740259740259742,True,,0.0021288394927978,9.753298282623293,"[3, 1, 5, 4, 0, 2]",True
+QAOAGTSPSolver,3burma14,14,3,Preprocess_3_20_Nodes,1,1805.0,553,3.264014466546112,True,,0.0016608238220214,6.104878187179565,"[2, 1, 0]",True
+QAOAGTSPSolver,20kroA100,100,20,Preprocess_3_20_Nodes,1,,4381,,False,QAOA subprocess failed for instance '20kroA100' (returncode=1). See logs: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/20kroA100_20260127_210234/stderr.txt,0.0,0.0,[],True
+QAOAGTSPSolver,16pr76,76,16,Preprocess_3_20_Nodes,1,,29522,,False,QAOA subprocess failed for instance '16pr76' (returncode=1). See logs: /Users/tommykiss/Desktop/team-byte-robotics/results/qaoa_pipeline/16pr76_20260127_210235/stderr.txt,0.0,0.0,[],True
+DirectGTSPQAOASolver,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,1,125.0,43,2.9069767441860463,True,,0.0,4.0,"[2, 0]",False
+DirectGTSPQAOASolver,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,1,150.0,69,2.1739130434782608,True,,0.0,4.0,"[3, 1]",False
+DirectGTSPQAOASolver,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,1,370.0,185,2.0,True,,0.0,4.0,"[1, 0]",False
+DirectGTSPQAOASolver,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,1,431.0,187,2.304812834224599,True,,0.0,4.0,"[2, 1]",False
+DirectGTSPQAOASolver,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,1,376.0,191,1.968586387434555,True,,0.0,4.0,"[1, 0, 3]",False
+DirectGTSPQAOASolver,9p43_nodes_5,5,3,Subsample_3_5_Nodes,1,5532.0,412,13.427184466019416,True,,0.0,4.0,"[0, 2, 3]",False
+DirectGTSPQAOASolver,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,1,3682.0,1504,2.4481382978723403,True,,0.0,4.0,"[1, 2]",False
+DirectGTSPQAOASolver,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,1,3749.0,2242,1.6721677074041037,True,,0.0,4.0,"[3, 0, 1]",False
+DirectGTSPQAOASolver,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,1,18722.0,9361,2.0,True,,0.0,4.0,"[2, 1]",False
+DirectGTSPQAOASolver,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,1,21312.0,12788,1.6665624022521113,True,,0.0,5.0,"[4, 3, 2, 0]",False
+DirectGTSPQuboSolver,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,1,370.0,185,2.0,True,,0.0003292560577392,0.033271789,"[0, 1]",False
+DirectGTSPQuboSolver,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,1,18722.0,9361,2.0,True,,0.0003159046173095,0.036436081,"[1, 2]",False
+DirectGTSPQuboSolver,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,1,,187,,False,,0.0,0.0,[],False
+DirectGTSPQuboSolver,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,1,376.0,191,1.968586387434555,True,,0.0012524127960205,0.139333725,"[3, 1, 0]",False
+DirectGTSPQuboSolver,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,1,138.0,69,2.0,True,,0.00050950050354,0.045354128,"[3, 0]",False
+DirectGTSPQuboSolver,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,1,3008.0,1504,2.0,True,,0.0005354881286621,0.045032739,"[0, 1]",False
+DirectGTSPQuboSolver,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,1,3749.0,2242,1.6721677074041037,True,,0.001235008239746,0.098582506,"[3, 1, 0]",False
+DirectGTSPQuboSolver,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,1,107.0,43,2.488372093023256,True,,0.0007979869842529,0.067914009,"[2, 1]",False
+DirectGTSPQuboSolver,9p43_nodes_5,5,3,Subsample_3_5_Nodes,1,5452.0,412,13.233009708737864,True,,0.0025131702423095,0.207676887,"[2, 4, 1]",False
+DirectGTSPQuboSolver,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,1,20847.0,12788,1.6302001876759462,True,,0.0052528381347656,0.375463724,"[4, 1, 2, 3]",False
+QAOAGTSPSolver,9ftv44_nodes_5,5,2,Subsample_3_5_Nodes,1,110.0,43,2.558139534883721,True,,0.0020270347595214,62.248106956481934,"[0, 3]",False
+QAOAGTSPSolver,16eil76_nodes_4,4,2,Subsample_3_5_Nodes,1,138.0,69,2.0,True,,0.0018742084503173,42.63456892967224,"[0, 3]",False
+QAOAGTSPSolver,6fri26_nodes_3,3,2,Subsample_3_5_Nodes,1,370.0,185,2.0,True,,0.0015769004821777,44.01368594169617,"[1, 0]",False
+QAOAGTSPSolver,12ftv55_nodes_3,3,2,Subsample_3_5_Nodes,1,431.0,187,2.304812834224599,True,,0.0017616748809814,68.91870307922363,"[1, 2]",False
+QAOAGTSPSolver,6fri26_nodes_4,4,3,Subsample_3_5_Nodes,1,376.0,191,1.968586387434555,True,,0.0019962787628173,53.33387207984924,"[1, 3, 0]",False
+QAOAGTSPSolver,9p43_nodes_5,5,3,Subsample_3_5_Nodes,1,5536.0,412,13.436893203883496,True,,0.0017390251159667,45.21270084381104,"[4, 2, 0]",False
+QAOAGTSPSolver,4ulysses16.tsp_nodes_4,4,2,Subsample_3_5_Nodes,1,3008.0,1504,2.0,True,,0.0018258094787597,60.32704305648804,"[0, 1]",False
+QAOAGTSPSolver,5ulysses22.tsp_nodes_4,4,3,Subsample_3_5_Nodes,1,3749.0,2242,1.6721677074041037,True,,0.0019562244415283,146.20216608047485,"[3, 1, 0]",False
+QAOAGTSPSolver,16pr76_nodes_3,3,2,Subsample_3_5_Nodes,1,18722.0,9361,2.0,True,,0.0021402835845947,49.786895751953125,"[1, 2]",False
+QAOAGTSPSolver,20gr96_nodes_5,5,4,Subsample_3_5_Nodes,1,,12788,,False,"('Cluster [4] is not represented in the solution [].', '20gr96_nodes_5')",0.0,0.0,[],False
+DirectGTSPQAOASolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,1,1710.0,855,2.0,True,,0.0,4.0,"[0, 2]",False
+DirectGTSPQAOASolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,1,5532.0,412,13.427184466019416,True,,0.0,4.0,"[0, 2, 3]",False
+DirectGTSPQAOASolver,10att48_nodes_7,7,3,Subsample_3_20_Nodes,1,4141.0,1680,2.4648809523809523,True,,0.0,5.0,"[4, 1, 2]",False
+DirectGTSPQAOASolver,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,1,2912.0,891,3.2682379349046013,True,,0.0,5.0,"[4, 3, 6]",False
+DirectGTSPQAOASolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,1,56.0,6,9.333333333333334,True,,0.0,6.0,"[3, 0]",False
+DirectGTSPQAOASolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,1,765.0,328,2.332317073170732,True,,0.0,6.0,"[2, 6, 7, 1]",False
+DirectGTSPQAOASolver,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,1,7024.0,3105,2.262157809983897,True,,0.0,6.0,"[3, 7, 1, 2]",False
+DirectGTSPQAOASolver,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,1,35541.0,13021,2.7295138622225634,True,,0.0,5.0,"[14, 10, 6, 9, 13, 1, 11]",False
+DirectGTSPQAOASolver,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,1,24524.0,7645,3.2078482668410726,True,,0.0,7.0,"[1, 2, 9, 6, 0, 14]",False
+DirectGTSPQAOASolver,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,1,3663.0,1275,2.8729411764705883,True,,0.0,8.0,"[17, 11, 5, 0, 14, 9, 16]",False
+DirectGTSPQuboSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,1,1710.0,855,2.0,True,,0.0001564025878906,0.030229807,"[2, 0]",False
+DirectGTSPQuboSolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,1,5452.0,412,13.233009708737864,True,,0.0023937225341796,0.275223494,"[1, 2, 3]",False
+DirectGTSPQuboSolver,10att48_nodes_7,7,3,Subsample_3_20_Nodes,1,3165.0,1680,1.8839285714285716,True,,0.0044190883636474,0.820165872,"[2, 4, 3]",False
+DirectGTSPQuboSolver,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,1,2187.0,891,2.4545454545454546,True,,0.005397081375122,4.026622772,"[4, 6, 5]",False
+DirectGTSPQuboSolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,1,12.0,6,2.0,True,,0.0041220188140869,0.79547596,"[4, 9]",False
+DirectGTSPQuboSolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,1,732.0,328,2.231707317073171,True,,0.0082893371582031,10.923309326,"[0, 3, 2, 12]",False
+DirectGTSPQuboSolver,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,1,5968.0,3105,1.922061191626409,True,,0.008134126663208,21.109641075,"[6, 1, 3, 7]",False
+DirectGTSPQuboSolver,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,1,34561.0,13021,2.6542508255894326,True,,0.0194673538208007,128.663292885,"[13, 8, 14, 1, 10, 9, 11]",False
+DirectGTSPQuboSolver,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,1,18807.0,7645,2.460039241334205,True,,0.018496036529541,88.755734444,"[2, 15, 6, 7, 9, 17]",False
+DirectGTSPQuboSolver,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,1,2749.0,1275,2.156078431372549,True,,0.0224692821502685,187.741449595,"[2, 16, 1, 4, 15, 7, 13]",False
+DirectGTSPQuboSolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,1,12.0,6,2.0,True,,0.001744270324707,0.628261089,"[4, 9]",False
+DirectGTSPQuboSolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,1,764.0,328,2.3292682926829267,True,,0.0102114677429199,30.290516854,"[2, 6, 7, 3]",False
+DirectGTSPQuboSolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,1,5452.0,412,13.233009708737864,True,,0.0012145042419433,0.192272902,"[1, 4, 2]",False
+DirectGTSPQuboSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,1,1710.0,855,2.0,True,,0.0001211166381835,0.064498901,"[0, 2]",False
+DirectGTSPQuboSolver,10hk48_nodes_10,10,3,Subsample_3_20_Nodes,1,2187.0,891,2.4545454545454546,True,,0.0077214241027832,10.833580494,"[4, 5, 6]",False
+DirectGTSPQuboSolver,20rd100_nodes_20,20,7,Subsample_3_20_Nodes,1,3165.0,1275,2.4823529411764707,True,,0.0227088928222656,253.257161618,"[10, 1, 6, 5, 8, 14, 18]",False
+DirectGTSPQuboSolver,10att48_nodes_7,7,3,Subsample_3_20_Nodes,1,3165.0,1680,1.8839285714285716,True,,0.0033328533172607,0.716138601,"[2, 3, 4]",False
+DirectGTSPQuboSolver,20kroD100_nodes_15,15,4,Subsample_3_20_Nodes,1,5689.0,3105,1.8322061191626409,True,,0.0111100673675537,26.194837331,"[2, 7, 3, 1]",False
+DirectGTSPQuboSolver,12brazil58_nodes_18,18,6,Subsample_3_20_Nodes,1,16996.0,7645,2.2231523871811643,True,,0.0184063911437988,152.432745933,"[4, 9, 7, 3, 14, 2]",False
+DirectGTSPQuboSolver,20gr96_nodes_16,16,7,Subsample_3_20_Nodes,1,37217.0,13021,2.858229014668612,True,,0.0186493396759033,70.470310688,"[9, 1, 12, 14, 10, 4, 13]",False
+QAOAGTSPSolver,14st70_nodes_11,11,2,Subsample_3_20_Nodes,1,38.0,6,6.333333333333333,True,,0.0021629333496093,67.63543701171875,"[9, 0]",False
+QAOAGTSPSolver,11ft53_nodes_13,13,4,Subsample_3_20_Nodes,1,732.0,328,2.231707317073171,True,,0.0035393238067626,18.5736620426178,"[0, 3, 2, 12]",False
+QAOAGTSPSolver,9p43_nodes_5,5,3,Subsample_3_20_Nodes,1,5452.0,412,13.233009708737864,True,,0.0017220973968505,9.971867799758911,"[2, 1, 3]",False
+QAOAGTSPSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,1,1710.0,855,2.0,True,,0.0027768611907958,7.422051906585693,"[0, 2]",False
+QAOAGTSPSolver,5ulysses22.tsp_nodes_3,3,2,Subsample_3_20_Nodes,1,1710.0,855,2.0,True,,0.0027768611907958,7.422051906585693,"[0, 2]",False
