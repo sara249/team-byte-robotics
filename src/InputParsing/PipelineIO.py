@@ -1,3 +1,4 @@
+import fcntl
 import os
 from pathlib import Path
 import pandas as pd
@@ -13,17 +14,15 @@ def saveResults(result_row, location=None, filename="results.csv"):
 
     df = pd.DataFrame([result_row])
 
-    if out_path.exists():
-        # Read existing CSV header
-        existing_cols = pd.read_csv(out_path, nrows=0).columns.tolist()
-
-        # Auto-align to existing structure
-        df = df.reindex(columns=existing_cols)
-
-        df.to_csv(out_path, mode="a", header=False, index=False)
-    else:
-        # First write defines structure
-        df.to_csv(out_path, mode="w", header=True, index=False)
+    lock_path = out_path.with_suffix(".lock")
+    with open(lock_path, "w") as lock_file:
+        fcntl.flock(lock_file, fcntl.LOCK_EX)
+        if out_path.exists():
+            existing_cols = pd.read_csv(out_path, nrows=0).columns.tolist()
+            df = df.reindex(columns=existing_cols)
+            df.to_csv(out_path, mode="a", header=False, index=False)
+        else:
+            df.to_csv(out_path, mode="w", header=True, index=False)
 
 
 
