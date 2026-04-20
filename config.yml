@@ -1,5 +1,5 @@
-runName: sara_test_sample_distribution_strings
-repetitions: 1
+runName: Quantum_Experiments_19_04_26_2252
+repetitions: 5
 
 experiments:
   - group: "Preprocess_3_5_Nodes"
@@ -8,29 +8,29 @@ experiments:
     preprocessing: True
     useRealIBMQ: False
 
- # - group: "Subsample_3_5_Nodes"
- #   dataset_path: "Dataset/Cluster_subsample_Instances/3_5_Nodes"
- #   iteration_limit: 1000
- #   preprocessing: False
- #   useRealIBMQ: False
+  - group: "Subsample_3_5_Nodes"
+    dataset_path: "Dataset/Cluster_subsample_Instances/3_5_Nodes"
+    iteration_limit: 1000
+    preprocessing: False
+    useRealIBMQ: False
     
-  # - group: "Preprocess_3_20_Nodes"
-  #   dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
-  #   iteration_limit: 1000
-  #   preprocessing: True
-  #   useRealIBMQ: False
-    
-  # - group: "Subsample_3_20_Nodes"
-  #   dataset_path: "Dataset/Cluster_subsample_Instances/3_20_Nodes"
-  #   iteration_limit: 1000
-  #   preprocessing: False
-  #   useRealIBMQ: False
+  - group: "Preprocess_3_20_Nodes"
+    dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
+    iteration_limit: 1000
+    preprocessing: True
+    useRealIBMQ: False
+
+  - group: "Subsample_3_20_Nodes"
+    dataset_path: "Dataset/Cluster_subsample_Instances/3_20_Nodes"
+    iteration_limit: 1000
+    preprocessing: False
+    useRealIBMQ: False
 
 
 solvers:
-  #- ClassicalGurobiSolver
-  #- ClassicalGLNS
-  #- ClassicalRandomSearch
+  - ClassicalGurobiSolver
+  - ClassicalGLNS
+  - ClassicalRandomSearch
   - DirectGTSPQuboSolver
   #- CQAOASolver
 

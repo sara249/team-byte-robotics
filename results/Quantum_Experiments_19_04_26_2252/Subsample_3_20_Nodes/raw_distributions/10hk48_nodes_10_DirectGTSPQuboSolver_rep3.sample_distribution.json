@@ -1,0 +1,163 @@
+{
+  "num_reads": 500,
+  "anneal_time_per_read_us": 20.0,
+  "qpu_access_time_ms": 85.37236,
+  "distribution": [
+    {
+      "tour_cost": 2192.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2192.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2430.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2445.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2456.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2456.0,
+      "count": 12
+    },
+    {
+      "tour_cost": 2456.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2456.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2456.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2456.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2493.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 2493.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2493.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2537.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2597.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2597.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2597.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2638.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2638.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2638.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2638.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2639.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 2639.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2639.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2639.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2758.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2811.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2811.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2815.0,
+      "count": 5
+    },
+    {
+      "tour_cost": 2815.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2912.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 2912.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2912.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2961.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2995.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 3049.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 3049.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 3136.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 3255.0,
+      "count": 1
+    }
+  ]
+}

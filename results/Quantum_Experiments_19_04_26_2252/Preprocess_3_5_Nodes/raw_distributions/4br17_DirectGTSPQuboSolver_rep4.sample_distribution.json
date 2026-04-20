@@ -1,0 +1,103 @@
+{
+  "num_reads": 500,
+  "anneal_time_per_read_us": 20.0,
+  "qpu_access_time_ms": 90.14756,
+  "distribution": [
+    {
+      "tour_cost": 31.0,
+      "count": 98
+    },
+    {
+      "tour_cost": 31.0,
+      "count": 13
+    },
+    {
+      "tour_cost": 31.0,
+      "count": 5
+    },
+    {
+      "tour_cost": 31.0,
+      "count": 42
+    },
+    {
+      "tour_cost": 31.0,
+      "count": 45
+    },
+    {
+      "tour_cost": 31.0,
+      "count": 98
+    },
+    {
+      "tour_cost": 31.0,
+      "count": 22
+    },
+    {
+      "tour_cost": 31.0,
+      "count": 22
+    },
+    {
+      "tour_cost": 67.0,
+      "count": 8
+    },
+    {
+      "tour_cost": 67.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 67.0,
+      "count": 7
+    },
+    {
+      "tour_cost": 67.0,
+      "count": 11
+    },
+    {
+      "tour_cost": 67.0,
+      "count": 11
+    },
+    {
+      "tour_cost": 67.0,
+      "count": 6
+    },
+    {
+      "tour_cost": 67.0,
+      "count": 32
+    },
+    {
+      "tour_cost": 67.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 76.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 76.0,
+      "count": 5
+    },
+    {
+      "tour_cost": 76.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 76.0,
+      "count": 5
+    },
+    {
+      "tour_cost": 76.0,
+      "count": 4
+    },
+    {
+      "tour_cost": 76.0,
+      "count": 8
+    },
+    {
+      "tour_cost": 76.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 76.0,
+      "count": 11
+    }
+  ]
+}

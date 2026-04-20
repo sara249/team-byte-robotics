@@ -5,9 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e5035b4c-8054-41d3-83ec-df54dbf917f8" name="Changes" comment="MERGED Results">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/config.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/QuantumOptimization/DirectGTSPQAOA.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/QuantumOptimization/DirectGTSPQAOA.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Solver/ClassicalGurobiSolver.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Solver/ClassicalGurobiSolver.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/glns_log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/src/glns_log.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,18 +128,13 @@
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py</url>
-          <line>99</line>
+          <line>121</line>
           <option name="timeStamp" value="10" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py</url>
-          <line>174</line>
+          <line>196</line>
           <option name="timeStamp" value="14" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py</url>
-          <line>212</line>
-          <option name="timeStamp" value="15" />
         </line-breakpoint>
       </breakpoints>
       <default-breakpoints>
