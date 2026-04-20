@@ -464,7 +464,7 @@ def plot_distribution_raar(
     run_df = run_df[~run_df["solver"].str.contains("_NN2C", na=False)]
     run_df["inst_stem"] = run_df["instance"].apply(_inst_stem)
     run_df = run_df.drop_duplicates(
-        subset=["inst_stem", "solver", "repetition"], keep="last"
+        subset=["inst_stem", "solver", "repetition", "experiment_group"], keep="last"
     )
 
     groups = sorted([
