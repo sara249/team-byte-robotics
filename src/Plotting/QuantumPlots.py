@@ -547,7 +547,7 @@ def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
 
     groups = sorted([
         d.name for d in experiment_folder.iterdir()
-        if d.is_dir() and (d / "raw_distributions").is_dir()
+        if d.is_dir() and (d / "raw_distributions" / "full_distributions").is_dir()
     ])
 
     inst_dim = base_df.groupby("instance")["dimension"].first().to_dict()
@@ -557,7 +557,7 @@ def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
             print(f"[plot_raar_distribution] No quantum solver data for '{group}', skipping.")
             continue
 
-        raw_dir = experiment_folder / group / "raw_distributions"
+        raw_dir = experiment_folder / group / "raw_distributions" / "full_distributions"
         bl = baselines[baselines["experiment_group"] == group].set_index("instance")
 
         records = []

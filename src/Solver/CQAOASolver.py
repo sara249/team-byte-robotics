@@ -213,27 +213,24 @@ class CQAOASolver(SolverInterface):
         feasible_count = sum(e["count"] for e in (best.get("full_distribution") or []) if e.get("feasible"))
         print(f"[CQAOASolver] {inst_id}: feasible_shots={feasible_count}, best_cost={cost:.1f}")
 
-        if raw_dir:
-            # Build full distribution with pipeline-corrected tour costs.
-            raw_full = best.get("full_distribution") or []
-            full_distribution = []
-            for entry in raw_full:
-                nodes = entry.get("chosen_nodes")
-                tour_cost_val = None
-                if entry.get("feasible") and nodes is not None:
-                    try:
-                        tour_cost_val = float(calculateSolutionCost(nodes, instance))
-                    except Exception:
-                        tour_cost_val = entry.get("tour_cost")
-                full_distribution.append({
-                    "bitstring":    entry["bitstring"],
-                    "ising_energy": entry["ising_energy"],
-                    "tour_cost":    tour_cost_val,
-                    "count":        entry["count"],
-                    "feasible":     entry["feasible"],
-                })
-            dest = Path(raw_dir) / f"{raw_prefix}.full_distribution.json"
-            dest.write_text(json.dumps(full_distribution, indent=2), encoding="utf-8")
+        # Build pipeline-corrected full distribution (always, so it's available for result.json)
+        raw_full = best.get("full_distribution") or []
+        full_distribution = []
+        for entry in raw_full:
+            nodes = entry.get("chosen_nodes")
+            tour_cost_val = None
+            if entry.get("feasible") and nodes is not None:
+                try:
+                    tour_cost_val = float(calculateSolutionCost(nodes, instance))
+                except Exception:
+                    tour_cost_val = entry.get("tour_cost")
+            full_distribution.append({
+                "bitstring":    entry["bitstring"],
+                "ising_energy": entry["ising_energy"],
+                "tour_cost":    tour_cost_val,
+                "count":        entry["count"],
+                "feasible":     entry["feasible"],
+            })
 
         # Optional Weights & Biases logging
         try:
@@ -261,8 +258,18 @@ class CQAOASolver(SolverInterface):
                 result["best"]["pipeline_best_tour_cost"] = cost if cost != 1e18 else None
             candidates[0].write_text(json.dumps(result, indent=2), encoding="utf-8")
 
-        # Save rich result JSON to raw_distributions folder
+        # Save to subfolders inside raw_distributions
         if raw_dir and isinstance(result, dict):
+            raw_dir_path  = Path(raw_dir)
+            full_dist_dir = raw_dir_path / "full_distributions"
+            results_dir   = raw_dir_path / "results"
+            full_dist_dir.mkdir(exist_ok=True)
+            results_dir.mkdir(exist_ok=True)
+
+            (full_dist_dir / f"{raw_prefix}.full_distribution.json").write_text(
+                json.dumps(full_distribution, indent=2), encoding="utf-8"
+            )
+
             result_payload = {
                 "meta":              result.get("meta", {}),
                 "circuit_metrics":   result.get("circuit_metrics"),
@@ -270,7 +277,7 @@ class CQAOASolver(SolverInterface):
                 "grid_trace":        result.get("rows", []),
                 "full_distribution": full_distribution,
             }
-            (Path(raw_dir) / f"{raw_prefix}.result.json").write_text(
+            (results_dir / f"{raw_prefix}.result.json").write_text(
                 json.dumps(result_payload, indent=2), encoding="utf-8"
             )
 

@@ -88,12 +88,14 @@ class DirectGTSPQuboSolver(SolverInterface):
                 })
 
             raw_dir_path = Path(raw_dir)
+            full_dist_dir = raw_dir_path / "full_distributions"
+            results_dir   = raw_dir_path / "results"
+            full_dist_dir.mkdir(exist_ok=True)
+            results_dir.mkdir(exist_ok=True)
 
-            # Flat list kept for QuantumPlots.py compatibility
-            dist_path = raw_dir_path / f"{raw_prefix}.full_distribution.json"
+            dist_path = full_dist_dir / f"{raw_prefix}.full_distribution.json"
             dist_path.write_text(_json.dumps(full_distribution, indent=2))
 
-            # Rich result JSON with meta and best solution
             inst_id = Path(str(getattr(instance, "name", "unknown"))).stem
             result_payload = {
                 "meta": {
@@ -113,8 +115,7 @@ class DirectGTSPQuboSolver(SolverInterface):
                 },
                 "full_distribution": full_distribution,
             }
-            result_path = raw_dir_path / f"{raw_prefix}.result.json"
-            result_path.write_text(_json.dumps(result_payload, indent=2))
+            (results_dir / f"{raw_prefix}.result.json").write_text(_json.dumps(result_payload, indent=2))
 
         return bestSolution, bestCost, classicalTime, quantumTime
 
