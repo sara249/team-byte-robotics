@@ -249,4 +249,29 @@ class CQAOASolver(SolverInterface):
             pass
 
         classical_time = max(0.0, (time.time() - t0_total) - quantum_time)
+
+        # Patch the subprocess result JSON with pipeline-level fields it lacks
+        if isinstance(result, dict) and candidates:
+            result.setdefault("meta", {}).update({
+                "instance_id":      inst_id,
+                "quantum_time_s":   round(quantum_time, 3),
+                "classical_time_s": round(classical_time, 3),
+            })
+            if isinstance(result.get("best"), dict):
+                result["best"]["pipeline_best_tour_cost"] = cost if cost != 1e18 else None
+            candidates[0].write_text(json.dumps(result, indent=2), encoding="utf-8")
+
+        # Save rich result JSON to raw_distributions folder
+        if raw_dir and isinstance(result, dict):
+            result_payload = {
+                "meta":              result.get("meta", {}),
+                "circuit_metrics":   result.get("circuit_metrics"),
+                "best":              result.get("best", {}),
+                "grid_trace":        result.get("rows", []),
+                "full_distribution": full_distribution,
+            }
+            (Path(raw_dir) / f"{raw_prefix}.result.json").write_text(
+                json.dumps(result_payload, indent=2), encoding="utf-8"
+            )
+
         return tour, float(cost), classical_time, quantum_time

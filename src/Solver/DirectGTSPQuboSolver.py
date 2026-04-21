@@ -58,6 +58,7 @@ class DirectGTSPQuboSolver(SolverInterface):
         if bestSolution is None:
             raise ValueError("No valid solution found by D-Wave solver.")
         time_interval_2 = time.time() - time_start_2
+        classicalTime = time_interval + time_interval_2
 
         raw_dir = config.get("raw_dist_dir") if isinstance(config, dict) else None
         raw_prefix = config.get("raw_dist_prefix", "run") if isinstance(config, dict) else "run"
@@ -85,10 +86,36 @@ class DirectGTSPQuboSolver(SolverInterface):
                     "count":        num_occ,
                     "feasible":     feasible,
                 })
-            dist_path = Path(raw_dir) / f"{raw_prefix}.full_distribution.json"
+
+            raw_dir_path = Path(raw_dir)
+
+            # Flat list kept for QuantumPlots.py compatibility
+            dist_path = raw_dir_path / f"{raw_prefix}.full_distribution.json"
             dist_path.write_text(_json.dumps(full_distribution, indent=2))
 
-        classicalTime = time_interval + time_interval_2
+            # Rich result JSON with meta and best solution
+            inst_id = Path(str(getattr(instance, "name", "unknown"))).stem
+            result_payload = {
+                "meta": {
+                    "algorithm":               "DirectGTSPQuboSolver",
+                    "instance_id":             inst_id,
+                    "n_nodes":                 instance.dimension,
+                    "n_clusters":              instance.gtsp_sets,
+                    "num_reads":               num_reads,
+                    "sampler":                 "EmbeddingComposite(DWaveSampler)",
+                    "quantum_time_ms":         quantumTime,
+                    "anneal_time_per_read_us": anneal_time_per_read,
+                    "classical_time_s":        classicalTime,
+                },
+                "best": {
+                    "tour":      bestSolution,
+                    "tour_cost": float(bestCost),
+                },
+                "full_distribution": full_distribution,
+            }
+            result_path = raw_dir_path / f"{raw_prefix}.result.json"
+            result_path.write_text(_json.dumps(result_payload, indent=2))
+
         return bestSolution, bestCost, classicalTime, quantumTime
 
     @staticmethod
