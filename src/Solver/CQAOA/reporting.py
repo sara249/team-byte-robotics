@@ -137,6 +137,7 @@ def save_grid_results(
     rows: List[Dict[str, Any]],
     best: Dict[str, Any],
     qc,
+    p: int = 1,
 ) -> Dict[str, Path]:
     """Save optimization results to CSV and JSON.
 
@@ -146,7 +147,7 @@ def save_grid_results(
     """
     outdir.mkdir(parents=True, exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    stem = f"grid_p1_{ts}"
+    stem = f"grid_p{p}_{ts}"
 
     csv_path = outdir / f"{stem}.csv"
     json_path = outdir / f"{stem}.json"

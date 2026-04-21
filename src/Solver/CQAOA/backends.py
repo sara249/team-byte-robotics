@@ -39,23 +39,28 @@ from qiskit import QuantumCircuit, transpile
 
 def run_counts_local(
     circuit: QuantumCircuit,
-    gamma_param: Any,
-    beta_param: Any,
     gamma_val: float,
     beta_val: float,
     shots: int = 2000,
 ) -> Dict[str, int]:
     """Bind parameters and simulate the circuit locally with AerSimulator.
 
+    Binds all gamma[i] parameters to gamma_val and all beta[i] to beta_val,
+    supporting both p=1 (single Parameter) and p>1 (ParameterVector).
+
     Returns:
         Measurement counts {bitstring: count}.
     """
     from qiskit_aer import AerSimulator
 
-    bound = circuit.assign_parameters(
-        {gamma_param: float(gamma_val), beta_param: float(beta_val)},
-        inplace=False,
-    )
+    bind_map = {}
+    for param in circuit.parameters:
+        if param.name == "gamma" or param.name.startswith("gamma["):
+            bind_map[param] = float(gamma_val)
+        elif param.name == "beta" or param.name.startswith("beta["):
+            bind_map[param] = float(beta_val)
+
+    bound = circuit.assign_parameters(bind_map, inplace=False)
 
     n = bound.num_qubits
     method = "matrix_product_state" if n > 30 else "automatic"

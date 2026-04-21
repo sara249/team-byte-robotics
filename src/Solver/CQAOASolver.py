@@ -63,6 +63,7 @@ class CQAOASolver(SolverInterface):
         # Read C-QAOA settings from config['qaoa']
         qcfg: Dict[str, Any] = config.get("qaoa", {}) if isinstance(config, dict) else {}
 
+        p              = int(qcfg.get("p", 1))
         mode           = str(qcfg.get("mode", "local"))
         optimizer      = str(qcfg.get("optimizer", "grid"))
         mixer          = str(qcfg.get("mixer", "xy_step"))
@@ -85,6 +86,17 @@ class CQAOASolver(SolverInterface):
         meta_json = json.loads(meta_path.read_text(encoding="utf-8"))
         n_nodes = int(qcfg.get("n_nodes", meta_json["n_nodes"]))
         n_steps = int(qcfg.get("n_steps", meta_json["n_steps"]))
+
+        # Validate that the problem_meta was built for this instance's cluster count.
+        # Stems can collide (e.g. '5ulysses22' maps to both a Preprocess and a Subsample
+        # instance with different cluster counts). Running CQAOA with the wrong Ising
+        # produces nonsense tours and extreme RAAR outliers.
+        if n_steps != instance.gtsp_sets:
+            raise ValueError(
+                f"Cluster count mismatch for '{inst_id}': problem_meta.n_steps={n_steps} "
+                f"but pipeline instance has gtsp_sets={instance.gtsp_sets}. "
+                f"The pre-computed Ising artifacts do not match this instance."
+            )
 
         # Validate ising.n == n_nodes * n_steps for the XY mixer
         if mixer == "xy_step":
@@ -109,6 +121,7 @@ class CQAOASolver(SolverInterface):
             sys.executable, "-m", "Solver.CQAOA.run_cqaoa",
             "--mode",         mode,
             "--optimizer",    optimizer,
+            "--p",            str(p),
             "--ising-file",   str(ising_path),
             "--problem-meta", str(meta_path),
             "--mixer",        mixer,
@@ -173,7 +186,7 @@ class CQAOASolver(SolverInterface):
             )
 
         # Parse result JSON (run_cqaoa.py writes grid_p1_*.json)
-        candidates = sorted(outdir.glob("*p1*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        candidates = sorted(outdir.glob("grid_p*.json"), key=lambda f: f.stat().st_mtime, reverse=True)
         if not candidates:
             candidates = sorted(
                 [p for p in outdir.glob("*.json") if p.name not in ("stdout.txt", "stderr.txt")],
@@ -186,18 +199,59 @@ class CQAOASolver(SolverInterface):
         best = result.get("best", {}) if isinstance(result, dict) else {}
 
         tour = best.get("best_feasible_chosen_nodes") or []
-        cost = best.get("best_feasible_tour_cost")
 
-        if cost is None and tour:
+        # Always recompute cost using the pipeline instance (which may be NN2C-reduced
+        # for Preprocess groups). The source_file in problem_meta points to the original
+        # pre-reduction instance, so its costs are not comparable to other solvers.
+        if tour:
             cost = float(calculateSolutionCost(tour, instance))
-        if cost is None:
+        else:
             cost = 1e18  # marks invalid in the pipeline
 
         raw_dir = config.get("raw_dist_dir") if isinstance(config, dict) else None
         raw_prefix = config.get("raw_dist_prefix", "run") if isinstance(config, dict) else "run"
+        # Compute feasible count and cost variance from the distribution for logging.
+        raw_dist = best.get("sample_distribution") or []
+        feasible_count = sum(e["count"] for e in raw_dist)
+        if feasible_count > 1:
+            costs_arr = [e["tour_cost"] for e in raw_dist for _ in range(e["count"])]
+            import statistics
+            cost_std = statistics.stdev(costs_arr)
+        else:
+            cost_std = float("nan")
+
+        print(f"[CQAOASolver] {inst_id}: feasible_shots={feasible_count}, "
+              f"cost_std={cost_std:.1f}, best_cost={cost:.1f}")
+
         if raw_dir:
+            # Recompute distribution costs using the pipeline instance before saving,
+            # so the JSON read by plot_distribution_raar uses consistent costs.
+            corrected_dist = []
+            for entry in raw_dist:
+                nodes = entry.get("chosen_nodes")
+                if nodes is not None:
+                    try:
+                        tc = float(calculateSolutionCost(nodes, instance))
+                    except Exception:
+                        tc = entry["tour_cost"]
+                else:
+                    tc = entry["tour_cost"]
+                corrected_dist.append({"tour_cost": tc, "count": entry["count"]})
+
+            # Recompute variance on the corrected costs for the saved JSON.
+            if len(corrected_dist) > 1:
+                corrected_costs = [e["tour_cost"] for e in corrected_dist for _ in range(e["count"])]
+                corrected_cost_std = statistics.stdev(corrected_costs) if len(corrected_costs) > 1 else float("nan")
+            else:
+                corrected_cost_std = float("nan")
+
+            best["best_feasible_tour_cost"] = cost
+            best["feasible_count"] = feasible_count
+            best["cost_std"] = corrected_cost_std
+            best["sample_distribution"] = corrected_dist
+            result["best"] = best
             dest = Path(raw_dir) / f"{raw_prefix}.cqaoa_result.json"
-            shutil.copy2(candidates[0], dest)
+            dest.write_text(json.dumps(result, indent=2), encoding="utf-8")
 
         # Optional Weights & Biases logging
         try:
@@ -205,6 +259,8 @@ class CQAOASolver(SolverInterface):
                 wandb_run.log({
                     "cqaoa/instance":       inst_id,
                     "cqaoa/feasible_rate":  best.get("feasible_rate"),
+                    "cqaoa/feasible_count": feasible_count,
+                    "cqaoa/cost_std":       cost_std,
                     "cqaoa/best_cost":      cost if cost != 1e18 else None,
                     "cqaoa/quantum_time_s": quantum_time,
                 })

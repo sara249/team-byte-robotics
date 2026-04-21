@@ -381,16 +381,24 @@ def _expected_cost_from_dist(dist: list) -> Optional[float]:
     return sum(d["tour_cost"] * (d["count"] / total) for d in dist)
 
 
+MIN_FEASIBLE_SHOTS = 30  # reps with fewer feasible shots are too noisy to include in RAAR
+
+
 def _expected_feasible_cost_cqaoa(cqaoa_data: dict) -> Optional[float]:
     """Expected tour cost over feasible shots only for one CQAOA rep.
 
     Infeasible shots (those with no valid tour) are excluded from the
-    average.  Returns None if no feasible solutions were found in this rep,
-    so the caller can decide whether to skip or penalise the rep.
+    average.  Returns None if no feasible solutions were found or if the
+    feasible shot count is below MIN_FEASIBLE_SHOTS (too noisy to trust).
     """
     dist          = cqaoa_data.get("distribution", [])
     feasible_rate = cqaoa_data.get("feasible_rate", 0.0)
     if not dist or feasible_rate == 0.0:
+        return None
+    feasible_count = sum(d["count"] for d in dist)
+    if feasible_count < MIN_FEASIBLE_SHOTS:
+        print(f"[plot_distribution_raar] Skipping rep: only {feasible_count} feasible shots "
+              f"(threshold={MIN_FEASIBLE_SHOTS}).")
         return None
     return _expected_cost_from_dist(dist)
 

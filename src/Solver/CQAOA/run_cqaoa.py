@@ -64,7 +64,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from .cqaoa_circuit import (
     IsingModel,
     OneHotConstraints,
-    build_qaoa_p1_circuit,
+    build_qaoa_circuit,
     ising_to_sparse_pauli_op,
     onehot_constraints_for_steps,
 )
@@ -130,6 +130,8 @@ def main() -> None:
     ap.add_argument("--mode", choices=["local", "ibm"], default="local",
                     help="'local' uses Aer simulator; 'ibm' uses IBM Runtime.")
     ap.add_argument("--optimizer", choices=["grid", "spsa"], default="grid")
+    ap.add_argument("--p", type=int, default=1,
+                    help="Number of QAOA layers. p=1: grid search ok. p>1: use spsa.")
 
     # Required inputs
     ap.add_argument("--ising-file", type=str, required=True,
@@ -211,11 +213,14 @@ def main() -> None:
     #   qc_obj:    no measurement -- used with Estimator to evaluate <H_C>
     #              during the optimization loop (cheaper than sampling)
     #   qc_sample: with measurement -- used for the final shot-based sampling
-    qc_obj, _, _ = build_qaoa_p1_circuit(
-        ising, mixer=args.mixer, constraints=constraints, measure=False
+    initial_state = "onehot_basis" if args.mixer == "xy_step" else "uniform"
+    qc_obj, _, _ = build_qaoa_circuit(
+        ising, mixer=args.mixer, constraints=constraints, measure=False, p=args.p,
+        initial_state=initial_state,
     )
-    qc_sample, gamma_s, beta_s = build_qaoa_p1_circuit(
-        ising, mixer=args.mixer, constraints=constraints, measure=True
+    qc_sample, _, _ = build_qaoa_circuit(
+        ising, mixer=args.mixer, constraints=constraints, measure=True, p=args.p,
+        initial_state=initial_state,
     )
 
     meta_extra: Dict[str, Any] = {}
@@ -266,14 +271,12 @@ def main() -> None:
         def objective_batch(points):
             out = []
             for (g, b) in points:
-                counts = run_counts_local(qc_sample, gamma_s, beta_s,
-                                          _wrap_gamma(g), _wrap_beta(b), int(args.shots))
+                counts = run_counts_local(qc_sample, _wrap_gamma(g), _wrap_beta(b), int(args.shots))
                 out.append(float(energy_stats_from_counts(ising, counts)["expected_energy"]))
             return out
 
         def final_counts(g, b):
-            return run_counts_local(qc_sample, gamma_s, beta_s,
-                                    _wrap_gamma(g), _wrap_beta(b), int(args.shots))
+            return run_counts_local(qc_sample, _wrap_gamma(g), _wrap_beta(b), int(args.shots))
 
     # --- Parameter optimization ---
     gammas = _make_grid(int(args.grid), float(args.gamma_min), float(args.gamma_max))
@@ -369,7 +372,7 @@ def main() -> None:
 
     meta: Dict[str, Any] = {
         "algorithm": "C-QAOA",
-        "mode": args.mode, "optimizer": args.optimizer, "p": 1,
+        "mode": args.mode, "optimizer": args.optimizer, "p": args.p,
         "shots": int(args.shots), "mixer": args.mixer,
         "ising_file": args.ising_file, "problem_meta": args.problem_meta,
         "bit_order": args.bit_order, "grid": int(args.grid),
@@ -378,7 +381,7 @@ def main() -> None:
     }
     meta.update(meta_extra)
 
-    paths = save_grid_results(outdir, meta=meta, ising=ising, rows=trace_rows, best=best, qc=qc_sample)
+    paths = save_grid_results(outdir, meta=meta, ising=ising, rows=trace_rows, best=best, qc=qc_sample, p=args.p)
 
     print("Best result:")
     print(best)

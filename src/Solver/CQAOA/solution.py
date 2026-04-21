@@ -386,7 +386,7 @@ def postprocess_counts_step_cluster(
                     key, n_nodes=n_nodes, n_steps=n_steps, bit_order=bit_order
                 ).chosen_node_per_step
                 tc = float(calculateSolutionCost(nodes, inst))
-                dist.append({"tour_cost": tc, "count": int(cnt)})
+                dist.append({"tour_cost": tc, "count": int(cnt), "chosen_nodes": nodes})
         sample_distribution = sorted(dist, key=lambda x: x["tour_cost"])
         total_shots = sum(int(c) for c in counts.values())
 

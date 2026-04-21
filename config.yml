@@ -1,5 +1,5 @@
-runName: sara_test_qaoa
-repetitions: 1
+runName: sara_test_qaoa_debugging_night
+repetitions: 5
 
 experiments:
   - group: "Preprocess_3_5_Nodes"
@@ -45,16 +45,17 @@ gurobi:
 
 qaoa:
   cqaoa_timeout: 300  # seconds per instance before subprocess is killed
+  p: 1                # number of QAOA layers (p=1: grid search ok; p>1: use spsa)
   mode: local #ibm for actual quantum qpu, otherwise simulator
   backend_name: ibm_marrakesh #irrelevant on local
   optimizer: grid
   mixer: xy_step
-  shots: 500
-  grid: 5
+  shots: 2000
+  grid: 15
   grid_batch: 1
-  gamma_min: 0.5
-  gamma_max: 2.0
-  beta_min: 0.1
-  beta_max: 1.2
+  gamma_min: 0.0
+  gamma_max: 3.14159   # full [0, π] period
+  beta_min: 0.0
+  beta_max: 1.5708     # full [0, π/2] period
   ibm_opt_level: 1
   resilience_level: 1
