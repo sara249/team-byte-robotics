@@ -191,6 +191,45 @@ def plot_all_experiments(csv_path: str, output_dir: Path):
     simple_plot_all(csv_path, output_dir)
 
 
+BASELINE_SOLVERS = {"ClassicalGurobiSolver", "ClassicalGLNS", "ClassicalRandomSearch"}
+BASELINE_CSV = Path(__file__).resolve().parents[1] / "results" / "baseline_data.csv"
+
+
+def _merge_baseline(csv_path: Path) -> None:
+    """Append baseline rows to the experiment CSV if not already present.
+
+    Reads results/baseline_data.csv and adds any (instance, solver, repetition,
+    experiment_group) combinations that are not yet in the experiment CSV.
+    Skips silently if baseline_data.csv does not exist.
+    """
+    if not BASELINE_CSV.exists():
+        print(f"[Pipeline] baseline_data.csv not found at {BASELINE_CSV}, skipping merge.")
+        return
+
+    baseline = pd.read_csv(BASELINE_CSV)
+
+    if csv_path.exists():
+        existing = pd.read_csv(csv_path)
+        existing_keys = set(
+            zip(existing["instance"], existing["solver"],
+                existing["repetition"], existing["experiment_group"])
+        )
+        new_rows = baseline[~baseline.apply(
+            lambda r: (r["instance"], r["solver"], r["repetition"], r["experiment_group"])
+                      in existing_keys,
+            axis=1,
+        )]
+    else:
+        new_rows = baseline
+
+    if new_rows.empty:
+        print("[Pipeline] Baseline data already present in CSV, nothing to add.")
+        return
+
+    new_rows.to_csv(csv_path, mode="a", header=not csv_path.exists(), index=False)
+    print(f"[Pipeline] Merged {len(new_rows)} baseline rows into {csv_path.name}.")
+
+
 if __name__ == "__main__":
     Randomizer.setSeed(5)
     config = load_config()
@@ -232,5 +271,17 @@ if __name__ == "__main__":
                 simple_plot_all(csv_path, MERGED_PLOTS_DIR)
 
     else:
-        all_results = runAllExperiments(results_folder, filename)
-        print(f"Ran {len(all_results)} total experiment results")
+        runAllExperiments(results_folder, filename)
+
+        # Merge baseline (Gurobi, GLNS, RandomSearch) into the experiment CSV.
+        _merge_baseline(csv_path)
+
+        # Auto-generate RAAR distribution plots.
+        from Plotting.QuantumPlots import plot_distribution_raar
+        PLOTS_DIR = results_folder / "plots"
+        PLOTS_DIR.mkdir(parents=True, exist_ok=True)
+        plot_distribution_raar(
+            experiment_folder=results_folder,
+            output_dir=PLOTS_DIR,
+        )
+        print(f"[Pipeline] Plots saved to {PLOTS_DIR}")
