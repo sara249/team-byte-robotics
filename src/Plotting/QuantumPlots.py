@@ -35,6 +35,13 @@ COLOR_MAP = {
 
 SOLVER_WHITELIST = list(SOLVER_ORDER.keys())
 
+QUANTUM_SOLVERS = {"CQAOASolver", "DirectGTSPQuboSolver"}
+
+
+def _group_has_quantum_data(df: pd.DataFrame, group: str) -> bool:
+    solvers = set(df[df["experiment_group"] == group]["solver"].unique())
+    return bool(solvers & QUANTUM_SOLVERS)
+
 _REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 _BASE_CSV = _REPO_ROOT / "results" / "all_experiments.csv"
 
@@ -426,346 +433,223 @@ def _inst_stem(instance_path: str) -> str:
     return Path(instance_path).stem
 
 
-# ---------------------------------------------------------------------------
-# Main plotting function
-# ---------------------------------------------------------------------------
-
-def plot_distribution_raar(
-    experiment_folder: Path,
-    output_dir: Path,
-) -> None:
-    """Plot expected-value RAAR for CQAOA, QUBO, and GLNS.
-
-    RAAR is computed from the *expected cost* of each repetition, not from
-    individual shots.  This avoids sub-zero values caused by shot noise and
-    makes the metric comparable to classical approximation ratios:
-
-        RAAR(rep) = (c_random - E[c | rep]) / (c_random - c*)
-
-    where:
-        c_random   = mean cost of ClassicalRandomSearch over all reps
-        c*         = best feasible cost found by any solver (reference optimum)
-        E[c | rep] = probability-weighted expected tour cost for that rep
-                     (feasible shots only for CQAOA)
-
-    Variance in the boxplots reflects run-to-run variability across
-    repetitions, not shot noise.
-
-    QUBO  : 5 reps → 5 RAAR scalars per instance → boxplot over reps.
-    CQAOA : N rep files → N RAAR scalars          → boxplot over reps.
-            Reps with zero feasible solutions are skipped.
-    GLNS  : 5 reps → 5 deterministic RAAR scalars → scatter + median line.
-
-    Saves per-group PNGs (clamped y∈[0,1] and full range) plus two
-    combined PNGs (all groups stacked).
-    """
+def plot_solver_quality(experiment_folder: Path, output_dir: Path) -> None:
+    """One seaborn lineplot per experiment group showing mean normalized_cost vs dimension."""
     experiment_folder = Path(experiment_folder)
-    output_dir        = Path(output_dir)
+    output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     csv_path = experiment_folder / f"all_experiments_{experiment_folder.name}.csv"
     if not csv_path.exists():
-        print(f"[plot_distribution_raar] CSV not found: {csv_path}")
+        print(f"[plot_solver_quality] CSV not found: {csv_path}")
         return
 
-    run_df = pd.read_csv(csv_path)
-    run_df = run_df[~run_df["solver"].str.contains("_NN2C", na=False)]
-    run_df["inst_stem"] = run_df["instance"].apply(_inst_stem)
-    run_df = run_df.drop_duplicates(
-        subset=["inst_stem", "solver", "repetition", "experiment_group"], keep="last"
-    )
+    df = pd.read_csv(csv_path)
+    df = df[df["valid"].astype(str).str.lower() == "true"]
+    df = df[df["normalized_cost"].notna()]
+
+    for group in sorted(df["experiment_group"].unique()):
+        if not _group_has_quantum_data(df, group):
+            print(f"[plot_solver_quality] No quantum solver data for '{group}', skipping.")
+            continue
+
+        gdf = df[df["experiment_group"] == group]
+
+        fig, ax = plt.subplots(figsize=(10, 5))
+        sns.lineplot(
+            data=gdf,
+            x="dimension",
+            y="normalized_cost",
+            hue="solver",
+            marker="o",
+            errorbar="sd",
+            ax=ax,
+        )
+        ax.set_xlabel("Dimension")
+        ax.set_ylabel("Normalized Cost (cost / lower bound)")
+        ax.set_title(f"Solver Quality — {group}")
+        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+        plt.tight_layout()
+        out_path = output_dir / f"solver_quality_{group}.png"
+        plt.savefig(out_path, dpi=300)
+        plt.close()
+        print(f"Saved: {out_path}")
+
+
+def plot_raar_simple(experiment_folder: Path, output_dir: Path) -> None:
+    """One seaborn lineplot per experiment group showing mean RAAR vs dimension."""
+    experiment_folder = Path(experiment_folder)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_path = experiment_folder / f"all_experiments_{experiment_folder.name}.csv"
+    if not csv_path.exists():
+        print(f"[plot_raar_simple] CSV not found: {csv_path}")
+        return
+
+    df = pd.read_csv(csv_path)
+    df = df[df["valid"].astype(str).str.lower() == "true"]
+
+    avg = df.groupby(["experiment_group", "solver", "instance", "dimension"])["cost"].mean().reset_index()
+
+    random_costs = avg[avg["solver"] == "ClassicalRandomSearch"][["experiment_group", "instance", "cost"]].rename(columns={"cost": "random_cost"})
+    gurobi_costs = avg[avg["solver"] == "ClassicalGurobiSolver"][["experiment_group", "instance", "cost"]].rename(columns={"cost": "gurobi_cost"})
+
+    merged = avg.merge(random_costs, on=["experiment_group", "instance"]).merge(gurobi_costs, on=["experiment_group", "instance"])
+    merged = merged[merged["random_cost"] != merged["gurobi_cost"]]
+    merged["raar"] = (merged["random_cost"] - merged["cost"]) / (merged["random_cost"] - merged["gurobi_cost"])
+    merged = merged[~merged["solver"].isin(["ClassicalRandomSearch", "ClassicalGurobiSolver"])]
+
+    for group in sorted(merged["experiment_group"].unique()):
+        if not _group_has_quantum_data(df, group):
+            print(f"[plot_raar_simple] No quantum solver data for '{group}', skipping.")
+            continue
+
+        gdf = merged[merged["experiment_group"] == group]
+
+        fig, ax = plt.subplots(figsize=(10, 5))
+        sns.lineplot(data=gdf, x="dimension", y="raar", hue="solver", marker="o", errorbar="sd", ax=ax)
+        ax.axhline(1.0, color="green", linestyle="--", alpha=0.6, label="Optimal (Gurobi)")
+        ax.axhline(0.0, color="gray", linestyle="--", alpha=0.6, label="Random baseline")
+        ax.set_xlabel("Dimension")
+        ax.set_ylabel("RAAR")
+        ax.set_title(f"Solver Quality (RAAR) — {group}")
+        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+        plt.tight_layout()
+        out_path = output_dir / f"raar_simple_{group}.png"
+        plt.savefig(out_path, dpi=300)
+        plt.close()
+        print(f"Saved: {out_path}")
+
+
+def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
+    """Same layout as plot_raar_simple but RAAR spread comes from individual feasible
+    bitstrings (weighted by shot count) rather than a single mean cost per instance.
+    Feasible rate (%) per solver is printed below each plot for easy cropping.
+    """
+    import re
+
+    experiment_folder = Path(experiment_folder)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_path = experiment_folder / f"all_experiments_{experiment_folder.name}.csv"
+    if not csv_path.exists():
+        print(f"[plot_raar_distribution] CSV not found: {csv_path}")
+        return
+
+    base_df = pd.read_csv(csv_path)
+    avg = base_df.groupby(["experiment_group", "solver", "instance", "dimension"])["cost"].mean().reset_index()
+    random_costs = avg[avg["solver"] == "ClassicalRandomSearch"][["experiment_group", "instance", "cost"]].rename(columns={"cost": "random_cost"})
+    gurobi_costs = avg[avg["solver"] == "ClassicalGurobiSolver"][["experiment_group", "instance", "cost"]].rename(columns={"cost": "gurobi_cost"})
+    baselines = random_costs.merge(gurobi_costs, on=["experiment_group", "instance"])
+    baselines = baselines[baselines["random_cost"] != baselines["gurobi_cost"]]
 
     groups = sorted([
         d.name for d in experiment_folder.iterdir()
         if d.is_dir() and (d / "raw_distributions").is_dir()
     ])
-    if not groups:
-        print(f"[plot_distribution_raar] No groups with raw_distributions "
-              f"in {experiment_folder}")
-        return
 
-    _width   = 0.2
-    _offsets = {
-        "ClassicalGLNS":           -0.25,
-        "CQAOASolver":              0.0,
-        "DirectGTSPQuboSolver":     0.25,
-    }
-
-    # ------------------------------------------------------------------
-    # Drawing helpers
-    # ------------------------------------------------------------------
-
-    def _draw_box(ax, data_by_inst: Dict[str, List[float]],
-                  solver_key: str, common: List[str]) -> None:
-        """Boxplot where each box summarises per-rep RAAR scalars."""
-        offset = _offsets[solver_key]
-        positions, data = [], []
-        for i, inst in enumerate(common):
-            vals = data_by_inst.get(inst)
-            if vals:
-                positions.append(i + offset)
-                data.append(vals)
-        if not data:
-            return
-        bp = ax.boxplot(
-            data,
-            positions=positions,
-            widths=_width,
-            patch_artist=True,
-            medianprops=dict(color="black", linewidth=1.5),
-            whiskerprops=dict(color=COLOR_MAP[solver_key]),
-            capprops=dict(color=COLOR_MAP[solver_key]),
-            flierprops=dict(
-                marker="o", color=COLOR_MAP[solver_key],
-                markersize=3, alpha=0.4,
-            ),
-            manage_ticks=False,
-        )
-        for patch in bp["boxes"]:
-            patch.set_facecolor(COLOR_MAP[solver_key])
-            patch.set_alpha(0.75)
-
-    def _draw_glns(ax, data_by_inst: Dict[str, List[float]],
-                   common: List[str]) -> None:
-        """Scatter GLNS per-rep RAAR values with a median line."""
-        color  = COLOR_MAP["ClassicalGLNS"]
-        offset = _offsets["ClassicalGLNS"]
-        for i, inst in enumerate(common):
-            vals = data_by_inst.get(inst)
-            if not vals:
-                continue
-            nv     = len(vals)
-            jitter = np.linspace(-0.07, 0.07, nv) if nv > 1 else [0.0]
-            ax.scatter(
-                [i + offset + j for j in jitter], vals,
-                color=color, marker="D", s=45, zorder=5, alpha=0.9,
-            )
-            ax.hlines(
-                np.median(vals),
-                i + offset - _width / 2,
-                i + offset + _width / 2,
-                colors=color, linewidths=2.0, zorder=6,
-            )
-
-    def _finalize_ax(ax, common: List[str], inst_dim: Dict[str, int],
-                     title: str, clamped: bool) -> None:
-        ax.axhline(
-            1.0, color=COLOR_MAP["ClassicalGurobiSolver"],
-            linestyle="--", linewidth=1.4, alpha=0.65, label="Optimal (f*)",
-        )
-        ax.axhline(
-            0.0, color=COLOR_MAP["ClassicalRandomSearch"],
-            linestyle="--", linewidth=1.4, alpha=0.65, label="Random baseline",
-        )
-
-        prev_dim = None
-        for i, inst in enumerate(common):
-            dim = inst_dim.get(inst, 0)
-            if prev_dim is not None and dim != prev_dim:
-                ax.axvline(
-                    i - 0.5, color="gray",
-                    linestyle=":", linewidth=0.8, alpha=0.5,
-                )
-            prev_dim = dim
-
-        ax.set_xticks(np.arange(len(common)))
-        ax.set_xticklabels(
-            [f"{inst}\n(n={inst_dim.get(inst, '?')})" for inst in common],
-            rotation=30, ha="right", fontsize=8,
-        )
-        ax.set_xlabel("Instance  (sorted by number of nodes →)")
-        ax.set_ylabel("RAAR")
-        ax.set_title(title)
-        if clamped:
-            ax.set_ylim(-0.1, 1.15)
-
-        legend_handles = [
-            Line2D(
-                [0], [0], marker="D", color="w",
-                markerfacecolor=COLOR_MAP["ClassicalGLNS"],
-                markersize=8, label=SOLVER_ORDER["ClassicalGLNS"],
-            ),
-            mpatches.Patch(
-                facecolor=COLOR_MAP["CQAOASolver"], alpha=0.75,
-                label=SOLVER_ORDER["CQAOASolver"],
-            ),
-            mpatches.Patch(
-                facecolor=COLOR_MAP["DirectGTSPQuboSolver"], alpha=0.75,
-                label=SOLVER_ORDER["DirectGTSPQuboSolver"],
-            ),
-        ]
-        baseline_handles, _ = ax.get_legend_handles_labels()
-        ax.legend(
-            handles=legend_handles + baseline_handles,
-            bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True,
-        )
-
-    # ------------------------------------------------------------------
-    # Collect expected-value RAAR per group
-    # ------------------------------------------------------------------
-    group_data: Dict[str, dict] = {}
+    inst_dim = base_df.groupby("instance")["dimension"].first().to_dict()
 
     for group in groups:
-        group_df     = run_df[run_df["experiment_group"] == group].copy()
-        raw_dist_dir = experiment_folder / group / "raw_distributions"
-
-        random_mean = (
-            group_df[group_df["solver"] == "ClassicalRandomSearch"]
-            .groupby("inst_stem")["cost"].mean()
-        )
-        gurobi_min = (
-            group_df[group_df["solver"] == "ClassicalGurobiSolver"]
-            .groupby("inst_stem")["cost"].min()
-        )
-        glns_costs_by_inst = (
-            group_df[group_df["solver"] == "ClassicalGLNS"]
-            .groupby("inst_stem")["cost"].apply(list)
-        )
-        inst_dim = (
-            group_df[["inst_stem", "dimension"]]
-            .drop_duplicates("inst_stem")
-            .set_index("inst_stem")["dimension"]
-            .to_dict()
-        )
-        run_best = (
-            group_df[group_df["valid"].astype(str).str.lower() == "true"]
-            .groupby("inst_stem")["cost"].min()
-        )
-
-        common = sorted(
-            set(random_mean.index)
-            & set(gurobi_min.index)
-            & set(glns_costs_by_inst.index),
-            key=lambda i: (inst_dim.get(i, 0), i),
-        )
-        if not common:
-            print(f"[plot_distribution_raar] No common instances for "
-                  f"'{group}', skipping.")
+        if not _group_has_quantum_data(base_df, group):
+            print(f"[plot_raar_distribution] No quantum solver data for '{group}', skipping.")
             continue
 
-        glns_raar:  Dict[str, List[float]] = {}
-        cqaoa_raar: Dict[str, List[float]] = {}
-        qubo_raar:  Dict[str, List[float]] = {}
+        raw_dir = experiment_folder / group / "raw_distributions"
+        bl = baselines[baselines["experiment_group"] == group].set_index("instance")
 
-        for inst in common:
-            rc = float(random_mean[inst])
-            gc = float(min(
-                gurobi_min[inst],
-                run_best.get(inst, gurobi_min[inst]),
-            ))
-            if rc == gc:
-                continue
+        records = []
+        total_shots: dict = {}   # solver -> total shots across all instances/reps
+        feasible_shots: dict = {}
 
-            # GLNS — one deterministic cost per rep → one RAAR scalar per rep
-            glns_raar[inst] = [
-                _raar(c, rc, gc) for c in glns_costs_by_inst[inst]
-            ]
-
-            # CQAOA — one JSON file per rep → one expected-value RAAR per rep
-            cqaoa_rep_raars: List[float] = []
-            for f in sorted(raw_dist_dir.glob(
-                    f"{inst}_CQAOASolver_rep*.cqaoa_result.json")):
-                cqaoa_data = _dist_from_cqaoa_json(f)
-                if not cqaoa_data:
-                    continue
-                exp_cost = _expected_feasible_cost_cqaoa(cqaoa_data)
-                if exp_cost is None:
-                    # rep found zero feasible solutions — skip this rep
-                    print(f"[plot_distribution_raar] No feasible solutions "
-                          f"in {f.name}, skipping rep.")
-                    continue
-                cqaoa_rep_raars.append(_raar(exp_cost, rc, gc))
-            if cqaoa_rep_raars:
-                cqaoa_raar[inst] = cqaoa_rep_raars
-
-            # QUBO — one JSON file per rep → one expected-value RAAR per rep
-            qubo_rep_raars: List[float] = []
-            for f in sorted(raw_dist_dir.glob(
-                    f"{inst}_DirectGTSPQuboSolver_rep*.sample_distribution.json")):
-                dist     = _dist_from_qubo_dist_json(f)
-                exp_cost = _expected_cost_from_dist(dist)
-                if exp_cost is None:
-                    continue
-                qubo_rep_raars.append(_raar(exp_cost, rc, gc))
-            if qubo_rep_raars:
-                qubo_raar[inst] = qubo_rep_raars
-
-        group_data[group] = dict(
-            common=common, inst_dim=inst_dim,
-            glns_raar=glns_raar,
-            cqaoa_raar=cqaoa_raar,
-            qubo_raar=qubo_raar,
-        )
-
-        # Per-group PNGs
-        n = len(common)
-        for clamped, suffix in [(True, "clamped"), (False, "full")]:
-            fig, ax = plt.subplots(figsize=(max(10, n * 1.6), 5))
-            _draw_glns(ax, glns_raar, common)
-            _draw_box(ax, cqaoa_raar, "CQAOASolver", common)
-            _draw_box(ax, qubo_raar, "DirectGTSPQuboSolver", common)
-            _finalize_ax(ax, common, inst_dim,
-                         f"Distribution-based RAAR — {group}", clamped)
-            plt.tight_layout()
-            out_path = output_dir / f"raar_distribution_{group}_{suffix}.png"
-            plt.savefig(out_path, dpi=300, bbox_inches="tight")
-            plt.close()
-            print(f"Saved: {out_path}")
-
-    if not group_data:
-        return
-
-    # Combined PNGs — one subplot per group
-    n_groups = len(group_data)
-    max_n    = max(len(gd["common"]) for gd in group_data.values())
-    for clamped, suffix in [(True, "clamped"), (False, "full")]:
-        fig, axes = plt.subplots(
-            n_groups, 1,
-            figsize=(max(12, max_n * 1.6), 5 * n_groups),
-            squeeze=False,
-        )
-        for idx, (group, gd) in enumerate(group_data.items()):
-            ax = axes[idx][0]
-            _draw_glns(ax, gd["glns_raar"], gd["common"])
-            _draw_box(ax, gd["cqaoa_raar"], "CQAOASolver", gd["common"])
-            _draw_box(ax, gd["qubo_raar"], "DirectGTSPQuboSolver", gd["common"])
-            _finalize_ax(
-                ax, gd["common"], gd["inst_dim"],
-                f"Distribution-based RAAR — {group}", clamped,
+        for f in sorted(raw_dir.glob("*.full_distribution.json")):
+            m = re.match(
+                r'^(.+)_(CQAOASolver|DirectGTSPQuboSolver)_rep\d+\.full_distribution\.json$',
+                f.name,
             )
+            if not m:
+                continue
+            inst, solver = m.group(1), m.group(2)
+            if inst not in bl.index:
+                continue
+            rc = bl.loc[inst, "random_cost"]
+            gc = bl.loc[inst, "gurobi_cost"]
+
+            for entry in json.loads(f.read_text()):
+                cnt = int(entry["count"])
+                total_shots[solver] = total_shots.get(solver, 0) + cnt
+                if entry["feasible"] and entry["tour_cost"] is not None:
+                    feasible_shots[solver] = feasible_shots.get(solver, 0) + cnt
+                    raar = (rc - entry["tour_cost"]) / (rc - gc)
+                    records.append({
+                        "instance":  inst,
+                        "solver":    solver,
+                        "dimension": inst_dim.get(inst, 0),
+                        "raar":      raar,
+                        "count":     cnt,
+                    })
+
+        if not records:
+            print(f"[plot_raar_distribution] No feasible data for '{group}', skipping.")
+            continue
+
+        # Expand rows by shot count so seaborn errorbar reflects the true distribution
+        df = pd.DataFrame(records)
+        df = df.loc[df.index.repeat(df["count"])].drop(columns="count").reset_index(drop=True)
+        df["solver_label"] = df["solver"].map(SOLVER_ORDER)
+
+        # Build ordered instance labels "instance (n=dim)" sorted by dimension
+        inst_order = (
+            df[["instance", "dimension"]].drop_duplicates()
+            .sort_values(["dimension", "instance"])
+        )
+        inst_labels = {
+            row["instance"]: f"{row['instance']}\n(n={row['dimension']})"
+            for _, row in inst_order.iterrows()
+        }
+        label_order = [inst_labels[i] for i in inst_order["instance"]]
+        df["instance_label"] = pd.Categorical(
+            df["instance"].map(inst_labels), categories=label_order, ordered=True
+        )
+
+        feasible_rates = {
+            s: feasible_shots.get(s, 0) / total_shots[s] * 100
+            for s in total_shots
+        }
+
+        fig, ax = plt.subplots(figsize=(max(10, len(label_order) * 1.2), 5))
+        sns.lineplot(
+            data=df, x="instance_label", y="raar", hue="solver_label",
+            marker="o", errorbar="sd", ax=ax,
+        )
+        ax.axhline(1.0, color="green", linestyle="--", alpha=0.6, label="Optimal (Gurobi)")
+        ax.axhline(0.0, color="gray",  linestyle="--", alpha=0.6, label="Random baseline")
+        ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right", fontsize=8)
+        ax.set_xlabel("Instance")
+        ax.set_ylabel("RAAR")
+        ax.set_title(f"RAAR from Feasible Shot Distribution — {group}")
+        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+
+        rate_str = "   |   ".join(
+            f"{SOLVER_ORDER.get(s, s)}: {r:.1f}% feasible"
+            for s, r in sorted(feasible_rates.items())
+        )
+        fig.text(0.5, -0.02, rate_str, ha="center", va="top", fontsize=11)
+
         plt.tight_layout()
-        out_path = output_dir / f"raar_distribution_all_{suffix}.png"
+        out_path = output_dir / f"raar_distribution_{group}.png"
         plt.savefig(out_path, dpi=300, bbox_inches="tight")
         plt.close()
         print(f"Saved: {out_path}")
 
-    # Combined PNGs — one subplot per group
-    n_groups = len(group_data)
-    max_n = max(len(gd["common"]) for gd in group_data.values())
-    for clamped, suffix in [(True, "clamped"), (False, "full")]:
-        fig, axes = plt.subplots(
-            n_groups, 1,
-            figsize=(max(12, max_n * 1.6), 5 * n_groups),
-            squeeze=False,
-        )
-        for idx, (group, gd) in enumerate(group_data.items()):
-            ax = axes[idx][0]
-            _draw_glns(ax, gd["glns_raar"], gd["common"])
-            _draw_box(ax, gd["cqaoa_raar"], "CQAOASolver", gd["common"])
-            _draw_box(ax, gd["qubo_raar"], "DirectGTSPQuboSolver", gd["common"])
-            _finalize_ax(ax, gd["common"], gd["inst_dim"],
-                         f"Distribution-based RAAR — {group}", clamped)
-        plt.tight_layout()
-        out_path = output_dir / f"raar_distribution_all_{suffix}.png"
-        plt.savefig(out_path, dpi=300, bbox_inches="tight")
-        plt.close()
-        print(f"Saved: {out_path}")
 
 if __name__ == "__main__":
-    csv_path = Path(__file__).parent.parent.parent / "results" / "all_experiments.csv"
-    output_dir = Path(__file__).parent.parent.parent / "PLOTS_SIMPLE"
-    plot_all(str(csv_path), output_dir)
-    print(f"Plots saved to {output_dir}")
 
-    raar_output_dir = Path(__file__).parent.parent.parent / "plots" / "raar_quantum_solvers"
-    plot_raar_quantum_solvers(str(csv_path), raar_output_dir)
+    experiment = "sara_test_new_distribution_saving"
+    _test_folder = Path(__file__).parent.parent.parent / f"results/{experiment}"
+    _test_out = _test_folder / "plots"
+    plot_solver_quality(experiment_folder=_test_folder, output_dir=_test_out)
+    plot_raar_simple(experiment_folder=_test_folder, output_dir=_test_out)
+    plot_raar_distribution(experiment_folder=_test_folder, output_dir=_test_out)

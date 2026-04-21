@@ -242,10 +242,18 @@ if __name__ == "__main__":
     csv_path = results_folder / filename
 
     if config["justPlot"]:
-        from Plotting.QuantumPlots import plot_distribution_raar
+        from Plotting.QuantumPlots import plot_solver_quality, plot_raar_simple, plot_raar_distribution
         PLOTS_DIR = results_folder / "plots"
         PLOTS_DIR.mkdir(parents=True, exist_ok=True)
-        plot_distribution_raar(
+        plot_solver_quality(
+            experiment_folder=results_folder,
+            output_dir=PLOTS_DIR,
+        )
+        plot_raar_simple(
+            experiment_folder=results_folder,
+            output_dir=PLOTS_DIR,
+        )
+        plot_raar_distribution(
             experiment_folder=results_folder,
             output_dir=PLOTS_DIR,
         )
