@@ -1,0 +1,4 @@
+Best result:
+{'gamma': 1.625, 'beta': 1.2, 'objective_expected_energy': -0.8883280560139156, 'final_expected_energy': -0.8484834321901622, 'final_energy_std': 1.0491127392801716, 'final_best_bitstring': '1000001001000001', 'final_best_energy': -2.5317754091780786, 'feasible_rate': 0.032, 'best_feasible_bitstring': '1000001001000001', 'best_feasible_energy': -2.5317754091780786, 'best_feasible_chosen_nodes': [0, 2, 1, 3], 'best_feasible_tour_cost': 1413.0}
+Saved JSON: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/4ulysses16_20260418_164243/grid_p1_20260418_164244.json
+Saved CSV:  /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/4ulysses16_20260418_164243/grid_p1_20260418_164244.csv

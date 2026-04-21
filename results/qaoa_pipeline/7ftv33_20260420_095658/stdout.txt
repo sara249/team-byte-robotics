@@ -1,0 +1,4 @@
+Best result:
+{'gamma': 0.875, 'beta': 0.375, 'objective_expected_energy': -0.34986974754873734, 'final_expected_energy': -0.3254167245254362, 'final_energy_std': 0.38892225145872955, 'final_best_bitstring': '000000000010000000000001100000000000000000001000000000010000000000000001000000000100', 'final_best_energy': -0.961257533257072, 'feasible_rate': 0.0, 'best_feasible_bitstring': None, 'best_feasible_energy': None, 'best_feasible_chosen_nodes': None, 'best_feasible_tour_cost': None, 'sample_distribution': None, 'total_shots': None}
+Saved JSON: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/7ftv33_20260420_095658/grid_p1_20260420_095706.json
+Saved CSV:  /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/7ftv33_20260420_095658/grid_p1_20260420_095706.csv

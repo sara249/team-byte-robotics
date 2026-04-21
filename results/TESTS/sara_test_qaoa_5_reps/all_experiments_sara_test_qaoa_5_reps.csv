@@ -1,0 +1,186 @@
+instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
+3burma14,3,3,CQAOASolver,1,1085.0,903,1.2015503875968991,True,,0.0025789737701416016,1.6411430835723877,"[2, 0, 1]",Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver,1,1413.0,2299,0.6146150500217485,True,,0.0016047954559326172,1.822916030883789,"[2, 1, 3, 0]",Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver,1,104.0,19,5.473684210526316,True,,0.0016090869903564453,1.8487558364868164,"[3, 0, 2, 1]",Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver,1,1399.0,734,1.9059945504087195,True,,0.0017516613006591797,1.82525634765625,"[2, 0, 3, 1]",Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver,1,2116.0,1165,1.8163090128755366,True,,0.0020208358764648438,84.548898935318,"[1, 4, 2, 0, 3]",Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,1,,3283,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp')",0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver,1,889.0,206,4.315533980582524,True,,0.0019032955169677734,87.3070478439331,"[1, 3, 2, 4, 0]",Preprocess_3_5_Nodes,True
+3burma14,3,3,CQAOASolver,2,1085.0,903,1.2015503875968991,True,,0.0020558834075927734,1.7017569541931152,"[2, 1, 0]",Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver,2,1413.0,2299,0.6146150500217485,True,,0.0018320083618164062,1.8741638660430908,"[0, 3, 1, 2]",Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver,2,104.0,19,5.473684210526316,True,,0.0017383098602294922,1.8518297672271729,"[0, 3, 1, 2]",Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver,2,1399.0,734,1.9059945504087195,True,,0.0018167495727539062,1.8773832321166992,"[2, 0, 3, 1]",Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver,2,2116.0,1165,1.8163090128755366,True,,0.0016999244689941406,87.3568959236145,"[3, 1, 4, 2, 0]",Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,2,,3283,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp')",0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver,2,835.0,206,4.053398058252427,True,,0.0019121170043945312,89.09148693084717,"[1, 3, 2, 0, 4]",Preprocess_3_5_Nodes,True
+3burma14,3,3,CQAOASolver,3,1085.0,903,1.2015503875968991,True,,0.0019202232360839844,1.7119789123535156,"[2, 1, 0]",Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver,3,1413.0,2299,0.6146150500217485,True,,0.0016939640045166016,1.877519130706787,"[0, 2, 1, 3]",Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver,3,104.0,19,5.473684210526316,True,,0.0019278526306152344,1.9063291549682617,"[1, 2, 0, 3]",Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver,3,1399.0,734,1.9059945504087195,True,,0.0017390251159667969,1.8740899562835693,"[3, 1, 2, 0]",Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver,3,2181.0,1165,1.8721030042918454,True,,0.0019600391387939453,89.57314705848694,"[1, 4, 2, 3, 0]",Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,3,,3283,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp')",0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver,3,881.0,206,4.276699029126213,True,,0.002069234848022461,90.90581583976746,"[2, 1, 0, 4, 3]",Preprocess_3_5_Nodes,True
+3burma14,3,3,CQAOASolver,4,1085.0,903,1.2015503875968991,True,,0.001714944839477539,1.9104540348052979,"[2, 1, 0]",Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver,4,1413.0,2299,0.6146150500217485,True,,0.0016510486602783203,1.8854618072509766,"[0, 2, 1, 3]",Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver,4,104.0,19,5.473684210526316,True,,0.0017290115356445312,1.866837978363037,"[2, 0, 3, 1]",Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver,4,1399.0,734,1.9059945504087195,True,,0.001802206039428711,1.8754007816314697,"[3, 0, 2, 1]",Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver,4,2305.0,1165,1.9785407725321889,True,,0.0017037391662597656,90.82080698013306,"[3, 1, 0, 4, 2]",Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,4,,3283,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp')",0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver,4,835.0,206,4.053398058252427,True,,0.0017771720886230469,92.19627285003662,"[1, 4, 0, 2, 3]",Preprocess_3_5_Nodes,True
+3burma14,3,3,CQAOASolver,5,1085.0,903,1.2015503875968991,True,,0.0016281604766845703,1.9078419208526611,"[2, 0, 1]",Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver,5,1413.0,2299,0.6146150500217485,True,,0.0016140937805175781,1.8805010318756104,"[1, 3, 0, 2]",Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver,5,104.0,19,5.473684210526316,True,,0.0017418861389160156,1.8799409866333008,"[3, 0, 2, 1]",Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver,5,1399.0,734,1.9059945504087195,True,,0.0019299983978271484,1.8626351356506348,"[3, 0, 2, 1]",Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver,5,2116.0,1165,1.8163090128755366,True,,0.0023696422576904297,91.37199425697327,"[3, 0, 2, 4, 1]",Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,5,,3283,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp')",0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver,5,835.0,206,4.053398058252427,True,,0.0017650127410888672,92.41652011871338,"[3, 1, 4, 0, 2]",Preprocess_3_5_Nodes,True
+6fri26_nodes_3,3,2,CQAOASolver,1,370.0,185,2.0,True,,0.0018460750579833984,1.6726069450378418,"[1, 0]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,CQAOASolver,1,431.0,187,2.304812834224599,True,,0.0017249584197998047,1.6656181812286377,"[2, 1]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,CQAOASolver,1,18722.0,9361,2.0,True,,0.0018608570098876953,1.6544239521026611,"[1, 2]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,CQAOASolver,1,138.0,69,2.0,True,,0.0018842220306396484,1.6316349506378174,"[0, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,CQAOASolver_NN2C,1,,1504,,False,"('Cluster [0, 2, 3] has been visited twice [2, 1, 3, 0].', '4ulysses16.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,CQAOASolver_NN2C,1,,2242,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,CQAOASolver,1,376.0,191,1.968586387434555,True,,0.0022792816162109375,1.645258903503418,"[1, 3, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,CQAOASolver,1,21312.0,12788,1.6665624022521113,True,,0.0017781257629394531,4.547618865966797,"[2, 0, 4, 3]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver,1,5452.0,412,13.233009708737864,True,,0.0019958019256591797,1.654151201248169,"[1, 3, 2]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,CQAOASolver,1,107.0,43,2.488372093023256,True,,0.0021202564239501953,1.6584858894348145,"[2, 1]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,CQAOASolver,2,370.0,185,2.0,True,,0.0013670921325683594,1.6839349269866943,"[1, 0]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,CQAOASolver,2,431.0,187,2.304812834224599,True,,0.0014300346374511719,1.6782209873199463,"[2, 1]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,CQAOASolver,2,18722.0,9361,2.0,True,,0.001413106918334961,1.6618990898132324,"[1, 2]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,CQAOASolver,2,138.0,69,2.0,True,,0.001676797866821289,1.6321542263031006,"[0, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,CQAOASolver_NN2C,2,,1504,,False,"('Cluster [0, 2, 3] has been visited twice [0, 2, 1, 3].', '4ulysses16.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,CQAOASolver_NN2C,2,,2242,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,CQAOASolver,2,376.0,191,1.968586387434555,True,,0.00156402587890625,1.6412758827209473,"[1, 3, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,CQAOASolver,2,20847.0,12788,1.6302001876759462,True,,0.002640247344970703,4.428614854812622,"[3, 4, 1, 2]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver,2,5452.0,412,13.233009708737864,True,,0.0016021728515625,1.6588048934936523,"[2, 1, 3]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,CQAOASolver,2,107.0,43,2.488372093023256,True,,0.001641988754272461,1.6723179817199707,"[1, 2]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,CQAOASolver,3,370.0,185,2.0,True,,0.0013852119445800781,1.6695208549499512,"[1, 0]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,CQAOASolver,3,431.0,187,2.304812834224599,True,,0.0013985633850097656,1.6366820335388184,"[2, 1]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,CQAOASolver,3,18722.0,9361,2.0,True,,0.0013628005981445312,1.6748318672180176,"[1, 2]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,CQAOASolver,3,138.0,69,2.0,True,,0.001477956771850586,1.6568539142608643,"[0, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,CQAOASolver_NN2C,3,,1504,,False,"('Cluster [0, 2, 3] has been visited twice [2, 0, 3, 1].', '4ulysses16.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,CQAOASolver_NN2C,3,,2242,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,CQAOASolver,3,376.0,191,1.968586387434555,True,,0.0016117095947265625,1.6672611236572266,"[1, 3, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,CQAOASolver,3,20847.0,12788,1.6302001876759462,True,,0.0015950202941894531,5.050091028213501,"[2, 3, 4, 1]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver,3,5452.0,412,13.233009708737864,True,,0.001535177230834961,1.6456937789916992,"[1, 3, 2]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,CQAOASolver,3,107.0,43,2.488372093023256,True,,0.001445770263671875,1.6556181907653809,"[2, 1]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,CQAOASolver,4,370.0,185,2.0,True,,0.001383066177368164,1.656754970550537,"[1, 0]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,CQAOASolver,4,431.0,187,2.304812834224599,True,,0.001425027847290039,1.62831711769104,"[2, 1]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,CQAOASolver,4,18722.0,9361,2.0,True,,0.0013959407806396484,1.6628339290618896,"[1, 2]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,CQAOASolver,4,138.0,69,2.0,True,,0.0014607906341552734,1.686326026916504,"[0, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,CQAOASolver_NN2C,4,,1504,,False,"('Cluster [0, 2, 3] has been visited twice [2, 1, 3, 0].', '4ulysses16.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,CQAOASolver_NN2C,4,,2242,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,CQAOASolver,4,376.0,191,1.968586387434555,True,,0.0014181137084960938,1.6638031005859375,"[1, 3, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,CQAOASolver,4,20847.0,12788,1.6302001876759462,True,,0.0015869140625,4.261159896850586,"[1, 2, 3, 4]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver,4,5452.0,412,13.233009708737864,True,,0.0014450550079345703,1.6788110733032227,"[2, 1, 4]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,CQAOASolver,4,107.0,43,2.488372093023256,True,,0.0013918876647949219,1.630763053894043,"[1, 2]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,CQAOASolver,5,370.0,185,2.0,True,,0.0013797283172607422,1.6507961750030518,"[1, 0]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,CQAOASolver,5,431.0,187,2.304812834224599,True,,0.0014081001281738281,1.6218559741973877,"[2, 1]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,CQAOASolver,5,18722.0,9361,2.0,True,,0.0013949871063232422,1.640882968902588,"[1, 2]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,CQAOASolver,5,138.0,69,2.0,True,,0.0015769004821777344,1.6756479740142822,"[0, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,CQAOASolver_NN2C,5,,1504,,False,"('Cluster [0, 2, 3] has been visited twice [0, 2, 1, 3].', '4ulysses16.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,CQAOASolver_NN2C,5,,2242,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,CQAOASolver,5,376.0,191,1.968586387434555,True,,0.0015888214111328125,1.6470072269439697,"[1, 3, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,CQAOASolver,5,20847.0,12788,1.6302001876759462,True,,0.0017249584197998047,4.292644023895264,"[2, 3, 4, 1]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver,5,5452.0,412,13.233009708737864,True,,0.0014102458953857422,1.6346478462219238,"[2, 1, 4]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,CQAOASolver,5,107.0,43,2.488372093023256,True,,0.0014300346374511719,1.6263749599456787,"[2, 1]",Subsample_3_5_Nodes,False
+3burma14,3,3,CQAOASolver,1,1085.0,903,1.2015503875968991,True,,0.0016300678253173828,1.6392531394958496,"[2, 0, 1]",Preprocess_3_20_Nodes,True
+6bayg29,6,6,CQAOASolver_NN2C,1,,579,,False,"('Cluster [1] is not represented in the solution [].', '6bayg29')",0,0,[],Preprocess_3_20_Nodes,True
+7ftv33,12,7,CQAOASolver_NN2C,1,,296,,False,"('Cluster [4, 5] is not represented in the solution [].', '7ftv33')",0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,CQAOASolver_NN2C,1,,317,,False,"('Cluster [6, 7] is not represented in the solution [].', '8ftv38')",0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,CQAOASolver_NN2C,1,,349,,False,C-QAOA timed out after 300s for '9ftv44'.,0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,CQAOASolver_NN2C,1,,399,,False,C-QAOA timed out after 300s for '10ftv47'.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,CQAOASolver_NN2C,1,,426,,False,C-QAOA timed out after 300s for '12ftv55'.,0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,CQAOASolver_NN2C,1,,262,,False,C-QAOA timed out after 300s for '14st70'.,0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,CQAOASolver_NN2C,1,,54632,,False,C-QAOA timed out after 300s for '16pr76'.,0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,CQAOASolver_NN2C,1,,9503,,False,C-QAOA timed out after 300s for '20kroA100'.,0,0,[],Preprocess_3_20_Nodes,True
+3burma14,3,3,CQAOASolver,2,1085.0,903,1.2015503875968991,True,,0.003046751022338867,1.9268763065338135,"[2, 1, 0]",Preprocess_3_20_Nodes,True
+6bayg29,6,6,CQAOASolver,2,698.0,579,1.2055267702936097,True,,0.0020401477813720703,2.800916910171509,"[4, 2, 3, 1, 5, 0]",Preprocess_3_20_Nodes,True
+7ftv33,12,7,CQAOASolver_NN2C,2,,296,,False,"('Cluster [4, 5] is not represented in the solution [].', '7ftv33')",0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,CQAOASolver,2,757.0,317,2.3880126182965298,True,,0.003942012786865234,8.56744909286499,"[1, 3, 4, 0, 11, 6, 2, 10]",Preprocess_3_20_Nodes,True
+9ftv44,15,9,CQAOASolver_NN2C,2,,349,,False,C-QAOA timed out after 300s for '9ftv44'.,0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,CQAOASolver_NN2C,2,,399,,False,C-QAOA timed out after 300s for '10ftv47'.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,CQAOASolver_NN2C,2,,426,,False,C-QAOA timed out after 300s for '12ftv55'.,0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,CQAOASolver_NN2C,2,,262,,False,C-QAOA timed out after 300s for '14st70'.,0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,CQAOASolver_NN2C,2,,54632,,False,C-QAOA timed out after 300s for '16pr76'.,0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,CQAOASolver_NN2C,2,,9503,,False,C-QAOA timed out after 300s for '20kroA100'.,0,0,[],Preprocess_3_20_Nodes,True
+3burma14,3,3,CQAOASolver,3,1085.0,903,1.2015503875968991,True,,0.003751993179321289,1.9243240356445312,"[2, 0, 1]",Preprocess_3_20_Nodes,True
+6bayg29,6,6,CQAOASolver_NN2C,3,,579,,False,"('Cluster [1] is not represented in the solution [].', '6bayg29')",0,0,[],Preprocess_3_20_Nodes,True
+7ftv33,12,7,CQAOASolver_NN2C,3,,296,,False,"('Cluster [4, 5] is not represented in the solution [].', '7ftv33')",0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,CQAOASolver_NN2C,3,,317,,False,"('Cluster [6, 7] is not represented in the solution [].', '8ftv38')",0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,CQAOASolver_NN2C,3,,349,,False,C-QAOA timed out after 300s for '9ftv44'.,0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,CQAOASolver_NN2C,3,,399,,False,C-QAOA timed out after 300s for '10ftv47'.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,CQAOASolver_NN2C,3,,426,,False,C-QAOA timed out after 300s for '12ftv55'.,0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,CQAOASolver_NN2C,3,,262,,False,C-QAOA timed out after 300s for '14st70'.,0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,CQAOASolver_NN2C,3,,54632,,False,C-QAOA timed out after 300s for '16pr76'.,0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,CQAOASolver_NN2C,3,,9503,,False,C-QAOA timed out after 300s for '20kroA100'.,0,0,[],Preprocess_3_20_Nodes,True
+3burma14,3,3,CQAOASolver,4,1085.0,903,1.2015503875968991,True,,0.0054209232330322266,1.9328808784484863,"[2, 0, 1]",Preprocess_3_20_Nodes,True
+6bayg29,6,6,CQAOASolver_NN2C,4,,579,,False,"('Cluster [1] is not represented in the solution [].', '6bayg29')",0,0,[],Preprocess_3_20_Nodes,True
+7ftv33,12,7,CQAOASolver_NN2C,4,,296,,False,"('Cluster [4, 5] is not represented in the solution [].', '7ftv33')",0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,CQAOASolver_NN2C,4,,317,,False,"('Cluster [6, 7] is not represented in the solution [].', '8ftv38')",0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,CQAOASolver_NN2C,4,,349,,False,C-QAOA timed out after 300s for '9ftv44'.,0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,CQAOASolver_NN2C,4,,399,,False,C-QAOA timed out after 300s for '10ftv47'.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,CQAOASolver_NN2C,4,,426,,False,C-QAOA timed out after 300s for '12ftv55'.,0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,CQAOASolver_NN2C,4,,262,,False,C-QAOA timed out after 300s for '14st70'.,0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,CQAOASolver_NN2C,4,,54632,,False,C-QAOA timed out after 300s for '16pr76'.,0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,CQAOASolver_NN2C,4,,9503,,False,C-QAOA timed out after 300s for '20kroA100'.,0,0,[],Preprocess_3_20_Nodes,True
+3burma14,3,3,CQAOASolver,5,1085.0,903,1.2015503875968991,True,,0.0030624866485595703,1.9404537677764893,"[2, 1, 0]",Preprocess_3_20_Nodes,True
+6bayg29,6,6,CQAOASolver_NN2C,5,,579,,False,"('Cluster [1] is not represented in the solution [].', '6bayg29')",0,0,[],Preprocess_3_20_Nodes,True
+7ftv33,12,7,CQAOASolver_NN2C,5,,296,,False,"('Cluster [4, 5] is not represented in the solution [].', '7ftv33')",0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,CQAOASolver_NN2C,5,,317,,False,"('Cluster [6, 7] is not represented in the solution [].', '8ftv38')",0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,CQAOASolver_NN2C,5,,349,,False,C-QAOA timed out after 300s for '9ftv44'.,0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,CQAOASolver_NN2C,5,,399,,False,C-QAOA timed out after 300s for '10ftv47'.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,CQAOASolver_NN2C,5,,426,,False,C-QAOA timed out after 300s for '12ftv55'.,0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,CQAOASolver_NN2C,5,,262,,False,C-QAOA timed out after 300s for '14st70'.,0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,CQAOASolver_NN2C,5,,54632,,False,C-QAOA timed out after 300s for '16pr76'.,0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,CQAOASolver_NN2C,5,,9503,,False,C-QAOA timed out after 300s for '20kroA100'.,0,0,[],Preprocess_3_20_Nodes,True
+5ulysses22.tsp_nodes_3,3,2,CQAOASolver,1,1710.0,855,2.0,True,,0.002972841262817383,1.9131641387939453,"[0, 2]",Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver,1,5452.0,412,13.233009708737864,True,,0.003008604049682617,1.8479480743408203,"[2, 1, 4]",Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,CQAOASolver,1,3271.0,1680,1.9470238095238095,True,,0.002732992172241211,8.057607173919678,"[4, 3, 0]",Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,CQAOASolver_NN2C,1,,891,,False,C-QAOA timed out after 300s for '10hk48_nodes_10'.,0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,CQAOASolver,1,12.0,6,2.0,True,,0.0037081241607666016,15.742494821548462,"[4, 9]",Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,CQAOASolver,1,870.0,328,2.652439024390244,True,,0.0029611587524414062,5.227043867111206,"[12, 0, 1, 2]",Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,CQAOASolver,1,6022.0,3105,1.9394524959742352,True,,0.003275632858276367,6.7781150341033936,"[3, 1, 2, 0]",Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,CQAOASolver_NN2C,1,,13021,,False,"('Cluster [14] is not represented in the solution [].', '20gr96_nodes_16')",0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,CQAOASolver,1,20640.0,7645,2.6998037933289734,True,,0.004151821136474609,13.3649742603302,"[17, 8, 14, 1, 9, 6]",Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,CQAOASolver,1,3787.0,1275,2.9701960784313726,True,,0.005568027496337891,25.73844003677368,"[8, 13, 0, 12, 10, 1, 9]",Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,CQAOASolver,2,1710.0,855,2.0,True,,0.0018320083618164062,1.6225409507751465,"[0, 2]",Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver,2,5452.0,412,13.233009708737864,True,,0.0019381046295166016,1.836467981338501,"[2, 1, 3]",Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,CQAOASolver,2,3340.0,1680,1.9880952380952381,True,,0.0017385482788085938,7.989603281021118,"[6, 3, 2]",Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,CQAOASolver_NN2C,2,,891,,False,C-QAOA timed out after 300s for '10hk48_nodes_10'.,0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,CQAOASolver,2,18.0,6,3.0,True,,0.0026438236236572266,16.523056983947754,"[10, 6]",Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,CQAOASolver,2,732.0,328,2.231707317073171,True,,0.0022020339965820312,5.083236932754517,"[12, 0, 3, 2]",Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,CQAOASolver,2,6022.0,3105,1.9394524959742352,True,,0.0028581619262695312,6.7491419315338135,"[1, 3, 0, 2]",Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,CQAOASolver_NN2C,2,,13021,,False,"('Cluster [14] is not represented in the solution [].', '20gr96_nodes_16')",0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,CQAOASolver,2,21591.0,7645,2.824198822759974,True,,0.0034546852111816406,13.514200210571289,"[15, 9, 13, 6, 1, 0]",Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,CQAOASolver,2,3572.0,1275,2.8015686274509806,True,,0.005087375640869141,25.88273572921753,"[14, 18, 16, 17, 0, 5, 4]",Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,CQAOASolver,3,1710.0,855,2.0,True,,0.0015892982482910156,1.6461148262023926,"[0, 2]",Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver,3,5452.0,412,13.233009708737864,True,,0.0018603801727294922,1.8569939136505127,"[1, 3, 2]",Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,CQAOASolver,3,3271.0,1680,1.9470238095238095,True,,0.0016798973083496094,8.595466136932373,"[0, 4, 3]",Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,CQAOASolver_NN2C,3,,891,,False,C-QAOA timed out after 300s for '10hk48_nodes_10'.,0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,CQAOASolver_NN2C,3,,6,,False,C-QAOA subprocess failed for '14st70_nodes_11' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/14st70_nodes_11_20260420_181648/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,CQAOASolver_NN2C,3,,328,,False,C-QAOA subprocess failed for '11ft53_nodes_13' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/11ft53_nodes_13_20260420_181708/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,CQAOASolver_NN2C,3,,3105,,False,C-QAOA subprocess failed for '20kroD100_nodes_15' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20kroD100_nodes_15_20260420_181711/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,CQAOASolver_NN2C,3,,13021,,False,C-QAOA subprocess failed for '20gr96_nodes_16' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20gr96_nodes_16_20260420_181713/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,CQAOASolver_NN2C,3,,7645,,False,C-QAOA subprocess failed for '12brazil58_nodes_18' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/12brazil58_nodes_18_20260420_181715/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,CQAOASolver_NN2C,3,,1275,,False,C-QAOA subprocess failed for '20rd100_nodes_20' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20rd100_nodes_20_20260420_181717/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,CQAOASolver_NN2C,4,,855,,False,C-QAOA subprocess failed for '5ulysses22' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/5ulysses22_20260420_181718/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver_NN2C,4,,412,,False,C-QAOA subprocess failed for '9p43_nodes_5' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/9p43_nodes_5_20260420_181720/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,CQAOASolver_NN2C,4,,1680,,False,C-QAOA subprocess failed for '10att48_nodes_7' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/10att48_nodes_7_20260420_181722/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,CQAOASolver_NN2C,4,,891,,False,C-QAOA subprocess failed for '10hk48_nodes_10' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/10hk48_nodes_10_20260420_181725/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,CQAOASolver_NN2C,4,,6,,False,C-QAOA subprocess failed for '14st70_nodes_11' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/14st70_nodes_11_20260420_181728/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,CQAOASolver_NN2C,4,,328,,False,C-QAOA subprocess failed for '11ft53_nodes_13' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/11ft53_nodes_13_20260420_181730/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,CQAOASolver_NN2C,4,,3105,,False,C-QAOA subprocess failed for '20kroD100_nodes_15' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20kroD100_nodes_15_20260420_181733/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,CQAOASolver_NN2C,4,,13021,,False,C-QAOA subprocess failed for '20gr96_nodes_16' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20gr96_nodes_16_20260420_181735/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,CQAOASolver_NN2C,4,,7645,,False,C-QAOA subprocess failed for '12brazil58_nodes_18' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/12brazil58_nodes_18_20260420_181737/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,CQAOASolver_NN2C,4,,1275,,False,C-QAOA subprocess failed for '20rd100_nodes_20' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20rd100_nodes_20_20260420_181738/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,CQAOASolver_NN2C,5,,855,,False,C-QAOA subprocess failed for '5ulysses22' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/5ulysses22_20260420_181742/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver_NN2C,5,,412,,False,C-QAOA subprocess failed for '9p43_nodes_5' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/9p43_nodes_5_20260420_181743/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,CQAOASolver_NN2C,5,,1680,,False,C-QAOA subprocess failed for '10att48_nodes_7' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/10att48_nodes_7_20260420_181745/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,CQAOASolver_NN2C,5,,891,,False,C-QAOA subprocess failed for '10hk48_nodes_10' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/10hk48_nodes_10_20260420_181747/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,CQAOASolver_NN2C,5,,6,,False,C-QAOA subprocess failed for '14st70_nodes_11' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/14st70_nodes_11_20260420_181749/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,CQAOASolver_NN2C,5,,328,,False,C-QAOA subprocess failed for '11ft53_nodes_13' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/11ft53_nodes_13_20260420_181750/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,CQAOASolver_NN2C,5,,3105,,False,C-QAOA subprocess failed for '20kroD100_nodes_15' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20kroD100_nodes_15_20260420_181752/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,CQAOASolver_NN2C,5,,13021,,False,C-QAOA subprocess failed for '20gr96_nodes_16' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20gr96_nodes_16_20260420_181753/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,CQAOASolver_NN2C,5,,7645,,False,C-QAOA subprocess failed for '12brazil58_nodes_18' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/12brazil58_nodes_18_20260420_181755/stderr.txt,0,0,[],Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,CQAOASolver_NN2C,5,,1275,,False,C-QAOA subprocess failed for '20rd100_nodes_20' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20rd100_nodes_20_20260420_181756/stderr.txt,0,0,[],Subsample_3_20_Nodes,False

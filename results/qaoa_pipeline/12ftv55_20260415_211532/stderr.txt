@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "/Users/sara/.vscode/extensions/ms-python.debugpy-2025.18.0-darwin-arm64/bundled/libs/debugpy/_vendored/pydevd/pydevd.py", line 3729, in <module>
+    main()
+    ~~~~^^
+  File "/Users/sara/.vscode/extensions/ms-python.debugpy-2025.18.0-darwin-arm64/bundled/libs/debugpy/_vendored/pydevd/pydevd.py", line 3714, in main
+    globals = debugger.run(setup["file"], None, None, is_module)
+  File "/Users/sara/.vscode/extensions/ms-python.debugpy-2025.18.0-darwin-arm64/bundled/libs/debugpy/_vendored/pydevd/pydevd.py", line 2698, in run
+    return self._exec(is_module, entry_point_fn, module_name, file, globals, locals)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sara/.vscode/extensions/ms-python.debugpy-2025.18.0-darwin-arm64/bundled/libs/debugpy/_vendored/pydevd/pydevd.py", line 2717, in _exec
+    globals = pydevd_runpy._run_module_as_main(module_name, alter_argv=False)
+  File "/Users/sara/.vscode/extensions/ms-python.debugpy-2025.18.0-darwin-arm64/bundled/libs/debugpy/_vendored/pydevd/_pydevd_bundle/pydevd_runpy.py", line 228, in _run_module_as_main
+    return _run_code(code, main_globals, None, "__main__", mod_spec)
+  File "/Users/sara/.vscode/extensions/ms-python.debugpy-2025.18.0-darwin-arm64/bundled/libs/debugpy/_vendored/pydevd/_pydevd_bundle/pydevd_runpy.py", line 118, in _run_code
+    exec(code, run_globals)
+    ~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/sara/Developer/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 388, in <module>
+    main()
+    ~~~~^^
+  File "/Users/sara/Developer/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 294, in main
+    best, rows = grid_search_energy(objective_batch, gammas, betas, batch_size=int(args.grid_batch))
+                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sara/Developer/team-byte-robotics/src/Solver/CQAOA/optimizers.py", line 99, in grid_search_energy
+    energies.extend(objective_batch(points[i: i + batch_size]))
+                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sara/Developer/team-byte-robotics/src/Solver/CQAOA/run_cqaoa.py", line 269, in objective_batch
+    counts = run_counts_local(qc_sample, gamma_s, beta_s,
+                              _wrap_gamma(g), _wrap_beta(b), int(args.shots))
+  File "/Users/sara/Developer/team-byte-robotics/src/Solver/CQAOA/backends.py", line 64, in run_counts_local
+    tqc = transpile(bound, backend=backend, optimization_level=1, coupling_map=None)
+  File "/Users/sara/Developer/team-byte-robotics/qcp_env/lib/python3.13/site-packages/qiskit/compiler/transpiler.py", line 264, in transpile
+    _check_circuits_coupling_map(circuits, coupling_map, backend)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sara/Developer/team-byte-robotics/qcp_env/lib/python3.13/site-packages/qiskit/compiler/transpiler.py", line 315, in _check_circuits_coupling_map
+    raise CircuitTooWideForTarget(
+    ...<2 lines>...
+    )
+qiskit.transpiler.exceptions.CircuitTooWideForTarget: 'Number of qubits (240) in circuit-49 is greater than maximum (63) in the coupling_map'

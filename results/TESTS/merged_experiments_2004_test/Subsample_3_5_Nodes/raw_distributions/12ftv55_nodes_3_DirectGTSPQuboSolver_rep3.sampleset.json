@@ -1,0 +1,178 @@
+{
+  "type": "SampleSet",
+  "version": {
+    "sampleset_schema": "3.2.0"
+  },
+  "num_variables": 6,
+  "num_rows": 17,
+  "sample_data": {
+    "type": "array",
+    "data": [
+      [
+        20
+      ],
+      [
+        34
+      ],
+      [
+        17
+      ],
+      [
+        10
+      ],
+      [
+        6
+      ],
+      [
+        8
+      ],
+      [
+        2
+      ],
+      [
+        24
+      ],
+      [
+        48
+      ],
+      [
+        40
+      ],
+      [
+        3
+      ],
+      [
+        5
+      ],
+      [
+        1
+      ],
+      [
+        16
+      ],
+      [
+        4
+      ],
+      [
+        32
+      ],
+      [
+        12
+      ]
+    ],
+    "data_type": "uint32",
+    "shape": [
+      17,
+      1
+    ],
+    "use_bytes": false
+  },
+  "sample_type": "int8",
+  "sample_packed": true,
+  "vectors": {
+    "energy": {
+      "type": "array",
+      "data": [
+        -583,
+        -583,
+        -563,
+        -563,
+        -507,
+        -507,
+        -507,
+        -507,
+        -507,
+        -507,
+        -507,
+        -507,
+        -507,
+        -507,
+        -507,
+        -507,
+        -346
+      ],
+      "data_type": "float64",
+      "shape": [
+        17
+      ],
+      "use_bytes": false
+    },
+    "num_occurrences": {
+      "type": "array",
+      "data": [
+        89,
+        122,
+        35,
+        87,
+        3,
+        16,
+        11,
+        20,
+        12,
+        35,
+        7,
+        12,
+        8,
+        13,
+        8,
+        21,
+        1
+      ],
+      "data_type": "int64",
+      "shape": [
+        17
+      ],
+      "use_bytes": false
+    },
+    "chain_break_fraction": {
+      "type": "array",
+      "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "data_type": "float64",
+      "shape": [
+        17
+      ],
+      "use_bytes": false
+    }
+  },
+  "variable_labels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "variable_type": "BINARY",
+  "info": {
+    "timing": {
+      "qpu_sampling_time": 70140.0,
+      "qpu_anneal_time_per_sample": 20.0,
+      "qpu_readout_time_per_sample": 99.7,
+      "qpu_access_time": 85898.36,
+      "qpu_access_overhead_time": 420.64,
+      "qpu_programming_time": 15758.36,
+      "qpu_delay_time_per_sample": 20.58,
+      "total_post_processing_time": 47.0,
+      "post_processing_overhead_time": 47.0
+    },
+    "problem_id": "31ab51bc-ce11-46f8-b97a-aae971f71f5c"
+  }
+}

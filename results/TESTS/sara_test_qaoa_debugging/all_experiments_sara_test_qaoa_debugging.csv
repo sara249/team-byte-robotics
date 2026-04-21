@@ -1,0 +1,42 @@
+instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
+3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,5.1975250244140625e-05,0,"[8, 13, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalRandomSearch,1,5542,1845,3.0037940379403794,True,,2.09808349609375e-05,0,"[13, 2, 10, 6]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalRandomSearch,1,76,19,4.0,True,,1.5974044799804688e-05,0,"[12, 14, 8, 3]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalRandomSearch,1,1927,512,3.763671875,True,,1.621246337890625e-05,0,"[11, 1, 12, 10]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalRandomSearch,1,2945,690,4.268115942028985,True,,2.09808349609375e-05,0,"[8, 12, 10, 2, 1]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalRandomSearch,1,6942,2078,3.3407122232916264,True,,2.193450927734375e-05,0,"[2, 5, 4, 9, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalRandomSearch,1,1041,173,6.017341040462428,True,,2.288818359375e-05,0,"[10, 8, 1, 5, 17]",Preprocess_3_5_Nodes,False
+6fri26_nodes_3,3,2,ClassicalRandomSearch,1,370,185,2.0,True,,3.0994415283203125e-05,0,"[0, 1]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,ClassicalRandomSearch,1,451,187,2.411764705882353,True,,6.9141387939453125e-06,0,"[1, 0]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,ClassicalRandomSearch,1,18722,9361,2.0,True,,5.9604644775390625e-06,0,"[2, 1]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,ClassicalRandomSearch,1,150,69,2.1739130434782608,True,,5.9604644775390625e-06,0,"[1, 3]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,ClassicalRandomSearch,1,3682,1504,2.4481382978723403,True,,6.198883056640625e-06,0,"[2, 1]",Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,ClassicalRandomSearch,1,4056,2242,1.8090990187332738,True,,7.152557373046875e-06,0,"[2, 3, 0]",Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,ClassicalRandomSearch,1,376,191,1.968586387434555,True,,6.198883056640625e-06,0,"[3, 1, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,ClassicalRandomSearch,1,21312,12788,1.6665624022521113,True,,7.867813110351562e-06,0,"[3, 2, 0, 4]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,ClassicalRandomSearch,1,5452,412,13.233009708737864,True,,5.9604644775390625e-06,0,"[2, 1, 4]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,ClassicalRandomSearch,1,153,43,3.558139534883721,True,,7.152557373046875e-06,0,"[3, 1]",Subsample_3_5_Nodes,False
+3burma14,3,3,CQAOASolver_NN2C,1,,903,,False,C-QAOA subprocess failed for '3burma14' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/3burma14_20260420_224246/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver_NN2C,1,,2299,,False,C-QAOA subprocess failed for '4ulysses16' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/4ulysses16_20260420_224342/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver_NN2C,1,,19,,False,C-QAOA subprocess failed for '4br17' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/4br17_20260420_224346/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver_NN2C,1,,734,,False,C-QAOA subprocess failed for '4gr17' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/4gr17_20260420_224348/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver_NN2C,1,,1165,,False,C-QAOA subprocess failed for '5gr21' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/5gr21_20260420_224350/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,1,,3283,,False,C-QAOA subprocess failed for '5ulysses22' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/5ulysses22_20260420_224352/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver_NN2C,1,,206,,False,C-QAOA subprocess failed for '5gr24' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/5gr24_20260420_224353/stderr.txt,0,0,[],Preprocess_3_5_Nodes,True
+6fri26_nodes_3,3,2,CQAOASolver_NN2C,1,,185,,False,C-QAOA subprocess failed for '6fri26_nodes_3' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/6fri26_nodes_3_20260420_224402/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,CQAOASolver_NN2C,1,,187,,False,C-QAOA subprocess failed for '12ftv55_nodes_3' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/12ftv55_nodes_3_20260420_224403/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,CQAOASolver_NN2C,1,,9361,,False,C-QAOA subprocess failed for '16pr76_nodes_3' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/16pr76_nodes_3_20260420_224405/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,CQAOASolver_NN2C,1,,69,,False,C-QAOA subprocess failed for '16eil76_nodes_4' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/16eil76_nodes_4_20260420_224406/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,CQAOASolver_NN2C,1,,1504,,False,C-QAOA subprocess failed for '4ulysses16' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/4ulysses16_20260420_224408/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,CQAOASolver_NN2C,1,,2242,,False,C-QAOA subprocess failed for '5ulysses22' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/5ulysses22_20260420_224410/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,CQAOASolver_NN2C,1,,191,,False,C-QAOA subprocess failed for '6fri26_nodes_4' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/6fri26_nodes_4_20260420_224412/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,CQAOASolver_NN2C,1,,12788,,False,C-QAOA subprocess failed for '20gr96_nodes_5' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/20gr96_nodes_5_20260420_224414/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,CQAOASolver_NN2C,1,,412,,False,C-QAOA subprocess failed for '9p43_nodes_5' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/9p43_nodes_5_20260420_224415/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,CQAOASolver_NN2C,1,,43,,False,C-QAOA subprocess failed for '9ftv44_nodes_5' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/9ftv44_nodes_5_20260420_224417/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,CQAOASolver_NN2C,1,,185,,False,C-QAOA subprocess failed for '6fri26_nodes_3' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/6fri26_nodes_3_20260420_224738/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,CQAOASolver_NN2C,1,,187,,False,C-QAOA subprocess failed for '12ftv55_nodes_3' (returncode=1). See: /Users/sara/Developer/team-byte-robotics/results/qaoa_pipeline/12ftv55_nodes_3_20260420_224800/stderr.txt,0,0,[],Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,CQAOASolver,1,18722.0,9361,2.0,True,,0.002624034881591797,2.2285239696502686,"[1, 2]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,CQAOASolver_NN2C,1,,69,,False,"('Cluster [3] is not represented in the solution [].', '16eil76_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,CQAOASolver_NN2C,1,,1504,,False,"('Cluster [0, 2, 3] has been visited twice [2, 1, 3, 0].', '4ulysses16.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,CQAOASolver_NN2C,1,,2242,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp_nodes_4')",0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,CQAOASolver,1,376.0,191,1.968586387434555,True,,0.002048969268798828,2.685896873474121,"[1, 3, 0]",Subsample_3_5_Nodes,False

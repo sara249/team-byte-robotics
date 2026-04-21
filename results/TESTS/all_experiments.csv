@@ -1,0 +1,89 @@
+instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
+3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,2.956390380859375e-05,0,"[8, 13, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalRandomSearch,1,5542,1845,3.0037940379403794,True,,2.956390380859375e-05,0,"[13, 2, 10, 6]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalRandomSearch,1,76,19,4.0,True,,2.5272369384765625e-05,0,"[12, 14, 8, 3]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalRandomSearch,1,1927,512,3.763671875,True,,2.7179718017578125e-05,0,"[11, 1, 12, 10]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalRandomSearch,1,2945,690,4.268115942028985,True,,3.1948089599609375e-05,0,"[8, 12, 10, 2, 1]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalRandomSearch,1,6942,2078,3.3407122232916264,True,,2.9087066650390625e-05,0,"[2, 5, 4, 9, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalRandomSearch,1,1041,173,6.017341040462428,True,,3.409385681152344e-05,0,"[10, 8, 1, 5, 17]",Preprocess_3_5_Nodes,False
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,DirectGTSPQuboSolver_NN2C,1,,2299,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,DirectGTSPQuboSolver_NN2C,1,,19,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,DirectGTSPQuboSolver_NN2C,1,,734,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,DirectGTSPQuboSolver_NN2C,1,,1165,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,DirectGTSPQuboSolver_NN2C,1,,3283,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,DirectGTSPQuboSolver_NN2C,1,,206,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_5_Nodes,True
+3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,1.9073486328125e-05,0,"[8, 13, 4]",Preprocess_3_20_Nodes,False
+6bayg29,29,6,ClassicalRandomSearch,1,1259,231,5.45021645021645,True,,6.222724914550781e-05,0,"[24, 3, 5, 7, 16, 25]",Preprocess_3_20_Nodes,False
+7ftv33,34,7,ClassicalRandomSearch,1,1052,204,5.1568627450980395,True,,4.649162292480469e-05,0,"[26, 30, 6, 20, 10, 25, 7]",Preprocess_3_20_Nodes,False
+8ftv38,39,8,ClassicalRandomSearch,1,850,227,3.7444933920704844,True,,5.8650970458984375e-05,0,"[20, 10, 30, 27, 32, 1, 5, 14]",Preprocess_3_20_Nodes,False
+9ftv44,45,9,ClassicalRandomSearch,1,1390,203,6.847290640394089,True,,7.724761962890625e-05,0,"[13, 31, 39, 5, 37, 22, 9, 26, 32]",Preprocess_3_20_Nodes,False
+10ftv47,48,10,ClassicalRandomSearch,1,1487,302,4.923841059602649,True,,8.7738037109375e-05,0,"[5, 34, 41, 15, 32, 43, 1, 17, 39, 19]",Preprocess_3_20_Nodes,False
+12ftv55,56,12,ClassicalRandomSearch,1,1931,245,7.881632653061224,True,,0.00011706352233886719,0,"[11, 31, 35, 54, 36, 3, 25, 52, 53, 50, 45, 4]",Preprocess_3_20_Nodes,False
+14st70,70,14,ClassicalRandomSearch,1,778,118,6.593220338983051,True,,0.00016808509826660156,0,"[10, 38, 63, 62, 1, 67, 39, 66, 23, 9, 69, 28, 5, 54]",Preprocess_3_20_Nodes,False
+16pr76,76,16,ClassicalRandomSearch,1,151553,29522,5.133561411828467,True,,0.000217437744140625,0,"[73, 2, 69, 24, 75, 1, 63, 35, 55, 29, 58, 65, 72, 11, 47, 67]",Preprocess_3_20_Nodes,False
+20kroA100,100,20,ClassicalRandomSearch,1,35708,4381,8.150650536407213,True,,0.000354766845703125,0,"[78, 79, 81, 46, 39, 59, 56, 98, 0, 29, 60, 16, 64, 2, 18, 91, 22, 49, 51, 40]",Preprocess_3_20_Nodes,False
+3burma14,3,3,DirectGTSPQuboSolver_NN2C,1,,903,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+6bayg29,6,6,DirectGTSPQuboSolver_NN2C,1,,579,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+7ftv33,12,7,DirectGTSPQuboSolver_NN2C,1,,296,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,DirectGTSPQuboSolver_NN2C,1,,317,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,DirectGTSPQuboSolver_NN2C,1,,349,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,DirectGTSPQuboSolver_NN2C,1,,399,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55,20,12,DirectGTSPQuboSolver_NN2C,1,,426,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+14st70,14,14,DirectGTSPQuboSolver_NN2C,1,,262,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+16pr76,16,16,DirectGTSPQuboSolver_NN2C,1,,54632,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+20kroA100,20,20,DirectGTSPQuboSolver_NN2C,1,,9503,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Preprocess_3_20_Nodes,True
+12ftv55_nodes_3,3,2,ClassicalRandomSearch,1,451,187,2.411764705882353,True,,1.4543533325195312e-05,0,"[1, 0]",Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,ClassicalRandomSearch,1,18722,9361,2.0,True,,7.62939453125e-06,0,"[1, 2]",Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,ClassicalRandomSearch,1,440,185,2.3783783783783785,True,,7.3909759521484375e-06,0,"[2, 0]",Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,ClassicalRandomSearch,1,150,69,2.1739130434782608,True,,7.3909759521484375e-06,0,"[3, 2]",Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,ClassicalRandomSearch,1,3682,1504,2.4481382978723403,True,,7.152557373046875e-06,0,"[2, 1]",Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,ClassicalRandomSearch,1,4056,2242,1.8090990187332738,True,,9.5367431640625e-06,0,"[2, 3, 0]",Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,ClassicalRandomSearch,1,376,191,1.968586387434555,True,,9.5367431640625e-06,0,"[3, 1, 0]",Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,ClassicalRandomSearch,1,21312,12788,1.6665624022521113,True,,1.1444091796875e-05,0,"[3, 2, 0, 4]",Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,ClassicalRandomSearch,1,153,43,3.558139534883721,True,,7.3909759521484375e-06,0,"[1, 3]",Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,ClassicalRandomSearch,1,5536,412,13.436893203883495,True,,1.0967254638671875e-05,0,"[2, 0, 4]",Subsample_3_5_Nodes,False
+12ftv55_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,187,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+16pr76_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,9361,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,185,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+16eil76_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,1,,69,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+4ulysses16.tsp_nodes_4,4,2,DirectGTSPQuboSolver_NN2C,1,,1504,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,1,,2242,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+6fri26_nodes_4,4,3,DirectGTSPQuboSolver_NN2C,1,,191,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+20gr96_nodes_5,5,4,DirectGTSPQuboSolver_NN2C,1,,12788,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+9ftv44_nodes_5,5,2,DirectGTSPQuboSolver_NN2C,1,,43,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,1,,412,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_5_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,ClassicalRandomSearch,1,1716,855,2.007017543859649,True,,1.9550323486328125e-05,0,"[1, 0]",Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,ClassicalRandomSearch,1,5532,412,13.427184466019417,True,,2.09808349609375e-05,0,"[4, 0, 2]",Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,ClassicalRandomSearch,1,3526,1680,2.098809523809524,True,,1.0728836059570312e-05,0,"[4, 2, 5]",Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,ClassicalRandomSearch,1,2912,891,3.2682379349046013,True,,1.1682510375976562e-05,0,"[4, 6, 3]",Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,ClassicalRandomSearch,1,82,6,13.666666666666666,True,,9.059906005859375e-06,0,"[3, 2]",Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,ClassicalRandomSearch,1,1300,328,3.9634146341463414,True,,1.621246337890625e-05,0,"[6, 2, 8, 5]",Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,ClassicalRandomSearch,1,6479,3105,2.0866344605475042,True,,1.6927719116210938e-05,0,"[3, 1, 13, 11]",Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,ClassicalRandomSearch,1,38943,13021,2.99078411796329,True,,2.765655517578125e-05,0,"[14, 9, 12, 4, 10, 1, 13]",Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,ClassicalRandomSearch,1,19458,7645,2.545192936559843,True,,2.5272369384765625e-05,0,"[14, 4, 8, 1, 10, 3]",Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,ClassicalRandomSearch,1,2911,1275,2.283137254901961,True,,3.1948089599609375e-05,0,"[15, 5, 0, 17, 8, 14, 10]",Subsample_3_20_Nodes,False
+5ulysses22.tsp_nodes_3,3,2,DirectGTSPQuboSolver_NN2C,1,,855,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+9p43_nodes_5,5,3,DirectGTSPQuboSolver_NN2C,1,,412,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+10att48_nodes_7,7,3,DirectGTSPQuboSolver_NN2C,1,,1680,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+10hk48_nodes_10,10,3,DirectGTSPQuboSolver_NN2C,1,,891,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+14st70_nodes_11,11,2,DirectGTSPQuboSolver_NN2C,1,,6,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+11ft53_nodes_13,13,4,DirectGTSPQuboSolver_NN2C,1,,328,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+20kroD100_nodes_15,15,4,DirectGTSPQuboSolver_NN2C,1,,3105,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+20gr96_nodes_16,16,7,DirectGTSPQuboSolver_NN2C,1,,13021,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+12brazil58_nodes_18,18,6,DirectGTSPQuboSolver_NN2C,1,,7645,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+20rd100_nodes_20,20,7,DirectGTSPQuboSolver_NN2C,1,,1275,,False,Backend DWave is incompatible with algorithm QuantumAnnealing.,0,0,[],Subsample_3_20_Nodes,False
+3burma14,14,3,ClassicalRandomSearch,1,2124,553,3.840867992766727,True,,2.7418136596679688e-05,0,"[8, 13, 4]",Preprocess_3_5_Nodes,False
+4ulysses16.tsp,16,4,ClassicalRandomSearch,1,5542,1845,3.0037940379403794,True,,2.6702880859375e-05,0,"[13, 2, 10, 6]",Preprocess_3_5_Nodes,False
+4br17,17,4,ClassicalRandomSearch,1,76,19,4.0,True,,1.9788742065429688e-05,0,"[12, 14, 8, 3]",Preprocess_3_5_Nodes,False
+4gr17,17,4,ClassicalRandomSearch,1,1927,512,3.763671875,True,,2.4080276489257812e-05,0,"[11, 1, 12, 10]",Preprocess_3_5_Nodes,False
+5gr21,21,5,ClassicalRandomSearch,1,2945,690,4.268115942028985,True,,3.0040740966796875e-05,0,"[8, 12, 10, 2, 1]",Preprocess_3_5_Nodes,False
+5ulysses22.tsp,22,5,ClassicalRandomSearch,1,6942,2078,3.3407122232916264,True,,2.86102294921875e-05,0,"[2, 5, 4, 9, 10]",Preprocess_3_5_Nodes,False
+5gr24,24,5,ClassicalRandomSearch,1,1041,173,6.017341040462428,True,,3.24249267578125e-05,0,"[10, 8, 1, 5, 17]",Preprocess_3_5_Nodes,False
+3burma14,3,3,CQAOASolver_NN2C,1,,903,,False,Missing ising file for '3burma14': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/3burma14.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver_NN2C,1,,2299,,False,Missing ising file for '4ulysses16': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4ulysses16.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver_NN2C,1,,19,,False,Missing ising file for '4br17': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4br17.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver_NN2C,1,,734,,False,Missing ising file for '4gr17': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/4gr17.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver_NN2C,1,,1165,,False,Missing ising file for '5gr21': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5gr21.ising.json,0,0,[],Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,1,,3283,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp')",0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver_NN2C,1,,206,,False,Missing ising file for '5gr24': /home/arch/Projects/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5gr24.ising.json,0,0,[],Preprocess_3_5_Nodes,True

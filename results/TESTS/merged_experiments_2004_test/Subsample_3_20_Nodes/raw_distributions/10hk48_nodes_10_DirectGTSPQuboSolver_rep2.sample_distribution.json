@@ -1,0 +1,59 @@
+{
+  "num_reads": 500,
+  "anneal_time_per_read_us": 20.0,
+  "qpu_access_time_ms": 74.62436,
+  "distribution": [
+    {
+      "tour_cost": 2316.0,
+      "count": 7
+    },
+    {
+      "tour_cost": 2399.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2399.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2597.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 2912.0,
+      "count": 4
+    },
+    {
+      "tour_cost": 2912.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2961.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2980.0,
+      "count": 13
+    },
+    {
+      "tour_cost": 2980.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2980.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 2980.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 3053.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 3066.0,
+      "count": 1
+    }
+  ]
+}

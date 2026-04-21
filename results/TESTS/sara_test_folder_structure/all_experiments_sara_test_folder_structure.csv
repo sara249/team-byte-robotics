@@ -1,0 +1,8 @@
+instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
+3burma14,3,3,CQAOASolver,1,1085.0,903,1.2015503875968991,True,,0.0018651485443115234,1.4078609943389893,"[2, 0, 1]",Preprocess_3_5_Nodes,True
+4ulysses16.tsp,4,4,CQAOASolver,1,1413.0,2299,0.6146150500217485,True,,0.0015368461608886719,1.628098964691162,"[1, 3, 0, 2]",Preprocess_3_5_Nodes,True
+4br17,4,4,CQAOASolver,1,104.0,19,5.473684210526316,True,,0.0018417835235595703,1.6397409439086914,"[1, 2, 0, 3]",Preprocess_3_5_Nodes,True
+4gr17,4,4,CQAOASolver,1,1399.0,734,1.9059945504087195,True,,0.0016977787017822266,1.6169161796569824,"[1, 2, 0, 3]",Preprocess_3_5_Nodes,True
+5gr21,5,5,CQAOASolver,1,2116.0,1165,1.8163090128755366,True,,0.0018172264099121094,81.03372383117676,"[1, 3, 0, 2, 4]",Preprocess_3_5_Nodes,True
+5ulysses22.tsp,5,5,CQAOASolver_NN2C,1,,3283,,False,"('Cluster [3] is not represented in the solution [0, 2].', '5ulysses22.tsp')",0,0,[],Preprocess_3_5_Nodes,True
+5gr24,5,5,CQAOASolver,1,707.0,206,3.4320388349514563,True,,0.0018391609191894531,85.37502598762512,"[2, 3, 0, 4, 1]",Preprocess_3_5_Nodes,True

@@ -1,0 +1,294 @@
+{
+  "type": "SampleSet",
+  "version": {
+    "sampleset_schema": "3.2.0"
+  },
+  "num_variables": 8,
+  "num_rows": 36,
+  "sample_data": {
+    "type": "array",
+    "data": [
+      [
+        33
+      ],
+      [
+        18
+      ],
+      [
+        40
+      ],
+      [
+        130
+      ],
+      [
+        36
+      ],
+      [
+        66
+      ],
+      [
+        32
+      ],
+      [
+        17
+      ],
+      [
+        4
+      ],
+      [
+        9
+      ],
+      [
+        6
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ],
+      [
+        160
+      ],
+      [
+        144
+      ],
+      [
+        136
+      ],
+      [
+        80
+      ],
+      [
+        1
+      ],
+      [
+        192
+      ],
+      [
+        3
+      ],
+      [
+        64
+      ],
+      [
+        2
+      ],
+      [
+        48
+      ],
+      [
+        128
+      ],
+      [
+        8
+      ],
+      [
+        16
+      ],
+      [
+        34
+      ],
+      [
+        96
+      ],
+      [
+        5
+      ],
+      [
+        68
+      ],
+      [
+        72
+      ],
+      [
+        132
+      ],
+      [
+        24
+      ],
+      [
+        129
+      ],
+      [
+        65
+      ],
+      [
+        37
+      ]
+    ],
+    "data_type": "uint32",
+    "shape": [
+      36,
+      1
+    ],
+    "use_bytes": false
+  },
+  "sample_type": "int8",
+  "sample_packed": true,
+  "vectors": {
+    "energy": {
+      "type": "array",
+      "data": [
+        -4358,
+        -4358,
+        -3788,
+        -3788,
+        -3684,
+        -3684,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3683,
+        -3209,
+        -3209,
+        -2881,
+        -2881,
+        -2483,
+        -676
+      ],
+      "data_type": "float64",
+      "shape": [
+        36
+      ],
+      "use_bytes": false
+    },
+    "num_occurrences": {
+      "type": "array",
+      "data": [
+        68,
+        53,
+        13,
+        15,
+        12,
+        22,
+        4,
+        5,
+        6,
+        8,
+        12,
+        9,
+        5,
+        14,
+        9,
+        12,
+        14,
+        9,
+        21,
+        4,
+        27,
+        8,
+        7,
+        20,
+        16,
+        9,
+        13,
+        26,
+        12,
+        30,
+        1,
+        9,
+        2,
+        2,
+        2,
+        1
+      ],
+      "data_type": "int64",
+      "shape": [
+        36
+      ],
+      "use_bytes": false
+    },
+    "chain_break_fraction": {
+      "type": "array",
+      "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "data_type": "float64",
+      "shape": [
+        36
+      ],
+      "use_bytes": false
+    }
+  },
+  "variable_labels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "variable_type": "BINARY",
+  "info": {
+    "timing": {
+      "qpu_sampling_time": 53420.0,
+      "qpu_anneal_time_per_sample": 20.0,
+      "qpu_readout_time_per_sample": 66.26,
+      "qpu_access_time": 69183.96,
+      "qpu_access_overhead_time": 370.04,
+      "qpu_programming_time": 15763.96,
+      "qpu_delay_time_per_sample": 20.58,
+      "total_post_processing_time": 1.0,
+      "post_processing_overhead_time": 1.0
+    },
+    "problem_id": "11c203c7-9823-49ce-a8c7-075cb93ddbab"
+  }
+}

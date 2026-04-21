@@ -1,0 +1,300 @@
+{
+  "type": "SampleSet",
+  "version": {
+    "sampleset_schema": "3.2.0"
+  },
+  "num_variables": 8,
+  "num_rows": 37,
+  "sample_data": {
+    "type": "array",
+    "data": [
+      [
+        24
+      ],
+      [
+        129
+      ],
+      [
+        130
+      ],
+      [
+        132
+      ],
+      [
+        72
+      ],
+      [
+        40
+      ],
+      [
+        10
+      ],
+      [
+        80
+      ],
+      [
+        34
+      ],
+      [
+        16
+      ],
+      [
+        48
+      ],
+      [
+        3
+      ],
+      [
+        144
+      ],
+      [
+        2
+      ],
+      [
+        17
+      ],
+      [
+        6
+      ],
+      [
+        12
+      ],
+      [
+        68
+      ],
+      [
+        4
+      ],
+      [
+        9
+      ],
+      [
+        1
+      ],
+      [
+        64
+      ],
+      [
+        8
+      ],
+      [
+        96
+      ],
+      [
+        160
+      ],
+      [
+        32
+      ],
+      [
+        136
+      ],
+      [
+        128
+      ],
+      [
+        5
+      ],
+      [
+        192
+      ],
+      [
+        20
+      ],
+      [
+        65
+      ],
+      [
+        66
+      ],
+      [
+        36
+      ],
+      [
+        33
+      ],
+      [
+        18
+      ],
+      [
+        48
+      ]
+    ],
+    "data_type": "uint32",
+    "shape": [
+      37,
+      1
+    ],
+    "use_bytes": false
+  },
+  "sample_type": "int8",
+  "sample_packed": true,
+  "vectors": {
+    "energy": {
+      "type": "array",
+      "data": [
+        -164,
+        -164,
+        -152,
+        -152,
+        -152,
+        -152,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -151,
+        -139,
+        -139,
+        -131,
+        -131,
+        -129,
+        -129,
+        -151
+      ],
+      "data_type": "float64",
+      "shape": [
+        37
+      ],
+      "use_bytes": false
+    },
+    "num_occurrences": {
+      "type": "array",
+      "data": [
+        40,
+        14,
+        16,
+        6,
+        35,
+        21,
+        10,
+        27,
+        17,
+        10,
+        21,
+        6,
+        15,
+        7,
+        23,
+        4,
+        18,
+        18,
+        8,
+        16,
+        9,
+        14,
+        9,
+        27,
+        8,
+        5,
+        17,
+        5,
+        12,
+        20,
+        3,
+        9,
+        11,
+        3,
+        5,
+        10,
+        1
+      ],
+      "data_type": "int64",
+      "shape": [
+        37
+      ],
+      "use_bytes": false
+    },
+    "chain_break_fraction": {
+      "type": "array",
+      "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.125
+      ],
+      "data_type": "float64",
+      "shape": [
+        37
+      ],
+      "use_bytes": false
+    }
+  },
+  "variable_labels": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "variable_type": "BINARY",
+  "info": {
+    "timing": {
+      "qpu_sampling_time": 41660.0,
+      "qpu_anneal_time_per_sample": 20.0,
+      "qpu_readout_time_per_sample": 42.74,
+      "qpu_access_time": 57419.56,
+      "qpu_access_overhead_time": 479.44,
+      "qpu_programming_time": 15759.56,
+      "qpu_delay_time_per_sample": 20.58,
+      "total_post_processing_time": 1.0,
+      "post_processing_overhead_time": 1.0
+    },
+    "problem_id": "53728737-1a9a-4485-841c-68efeaf70dbb"
+  }
+}

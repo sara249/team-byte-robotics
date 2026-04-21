@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "algorithm": "C-QAOA",
+    "mode": "local",
+    "optimizer": "grid",
+    "p": 1,
+    "shots": 500,
+    "mixer": "xy_step",
+    "ising_file": "/Users/sara/Developer/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/ising_scaled/5ulysses22.ising.json",
+    "problem_meta": "/Users/sara/Developer/team-byte-robotics/src/Solver/CQAOA/Data_subsample_3_20/problem_meta/5ulysses22.problem_meta.json",
+    "bit_order": "qiskit",
+    "grid": 5,
+    "gamma_range": [
+      0.5,
+      2.0
+    ],
+    "beta_range": [
+      0.1,
+      1.2
+    ]
+  },
+  "ising": {
+    "n": 6,
+    "h": [
+      [
+        0,
+        -0.8858077850499484
+      ],
+      [
+        1,
+        -1.0
+      ],
+      [
+        2,
+        -0.9989665862900449
+      ],
+      [
+        3,
+        -0.8858077850499484
+      ],
+      [
+        4,
+        -1.0
+      ],
+      [
+        5,
+        -0.9989665862900449
+      ]
+    ],
+    "J": [
+      [
+        0,
+        1,
+        0.29572855666551845
+      ],
+      [
+        0,
+        2,
+        0.29572855666551845
+      ],
+      [
+        0,
+        3,
+        0.29572855666551845
+      ],
+      [
+        0,
+        4,
+        0.2955563210471926
+      ],
+      [
+        0,
+        5,
+        0.29452290733723735
+      ],
+      [
+        1,
+        2,
+        0.29572855666551845
+      ],
+      [
+        1,
+        3,
+        0.2955563210471926
+      ],
+      [
+        1,
+        4,
+        0.29572855666551845
+      ],
+      [
+        1,
+        5,
+        0.408715122287289
+      ],
+      [
+        2,
+        3,
+        0.29452290733723735
+      ],
+      [
+        2,
+        4,
+        0.408715122287289
+      ],
+      [
+        2,
+        5,
+        0.29572855666551845
+      ],
+      [
+        3,
+        4,
+        0.29572855666551845
+      ],
+      [
+        3,
+        5,
+        0.29572855666551845
+      ],
+      [
+        4,
+        5,
+        0.29572855666551845
+      ]
+    ],
+    "offset": 1.1104030313468827
+  },
+  "circuit_metrics": {
+    "num_qubits": 6,
+    "depth": 18,
+    "size": 41,
+    "op_counts": {
+      "rzz": 15,
+      "rz": 6,
+      "rxx": 6,
+      "ryy": 6,
+      "measure": 6,
+      "x": 2,
+      "barrier": 1
+    },
+    "two_qubit_gate_count": 15,
+    "swap_count": 0,
+    "layout": null
+  },
+  "best": {
+    "gamma": 1.25,
+    "beta": 0.1,
+    "objective_expected_energy": -1.1833579056148809,
+    "final_expected_energy": -1.1814205993799514,
+    "final_energy_std": 0.028567876508916238,
+    "final_best_bitstring": "100001",
+    "final_best_energy": -1.1877368239751984,
+    "feasible_rate": 0.12,
+    "best_feasible_bitstring": "100001",
+    "best_feasible_energy": -1.1877368239751984,
+    "best_feasible_chosen_nodes": [
+      0,
+      2
+    ],
+    "best_feasible_tour_cost": 1710.0
+  },
+  "rows": [
+    {
+      "gamma": 0.5,
+      "beta": 0.1,
+      "expected_energy": -1.1797547364795036
+    },
+    {
+      "gamma": 0.5,
+      "beta": 0.375,
+      "expected_energy": -1.0992022046159144
+    },
+    {
+      "gamma": 0.5,
+      "beta": 0.6499999999999999,
+      "expected_energy": -1.175964174991388
+    },
+    {
+      "gamma": 0.5,
+      "beta": 0.9249999999999999,
+      "expected_energy": -1.1732070272132273
+    },
+    {
+      "gamma": 0.5,
+      "beta": 1.2,
+      "expected_energy": -1.0956293489493625
+    },
+    {
+      "gamma": 0.875,
+      "beta": 0.1,
+      "expected_energy": -1.181619014812263
+    },
+    {
+      "gamma": 0.875,
+      "beta": 0.375,
+      "expected_energy": -1.1038677230451257
+    },
+    {
+      "gamma": 0.875,
+      "beta": 0.6499999999999999,
+      "expected_energy": -1.1776217705821561
+    },
+    {
+      "gamma": 0.875,
+      "beta": 0.9249999999999999,
+      "expected_energy": -1.1731932483637615
+    },
+    {
+      "gamma": 0.875,
+      "beta": 1.2,
+      "expected_energy": -1.096792283844299
+    },
+    {
+      "gamma": 1.25,
+      "beta": 0.1,
+      "expected_energy": -1.1833579056148809
+    },
+    {
+      "gamma": 1.25,
+      "beta": 0.375,
+      "expected_energy": -1.1002025490871512
+    },
+    {
+      "gamma": 1.25,
+      "beta": 0.6499999999999999,
+      "expected_energy": -1.179396486393386
+    },
+    {
+      "gamma": 1.25,
+      "beta": 0.9249999999999999,
+      "expected_energy": -1.17676334826042
+    },
+    {
+      "gamma": 1.25,
+      "beta": 1.2,
+      "expected_energy": -1.097784361005856
+    },
+    {
+      "gamma": 1.625,
+      "beta": 0.1,
+      "expected_energy": -1.1815142955563207
+    },
+    {
+      "gamma": 1.625,
+      "beta": 0.375,
+      "expected_energy": -1.106730967964175
+    },
+    {
+      "gamma": 1.625,
+      "beta": 0.6499999999999999,
+      "expected_energy": -1.1776079917326903
+    },
+    {
+      "gamma": 1.625,
+      "beta": 0.9249999999999999,
+      "expected_energy": -1.1722631760248017
+    },
+    {
+      "gamma": 1.625,
+      "beta": 1.2,
+      "expected_energy": -1.1022018601446777
+    },
+    {
+      "gamma": 2.0,
+      "beta": 0.1,
+      "expected_energy": -1.18153083017568
+    },
+    {
+      "gamma": 2.0,
+      "beta": 0.375,
+      "expected_energy": -1.1013379262831553
+    },
+    {
+      "gamma": 2.0,
+      "beta": 0.6499999999999999,
+      "expected_energy": -1.1750933517051323
+    },
+    {
+      "gamma": 2.0,
+      "beta": 0.9249999999999999,
+      "expected_energy": -1.1742032380296241
+    },
+    {
+      "gamma": 2.0,
+      "beta": 1.2,
+      "expected_energy": -1.111936617292456
+    }
+  ]
+}

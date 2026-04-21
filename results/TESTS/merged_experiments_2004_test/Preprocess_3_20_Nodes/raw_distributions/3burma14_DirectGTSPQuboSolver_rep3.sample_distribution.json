@@ -1,0 +1,31 @@
+{
+  "num_reads": 500,
+  "anneal_time_per_read_us": 20.0,
+  "qpu_access_time_ms": 62.92156,
+  "distribution": [
+    {
+      "tour_cost": 1805.0,
+      "count": 38
+    },
+    {
+      "tour_cost": 1805.0,
+      "count": 67
+    },
+    {
+      "tour_cost": 1805.0,
+      "count": 147
+    },
+    {
+      "tour_cost": 1805.0,
+      "count": 113
+    },
+    {
+      "tour_cost": 1805.0,
+      "count": 34
+    },
+    {
+      "tour_cost": 1805.0,
+      "count": 85
+    }
+  ]
+}

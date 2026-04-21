@@ -1,0 +1,479 @@
+{
+  "num_reads": 500,
+  "anneal_time_per_read_us": 20.0,
+  "qpu_access_time_ms": 112.00956,
+  "distribution": [
+    {
+      "tour_cost": 803.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 803.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 803.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 803.0,
+      "count": 5
+    },
+    {
+      "tour_cost": 810.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 810.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 810.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 822.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 830.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 830.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 839.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 883.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 888.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 890.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 892.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 892.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 892.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 902.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 902.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 910.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 918.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 918.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 931.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 931.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 931.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 931.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 931.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 931.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 931.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 931.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 941.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 941.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 950.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 950.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 950.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 950.0,
+      "count": 7
+    },
+    {
+      "tour_cost": 950.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 957.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 957.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 957.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 959.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 959.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 959.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 961.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 961.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 962.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 962.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 962.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 962.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 970.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 970.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 970.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 970.0,
+      "count": 5
+    },
+    {
+      "tour_cost": 970.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 970.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 970.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 971.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 971.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 978.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 978.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 979.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 980.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 980.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 980.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 980.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 984.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 984.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 984.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 988.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 988.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 989.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 992.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 997.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 997.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 997.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 998.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 998.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 998.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 998.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1000.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1004.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1004.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1007.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1007.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1007.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 1009.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1009.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1009.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1011.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1011.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1011.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1011.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1029.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 1029.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1031.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1031.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1031.0,
+      "count": 2
+    },
+    {
+      "tour_cost": 1046.0,
+      "count": 4
+    },
+    {
+      "tour_cost": 1060.0,
+      "count": 3
+    },
+    {
+      "tour_cost": 1062.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1062.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1062.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1062.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1062.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1069.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1069.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1070.0,
+      "count": 4
+    },
+    {
+      "tour_cost": 1070.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1080.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1080.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1080.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1107.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1107.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1138.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1138.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1138.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1142.0,
+      "count": 1
+    },
+    {
+      "tour_cost": 1158.0,
+      "count": 1
+    }
+  ]
+}
