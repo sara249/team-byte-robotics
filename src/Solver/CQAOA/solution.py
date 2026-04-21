@@ -283,6 +283,7 @@ class PostprocessResult:
     best_feasible_tour_cost: Optional[float]        # GTSP tour cost (from distance matrix)
     sample_distribution: Optional[List[Dict]]       # [{"tour_cost": float, "count": int}] for feasible samples only
     total_shots: Optional[int]                      # total shots (feasible + infeasible)
+    full_distribution: Optional[List[Dict]] = None  # all bitstrings: {bitstring, ising_energy, tour_cost, count, feasible, chosen_nodes}
 
 
 def best_feasible_by_energy(
@@ -355,7 +356,11 @@ def postprocess_counts_step_cluster(
         PostprocessResult with all solution information.
     """
     if n_nodes <= 0 or n_steps <= 0:
-        return PostprocessResult(None, None, None, None, None)
+        return PostprocessResult(
+            feasible_rate=None, best_feasible_bitstring=None, best_feasible_energy=None,
+            best_feasible_chosen_nodes=None, best_feasible_tour_cost=None,
+            sample_distribution=None, total_shots=None, full_distribution=None,
+        )
 
     fr = feasible_rate_from_counts(
         counts, n_nodes=n_nodes, n_steps=n_steps,
@@ -366,29 +371,50 @@ def postprocess_counts_step_cluster(
         clusters=clusters, bit_order=bit_order,
     )
 
+    # Build full distribution over ALL bitstrings (feasible and infeasible)
+    full_distribution: List[Dict] = []
+    for key, cnt in counts.items():
+        rep = feasibility_report_step_cluster(
+            key, n_nodes=n_nodes, n_steps=n_steps,
+            clusters=clusters, bit_order=bit_order,
+        )
+        is_feasible = rep.is_step_onehot and rep.is_cluster_once in (None, True)
+        e = ising_energy_from_bitstring(ising, key, bit_order=bit_order)
+        entry: Dict = {
+            "bitstring": normalize_count_key(key),
+            "ising_energy": float(e),
+            "tour_cost": None,
+            "count": int(cnt),
+            "feasible": is_feasible,
+        }
+        if is_feasible:
+            entry["chosen_nodes"] = decode_step_node(
+                key, n_nodes=n_nodes, n_steps=n_steps, bit_order=bit_order
+            ).chosen_node_per_step
+        full_distribution.append(entry)
+
     tour_cost: Optional[float] = None
     sample_distribution: Optional[List[Dict]] = None
-    total_shots: Optional[int] = None
+    total_shots: Optional[int] = sum(int(c) for c in counts.values())
+
     if source_file and best_nodes is not None:
         from InputParsing.InstanceParser import readInstance
         from Util.Dataclasses import calculateSolutionCost
         inst = readInstance(Path(source_file))
         tour_cost = float(calculateSolutionCost(best_nodes, inst))
 
-        dist = []
-        for key, cnt in counts.items():
-            rep = feasibility_report_step_cluster(
-                key, n_nodes=n_nodes, n_steps=n_steps,
-                clusters=clusters, bit_order=bit_order,
-            )
-            if rep.is_step_onehot and rep.is_cluster_once in (None, True):
-                nodes = decode_step_node(
-                    key, n_nodes=n_nodes, n_steps=n_steps, bit_order=bit_order
-                ).chosen_node_per_step
-                tc = float(calculateSolutionCost(nodes, inst))
-                dist.append({"tour_cost": tc, "count": int(cnt), "chosen_nodes": nodes})
-        sample_distribution = sorted(dist, key=lambda x: x["tour_cost"])
-        total_shots = sum(int(c) for c in counts.values())
+        for entry in full_distribution:
+            if entry["feasible"] and "chosen_nodes" in entry:
+                try:
+                    entry["tour_cost"] = float(calculateSolutionCost(entry["chosen_nodes"], inst))
+                except Exception:
+                    pass
+
+        sample_distribution = sorted(
+            [{"tour_cost": e["tour_cost"], "count": e["count"], "chosen_nodes": e["chosen_nodes"]}
+             for e in full_distribution if e["feasible"] and e["tour_cost"] is not None],
+            key=lambda x: x["tour_cost"],
+        )
 
     return PostprocessResult(
         feasible_rate=float(fr),
@@ -398,4 +424,5 @@ def postprocess_counts_step_cluster(
         best_feasible_tour_cost=tour_cost,
         sample_distribution=sample_distribution,
         total_shots=total_shots,
+        full_distribution=full_distribution,
     )

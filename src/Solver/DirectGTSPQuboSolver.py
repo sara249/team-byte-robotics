@@ -63,27 +63,30 @@ class DirectGTSPQuboSolver(SolverInterface):
         raw_prefix = config.get("raw_dist_prefix", "run") if isinstance(config, dict) else "run"
         if raw_dir and sampleset is not None:
             import json as _json
-            out_path = Path(raw_dir) / f"{raw_prefix}.sampleset.json"
-            out_path.write_text(_json.dumps(sampleset.to_serializable(), indent=2))
-
-            dist = []
+            full_distribution = []
             for row in sampleset.record:
                 bits = list(map(int, row[0]))
+                ising_energy = float(row[1])
                 num_occ = int(row[2])
+                bitstring = "".join(map(str, bits))
+                tour_cost_val = None
+                feasible = False
                 try:
                     tour = self._decode_tour(bits, instance)
-                    cost = float(calculateSolutionCost(tour, instance))
                     validateSolution(tour, instance)
-                    dist.append({"tour_cost": cost, "count": num_occ})
+                    tour_cost_val = float(calculateSolutionCost(tour, instance))
+                    feasible = True
                 except Exception:
-                    continue
-            dist_path = Path(raw_dir) / f"{raw_prefix}.sample_distribution.json"
-            dist_path.write_text(_json.dumps({
-                "num_reads": num_reads,
-                "anneal_time_per_read_us": anneal_time_per_read,
-                "qpu_access_time_ms": quantumTime,
-                "distribution": sorted(dist, key=lambda s: s["tour_cost"]),
-            }, indent=2))
+                    pass
+                full_distribution.append({
+                    "bitstring":    bitstring,
+                    "ising_energy": ising_energy,
+                    "tour_cost":    tour_cost_val,
+                    "count":        num_occ,
+                    "feasible":     feasible,
+                })
+            dist_path = Path(raw_dir) / f"{raw_prefix}.full_distribution.json"
+            dist_path.write_text(_json.dumps(full_distribution, indent=2))
 
         classicalTime = time_interval + time_interval_2
         return bestSolution, bestCost, classicalTime, quantumTime

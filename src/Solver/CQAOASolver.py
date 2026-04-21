@@ -210,48 +210,30 @@ class CQAOASolver(SolverInterface):
 
         raw_dir = config.get("raw_dist_dir") if isinstance(config, dict) else None
         raw_prefix = config.get("raw_dist_prefix", "run") if isinstance(config, dict) else "run"
-        # Compute feasible count and cost variance from the distribution for logging.
-        raw_dist = best.get("sample_distribution") or []
-        feasible_count = sum(e["count"] for e in raw_dist)
-        if feasible_count > 1:
-            costs_arr = [e["tour_cost"] for e in raw_dist for _ in range(e["count"])]
-            import statistics
-            cost_std = statistics.stdev(costs_arr)
-        else:
-            cost_std = float("nan")
-
-        print(f"[CQAOASolver] {inst_id}: feasible_shots={feasible_count}, "
-              f"cost_std={cost_std:.1f}, best_cost={cost:.1f}")
+        feasible_count = sum(e["count"] for e in (best.get("full_distribution") or []) if e.get("feasible"))
+        print(f"[CQAOASolver] {inst_id}: feasible_shots={feasible_count}, best_cost={cost:.1f}")
 
         if raw_dir:
-            # Recompute distribution costs using the pipeline instance before saving,
-            # so the JSON read by plot_distribution_raar uses consistent costs.
-            corrected_dist = []
-            for entry in raw_dist:
+            # Build full distribution with pipeline-corrected tour costs.
+            raw_full = best.get("full_distribution") or []
+            full_distribution = []
+            for entry in raw_full:
                 nodes = entry.get("chosen_nodes")
-                if nodes is not None:
+                tour_cost_val = None
+                if entry.get("feasible") and nodes is not None:
                     try:
-                        tc = float(calculateSolutionCost(nodes, instance))
+                        tour_cost_val = float(calculateSolutionCost(nodes, instance))
                     except Exception:
-                        tc = entry["tour_cost"]
-                else:
-                    tc = entry["tour_cost"]
-                corrected_dist.append({"tour_cost": tc, "count": entry["count"]})
-
-            # Recompute variance on the corrected costs for the saved JSON.
-            if len(corrected_dist) > 1:
-                corrected_costs = [e["tour_cost"] for e in corrected_dist for _ in range(e["count"])]
-                corrected_cost_std = statistics.stdev(corrected_costs) if len(corrected_costs) > 1 else float("nan")
-            else:
-                corrected_cost_std = float("nan")
-
-            best["best_feasible_tour_cost"] = cost
-            best["feasible_count"] = feasible_count
-            best["cost_std"] = corrected_cost_std
-            best["sample_distribution"] = corrected_dist
-            result["best"] = best
-            dest = Path(raw_dir) / f"{raw_prefix}.cqaoa_result.json"
-            dest.write_text(json.dumps(result, indent=2), encoding="utf-8")
+                        tour_cost_val = entry.get("tour_cost")
+                full_distribution.append({
+                    "bitstring":    entry["bitstring"],
+                    "ising_energy": entry["ising_energy"],
+                    "tour_cost":    tour_cost_val,
+                    "count":        entry["count"],
+                    "feasible":     entry["feasible"],
+                })
+            dest = Path(raw_dir) / f"{raw_prefix}.full_distribution.json"
+            dest.write_text(json.dumps(full_distribution, indent=2), encoding="utf-8")
 
         # Optional Weights & Biases logging
         try:
@@ -260,7 +242,6 @@ class CQAOASolver(SolverInterface):
                     "cqaoa/instance":       inst_id,
                     "cqaoa/feasible_rate":  best.get("feasible_rate"),
                     "cqaoa/feasible_count": feasible_count,
-                    "cqaoa/cost_std":       cost_std,
                     "cqaoa/best_cost":      cost if cost != 1e18 else None,
                     "cqaoa/quantum_time_s": quantum_time,
                 })
