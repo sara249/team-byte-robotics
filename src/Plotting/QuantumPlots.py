@@ -434,7 +434,10 @@ def _inst_stem(instance_path: str) -> str:
 
 
 def plot_solver_quality(experiment_folder: Path, output_dir: Path) -> None:
-    """One seaborn lineplot per experiment group showing mean normalized_cost vs dimension."""
+    """One seaborn lineplot per experiment group showing mean normalized_cost vs dimension.
+    
+    Creates separate plots for QUBO and QAOA solver types.
+    """
     experiment_folder = Path(experiment_folder)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -448,6 +451,9 @@ def plot_solver_quality(experiment_folder: Path, output_dir: Path) -> None:
     df = df[df["valid"].astype(str).str.lower() == "true"]
     df = df[df["normalized_cost"].notna()]
 
+    QUBO_SOLVERS = {"DirectGTSPQuboSolver"}
+    QAOA_SOLVERS = {"QAOAGTSPSolver", "CQAOASolver"}
+
     for group in sorted(df["experiment_group"].unique()):
         if not _group_has_quantum_data(df, group):
             print(f"[plot_solver_quality] No quantum solver data for '{group}', skipping.")
@@ -455,29 +461,38 @@ def plot_solver_quality(experiment_folder: Path, output_dir: Path) -> None:
 
         gdf = df[df["experiment_group"] == group]
 
-        fig, ax = plt.subplots(figsize=(10, 5))
-        sns.lineplot(
-            data=gdf,
-            x="dimension",
-            y="normalized_cost",
-            hue="solver",
-            marker="o",
-            errorbar="sd",
-            ax=ax,
-        )
-        ax.set_xlabel("Dimension")
-        ax.set_ylabel("Normalized Cost (cost / lower bound)")
-        ax.set_title(f"Solver Quality — {group}")
-        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
-        plt.tight_layout()
-        out_path = output_dir / f"solver_quality_{group}.png"
-        plt.savefig(out_path, dpi=300)
-        plt.close()
-        print(f"Saved: {out_path}")
+        for solver_group_name, solver_set in [("qubo", QUBO_SOLVERS), ("qaoa", QAOA_SOLVERS)]:
+            group_df = gdf[gdf["solver"].isin(solver_set)].copy()
+            if group_df.empty:
+                print(f"[plot_solver_quality] No data for {solver_group_name} in group '{group}', skipping.")
+                continue
+
+            fig, ax = plt.subplots(figsize=(10, 5))
+            sns.lineplot(
+                data=group_df,
+                x="dimension",
+                y="normalized_cost",
+                hue="solver",
+                marker="o",
+                errorbar="sd",
+                ax=ax,
+            )
+            ax.set_xlabel("Dimension")
+            ax.set_ylabel("Normalized Cost (cost / lower bound)")
+            ax.set_title(f"Solver Quality — {group} ({solver_group_name.upper()})")
+            ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+            plt.tight_layout()
+            out_path = output_dir / f"solver_quality_{solver_group_name}_{group}.png"
+            plt.savefig(out_path, dpi=300)
+            plt.close()
+            print(f"Saved: {out_path}")
 
 
 def plot_raar_simple(experiment_folder: Path, output_dir: Path) -> None:
-    """One seaborn lineplot per experiment group showing mean RAAR vs dimension."""
+    """One seaborn lineplot per experiment group showing mean RAAR vs dimension.
+    
+    Creates separate plots for QUBO and QAOA solver types.
+    """
     experiment_folder = Path(experiment_folder)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -500,6 +515,9 @@ def plot_raar_simple(experiment_folder: Path, output_dir: Path) -> None:
     merged["raar"] = (merged["random_cost"] - merged["cost"]) / (merged["random_cost"] - merged["gurobi_cost"])
     merged = merged[~merged["solver"].isin(["ClassicalRandomSearch", "ClassicalGurobiSolver"])]
 
+    QUBO_SOLVERS = {"DirectGTSPQuboSolver"}
+    QAOA_SOLVERS = {"QAOAGTSPSolver", "CQAOASolver"}
+
     for group in sorted(merged["experiment_group"].unique()):
         if not _group_has_quantum_data(df, group):
             print(f"[plot_raar_simple] No quantum solver data for '{group}', skipping.")
@@ -507,25 +525,33 @@ def plot_raar_simple(experiment_folder: Path, output_dir: Path) -> None:
 
         gdf = merged[merged["experiment_group"] == group]
 
-        fig, ax = plt.subplots(figsize=(10, 5))
-        sns.lineplot(data=gdf, x="dimension", y="raar", hue="solver", marker="o", errorbar="sd", ax=ax)
-        ax.axhline(1.0, color="green", linestyle="--", alpha=0.6, label="Optimal (Gurobi)")
-        ax.axhline(0.0, color="gray", linestyle="--", alpha=0.6, label="Random baseline")
-        ax.set_xlabel("Dimension")
-        ax.set_ylabel("RAAR")
-        ax.set_title(f"Solver Quality (RAAR) — {group}")
-        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
-        plt.tight_layout()
-        out_path = output_dir / f"raar_simple_{group}.png"
-        plt.savefig(out_path, dpi=300)
-        plt.close()
-        print(f"Saved: {out_path}")
+        for solver_group_name, solver_set in [("qubo", QUBO_SOLVERS), ("qaoa", QAOA_SOLVERS)]:
+            group_df = gdf[gdf["solver"].isin(solver_set)].copy()
+            if group_df.empty:
+                print(f"[plot_raar_simple] No data for {solver_group_name} in group '{group}', skipping.")
+                continue
+
+            fig, ax = plt.subplots(figsize=(10, 5))
+            sns.lineplot(data=group_df, x="dimension", y="raar", hue="solver", marker="o", errorbar="sd", ax=ax)
+            ax.axhline(1.0, color="green", linestyle="--", alpha=0.6, label="Optimal (Gurobi)")
+            ax.axhline(0.0, color="gray", linestyle="--", alpha=0.6, label="Random baseline")
+            ax.set_xlabel("Dimension")
+            ax.set_ylabel("RAAR")
+            ax.set_title(f"Solver Quality (RAAR) — {group} ({solver_group_name.upper()})")
+            ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+            plt.tight_layout()
+            out_path = output_dir / f"raar_simple_{solver_group_name}_{group}.png"
+            plt.savefig(out_path, dpi=300)
+            plt.close()
+            print(f"Saved: {out_path}")
 
 
 def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
     """Same layout as plot_raar_simple but RAAR spread comes from individual feasible
     bitstrings (weighted by shot count) rather than a single mean cost per instance.
     Feasible rate (%) per solver is printed below each plot for easy cropping.
+
+    Creates separate plots for QUBO and QAOA solver types.
     """
     import re
 
@@ -552,6 +578,9 @@ def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
 
     inst_dim = base_df.groupby("instance")["dimension"].first().to_dict()
 
+    QUBO_SOLVERS = {"DirectGTSPQuboSolver"}
+    QAOA_SOLVERS = {"QAOAGTSPSolver", "CQAOASolver"}
+
     for group in groups:
         if not _group_has_quantum_data(base_df, group):
             print(f"[plot_raar_distribution] No quantum solver data for '{group}', skipping.")
@@ -561,7 +590,7 @@ def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
         bl = baselines[baselines["experiment_group"] == group].set_index("instance")
 
         records = []
-        total_shots: dict = {}   # solver -> total shots across all instances/reps
+        total_shots: dict = {}
         feasible_shots: dict = {}
 
         for f in sorted(raw_dir.glob("*.full_distribution.json")):
@@ -595,12 +624,8 @@ def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
             print(f"[plot_raar_distribution] No feasible data for '{group}', skipping.")
             continue
 
-        # Expand rows by shot count so seaborn errorbar reflects the true distribution
         df = pd.DataFrame(records)
-        df = df.loc[df.index.repeat(df["count"])].drop(columns="count").reset_index(drop=True)
-        df["solver_label"] = df["solver"].map(SOLVER_ORDER)
 
-        # Build ordered instance labels "instance (n=dim)" sorted by dimension
         inst_order = (
             df[["instance", "dimension"]].drop_duplicates()
             .sort_values(["dimension", "instance"])
@@ -610,39 +635,52 @@ def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
             for _, row in inst_order.iterrows()
         }
         label_order = [inst_labels[i] for i in inst_order["instance"]]
-        df["instance_label"] = pd.Categorical(
-            df["instance"].map(inst_labels), categories=label_order, ordered=True
-        )
 
-        feasible_rates = {
-            s: feasible_shots.get(s, 0) / total_shots[s] * 100
-            for s in total_shots
-        }
+        for solver_group_name, solver_set in [("qubo", QUBO_SOLVERS), ("qaoa", QAOA_SOLVERS)]:
+            group_df = df[df["solver"].isin(solver_set)].copy()
+            if group_df.empty:
+                print(f"[plot_raar_distribution] No data for {solver_group_name} in group '{group}', skipping.")
+                continue
 
-        fig, ax = plt.subplots(figsize=(max(10, len(label_order) * 1.2), 5))
-        sns.lineplot(
-            data=df, x="instance_label", y="raar", hue="solver_label",
-            marker="o", errorbar="sd", ax=ax,
-        )
-        ax.axhline(1.0, color="green", linestyle="--", alpha=0.6, label="Optimal (Gurobi)")
-        ax.axhline(0.0, color="gray",  linestyle="--", alpha=0.6, label="Random baseline")
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right", fontsize=8)
-        ax.set_xlabel("Instance")
-        ax.set_ylabel("RAAR")
-        ax.set_title(f"RAAR from Feasible Shot Distribution — {group}")
-        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+            group_df = group_df.loc[group_df.index.repeat(group_df["count"])].drop(columns="count").reset_index(drop=True)
+            group_df["solver_label"] = group_df["solver"].map(SOLVER_ORDER)
+            group_df["instance_label"] = pd.Categorical(
+                group_df["instance"].map(inst_labels), categories=label_order, ordered=True
+            )
 
-        rate_str = "   |   ".join(
-            f"{SOLVER_ORDER.get(s, s)}: {r:.1f}% feasible"
-            for s, r in sorted(feasible_rates.items())
-        )
-        fig.text(0.5, -0.02, rate_str, ha="center", va="top", fontsize=11)
+            feasible_rates = {}
+            for s in solver_set:
+                if s in total_shots:
+                    feasible_rates[s] = feasible_shots.get(s, 0) / total_shots[s] * 100
 
-        plt.tight_layout()
-        out_path = output_dir / f"raar_distribution_{group}.png"
-        plt.savefig(out_path, dpi=300, bbox_inches="tight")
-        plt.close()
-        print(f"Saved: {out_path}")
+            fig, ax = plt.subplots(figsize=(max(10, len(label_order) * 1.2), 5))
+            solver_labels_in_data = [SOLVER_ORDER.get(s, s) for s in solver_set if s in group_df["solver"].values]
+            colors = [COLOR_MAP.get(s, "#888") for s in solver_set if s in group_df["solver"].values]
+            palette = dict(zip(solver_labels_in_data, colors))
+
+            sns.lineplot(
+                data=group_df, x="instance_label", y="raar", hue="solver_label",
+                marker="o", errorbar="sd", ax=ax, palette=palette,
+            )
+            ax.axhline(1.0, color="green", linestyle="--", alpha=0.6, label="Optimal (Gurobi)")
+            ax.axhline(0.0, color="gray",  linestyle="--", alpha=0.6, label="Random baseline")
+            ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right", fontsize=8)
+            ax.set_xlabel("Instance")
+            ax.set_ylabel("RAAR")
+            ax.set_title(f"RAAR from Feasible Shot Distribution — {group} ({solver_group_name.upper()})")
+            ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+
+            rate_str = "   |   ".join(
+                f"{SOLVER_ORDER.get(s, s)}: {r:.1f}% feasible"
+                for s, r in sorted(feasible_rates.items())
+            )
+            fig.text(0.5, -0.02, rate_str, ha="center", va="top", fontsize=11)
+
+            plt.tight_layout()
+            out_path = output_dir / f"raar_distribution_{solver_group_name}_{group}.png"
+            plt.savefig(out_path, dpi=300, bbox_inches="tight")
+            plt.close()
+            print(f"Saved: {out_path}")
 
 
 if __name__ == "__main__":

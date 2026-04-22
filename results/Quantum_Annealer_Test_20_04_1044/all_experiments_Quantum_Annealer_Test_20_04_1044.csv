@@ -1,0 +1,7 @@
+instance,dimension,clusters,solver,repetition,cost,lower_bound,normalized_cost,valid,error,classical_time,quantum_time,tour,experiment_group,preprocessed
+3burma14,3,3,DirectGTSPQuboSolver,1,1805,903,1.9988925802879292,True,,0.00028228759765625,128.08116,"[0, 2, 1]",Preprocess_3_20_Nodes,True
+6bayg29,6,6,DirectGTSPQuboSolver,1,803,579,1.386873920552677,True,,0.0033485889434814453,140.96035999999998,"[1, 2, 0, 3, 4, 5]",Preprocess_3_20_Nodes,True
+7ftv33,12,7,DirectGTSPQuboSolver_NN2C,1,,296,,False,No valid solution found by D-Wave solver.,0,0,[],Preprocess_3_20_Nodes,True
+8ftv38,13,8,DirectGTSPQuboSolver_NN2C,1,,317,,False,No valid solution found by D-Wave solver.,0,0,[],Preprocess_3_20_Nodes,True
+9ftv44,15,9,DirectGTSPQuboSolver_NN2C,1,,349,,False,No valid solution found by D-Wave solver.,0,0,[],Preprocess_3_20_Nodes,True
+10ftv47,15,10,DirectGTSPQuboSolver_NN2C,1,,399,,False,No valid solution found by D-Wave solver.,0,0,[],Preprocess_3_20_Nodes,True
