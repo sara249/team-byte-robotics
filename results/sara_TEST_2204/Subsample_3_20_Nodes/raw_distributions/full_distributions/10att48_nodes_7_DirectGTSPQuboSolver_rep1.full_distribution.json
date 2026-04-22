@@ -1,0 +1,3299 @@
+[
+  {
+    "bitstring": "001000000010000000100",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 15,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000001000001000",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 148,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000010000000100",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 8,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000001000001000",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 58,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000000010001000",
+    "ising_energy": -14798.0,
+    "tour_cost": 3340.0,
+    "count": 65,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000000010001000",
+    "ising_energy": -14683.0,
+    "tour_cost": 3455.0,
+    "count": 13,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010000100000001000",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 5,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100000100000000100",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 7,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010000010000010000",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000010000000100",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 5,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100000001000010000",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 5,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000001000001000",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 25,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000010000000100",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000001000001000",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 13,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100010000000000100",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 13,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010010000000001000",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 11,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100000001001000000",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 14,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010000010001000000",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000100100000001000",
+    "ising_energy": -14798.0,
+    "tour_cost": 3340.0,
+    "count": 10,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000100010000010000",
+    "ising_energy": -14798.0,
+    "tour_cost": 3340.0,
+    "count": 6,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000010000000001",
+    "ising_energy": -14798.0,
+    "tour_cost": 3340.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100000100000000001",
+    "ising_energy": -14798.0,
+    "tour_cost": 3340.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000000010001000",
+    "ising_energy": -14798.0,
+    "tour_cost": 3340.0,
+    "count": 16,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100000000010010000",
+    "ising_energy": -14798.0,
+    "tour_cost": 3340.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000100010001000000",
+    "ising_energy": -14683.0,
+    "tour_cost": 3455.0,
+    "count": 5,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000110000000001000",
+    "ising_energy": -14683.0,
+    "tour_cost": 3455.0,
+    "count": 17,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000010000000001",
+    "ising_energy": -14683.0,
+    "tour_cost": 3455.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100010000000000001",
+    "ising_energy": -14683.0,
+    "tour_cost": 3455.0,
+    "count": 14,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100000000011000000",
+    "ising_energy": -14683.0,
+    "tour_cost": 3455.0,
+    "count": 9,
+    "feasible": true
+  },
+  {
+    "bitstring": "000001000100000000100",
+    "ising_energy": -14612.0,
+    "tour_cost": 3526.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "000001000001000010000",
+    "ising_energy": -14612.0,
+    "tour_cost": 3526.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010000000100010000",
+    "ising_energy": -14612.0,
+    "tour_cost": 3526.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000000100000100",
+    "ising_energy": -14612.0,
+    "tour_cost": 3526.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010000100000000010",
+    "ising_energy": -14612.0,
+    "tour_cost": 3526.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000001000000010",
+    "ising_energy": -14612.0,
+    "tour_cost": 3526.0,
+    "count": 14,
+    "feasible": true
+  },
+  {
+    "bitstring": "000001010000000000100",
+    "ising_energy": -14520.0,
+    "tour_cost": 3618.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000000100000100",
+    "ising_energy": -14520.0,
+    "tour_cost": 3618.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "000001000001001000000",
+    "ising_energy": -14520.0,
+    "tour_cost": 3618.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000001000000010",
+    "ising_energy": -14520.0,
+    "tour_cost": 3618.0,
+    "count": 6,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010000000101000000",
+    "ising_energy": -14520.0,
+    "tour_cost": 3618.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010010000000000010",
+    "ising_energy": -14520.0,
+    "tour_cost": 3618.0,
+    "count": 5,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000100000100010000",
+    "ising_energy": -14414.0,
+    "tour_cost": 3724.0,
+    "count": 5,
+    "feasible": true
+  },
+  {
+    "bitstring": "000001000100000000001",
+    "ising_energy": -14414.0,
+    "tour_cost": 3724.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000100100000000010",
+    "ising_energy": -14414.0,
+    "tour_cost": 3724.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000000100000001",
+    "ising_energy": -14414.0,
+    "tour_cost": 3724.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000000010000010",
+    "ising_energy": -14414.0,
+    "tour_cost": 3724.0,
+    "count": 7,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000100000101000000",
+    "ising_energy": -14313.0,
+    "tour_cost": 3825.0,
+    "count": 13,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000000100000001",
+    "ising_energy": -14313.0,
+    "tour_cost": 3825.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "000001010000000000001",
+    "ising_energy": -14313.0,
+    "tour_cost": 3825.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000110000000000010",
+    "ising_energy": -14313.0,
+    "tour_cost": 3825.0,
+    "count": 5,
+    "feasible": true
+  },
+  {
+    "bitstring": "000001000000011000000",
+    "ising_energy": -14313.0,
+    "tour_cost": 3825.0,
+    "count": 6,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000000010000010",
+    "ising_energy": -14313.0,
+    "tour_cost": 3825.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100000100000000100",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "000100010000000000100",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "010000000001000010000",
+    "ising_energy": -13997.0,
+    "tour_cost": 4141.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000001000000000100",
+    "ising_energy": -13997.0,
+    "tour_cost": 4141.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "010000000100000000100",
+    "ising_energy": -13997.0,
+    "tour_cost": 4141.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010000100000100000",
+    "ising_energy": -13997.0,
+    "tour_cost": 4141.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000001000100000",
+    "ising_energy": -13997.0,
+    "tour_cost": 4141.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000001000000000100",
+    "ising_energy": -13897.0,
+    "tour_cost": 4241.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010001000001000000",
+    "ising_energy": -13897.0,
+    "tour_cost": 4241.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "010000010000000000100",
+    "ising_energy": -13897.0,
+    "tour_cost": 4241.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "010000000001001000000",
+    "ising_energy": -13897.0,
+    "tour_cost": 4241.0,
+    "count": 6,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000001000100000",
+    "ising_energy": -13897.0,
+    "tour_cost": 4241.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "000010010000000100000",
+    "ising_energy": -13897.0,
+    "tour_cost": 4241.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "101000000001000001000",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 59,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000010000000100",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 7,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000101000000010000",
+    "ising_energy": -13819.0,
+    "tour_cost": 4319.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "010000000100000000001",
+    "ising_energy": -13819.0,
+    "tour_cost": 4319.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000001000000000001",
+    "ising_energy": -13819.0,
+    "tour_cost": 4319.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000100100000100000",
+    "ising_energy": -13819.0,
+    "tour_cost": 4319.0,
+    "count": 6,
+    "feasible": true
+  },
+  {
+    "bitstring": "010000000000010010000",
+    "ising_energy": -13819.0,
+    "tour_cost": 4319.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000000010100000",
+    "ising_energy": -13819.0,
+    "tour_cost": 4319.0,
+    "count": 9,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000001000000000001",
+    "ising_energy": -13710.0,
+    "tour_cost": 4428.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000101000001000000",
+    "ising_energy": -13710.0,
+    "tour_cost": 4428.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "010000010000000000001",
+    "ising_energy": -13710.0,
+    "tour_cost": 4428.0,
+    "count": 4,
+    "feasible": true
+  },
+  {
+    "bitstring": "000000110000000100000",
+    "ising_energy": -13710.0,
+    "tour_cost": 4428.0,
+    "count": 9,
+    "feasible": true
+  },
+  {
+    "bitstring": "010000000000011000000",
+    "ising_energy": -13710.0,
+    "tour_cost": 4428.0,
+    "count": 3,
+    "feasible": true
+  },
+  {
+    "bitstring": "100000000000010100000",
+    "ising_energy": -13710.0,
+    "tour_cost": 4428.0,
+    "count": 2,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000001010001000",
+    "ising_energy": -12878.0,
+    "tour_cost": null,
+    "count": 85,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000010001000",
+    "ising_energy": -12870.0,
+    "tour_cost": null,
+    "count": 33,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000001010001000",
+    "ising_energy": -12747.0,
+    "tour_cost": null,
+    "count": 33,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010100000000100",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 9,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010010100000001000",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000010001010000",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001001010000",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000010000000100",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 4,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001000001000",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 9,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100100000001000",
+    "ising_energy": -12878.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000100000000101",
+    "ising_energy": -12878.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100010000010000",
+    "ising_energy": -12878.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010000000101",
+    "ising_energy": -12878.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001010010000",
+    "ising_energy": -12878.0,
+    "tour_cost": null,
+    "count": 5,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001010001000",
+    "ising_energy": -12878.0,
+    "tour_cost": null,
+    "count": 15,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110100000001000",
+    "ising_energy": -12870.0,
+    "tour_cost": null,
+    "count": 6,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100010001010000",
+    "ising_energy": -12870.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010100000000001",
+    "ising_energy": -12870.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000010000000001",
+    "ising_energy": -12870.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000000011010000",
+    "ising_energy": -12870.0,
+    "tour_cost": null,
+    "count": 4,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000010001000",
+    "ising_energy": -12870.0,
+    "tour_cost": null,
+    "count": 4,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010110000000001000",
+    "ising_energy": -12747.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000010000000101",
+    "ising_energy": -12747.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010000000000101",
+    "ising_energy": -12747.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100010001000000",
+    "ising_energy": -12747.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000001010001000",
+    "ising_energy": -12747.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001011000000",
+    "ising_energy": -12747.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001000001001010000",
+    "ising_energy": -12695.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001010100000000100",
+    "ising_energy": -12695.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000000101010000",
+    "ising_energy": -12695.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000100000100",
+    "ising_energy": -12695.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010010100000000010",
+    "ising_energy": -12695.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001000000010",
+    "ising_energy": -12695.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000100000001000",
+    "ising_energy": -14973.0,
+    "tour_cost": 3165.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000001000000000",
+    "ising_energy": -11657.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100000101010000",
+    "ising_energy": -12355.0,
+    "tour_cost": null,
+    "count": 9,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001010100000000001",
+    "ising_energy": -12355.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110100000000010",
+    "ising_energy": -12355.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000100000001",
+    "ising_energy": -12355.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001000000011010000",
+    "ising_energy": -12355.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100100000001000",
+    "ising_energy": -14798.0,
+    "tour_cost": 3340.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "000001000100000000101",
+    "ising_energy": -12278.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100100000000010",
+    "ising_energy": -12278.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000100000101",
+    "ising_energy": -12278.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001010000010",
+    "ising_energy": -12278.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000000100000101",
+    "ising_energy": -12161.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100000101000000",
+    "ising_energy": -12161.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010110000000000010",
+    "ising_energy": -12161.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001000001011000000",
+    "ising_energy": -12161.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000001010000010",
+    "ising_energy": -12161.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110000000001000",
+    "ising_energy": -14683.0,
+    "tour_cost": 3455.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "001000000001000000100",
+    "ising_energy": -11222.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000000000100",
+    "ising_energy": -11206.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000010100010000",
+    "ising_energy": -11882.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101000100000000100",
+    "ising_energy": -11882.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101000001000010000",
+    "ising_energy": -11882.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010100000100",
+    "ising_energy": -11882.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001000001010",
+    "ising_energy": -11882.0,
+    "tour_cost": null,
+    "count": 6,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001010000000",
+    "ising_energy": -11089.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000001000000000100",
+    "ising_energy": -11741.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000001001010000",
+    "ising_energy": -11741.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010100000000100",
+    "ising_energy": -11741.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001000100000",
+    "ising_energy": -11741.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000010100000100",
+    "ising_energy": -11700.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000001000001010",
+    "ising_energy": -11700.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101000001001000000",
+    "ising_energy": -11700.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000010101000000",
+    "ising_energy": -11700.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010010000000001010",
+    "ising_energy": -11700.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000010000100",
+    "ising_energy": -10943.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100100000001010",
+    "ising_energy": -11642.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101000100000000001",
+    "ising_energy": -11642.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010100000001",
+    "ising_energy": -11642.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000010001010",
+    "ising_energy": -11642.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000001001000000",
+    "ising_energy": -11641.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010000000000100",
+    "ising_energy": -11641.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110000000000000",
+    "ising_energy": -11499.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100000001000000",
+    "ising_energy": -11499.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100010101000000",
+    "ising_energy": -11451.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000010100000001",
+    "ising_energy": -11451.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101010000000000001",
+    "ising_energy": -11451.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101000000011000000",
+    "ising_energy": -11451.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000101000001010000",
+    "ising_energy": -11421.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010100000000001",
+    "ising_energy": -11421.0,
+    "tour_cost": null,
+    "count": 5,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110100000100000",
+    "ising_energy": -11421.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000001000000000001",
+    "ising_energy": -11421.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000000011010000",
+    "ising_energy": -11421.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000010100000",
+    "ising_energy": -11421.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000100000000101",
+    "ising_energy": -11399.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000001000000000101",
+    "ising_energy": -11399.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000001010010000",
+    "ising_energy": -11399.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001010100000",
+    "ising_energy": -11399.0,
+    "tour_cost": null,
+    "count": 5,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001000000000",
+    "ising_energy": -10607.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010000000000101",
+    "ising_energy": -11274.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000001011000000",
+    "ising_energy": -11274.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000001010100000",
+    "ising_energy": -11274.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000000010001000",
+    "ising_energy": -10565.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000001010000000100",
+    "ising_energy": -11267.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010100000001000010000",
+    "ising_energy": -11267.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000100000101000",
+    "ising_energy": -11267.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001000101000",
+    "ising_energy": -11267.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001000000100",
+    "ising_energy": -11222.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000100000010000",
+    "ising_energy": -11222.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000100000000100",
+    "ising_energy": -11222.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010100000000100",
+    "ising_energy": -11206.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001010001000",
+    "ising_energy": -10499.0,
+    "tour_cost": null,
+    "count": 32,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000000001100",
+    "ising_energy": -10412.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000011000000000",
+    "ising_energy": -10412.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000010000000000100",
+    "ising_energy": -11105.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000001010000000100",
+    "ising_energy": -11077.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010001010001000000",
+    "ising_energy": -11077.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010100010000000000100",
+    "ising_energy": -11077.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000001000101000",
+    "ising_energy": -11077.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010100000001001000000",
+    "ising_energy": -11077.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010010000000101000",
+    "ising_energy": -11077.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010110000000000000",
+    "ising_energy": -11048.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000101010000010000",
+    "ising_energy": -11047.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000001010000000001",
+    "ising_energy": -11047.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010100000000100",
+    "ising_energy": -13187.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001000000100",
+    "ising_energy": -10320.0,
+    "tour_cost": null,
+    "count": 4,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000011000000000",
+    "ising_energy": -10306.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000100000000001",
+    "ising_energy": -10956.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001000000001",
+    "ising_energy": -10943.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100000001010000",
+    "ising_energy": -10931.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010100000000001",
+    "ising_energy": -10931.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000010000000000001",
+    "ising_energy": -10906.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000001000100000100",
+    "ising_energy": -10906.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010001000001000010000",
+    "ising_energy": -10906.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000100000100010",
+    "ising_energy": -10906.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001000100010",
+    "ising_energy": -10906.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100001001000000",
+    "ising_energy": -10902.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110000000000100",
+    "ising_energy": -10902.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000000000000100",
+    "ising_energy": -10172.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000001000000000",
+    "ising_energy": -10172.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000010010000000",
+    "ising_energy": -10164.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100100000001000000000",
+    "ising_energy": -10156.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000101010001000000",
+    "ising_energy": -10848.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110000000101000",
+    "ising_energy": -10848.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000100000000000",
+    "ising_energy": -10847.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010000000001000",
+    "ising_energy": -10757.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001010000000",
+    "ising_energy": -10045.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010001000001001000000",
+    "ising_energy": -10730.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000000100010000",
+    "ising_energy": -10702.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000100000000",
+    "ising_energy": -10702.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000000000010",
+    "ising_energy": -10702.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010001000100000000001",
+    "ising_energy": -10663.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100100000100010",
+    "ising_energy": -10663.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000010100010",
+    "ising_energy": -10663.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001000000000",
+    "ising_energy": -10607.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000000010000000",
+    "ising_energy": -10565.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010100000000101",
+    "ising_energy": -10499.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000010000000101",
+    "ising_energy": -10499.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001011010000",
+    "ising_energy": -10499.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001010001000",
+    "ising_energy": -10499.0,
+    "tour_cost": null,
+    "count": 6,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000101000101000000",
+    "ising_energy": -10478.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000110000100000000000",
+    "ising_energy": -10412.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000100000000000",
+    "ising_energy": -10371.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000000100000",
+    "ising_energy": -10371.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001000000100",
+    "ising_energy": -10320.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000011001000000",
+    "ising_energy": -10306.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010000001000",
+    "ising_energy": -9602.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100100000000010000",
+    "ising_energy": -10279.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000010010010000",
+    "ising_energy": -10279.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010010000000",
+    "ising_energy": -10279.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000000001000",
+    "ising_energy": -9512.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000010000000000",
+    "ising_energy": -9512.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000001101000000",
+    "ising_energy": -10175.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100100000001000000",
+    "ising_energy": -10164.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000110000000",
+    "ising_energy": -10134.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000010000001000",
+    "ising_energy": -9422.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000100000100100",
+    "ising_energy": -9936.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000110000000001",
+    "ising_energy": -9997.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000000000000001",
+    "ising_energy": -9997.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100000001001000",
+    "ising_energy": -9972.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000000011001000",
+    "ising_energy": -9972.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000001000010010",
+    "ising_energy": -9956.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000010000000000101",
+    "ising_energy": -9944.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001011000000",
+    "ising_energy": -9944.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010000100000100",
+    "ising_energy": -9940.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110100000000100",
+    "ising_energy": -9899.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000010000100",
+    "ising_energy": -9899.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010010010000000000000",
+    "ising_energy": -9836.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001000000100",
+    "ising_energy": -9122.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001000001000",
+    "ising_energy": -9122.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001010000000",
+    "ising_energy": -9080.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110100000000001",
+    "ising_energy": -9770.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010110100000000010",
+    "ising_energy": -9768.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001000001011010000",
+    "ising_energy": -9768.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001010000010",
+    "ising_energy": -9768.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100100100000000",
+    "ising_energy": -9758.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000100100000001",
+    "ising_energy": -9758.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000000010001000",
+    "ising_energy": -9038.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010000000100001",
+    "ising_energy": -9694.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001000001010",
+    "ising_energy": -11882.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000100000001000",
+    "ising_energy": -9602.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000010000000000",
+    "ising_energy": -9512.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000101100000000000",
+    "ising_energy": -9494.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000000010110000",
+    "ising_energy": -9494.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000111000000000000",
+    "ising_energy": -9469.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101000100000000000",
+    "ising_energy": -9457.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000010000000001000",
+    "ising_energy": -9422.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010000000001000",
+    "ising_energy": -9422.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000100001000000",
+    "ising_energy": -9411.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000101000000000",
+    "ising_energy": -9362.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000000001100",
+    "ising_energy": -8626.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000011000000000",
+    "ising_energy": -8626.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000100010000000",
+    "ising_energy": -9320.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100010000000000",
+    "ising_energy": -9320.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100000000001000",
+    "ising_energy": -9320.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000010101000000",
+    "ising_energy": -9291.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000000000001010",
+    "ising_energy": -9291.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101010000000000000",
+    "ising_energy": -9291.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010001000000000",
+    "ising_energy": -9272.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001000001100",
+    "ising_energy": -8492.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000011000000100",
+    "ising_energy": -8492.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000100000101000",
+    "ising_energy": -9126.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000001000001000",
+    "ising_energy": -9122.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010000000010",
+    "ising_energy": -9102.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100000000001000",
+    "ising_energy": -9080.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000000100010100",
+    "ising_energy": -9001.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000100000100010",
+    "ising_energy": -8981.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000000000101000",
+    "ising_energy": -8952.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110100000001000",
+    "ising_energy": -12870.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010000000000010",
+    "ising_energy": -8936.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100000000000010",
+    "ising_energy": -8936.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010010000100",
+    "ising_energy": -8213.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000100000001000",
+    "ising_energy": -9602.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000100000100000000",
+    "ising_energy": -8860.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010000000100010",
+    "ising_energy": -8821.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000001010000000",
+    "ising_energy": -8077.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000100000001100",
+    "ising_energy": -8732.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000100000100000",
+    "ising_energy": -8650.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101010100000000100",
+    "ising_energy": -8630.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000001000001010",
+    "ising_energy": -8630.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100000100000000",
+    "ising_energy": -8625.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100100000000010000100",
+    "ising_energy": -7890.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100000100000010",
+    "ising_energy": -8560.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000000100000100",
+    "ising_energy": -8551.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010100000000101",
+    "ising_energy": -8550.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000001011010000",
+    "ising_energy": -8550.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000100000001100",
+    "ising_energy": -8525.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000011000000100",
+    "ising_energy": -8492.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000110000000100",
+    "ising_energy": -8492.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010000000100000",
+    "ising_energy": -8482.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100010000000010",
+    "ising_energy": -8444.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001000010000000001",
+    "ising_energy": -8444.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001100010000",
+    "ising_energy": -8442.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001001000000",
+    "ising_energy": -14867.0,
+    "tour_cost": 3271.0,
+    "count": 1,
+    "feasible": true
+  },
+  {
+    "bitstring": "001010000000000100000",
+    "ising_energy": -8386.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000011000001000",
+    "ising_energy": -7682.0,
+    "tour_cost": null,
+    "count": 4,
+    "feasible": false
+  },
+  {
+    "bitstring": "100100010000000000100",
+    "ising_energy": -8370.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000110010000000000100",
+    "ising_energy": -8370.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010000010100000",
+    "ising_energy": -8257.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100000000001000",
+    "ising_energy": -9320.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000001000000100",
+    "ising_energy": -8252.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100100100001000000",
+    "ising_energy": -8250.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010011000000",
+    "ising_energy": -8250.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101010100000000001",
+    "ising_energy": -8248.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100110000001000000",
+    "ising_energy": -8236.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100100100000000100",
+    "ising_energy": -8213.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100100000001001",
+    "ising_energy": -8184.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010010000001",
+    "ising_energy": -8184.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000100000000011",
+    "ising_energy": -8176.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000011000000001",
+    "ising_energy": -8171.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000010001100",
+    "ising_energy": -8171.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000001000001000",
+    "ising_energy": -7442.0,
+    "tour_cost": null,
+    "count": 3,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000010000000100",
+    "ising_energy": -7442.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000100000000110",
+    "ising_energy": -8131.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001100000100",
+    "ising_energy": -8131.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100110000000000",
+    "ising_energy": -8077.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000010010000000001",
+    "ising_energy": -8058.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000011001000",
+    "ising_energy": -8058.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100011001000000",
+    "ising_energy": -8040.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000110000000011000000",
+    "ising_energy": -8040.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000001011001000",
+    "ising_energy": -8036.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000000010100000",
+    "ising_energy": -8032.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000001000000110",
+    "ising_energy": -8023.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010010000001000010",
+    "ising_energy": -8023.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100100000001010",
+    "ising_energy": -8021.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001010001010",
+    "ising_energy": -8021.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000111000000",
+    "ising_energy": -7974.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100001000100000",
+    "ising_energy": -7931.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000000010001000",
+    "ising_energy": -7225.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000000010000010",
+    "ising_energy": -7904.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000100000000011",
+    "ising_energy": -7852.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000110000100",
+    "ising_energy": -7852.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001001000001000000100",
+    "ising_energy": -7820.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101010000000000101",
+    "ising_energy": -7814.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010110000000001010",
+    "ising_energy": -7814.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100001100010000",
+    "ising_energy": -7787.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000010000000001100",
+    "ising_energy": -8520.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001100001001000000",
+    "ising_energy": -7735.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000100000100100",
+    "ising_energy": -7579.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000101000001000",
+    "ising_energy": -7682.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010000010100",
+    "ising_energy": -7682.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100000111000000",
+    "ising_energy": -7674.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000000010000110",
+    "ising_energy": -7670.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000010000001000",
+    "ising_energy": -6932.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000010000000100100",
+    "ising_energy": -7579.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000010000001000",
+    "ising_energy": -9602.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100100100000001000",
+    "ising_energy": -7507.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000010001000001000",
+    "ising_energy": -7491.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000010001000001000",
+    "ising_energy": -7486.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010001001000000",
+    "ising_energy": -7486.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000011001000000",
+    "ising_energy": -7486.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100100100000100",
+    "ising_energy": -7476.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000100100000001",
+    "ising_energy": -7476.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000101000000100",
+    "ising_energy": -7442.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110000100000100",
+    "ising_energy": -7435.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010010000100000001",
+    "ising_energy": -7435.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010001001001000000",
+    "ising_energy": -7400.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000100001100000",
+    "ising_energy": -7399.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000010101000",
+    "ising_energy": -7314.0,
+    "tour_cost": null,
+    "count": 2,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100100010001000000",
+    "ising_energy": -7302.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000010011000000",
+    "ising_energy": -7302.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000100011000000",
+    "ising_energy": -7291.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000110000000001000",
+    "ising_energy": -7291.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010000000010001",
+    "ising_energy": -7291.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001000010001",
+    "ising_energy": -7254.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000010100100",
+    "ising_energy": -7192.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000101000000010",
+    "ising_energy": -7176.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000011000001000",
+    "ising_energy": -7682.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000100001000001000",
+    "ising_energy": -7148.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001010101000",
+    "ising_energy": -7142.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000001100000000101",
+    "ising_energy": -7074.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "011000000001010000000",
+    "ising_energy": -7074.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000001010001010",
+    "ising_energy": -7814.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001000001101000000",
+    "ising_energy": -7008.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001010000000000110",
+    "ising_energy": -7008.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000000011000100",
+    "ising_energy": -7006.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000110000000100010000",
+    "ising_energy": -6966.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010100010000000000101",
+    "ising_energy": -6927.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000000100010010",
+    "ising_energy": -6865.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000000101000100",
+    "ising_energy": -6773.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001010001000",
+    "ising_energy": -6068.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000010000000000",
+    "ising_energy": -6046.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000010101010000",
+    "ising_energy": -6656.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000000000001010",
+    "ising_energy": -6656.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010010010000000010",
+    "ising_energy": -6634.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001001000000010000010",
+    "ising_energy": -6602.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100010000000100100",
+    "ising_energy": -6513.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001010000000100100",
+    "ising_energy": -6277.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100001000001000",
+    "ising_energy": -7254.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100000000001010",
+    "ising_energy": -6164.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000010000000101",
+    "ising_energy": -6068.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100100000100000",
+    "ising_energy": -6052.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010001001000000",
+    "ising_energy": -6046.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010000001000100",
+    "ising_energy": -6046.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010000010001010",
+    "ising_energy": -5998.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000110100000",
+    "ising_energy": -5991.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000100000100010",
+    "ising_energy": -5870.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000010000010100000",
+    "ising_energy": -5859.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100000101100000",
+    "ising_energy": -5845.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001010001000000010",
+    "ising_energy": -5758.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010010000100100000",
+    "ising_energy": -5758.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010000010000100",
+    "ising_energy": -5675.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110100000001001",
+    "ising_energy": -5663.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000101000000000000101",
+    "ising_energy": -5613.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000010001001000000",
+    "ising_energy": -5595.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000010000100000001",
+    "ising_energy": -5506.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000000000100000000",
+    "ising_energy": -10626.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100001101010000",
+    "ising_energy": -5277.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000011000001000",
+    "ising_energy": -4561.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000000100000101",
+    "ising_energy": -5258.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000001010000010",
+    "ising_energy": -5258.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000001000101000100",
+    "ising_energy": -5135.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010110000101000000",
+    "ising_energy": -5071.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010000000010001000001",
+    "ising_energy": -4892.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001001000001000100",
+    "ising_energy": -4743.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "100000010001000000100",
+    "ising_energy": -4693.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001100000001010001000",
+    "ising_energy": -3820.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000110100000100100",
+    "ising_energy": -4343.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100100000000100",
+    "ising_energy": -4462.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100011000000000",
+    "ising_energy": -4373.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001001000001",
+    "ising_energy": -4345.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000010000101",
+    "ising_energy": -4329.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000100000011000000",
+    "ising_energy": -4191.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "011000010000000000101",
+    "ising_energy": -4124.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100100010000000000",
+    "ising_energy": -4519.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000001110000000000100",
+    "ising_energy": -7735.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000011000001000",
+    "ising_energy": -7682.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000000010011000100",
+    "ising_energy": -2487.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "010110000000001000000",
+    "ising_energy": -2455.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000001010001000",
+    "ising_energy": -12878.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010100100100100000",
+    "ising_energy": -1494.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "101000000010100000100",
+    "ising_energy": -8630.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000110010000001000100",
+    "ising_energy": -538.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000010000001001110000",
+    "ising_energy": -304.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000101000100010000",
+    "ising_energy": -10663.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000100000100100001000",
+    "ising_energy": 3200.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001000000000010011000",
+    "ising_energy": -8184.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "001001110000000001000",
+    "ising_energy": 6622.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  },
+  {
+    "bitstring": "000000100111000000100",
+    "ising_energy": 10353.0,
+    "tour_cost": null,
+    "count": 1,
+    "feasible": false
+  }
+]

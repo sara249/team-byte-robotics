@@ -1,0 +1,9 @@
+[
+  {
+    "bitstring": "0000000000100000000001",
+    "ising_energy": -0.1878035617916915,
+    "tour_cost": null,
+    "count": 1500,
+    "feasible": false
+  }
+]
