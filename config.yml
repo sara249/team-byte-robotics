@@ -1,5 +1,5 @@
-runName: sara_test_qaoa_debugging_night
-repetitions: 5
+runName: test
+repetitions: 1
 
 experiments:
   - group: "Preprocess_3_5_Nodes"
@@ -12,7 +12,7 @@ experiments:
     dataset_path: "Dataset/Cluster_subsample_Instances/3_5_Nodes"
     iteration_limit: 1000
     preprocessing: False
-    useRealIBMQ: False
+    useRealIBMQ: Falses
     
   - group: "Preprocess_3_20_Nodes"
     dataset_path: "Dataset/PreprocessInstances/GTSPLIB_originals/3_20_Nodes"
@@ -31,7 +31,7 @@ solvers:
   #- ClassicalGurobiSolver
   #- ClassicalGLNS
   #- ClassicalRandomSearch
-  #- DirectGTSPQuboSolver
+  - DirectGTSPQuboSolver
   - CQAOASolver
 
 justPlot: False
@@ -43,6 +43,9 @@ simulated_annealing:
 gurobi:
   mip_gap: 0.05
 
+qubo:
+  num_reads: 1000
+   
 qaoa:
   cqaoa_timeout: 300  # seconds per instance before subprocess is killed
   p: 1                # number of QAOA layers (p=1: grid search ok; p>1: use spsa)
@@ -50,7 +53,7 @@ qaoa:
   backend_name: ibm_marrakesh #irrelevant on local
   optimizer: grid
   mixer: xy_step
-  shots: 2000
+  shots: 1000
   grid: 15
   grid_batch: 1
   gamma_min: 0.0

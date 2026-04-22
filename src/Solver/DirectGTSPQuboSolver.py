@@ -35,8 +35,11 @@ class DirectGTSPQuboSolver(SolverInterface):
         Q = build_gtsp_qubo(instance)
         time_interval = time.time() - time_start
 
-        samples, quantumTime, sampleset, anneal_time_per_read, num_reads = _sampleWithDwave(Q)
-        #samples, quantumTime, sampleset = _sample_with_luna_quantum(Q)
+        if not isinstance(config, dict) or "num_reads" not in config.get("qubo", {}):
+            raise ValueError("config['qubo']['num_reads'] is not set.")
+        num_reads = int(config["qubo"]["num_reads"])
+        samples, quantumTime, sampleset, anneal_time_per_read, num_reads = _sampleWithDwave(Q, num_reads)
+        #samples, quantumTime, sampleset = _sample_with_luna_quantum(Q, num_reads)
 
         time_start_2 = time.time()
         bestCost = sys.maxsize
@@ -156,7 +159,7 @@ class DirectGTSPQuboSolver(SolverInterface):
 # Luna Quantum / D-Wave sampling  (moved from SolverInterface)
 # =============================================================================
 
-def _sample_with_luna_quantum(QUBO):
+def _sample_with_luna_quantum(QUBO, num_reads: int):
     """Submit a QUBO to D-Wave QPU via Luna Quantum and return (solution, runtime_seconds)."""
     model = QuboTranslator.to_lm(QUBO, name="QUBO", vtype=Vtype.BINARY)
     model.set_sense(Sense.MIN)
@@ -180,7 +183,7 @@ def _sample_with_luna_quantum(QUBO):
         h_gain_schedule=None,
         initial_state=None,
         max_answers=None,
-        num_reads=500,
+        num_reads=num_reads,
         programming_thermalization=None,
         readout_thermalization=None,
         reduce_intersample_correlation=False,
@@ -240,7 +243,7 @@ def _luna_has_samples(solution) -> bool:
         return True
 
 
-def _sampleWithDwave(QUBO):
+def _sampleWithDwave(QUBO, num_reads: int):
     Q_dict = {}
     n = QUBO.shape[0]
 
@@ -251,7 +254,7 @@ def _sampleWithDwave(QUBO):
 
     sampler = EmbeddingComposite(DWaveSampler())
     #sampler = SimulatedAnnealingSampler()
-    sampleset = sampler.sample_qubo(Q_dict, num_reads=500)
+    sampleset = sampler.sample_qubo(Q_dict, num_reads=num_reads)
 
     # --- CORRECT normalization ---
     samples = [
@@ -262,4 +265,4 @@ def _sampleWithDwave(QUBO):
     quantum_runtime = timing.get('qpu_access_time', 0)          # µs, total for all reads
     anneal_time_per_read = timing.get('qpu_anneal_time_per_sample', 0)  # µs, per single anneal
 
-    return samples, quantum_runtime / 1000, sampleset, anneal_time_per_read, 500  # quantum_runtime in ms
+    return samples, quantum_runtime / num_reads, sampleset, anneal_time_per_read, num_reads
