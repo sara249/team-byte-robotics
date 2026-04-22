@@ -96,7 +96,7 @@ def plot_violin_for_group(
         raar_values = []
         for sol in solutions:
             tour_cost = sol.get("tour_cost")
-            if tour_cost is None:
+            if not sol.get("feasible", False) or tour_cost is None:
                 continue
             raar = (random_cost - tour_cost) / (random_cost - gurobi_cost)
             count = sol.get("count", 0)
@@ -109,6 +109,11 @@ def plot_violin_for_group(
 
     if not instance_data:
         print(f"[violin] No data for {group_name}/{solver_filter}, skipping.")
+        return
+
+    instance_data = {k: v for k, v in instance_data.items() if len(v["raar_values"]) > 0}
+    if not instance_data:
+        print(f"[violin] No non-empty data for {group_name}/{solver_filter}, skipping.")
         return
 
     def get_node_count(inst_name):
@@ -129,7 +134,7 @@ def plot_violin_for_group(
     )
 
     # better median
-    violin_parts["cmedians"].set_color("green")
+    violin_parts["cmedians"].set_color("black")
     violin_parts["cmedians"].set_linewidth(2.5)
 
     colors = [plt.cm.coolwarm(instance_data[inst]["feasible_pct"]) for inst in sorted_instances]

@@ -6,13 +6,15 @@
   <component name="ChangeListManager">
     <list default="true" id="e5035b4c-8054-41d3-83ec-df54dbf917f8" name="Changes" comment="MERGED Results">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/Subsample_3_5_Nodes/raw_distributions/full_distributions/4ulysses16_CQAOASolver_rep1.full_distribution.json" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/Subsample_3_5_Nodes/raw_distributions/full_distributions/4ulysses16_nodes_4_CQAOASolver_rep1.full_distribution.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/Subsample_3_5_Nodes/raw_distributions/full_distributions/4ulysses16_DirectGTSPQuboSolver_rep1.full_distribution.json" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/Subsample_3_5_Nodes/raw_distributions/full_distributions/4ulysses16_nodes_4_DirectGTSPQuboSolver_rep1.full_distribution.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/Subsample_3_5_Nodes/raw_distributions/full_distributions/5ulysses22_CQAOASolver_rep1.full_distribution.json" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/Subsample_3_5_Nodes/raw_distributions/full_distributions/5ulysses22_nodes_4_CQAOASolver_rep1.full_distribution.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/Subsample_3_5_Nodes/raw_distributions/full_distributions/5ulysses22_DirectGTSPQuboSolver_rep1.full_distribution.json" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/Subsample_3_5_Nodes/raw_distributions/full_distributions/5ulysses22_nodes_4_DirectGTSPQuboSolver_rep1.full_distribution.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/all_experiments_sara_TEST_2204.csv" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/all_experiments_sara_TEST_2204.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/all_experiments_sara_TEST_2204.lock" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Plotting/QuantumPlots.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Plotting/QuantumPlots.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Preprocess_3_20_Nodes_CQAOASolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Preprocess_3_20_Nodes_DirectGTSPQuboSolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Preprocess_3_5_Nodes_CQAOASolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Preprocess_3_5_Nodes_DirectGTSPQuboSolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Subsample_3_20_Nodes_CQAOASolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Subsample_3_20_Nodes_DirectGTSPQuboSolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Subsample_3_5_Nodes_CQAOASolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Subsample_3_5_Nodes_DirectGTSPQuboSolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
