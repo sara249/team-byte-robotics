@@ -12,8 +12,8 @@ from tqdm import tqdm
 from InputParsing.InstanceParser import readInstance
 from InputParsing.PipelineIO import saveResults
 from Plotting.QuantumPlots import plot_all
-from Solver.ClassicalGLNS import ClassicalGLNS
-from Solver.ClassicalGurobiSolver import ClassicalGurobiSolver
+#from Solver.ClassicalGLNS import ClassicalGLNS
+#from Solver.ClassicalGurobiSolver import ClassicalGurobiSolver
 from Solver.ClassicalLocalSearch import ClassicalLocalSearch
 from Solver.ClassicalRandomSearch import ClassicalRandomSearch
 from Solver.ClassicalSimulatedAnnealing import ClassicalSimulatedAnnealing
@@ -29,14 +29,21 @@ from Util.Randomizer import Randomizer
 
 SOLVER_MAP = {
     "ClassicalRandomSearch": ClassicalRandomSearch,
-    "ClassicalGurobiSolver": ClassicalGurobiSolver,
-    "ClassicalGLNS": ClassicalGLNS,
+    #"ClassicalGurobiSolver": ClassicalGurobiSolver,
+    #"ClassicalGLNS": ClassicalGLNS,
     "ClassicalLocalSearch": ClassicalLocalSearch,
     "ClassicalSimulatedAnnealing": ClassicalSimulatedAnnealing,
     "CQAOASolver": CQAOASolver,
     "DirectGTSPQAOASolver": DirectGTSPQAOASolver,
     "DirectGTSPQuboSolver": DirectGTSPQuboSolver,
 }
+
+def _cqaoa_data_dir_for_group(group_name: str) -> str:
+    name = group_name.lower()
+    kind = "preprocessed" if "preprocess" in name else "subsample"
+    size = "3_20" if "3_20" in name else "3_5"
+    return f"Data_{kind}_{size}"
+
 
 def _load_solvers_from_config(config):
     solvers = []
@@ -123,6 +130,7 @@ def runExperiment(experiment_config, config, results_folder, filename):
                     inst_stem = Path(str(instance.name)).stem
                     config["raw_dist_dir"] = str(raw_dist_dir)
                     config["raw_dist_prefix"] = f"{inst_stem}_{solver_name}_rep{rep+1}"
+                    config.setdefault("qaoa", {})["cqaoa_data_dir"] = _cqaoa_data_dir_for_group(group_name)
 
                     tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
                     valid = validateSolution(tour, instance)
@@ -259,24 +267,9 @@ if __name__ == "__main__":
         )
 
     elif config["mergeExperimentResults"]:
-        configs = [
-            (["preprocess"], "3_5"),   (["preprocess"], "3_20"),   (["preprocess"], "3_105"),
-            (["cluster", "subsampling"], "3_5"),
-            (["cluster", "subsampling"], "3_20"),
-            (["cluster", "subsampling"], "3_105"),
-        ]
-        MERGED_PLOTS_DIR = repo_root / "plots" / "MERGED_PLOTS_NEW"
-        os.makedirs(MERGED_PLOTS_DIR, exist_ok=True)
-
-        from Plotting.QuantumPlots import plot_all as simple_plot_all
-        for method_tokens, param in configs:
-            csv_path = gather_results_by_tokens(
-                base_folder=repo_root / "results", method_tokens=method_tokens,
-                param_token=param, merged_plots_dir=MERGED_PLOTS_DIR,
-            )
-            print(csv_path)
-            if csv_path:
-                simple_plot_all(csv_path, MERGED_PLOTS_DIR)
+        # Merge baseline (Gurobi, GLNS, RandomSearch) into the experiment CSV.
+        _merge_baseline(csv_path)
+        #         simple_plot_all(csv_path, MERGED_PLOTS_DIR)
 
     else:
         runAllExperiments(results_folder, filename)
@@ -285,10 +278,18 @@ if __name__ == "__main__":
         _merge_baseline(csv_path)
 
         # Auto-generate RAAR distribution plots.
-        from Plotting.QuantumPlots import plot_distribution_raar
+        from Plotting.QuantumPlots import plot_raar_distribution, plot_solver_quality, plot_raar_simple
         PLOTS_DIR = results_folder / "plots"
         PLOTS_DIR.mkdir(parents=True, exist_ok=True)
-        plot_distribution_raar(
+        plot_solver_quality(
+            experiment_folder=results_folder,
+            output_dir=PLOTS_DIR,
+        )
+        plot_raar_simple(
+            experiment_folder=results_folder,
+            output_dir=PLOTS_DIR,
+        )
+        plot_raar_distribution(
             experiment_folder=results_folder,
             output_dir=PLOTS_DIR,
         )
