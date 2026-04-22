@@ -26,6 +26,8 @@ from Util.NN2_extended import nn2c_get_reducedInstance
 from Util.Normalizer import calculateLowerBoundSolutionCost, calculateUpperBoundWorstInterClusterSum
 from Util.PlottingUtil import gather_results_by_tokens
 from Util.Randomizer import Randomizer
+from Plotting.QuantumPlots import plot_raar_distribution, plot_solver_quality, plot_raar_simple
+
 
 SOLVER_MAP = {
     "ClassicalRandomSearch": ClassicalRandomSearch,
@@ -121,6 +123,7 @@ def runExperiment(experiment_config, config, results_folder, filename):
                 penalty = 10 * calculateUpperBoundWorstInterClusterSum(instance)
                 preprocessed = False
 
+                rows_to_save = []
                 try:
                     if use_instance_preprocessing and isinstance(solver, _preprocess_solvers): # the quantum solvers always have preprocessed instances. Pass the gtsplib original if preprocessing shoudl be active.
                         instance = nn2c_get_reducedInstance(instance)
@@ -132,30 +135,53 @@ def runExperiment(experiment_config, config, results_folder, filename):
                     config["raw_dist_prefix"] = f"{inst_stem}_{solver_name}_rep{rep+1}"
                     config.setdefault("qaoa", {})["cqaoa_data_dir"] = _cqaoa_data_dir_for_group(group_name)
 
-                    tour, cost, classical_time, quantum_time = solver.solve(instance, penalty, config)
-                    valid = validateSolution(tour, instance)
+                    result = solver.solve(instance, penalty, config)
 
-                    row = {
-                        "instance":        instance.name,
-                        "dimension":       instance.dimension,
-                        "clusters":        instance.gtsp_sets,
-                        "solver":          solver_name,
-                        "repetition":      rep + 1,
-                        "cost":            cost,
-                        "lower_bound":     lb,
-                        "normalized_cost": cost / lb,
-                        "valid":           valid,
-                        "error":           None,
-                        "classical_time":  classical_time,
-                        "quantum_time":    quantum_time,
-                        "tour":            tour,
-                        "experiment_group": group_name,
-                        "preprocessed":    preprocessed,
-                    }
+                    if len(result) == 5:
+                        tour, cost, classical_time, quantum_time, avg_cost = result
+                        valid = validateSolution(tour, instance)
+                        base = {
+                            "instance":        instance.name,
+                            "dimension":       instance.dimension,
+                            "clusters":        instance.gtsp_sets,
+                            "repetition":      rep + 1,
+                            "lower_bound":     lb,
+                            "valid":           valid,
+                            "error":           None,
+                            "classical_time":  classical_time,
+                            "quantum_time":    quantum_time,
+                            "tour":            tour,
+                            "experiment_group": group_name,
+                            "preprocessed":    preprocessed,
+                        }
+                        rows_to_save = [
+                            {**base, "solver": "ClassicalRandomSearch_Best",    "cost": cost,     "normalized_cost": cost / lb},
+                            {**base, "solver": "ClassicalRandomSearch_Average", "cost": avg_cost, "normalized_cost": avg_cost / lb, "tour": []},
+                        ]
+                    else:
+                        tour, cost, classical_time, quantum_time = result
+                        valid = validateSolution(tour, instance)
+                        rows_to_save = [{
+                            "instance":        instance.name,
+                            "dimension":       instance.dimension,
+                            "clusters":        instance.gtsp_sets,
+                            "solver":          solver_name,
+                            "repetition":      rep + 1,
+                            "cost":            cost,
+                            "lower_bound":     lb,
+                            "normalized_cost": cost / lb,
+                            "valid":           valid,
+                            "error":           None,
+                            "classical_time":  classical_time,
+                            "quantum_time":    quantum_time,
+                            "tour":            tour,
+                            "experiment_group": group_name,
+                            "preprocessed":    preprocessed,
+                        }]
 
                 except Exception as e:
                     traceback.print_exc()
-                    row = {
+                    rows_to_save = [{
                         "instance":        instance.name,
                         "dimension":       instance.dimension,
                         "clusters":        instance.gtsp_sets,
@@ -171,10 +197,11 @@ def runExperiment(experiment_config, config, results_folder, filename):
                         "tour":            [],
                         "experiment_group": group_name,
                         "preprocessed":    preprocessed,
-                    }
+                    }]
                 finally:
-                    results.append(row)
-                    saveResults(row, results_folder, filename)
+                    for row in rows_to_save:
+                        results.append(row)
+                        saveResults(row, results_folder, filename)
 
     return results
 
@@ -199,7 +226,7 @@ def plot_all_experiments(csv_path: str, output_dir: Path):
     simple_plot_all(csv_path, output_dir)
 
 
-BASELINE_SOLVERS = {"ClassicalGurobiSolver", "ClassicalGLNS", "ClassicalRandomSearch"}
+BASELINE_SOLVERS = {"ClassicalGurobiSolver", "ClassicalGLNS"}
 BASELINE_CSV = Path(__file__).resolve().parents[1] / "results" / "baseline_data.csv"
 
 
@@ -277,8 +304,7 @@ if __name__ == "__main__":
         # Merge baseline (Gurobi, GLNS, RandomSearch) into the experiment CSV.
         _merge_baseline(csv_path)
 
-        # Auto-generate RAAR distribution plots.
-        from Plotting.QuantumPlots import plot_raar_distribution, plot_solver_quality, plot_raar_simple
+        #Auto-generate RAAR distribution plots.
         PLOTS_DIR = results_folder / "plots"
         PLOTS_DIR.mkdir(parents=True, exist_ok=True)
         plot_solver_quality(

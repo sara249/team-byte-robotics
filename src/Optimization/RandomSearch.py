@@ -60,6 +60,24 @@ def randomSearch(instance: GTSPInstance, config, wandb_run) -> Tuple[int, List]:
     return int(best_cost), best_solution
 
 
+def multiShotRandom(instance: GTSPInstance, num_shots: int) -> Tuple[int, List[int], float]:
+    """Run num_shots random solutions; return (best_cost, best_tour, avg_cost)."""
+    best_tour = None
+    best_cost = float("inf")
+    total_cost = 0.0
+
+    for _ in range(num_shots):
+        candidate = generateRandomSolution(instance)
+        cost = calculateSolutionCost(candidate, instance)
+        total_cost += cost
+        if cost < best_cost:
+            best_cost = cost
+            best_tour = candidate
+
+    avg_cost = total_cost / num_shots
+    return int(best_cost), best_tour, avg_cost
+
+
 def OneShotRandom(instance: GTSPInstance, config=None, wandb_run=None) -> Tuple[int, List[int]]:
     """does not search, just generates a random solution and returns its cost"""
     solution = generateRandomSolution(instance)
