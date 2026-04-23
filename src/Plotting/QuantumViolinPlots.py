@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 from typing import Dict
 
@@ -37,6 +38,28 @@ def load_baselines(csv_path: Path, group_name: str = None) -> pd.DataFrame:
     return baselines
 
 
+def get_instance_from_filename(filename: str, group_name: str, df: pd.DataFrame) -> str:
+    if "_nodes_" in filename:
+        base_parts = filename.split("_nodes_")
+        return base_parts[0] + "_nodes_" + base_parts[1].split("_")[0]
+    
+    base_parts = filename.split("_")
+    base_instance = base_parts[0]
+    
+    possible_instances = df[
+        (df["experiment_group"] == group_name) & 
+        (df["instance"].str.startswith(base_instance + "_nodes_"))
+    ]["instance"].unique()
+    
+    if len(possible_instances) == 1:
+        return possible_instances[0]
+    elif len(possible_instances) > 1:
+        sorted_by_nodes = sorted(possible_instances, key=lambda x: int(x.split("_nodes_")[-1]) if "_nodes_" in x else 0)
+        return sorted_by_nodes[0]
+    
+    return base_instance
+
+
 def plot_violin_for_group(
     group_dir: Path,
     group_name: str,
@@ -64,12 +87,7 @@ def plot_violin_for_group(
         if solver_filter not in filename:
             continue
 
-        if "_nodes_" in filename:
-            base_parts = filename.split("_nodes_")
-            instance = base_parts[0] + "_nodes_" + base_parts[1].split("_")[0]
-        else:
-            base_parts = filename.split("_")
-            instance = base_parts[0]
+        instance = get_instance_from_filename(filename, group_name, df)
 
         with open(json_file) as f:
             solutions = json.load(f)
@@ -80,15 +98,16 @@ def plot_violin_for_group(
 
         instance_rows = df[(df["instance"] == instance)]
         if instance_rows.empty:
+            print(f"[violin] No CSV entry for {instance}, skipping.")
             continue
 
         baseline = baselines[baselines["instance"] == instance]
         if baseline.empty:
-            random_cost = None
-            gurobi_cost = None
-        else:
-            random_cost = float(baseline["random_cost"].iloc[0])
-            gurobi_cost = float(baseline["gurobi_cost"].iloc[0])
+            print(f"[violin] No baseline for {instance}, skipping.")
+            continue
+
+        random_cost = float(baseline["random_cost"].iloc[0])
+        gurobi_cost = float(baseline["gurobi_cost"].iloc[0])
 
         if random_cost is None or gurobi_cost is None or random_cost == gurobi_cost:
             continue
@@ -133,7 +152,6 @@ def plot_violin_for_group(
         showmedians=True
     )
 
-    # better median
     violin_parts["cmedians"].set_color("black")
     violin_parts["cmedians"].set_linewidth(2.5)
 

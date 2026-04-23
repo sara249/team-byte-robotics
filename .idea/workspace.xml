@@ -4,16 +4,22 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e5035b4c-8054-41d3-83ec-df54dbf917f8" name="Changes" comment="MERGED Results">
+    <list default="true" id="e5035b4c-8054-41d3-83ec-df54dbf917f8" name="Changes" comment="changed color">
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Subsample_3_5_Nodes.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/tables/tables_Preprocess_3_20_Nodes.tex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/tables/tables_Preprocess_3_5_Nodes.tex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/tables/tables_Subsample_3_20_Nodes.tex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/tables/tables_Subsample_3_5_Nodes.tex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Plotting/latex_util.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Preprocess_3_20_Nodes_CQAOASolver.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Preprocess_3_20_Nodes_DirectGTSPQuboSolver.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Preprocess_3_5_Nodes_CQAOASolver.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Preprocess_3_5_Nodes_DirectGTSPQuboSolver.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Subsample_3_20_Nodes_CQAOASolver.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Subsample_3_20_Nodes_DirectGTSPQuboSolver.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Subsample_3_5_Nodes_CQAOASolver.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/violin_plots/Subsample_3_5_Nodes_DirectGTSPQuboSolver.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_distribution_Preprocess_3_20_Nodes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_distribution_Preprocess_3_5_Nodes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_distribution_Subsample_3_20_Nodes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_distribution_Subsample_3_5_Nodes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Preprocess_3_20_Nodes.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Preprocess_3_20_Nodes.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Preprocess_3_5_Nodes.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Preprocess_3_5_Nodes.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Subsample_3_20_Nodes.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Subsample_3_20_Nodes.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Plotting/QuantumPlots.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Plotting/QuantumPlots.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -40,18 +46,18 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.DirectGTSPQuboSolver.executor": "Debug",
-    "Python.QuantumPipeline.executor": "Run",
-    "Python.QuantumViolinPlots.executor": "Run",
-    "Python.test.executor": "Debug",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "dev"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.DirectGTSPQuboSolver.executor&quot;: &quot;Debug&quot;,
+    &quot;Python.QuantumPipeline.executor&quot;: &quot;Run&quot;,
+    &quot;Python.QuantumViolinPlots.executor&quot;: &quot;Run&quot;,
+    &quot;Python.test.executor&quot;: &quot;Debug&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Merging dev&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Python.QuantumViolinPlots">
     <configuration name="QuantumPipeline" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="team-byte-robotics" />
@@ -141,6 +147,15 @@
       <option name="presentableId" value="Default" />
       <updated>1776280794744</updated>
     </task>
+    <task id="LOCAL-00001" summary="changed color">
+      <option name="closed" value="true" />
+      <created>1776894420543</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1776894420544</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -153,6 +168,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="changed color" />
+    <option name="LAST_COMMIT_MESSAGE" value="changed color" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -169,7 +188,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py</url>
-          <line>110</line>
+          <line>129</line>
           <option name="timeStamp" value="17" />
         </line-breakpoint>
       </breakpoints>
