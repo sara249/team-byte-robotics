@@ -17,10 +17,10 @@ SOLVER_ORDER = {
     "ClassicalRandomSearch_Average": "Random (Avg)",
     "ClassicalGurobiSolver": "Gurobi",
     "DirectGTSPQAOASolver": "QAOA-GTSP",
-    "DirectGTSPQuboSolver": "QUBO",
+    "DirectGTSPQuboSolver": "Q-GTSP",
     "QAOAGTSPSolver": "QAOA",
-    "CQAOASolver": "CQAOA",
-    "ClassicalGLNS": "GLNS",
+    "CQAOASolver": "C-QAOA",
+    "ClassicalGLNS": "CGLNS",
 }
 SOLVER_LABEL_ORDER = [SOLVER_ORDER[s] for s in SOLVER_ORDER]
 
@@ -80,7 +80,7 @@ SOLVERS_TO_PLOT = ["QAOAGTSPSolver", "DirectGTSPQuboSolver", "ClassicalGLNS"]
 SOLVER_LABELS = {
     "QAOAGTSPSolver": "C-QAOA",
     "DirectGTSPQuboSolver": "Q-GTSP",
-    "ClassicalGLNS": "GLNS",
+    "ClassicalGLNS": "CGLNS",
 }
 
 #print("SOLVER_ORDER keys:", SOLVER_ORDER.keys())
@@ -639,6 +639,272 @@ def plot_raar_simple(experiment_folder: Path, output_dir: Path) -> None:
         print(f"Saved: {out_path}")
 
 
+def plot_approximation_ratio(experiment_folder: Path, output_dir: Path) -> None:
+    """Grouped bar chart of approximation ratio per instance, ordered by dimension."""
+    experiment_folder = Path(experiment_folder)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_path = experiment_folder / f"all_experiments_{experiment_folder.name}.csv"
+    if not csv_path.exists():
+        print(f"[plot_approximation_ratio] CSV not found: {csv_path}")
+        return
+
+    SOLVERS = ["CQAOASolver", "DirectGTSPQuboSolver", "ClassicalGLNS"]
+
+    df = pd.read_csv(csv_path)
+    df = df[df["valid"].astype(str).str.lower() == "true"]
+
+    avg = df.groupby(["experiment_group", "solver", "instance", "dimension"])["cost"].mean().reset_index()
+
+    gurobi_ref = (
+        avg[avg["solver"] == "ClassicalGurobiSolver"][["experiment_group", "instance", "cost"]]
+        .rename(columns={"cost": "gurobi_cost"})
+    )
+
+    solver_avg = avg[avg["solver"].isin(SOLVERS)]
+    merged = solver_avg.merge(gurobi_ref, on=["experiment_group", "instance"])
+    merged = merged[merged["gurobi_cost"] != 0]
+    merged["approx_ratio"] = 1 / (merged["cost"] / merged["gurobi_cost"])
+
+    for group in sorted(merged["experiment_group"].unique()):
+        gdf = merged[merged["experiment_group"] == group].copy()
+        if gdf.empty:
+            print(f"[plot_approximation_ratio] No data for '{group}', skipping.")
+            continue
+
+        instance_order = (
+            gdf.drop_duplicates("instance")
+            .sort_values(["dimension", "instance"])["instance"]
+            .tolist()
+        )
+        dim_lookup = gdf.drop_duplicates("instance").set_index("instance")["dimension"]
+
+        n_inst = len(instance_order)
+        n_solvers = len(SOLVERS)
+
+
+        # Keep figure large — LaTeX shrinks it, which scales fonts down proportionally.
+        # Target: figure will be shrunk ~2x by LaTeX, so fonts appear half this size in print.
+        # At 2x shrink: 16pt -> 8pt, 14pt -> 7pt (minimum readable).
+        SCALE = 2.0  # how much LaTeX will shrink the figure (3.5in / 1.68in)
+        #fig, ax = plt.subplots(figsize=(max(9, n_inst * 0.95), 5))
+        fig_width = 9.5
+        #bar_width = 0.8 / n_solvers
+        bar_width = (fig_width / 12) * (0.8 / n_solvers) 
+        offsets = np.linspace(-(n_solvers - 1) / 2, (n_solvers - 1) / 2, n_solvers) * bar_width
+
+        fig, ax = plt.subplots(figsize=(fig_width, 5))
+
+        plt.rcParams.update({
+            'font.size':             8  * SCALE,
+            'axes.titlesize':        8  * SCALE,
+            'axes.labelsize':        8  * SCALE,
+            'xtick.labelsize':       7  * SCALE,
+            'ytick.labelsize':       7  * SCALE,
+            'legend.fontsize':       7  * SCALE,
+            'legend.title_fontsize': 7  * SCALE,
+        })
+
+        for offset, solver in zip(offsets, SOLVERS):
+            sdf = gdf[gdf["solver"] == solver].set_index("instance")
+            xs = [i + offset for i, inst in enumerate(instance_order) if inst in sdf.index]
+            ys = [sdf.loc[inst, "approx_ratio"] for inst in instance_order if inst in sdf.index]
+            if not xs:
+                continue
+            ax.bar(
+                xs, ys,
+                width=bar_width * 0.92,
+                label=SOLVER_ORDER.get(solver, solver),
+                color=COLOR_MAP.get(solver),
+                alpha=0.85,
+                zorder=3,
+            )
+
+        ax.axhline(1.0, color="#2ECC71", linestyle="--", linewidth=1.2, alpha=0.85,
+                   label="Optimal (AR = 1)", zorder=4)
+
+        ratio_max = gdf["approx_ratio"].max()
+
+        tick_labels = [
+            f"{inst}\n(n={int(dim_lookup[inst])})" for inst in instance_order
+        ]
+        ax.set_xticks(range(n_inst))
+        ax.set_xticklabels(tick_labels, rotation=45, ha="right")
+        ax.set_xlim(-0.5, n_inst - 0.5)
+        ax.set_xlabel("Instance", labelpad=8)
+        ax.set_ylabel("Approximation Ratio")
+        ax.set_ylim((0, 1))
+        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+        ax.yaxis.grid(True, linewidth=0.6, alpha=0.5, zorder=0)
+        ax.set_axisbelow(True)
+        sns.despine(ax=ax)
+        plt.tight_layout()
+        out_path = output_dir / f"approx_ratio_{group}.pdf"
+        plt.savefig(out_path, format="pdf", dpi=300, bbox_inches="tight")
+        plt.close()
+        print(f"Saved: {out_path}")
+
+def plot_distribution_approx_ratio(experiment_folder: Path, output_dir: Path) -> None:
+    """Box plot of per-shot approximation ratio from full_distributions JSONs.
+
+    Each feasible shot (expanded by count) contributes one data point.
+    approx_ratio = tour_cost / gurobi_cost.  One PDF per experiment group.
+    Layout, fonts, colors, and saving mirror plot_approximation_ratio().
+    """
+    experiment_folder = Path(experiment_folder)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_path = experiment_folder / f"all_experiments_{experiment_folder.name}.csv"
+    if not csv_path.exists():
+        print(f"[plot_distribution_approx_ratio] CSV not found: {csv_path}")
+        return
+
+    SOLVERS = ["CQAOASolver", "DirectGTSPQuboSolver"]
+
+    df = pd.read_csv(csv_path)
+    df = df[df["valid"].astype(str).str.lower() == "true"]
+
+    avg = df.groupby(["experiment_group", "solver", "instance", "dimension"])["cost"].mean().reset_index()
+    gurobi_ref = (
+        avg[avg["solver"] == "ClassicalGurobiSolver"][["experiment_group", "instance", "cost"]]
+        .rename(columns={"cost": "gurobi_cost"})
+    )
+
+    rows = []
+    for group in sorted(df["experiment_group"].unique()):
+        dist_dir = experiment_folder / group / "raw_distributions" / "full_distributions"
+        if not dist_dir.exists():
+            continue
+        for json_path in sorted(dist_dir.glob("*.full_distribution.json")):
+            name = json_path.name.replace(".full_distribution.json", "")
+            solver = None
+            for s in SOLVERS:
+                marker = f"_{s}_rep"
+                if marker in name:
+                    solver = s
+                    instance = name[: name.index(marker)]
+                    break
+            if solver is None:
+                continue
+
+            gc_rows = gurobi_ref[
+                (gurobi_ref["experiment_group"] == group) & (gurobi_ref["instance"] == instance)
+            ]
+            if gc_rows.empty:
+                continue
+            gc = gc_rows.iloc[0]["gurobi_cost"]
+            if gc == 0 or pd.isna(gc):
+                continue
+
+            with open(json_path) as f:
+                dist = json.load(f)
+
+            for entry in dist:
+                if not entry.get("feasible") or entry.get("tour_cost") is None:
+                    continue
+                ar = entry["tour_cost"] / gc
+                count = int(entry["count"])
+                for _ in range(count):
+                    rows.append({
+                        "experiment_group": group,
+                        "instance": instance,
+                        "solver": solver,
+                        "approx_ratio": ar,
+                    })
+
+    if not rows:
+        print("[plot_distribution_approx_ratio] No data found.")
+        return
+
+    data = pd.DataFrame(rows)
+
+    for group in sorted(data["experiment_group"].unique()):
+        gdf = data[data["experiment_group"] == group].copy()
+        if gdf.empty:
+            print(f"[plot_distribution_approx_ratio] No data for '{group}', skipping.")
+            continue
+
+        dim_lookup = (
+            df[df["experiment_group"] == group]
+            .drop_duplicates("instance")
+            .set_index("instance")["dimension"]
+        )
+        instance_order = (
+            gdf.drop_duplicates("instance")
+            .assign(dim=lambda x: x["instance"].map(dim_lookup))
+            .sort_values(["dim", "instance"])["instance"]
+            .tolist()
+        )
+
+        n_inst = len(instance_order)
+        gdf["instance"] = pd.Categorical(gdf["instance"], categories=instance_order, ordered=True)
+        gdf["solver_label"] = gdf["solver"].map(SOLVER_ORDER)
+
+        present_solvers = [s for s in SOLVERS if s in gdf["solver"].unique()]
+        solver_labels = [SOLVER_ORDER[s] for s in present_solvers]
+        label_palette = {SOLVER_ORDER[s]: COLOR_MAP[s] for s in present_solvers}
+
+        SCALE = 2.0
+        fig, ax = plt.subplots(figsize=(9.5, 5))
+
+        plt.rcParams.update({
+            "font.size":             8 * SCALE,
+            "axes.titlesize":        8 * SCALE,
+            "axes.labelsize":        8 * SCALE,
+            "xtick.labelsize":       7 * SCALE,
+            "ytick.labelsize":       7 * SCALE,
+            "legend.fontsize":       7 * SCALE,
+            "legend.title_fontsize": 7 * SCALE,
+        })
+
+        sns.boxplot(
+            data=gdf, x="instance", y="approx_ratio",
+            hue="solver_label", hue_order=solver_labels,
+            palette=label_palette, order=instance_order,
+            width=0.6, ax=ax,
+        )
+
+        STRIP_MAX = 150
+        pieces = []
+        for key, g in gdf.groupby(["instance", "solver_label"], observed=True):
+            pieces.append(g.sample(min(len(g), STRIP_MAX), random_state=42))
+        strip_df = pd.concat(pieces, ignore_index=True)
+        strip_df["instance"] = pd.Categorical(strip_df["instance"], categories=instance_order, ordered=True)
+        sns.stripplot(
+            data=strip_df, x="instance", y="approx_ratio",
+            hue="solver_label", hue_order=solver_labels,
+            palette=label_palette, order=instance_order,
+            dodge=True, jitter=True, size=2.5, alpha=0.35,
+            linewidth=0, ax=ax, legend=False,
+        )
+
+        ax.axhline(1.0, color="#2ECC71", linestyle="--", linewidth=1.2, alpha=0.85,
+                   label="Optimal (AR = 1)", zorder=4)
+
+        ratio_max = gdf["approx_ratio"].max()
+        ax.set_ylim(0.97, ratio_max * 1.06 if ratio_max > 1.0 else 1.1)
+
+        tick_labels = [
+            f"{inst}\n(n={int(dim_lookup[inst])})" for inst in instance_order
+        ]
+        ax.set_xticks(range(n_inst))
+        ax.set_xticklabels(tick_labels, rotation=45, ha="right")
+        ax.set_xlim(-0.5, n_inst - 0.5)
+        ax.set_xlabel("Instance", labelpad=8)
+        ax.set_ylabel("Approximation Ratio")
+        ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left", frameon=True)
+        ax.yaxis.grid(True, linewidth=0.6, alpha=0.5, zorder=0)
+        ax.set_axisbelow(True)
+        sns.despine(ax=ax)
+        plt.tight_layout()
+        out_path = output_dir / f"dist_approx_ratio_{group}.pdf"
+        plt.savefig(out_path, format="pdf", dpi=300, bbox_inches="tight")
+        plt.close()
+        print(f"Saved: {out_path}")
+
+
 def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
     """Same layout as plot_raar_simple but RAAR spread comes from individual feasible
     bitstrings (weighted by shot count) rather than a single mean cost per instance.
@@ -650,9 +916,11 @@ def plot_raar_distribution(experiment_folder: Path, output_dir: Path) -> None:
 
 if __name__ == "__main__":
 
-    experiment = "sara_test_new_distribution_saving"
+    experiment = "sara_TEST_2204"
     _test_folder = Path(__file__).parent.parent.parent / f"results/{experiment}"
     _test_out = _test_folder / "plots"
     plot_solver_quality(experiment_folder=_test_folder, output_dir=_test_out)
     plot_raar_simple(experiment_folder=_test_folder, output_dir=_test_out)
+    plot_approximation_ratio(experiment_folder=_test_folder, output_dir=_test_out)
+    plot_distribution_approx_ratio(experiment_folder=_test_folder, output_dir=_test_out)
     plot_raar_distribution(experiment_folder=_test_folder, output_dir=_test_out)
