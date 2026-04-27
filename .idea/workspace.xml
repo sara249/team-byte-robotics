@@ -4,12 +4,23 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e5035b4c-8054-41d3-83ec-df54dbf917f8" name="Changes" comment="MERGED Results">
+    <list default="true" id="e5035b4c-8054-41d3-83ec-df54dbf917f8" name="Changes" comment="changed color">
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Subsample_3_5_Nodes.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/tables/tables_Preprocess_3_20_Nodes.tex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/tables/tables_Preprocess_3_5_Nodes.tex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/tables/tables_Subsample_3_20_Nodes.tex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/results/sara_TEST_2204/tables/tables_Subsample_3_5_Nodes.tex" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/Plotting/latex_util.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/config.yml" beforeDir="false" afterPath="$PROJECT_DIR$/config.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/QuantumOptimization/DirectGTSPQAOA.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/QuantumOptimization/DirectGTSPQAOA.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Solver/ClassicalGurobiSolver.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Solver/ClassicalGurobiSolver.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/glns_log.txt" beforeDir="false" afterPath="$PROJECT_DIR$/src/glns_log.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_distribution_Preprocess_3_20_Nodes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_distribution_Preprocess_3_5_Nodes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_distribution_Subsample_3_20_Nodes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_distribution_Subsample_3_5_Nodes.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Preprocess_3_20_Nodes.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Preprocess_3_20_Nodes.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Preprocess_3_5_Nodes.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Preprocess_3_5_Nodes.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Subsample_3_20_Nodes.png" beforeDir="false" afterPath="$PROJECT_DIR$/results/sara_TEST_2204/plots/raar_simple_Subsample_3_20_Nodes.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Plotting/QuantumPlots.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Plotting/QuantumPlots.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,14 +50,15 @@
   &quot;keyToString&quot;: {
     &quot;Python.DirectGTSPQuboSolver.executor&quot;: &quot;Debug&quot;,
     &quot;Python.QuantumPipeline.executor&quot;: &quot;Run&quot;,
+    &quot;Python.QuantumViolinPlots.executor&quot;: &quot;Run&quot;,
     &quot;Python.test.executor&quot;: &quot;Debug&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev&quot;
+    &quot;git-widget-placeholder&quot;: &quot;Merging dev&quot;
   }
 }</component>
-  <component name="RunManager" selected="Python.QuantumPipeline">
+  <component name="RunManager" selected="Python.QuantumViolinPlots">
     <configuration name="QuantumPipeline" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="team-byte-robotics" />
       <option name="ENV_FILES" value="" />
@@ -63,6 +75,30 @@
       <option name="DEBUG_JUST_MY_CODE" value="false" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/QuantumPipeline.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="QuantumViolinPlots" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="team-byte-robotics" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/src/Plotting" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -97,6 +133,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.QuantumViolinPlots" />
         <item itemvalue="Python.QuantumPipeline" />
         <item itemvalue="Python.test" />
       </list>
@@ -110,6 +147,15 @@
       <option name="presentableId" value="Default" />
       <updated>1776280794744</updated>
     </task>
+    <task id="LOCAL-00001" summary="changed color">
+      <option name="closed" value="true" />
+      <created>1776894420543</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1776894420544</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -123,18 +169,27 @@
       </map>
     </option>
   </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="changed color" />
+    <option name="LAST_COMMIT_MESSAGE" value="changed color" />
+  </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py</url>
-          <line>121</line>
+          <line>155</line>
           <option name="timeStamp" value="10" />
         </line-breakpoint>
         <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
           <url>file://$PROJECT_DIR$/src/Solver/DirectGTSPQuboSolver.py</url>
-          <line>196</line>
+          <line>230</line>
           <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/src/Plotting/QuantumViolinPlots.py</url>
+          <line>129</line>
+          <option name="timeStamp" value="17" />
         </line-breakpoint>
       </breakpoints>
       <default-breakpoints>
